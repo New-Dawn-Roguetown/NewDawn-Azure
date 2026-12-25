@@ -147,3 +147,6 @@
 	// reset gameplay stuff
 	job_subprefs = list()
 	gear_list = list()
+	// [NEW-DAWN-ADD] - TAT
+	tat_build.load_tat_slots(null)
+	// [/NEW-DAWN-ADD]

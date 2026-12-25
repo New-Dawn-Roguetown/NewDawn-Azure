@@ -496,6 +496,9 @@
 #define TRAIT_SWINEHERD "Swineherd"
 #define TRAIT_COWHERD "Cowherd"
 #define TRAIT_POULTER "Poulter"
+// [NEW-DAWN-ADD] - TAT
+#define TRAIT_PARRYEXPERT "Parry Expert"
+// [/NEW-DAWN-ADD]
 #define TRAIT_SPIDERWARD "Spiderward"
 #define TRAIT_WARRENER "Warrener"
 #define TRAIT_FURRIER "Furrier"
@@ -797,6 +800,9 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_FURRIER = span_greentext("I am a furrier. Venards I tend grow faster and I can sometimes harvest an extra fur from them."),
 	TRAIT_WARRENER = span_greentext("I am a warrener. Cabbits I tend grow faster and I can harvest more of their valuable fur and meat occasionally."),
 	TRAIT_POULTER = span_greentext("I am a poulter. Chickens I tend grow faster, lay more eggs, and more of their eggs hatch."),
+	// [NEW-DAWN-ADD] - TAT
+	TRAIT_PARRYEXPERT = span_info("I am much better at parrying incoming strikes, having a more high probability of deflecting a blow with my weapon."),
+	// [/NEW-DAWN-ADD]
 	TRAIT_HOMESTEAD_EXPERT = span_greentext("I'm experienced with the arts of homesteading. Farming, Mining, Cooking, Fishing, Butchering, Lumberjacking, Masonry and Pottery can progress to Legendary levels. Sewing and Skincrafting can progress to Journeyman levels."),
 	TRAIT_MASTERFUL_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming a masterful hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
 	TRAIT_EXPERT_HUNTER = span_greentext("To hunt well, is to know the land. I have an advantage in becoming an expert hunter here, for I know about the various watering holes, the feeding grounds, which thickets are bent by animal flanks."),
