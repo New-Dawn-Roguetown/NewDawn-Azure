@@ -22,9 +22,12 @@ export const BUTTON_BG = 'var(--p-button-bg)';
 export const TITLE = 'var(--p-title)';
 export const TITLE_FONT = 'var(--p-title-font)';
 
+export const tintedInk = (color: string) =>
+  `oklch(from ${color} clamp(var(--p-tint-min), l, var(--p-tint-max)) min(c, var(--p-tint-chroma, 0.15)) h)`;
+
 // [NEW-DAWN-EDIT] - FONTS
-// export const SERIF = '"Lora", Georgia, serif'; // NEW-DAWN-EDIT - ORIGINAL
-export const SERIF = '"New Dawn Text", Georgia, serif';
+// export const SERIF = 'var(--p-font-family, "Lora", Georgia, serif)'; // NEW-DAWN-EDIT - ORIGINAL
+export const SERIF = 'var(--p-font-family, "New Dawn Text", Georgia, serif)';
 // [/NEW-DAWN-EDIT]
 
 export const pageStyle: CSSProperties = {
