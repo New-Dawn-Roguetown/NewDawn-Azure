@@ -82,9 +82,14 @@
 
 /obj/item/paper/scroll/proc/ghost_browse_read(mob/user)
 	user << browse_rsc('html/book.png')
+	// [NEW-DAWN-EDIT] - FONTS
+	// var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 	<html><head><style type=\"text/css\"> // NEW-DAWN-EDIT - ORIGINAL
+	// 	body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"} // NEW-DAWN-EDIT - ORIGINAL
 	var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-		<html><head><style type=\"text/css\">
+		<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[new_dawn_font_css(user, "New Dawn Text")]<style type=\"text/css\">
 		body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
+	// [/NEW-DAWN-EDIT]
 	dat += info
 	dat += "<br>"
 	dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
@@ -130,39 +135,6 @@
 	else
 		icon_state = "scroll_closed"
 		name = "scroll"
-
-//Fake reskin of a scroll for the dwarf mercs -- just a fluffy toy
-/obj/item/paper/scroll/grudge
-	name = "Book of Grudges"
-	desc = "A copy you've taken with you. Unfortunately the dampness of Azuria made it unreadable. You can still add new entries, however. It looks bulky enough to act as a mild blunt weapon."
-	icon_state ="grudge_closed"
-	drop_sound = 'sound/foley/dropsound/book_drop.ogg'
-	grid_width = 32
-	grid_height = 32
-	force = 10
-	possible_item_intents = list(/datum/intent/mace/strike)
-
-/obj/item/paper/scroll/grudge/update_icon_state()
-	if(open)
-		if(info)
-			icon_state = "grudgewrite"
-		else
-			icon_state = "grudge"
-	else
-		icon_state = "grudge_closed"
-
-/obj/item/paper/scroll/grudge/attack_right(mob/user)
-	if(!open)
-		slot_flags &= ~ITEM_SLOT_HIP
-		open = TRUE
-		playsound(loc, 'sound/items/book_open.ogg', 100, FALSE, -1)
-	else
-		slot_flags |= ITEM_SLOT_HIP
-		open = FALSE
-		playsound(loc, 'sound/items/book_close.ogg', 100, FALSE, -1)
-	update_icon_state()
-	user.update_inv_hands()
-
 
 /obj/item/paper/scroll/cargo
 	name = "shipping order"
@@ -498,14 +470,20 @@
 /obj/item/paper/scroll/sell_price_changes/proc/rebuild_info()
 	info = null
 	info += "<div style='vertical-align:top'>"
-	info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Purchasing Prices</h2>"
+	// [NEW-DAWN-EDIT] - FONTS
+	// info += "<h2 style='color:#06080F;font-family:\"Segoe Script\"'>Purchasing Prices</h2>" // NEW-DAWN-EDIT - ORIGINAL
+	info += "<h2 style='color:#06080F;font-family:[FOUNTAIN_PEN_FONT]'>Purchasing Prices</h2>"
+	// [/NEW-DAWN-EDIT]
 	info += "<hr/>"
 
 	if(sell_prices.len)
 		info += "<ul>"
 		for(var/atom/type_path as anything in sell_prices)
 			var/list/prices = sell_prices[type_path]
-			info += "<li style='color:#06080F;font-size:9px;font-family:\"Segoe Script\"'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>"
+			// [NEW-DAWN-EDIT] - FONTS
+			// info += "<li style='color:#06080F;font-size:9px;font-family:\"Segoe Script\"'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>" // NEW-DAWN-EDIT - ORIGINAL
+			info += "<li style='color:#06080F;font-size:9px;font-family:[FOUNTAIN_PEN_FONT]'>[initial(type_path.name)] [prices[1]] > [prices[2]] mammons</li><br/>"
+			// [/NEW-DAWN-EDIT]
 		info += "</ul>"
 
 	info += "<br/></font>"

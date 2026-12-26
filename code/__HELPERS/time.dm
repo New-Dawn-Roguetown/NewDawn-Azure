@@ -65,50 +65,50 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 
 /proc/roll_dawn_weather(season, rain_scale)
 	if(prob(25 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(25))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN && prob(5))
-		GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+		GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(season == SEASON_SPRING && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SAKURA
+		GLOB.forecast = WEATHER_SAKURA
 
 /proc/roll_day_weather(season, rain_scale)
 	if(prob(20 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(45))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(season == SEASON_SPRING && prob(20))
-		GLOB.forecast = PARTICLEWEATHER_SAKURA
+		GLOB.forecast = WEATHER_SAKURA
 
 /proc/roll_dusk_weather(season, rain_scale)
 	if(prob(30 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(30))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(40))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 
 /proc/roll_night_weather(season, rain_scale)
 	if(prob(40 * rain_scale / 100))
-		GLOB.forecast = PARTICLEWEATHER_RAIN
+		GLOB.forecast = WEATHER_RAIN
 	if(season == SEASON_WINTER && prob(40))
-		GLOB.forecast = PARTICLEWEATHER_SNOW
+		GLOB.forecast = WEATHER_SNOW
 	if(season == SEASON_AUTUMN)
 		if(prob(35))
-			GLOB.forecast = PARTICLEWEATHER_LEAVES
+			GLOB.forecast = WEATHER_LEAVES
 		if(prob(5))
-			GLOB.forecast = PARTICLEWEATHER_SNOW //rare early flurry
+			GLOB.forecast = WEATHER_SNOW //rare early flurry
 	if(prob(40) && (SSgamemode.current_storyteller.name == "Zizo" || SSgamemode.current_storyteller.name == "Graggar"))
-		GLOB.forecast = PARTICLEWEATHER_BLOODRAIN
+		GLOB.forecast = WEATHER_BLOODRAIN
 
 /proc/settod()
 	var/time = station_time()
@@ -136,28 +136,28 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 					roll_dusk_weather(season, rain_scale)
 				if("night")
 					roll_night_weather(season, rain_scale)
-			if(GLOB.forecast != SSParticleWeather?.runningWeather?.target_trait)
+			if(GLOB.forecast != SSweather?.runningWeather?.target_trait)
 				switch(GLOB.forecast)
-					if(PARTICLEWEATHER_RAIN)
-						SSParticleWeather?.run_weather(pick(/datum/particle_weather/rain_gentle, /datum/particle_weather/rain_storm,/datum/particle_weather/fog))
-					if(PARTICLEWEATHER_LEAVES)
-						SSParticleWeather?.run_weather(pick(/datum/particle_weather/leaves_gentle, /datum/particle_weather/leaves_storm))
-					if(PARTICLEWEATHER_BLOODRAIN)
-						SSParticleWeather?.run_weather(pick(/datum/particle_weather/blood_rain_gentle, /datum/particle_weather/blood_rain_storm))
-					if(PARTICLEWEATHER_SAKURA)
-						SSParticleWeather?.run_weather(pick(/datum/particle_weather/sakura_gentle, /datum/particle_weather/sakura_storm))
-					if(PARTICLEWEATHER_SNOW)
+					if(WEATHER_RAIN)
+						SSweather?.run_weather(pick(/datum/weather/rain_gentle, /datum/weather/rain_storm,/datum/weather/fog))
+					if(WEATHER_LEAVES)
+						SSweather?.run_weather(pick(/datum/weather/leaves_gentle, /datum/weather/leaves_storm))
+					if(WEATHER_BLOODRAIN)
+						SSweather?.run_weather(pick(/datum/weather/blood_rain_gentle, /datum/weather/blood_rain_storm))
+					if(WEATHER_SAKURA)
+						SSweather?.run_weather(pick(/datum/weather/sakura_gentle, /datum/weather/sakura_storm))
+					if(WEATHER_SNOW)
 						// The Autumn "rare early flurry" is always light; true Winter snow can be either tier.
 						if(season == SEASON_AUTUMN)
-							SSParticleWeather?.run_weather(/datum/particle_weather/snow_gentle)
+							SSweather?.run_weather(/datum/weather/snow_gentle)
 						else
-							SSParticleWeather?.run_weather(pick(/datum/particle_weather/snow_gentle, /datum/particle_weather/snow_storm))
+							SSweather?.run_weather(pick(/datum/weather/snow_gentle, /datum/weather/snow_storm))
 
 		else
 			switch(GLOB.forecast) //end the weather now
-				if(PARTICLEWEATHER_RAIN)
+				if(WEATHER_RAIN)
 					if(GLOB.tod == "day" && season == SEASON_AUTUMN)
-						GLOB.forecast = PARTICLEWEATHER_LEAVES
+						GLOB.forecast = WEATHER_LEAVES
 					else
 						GLOB.forecast = null
 				else
@@ -229,10 +229,16 @@ GLOBAL_VAR_INIT(date_override_offset, 0)
 		mind.areas_entered += dedup_key
 		var/atom/movable/screen/area_text/T = new()
 		client.screen += T
+		// [NEW-DAWN-EDIT] - FONTS
+		// T.maptext = {"<span style='vertical-align:top; text-align:center; // NEW-DAWN-EDIT - ORIGINAL
+		// 			color: #7c5b10; font-size: 150%; // NEW-DAWN-EDIT - ORIGINAL
+		// 			text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black; // NEW-DAWN-EDIT - ORIGINAL
+		// 			font-family: "Nosfer", "Pterra";'>[text_to_show]</span>"} // NEW-DAWN-EDIT - ORIGINAL
 		T.maptext = {"<span style='vertical-align:top; text-align:center;
 					color: #7c5b10; font-size: 150%;
 					text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-					font-family: "Nosfer", "Pterra";'>[text_to_show]</span>"}
+					font-family: "New Dawn Title", "New Dawn Body";'>[text_to_show]</span>"}
+		// [/NEW-DAWN-EDIT]
 		T.maptext_width = 205
 		T.maptext_height = 209
 		T.maptext_x = 12
