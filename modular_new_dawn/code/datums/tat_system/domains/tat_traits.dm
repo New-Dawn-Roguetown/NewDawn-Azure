@@ -344,7 +344,7 @@
 		),
 		"Macebearer" = list(
 			/datum/action/cooldown/spell/telegraphed_strike/spellblade/shatter,
-			/datum/action/cooldown/spell/telegraphed_strike/spellblade/tremor,
+			/datum/action/cooldown/spell/telegraphed_strike/spellblade/aftershock,
 			/datum/action/cooldown/spell/charge,
 			/datum/action/cooldown/spell/cataclysm,
 		),

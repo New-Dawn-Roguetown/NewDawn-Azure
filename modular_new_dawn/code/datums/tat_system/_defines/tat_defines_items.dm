@@ -98,7 +98,7 @@ GLOBAL_VAR_INIT(tat_item_icon_cache_warming, FALSE)
 	/obj/item/rogueweapon/mace/warhammer/steel = TAT_ITEM_ENTRY("Steel Warhammer", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_STEEL, "blunt"), \
 	/obj/item/rogueweapon/mace/warhammer/steel/silver = TAT_ITEM_ENTRY("Silver Warhammer", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_SILVER, "blunt"), \
 	/obj/item/rogueweapon/flail = TAT_ITEM_ENTRY("Flail", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_IRON, "blunt"), \
-	/obj/item/rogueweapon/flail/alt = TAT_ITEM_ENTRY("Flail, Studded", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_STEEL, "blunt"), \
+	/obj/item/rogueweapon/flail/studded = TAT_ITEM_ENTRY("Flail, Studded", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_STEEL, "blunt"), \
 	/obj/item/rogueweapon/flail/bronze = TAT_ITEM_ENTRY("Bronze Flail", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_BRONZE, "blunt"), \
 	/obj/item/rogueweapon/flail/peasantwarflail = TAT_ITEM_ENTRY("Peasant War Flail", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_STEEL, "blunt"), \
 	/obj/item/rogueweapon/flail/peasantwarflail/iron = TAT_ITEM_ENTRY("Iron Peasant War Flail", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_IRON, "blunt"), \
@@ -820,7 +820,7 @@ GLOBAL_VAR_INIT(tat_item_icon_cache_warming, FALSE)
 	/obj/item/clothing/wrists/roguetown/bracers/lirvas = TAT_ITEM_ENTRY("Lirvasi Pauldrons", 2.5, TAT_ITEM_CATEGORY_CLOTHING, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "wrists"), \
 	/obj/item/storage/belt/rogue/leather/battleskirt = TAT_ITEM_ENTRY("Cloth Military Skirt", 0.5, TAT_ITEM_CATEGORY_CLOTHING, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "belt"), \
 	/obj/item/storage/belt/rogue/leather/shalal = TAT_ITEM_ENTRY("Shalal Belt", 0.5, TAT_ITEM_CATEGORY_CLOTHING, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "belt"), \
-	/obj/item/storage/belt/rogue/leather/slayer = TAT_ITEM_ENTRY("Rugged Dwarven Belt", 0.5, TAT_ITEM_CATEGORY_CLOTHING, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "belt"), \
+	/obj/item/storage/belt/rogue/leather/hornwulf = TAT_ITEM_ENTRY("Rugged Dwarven Belt", 0.5, TAT_ITEM_CATEGORY_CLOTHING, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "belt"), \
 	/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/blackoak = TAT_ITEM_ENTRY("Woad Recurve Bow", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "ranged"), \
 	/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/steppesman = TAT_ITEM_ENTRY("Aavnic Riding Bow", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "ranged"), \
 	/obj/item/quiver/poisonarrows = TAT_ITEM_ENTRY("Poisoned Arrows", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "munition"), \
@@ -849,8 +849,8 @@ GLOBAL_VAR_INIT(tat_item_icon_cache_warming, FALSE)
 	/obj/item/rogueweapon/spear/boar/frei/pike = TAT_ITEM_ENTRY("Banner of Szorendnizina", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "polearm"), \
 	/obj/item/rogueweapon/spear/boar/frei/pike/reformist = TAT_ITEM_ENTRY("Banner of Psydonic Reformism", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "polearm"), \
 	/obj/item/rogueweapon/spear/militia = TAT_ITEM_ENTRY("Militia Spear", 2, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "polearm"), \
-	/obj/item/rogueweapon/stoneaxe/battle/slayer = TAT_ITEM_ENTRY("Slayer Greataxe", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "axe"), \
-	/obj/item/rogueweapon/stoneaxe/woodcut/steel/slayer = TAT_ITEM_ENTRY("Slayer Axe", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "axe"), \
+	/obj/item/rogueweapon/stoneaxe/battle/hornwulf = TAT_ITEM_ENTRY("Hornwulf's Greataxe", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "axe"), \
+	/obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf = TAT_ITEM_ENTRY("Hornwulf's Axe", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "axe"), \
 	/obj/item/rogueweapon/stoneaxe/battle/steppesman = TAT_ITEM_ENTRY("Aavnic Valaska", 4, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "axe"), \
 	/obj/item/rogueweapon/sword/long/dec = TAT_ITEM_ENTRY("Decorated Longsword", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "sword"), \
 	/obj/item/rogueweapon/sword/long/elvish = TAT_ITEM_ENTRY("Elvish Longsword", 3, TAT_ITEM_CATEGORY_WEAPON, TAT_UNLOCK_TYPE_WEAPON_SUPPLY, TAT_SUPPLY_MERCENARY, "sword"), \

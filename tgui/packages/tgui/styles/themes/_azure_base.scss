@@ -17,6 +17,7 @@
  *   btn-text        – button label color
  *   btn-selected    – selected-state button background
  *   btn-disabled    – disabled transparent-button text
+ *   btn-selected-text – optional, selected transparent-button text (default #fff)
  *   scrollbar-thumb – scrollbar thumb color
  *   section-title   – section heading text (bright accent, like chant's col_header)
  *   glow            – box-shadow rgba for section depth (e.g. rgba(139,85,85,0.15))
@@ -28,52 +29,57 @@
 @use 'sass:color';
 @use 'sass:map';
 
-@font-face {
-  font-family: 'Pterra';
-  src: url('~roguefont/pterra.ttf');
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('~roguefont/lora-regular.ttf');
-  font-weight: normal;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('~roguefont/lora-italic.ttf');
-  font-weight: normal;
-  font-style: italic;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('~roguefont/lora-medium.ttf');
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('~roguefont/lora-bold.ttf');
-  font-weight: bold;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: 'MedievalSharp';
-  src: url('~roguefont/medievalsharp.ttf');
-}
+// [NEW-DAWN-EDIT] - FONTS
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/pterra.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Lora'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/lora-regular.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+//   font-weight: normal; // NEW-DAWN-EDIT - ORIGINAL
+//   font-style: normal; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Lora'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/lora-italic.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+//   font-weight: normal; // NEW-DAWN-EDIT - ORIGINAL
+//   font-style: italic; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Lora'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/lora-medium.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+//   font-weight: 500; // NEW-DAWN-EDIT - ORIGINAL
+//   font-style: normal; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'Lora'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/lora-bold.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+//   font-weight: bold; // NEW-DAWN-EDIT - ORIGINAL
+//   font-style: normal; // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// @font-face { // NEW-DAWN-EDIT - ORIGINAL
+//   font-family: 'MedievalSharp'; // NEW-DAWN-EDIT - ORIGINAL
+//   src: url('~roguefont/medievalsharp.ttf'); // NEW-DAWN-EDIT - ORIGINAL
+// } // NEW-DAWN-EDIT - ORIGINAL
+// [/NEW-DAWN-EDIT]
 
 @mixin azure-theme($colors, $topbar-svg) {
+  $selected-text: #fff;
+  @if map.has-key($colors, 'btn-selected-text') {
+    $selected-text: map.get($colors, 'btn-selected-text');
+  }
+
   // ── Core variables ──────────────────────────────────────────────
   --color-base: #{map.get($colors, 'base')};
   --color-base-start: #{map.get($colors, 'base-light')};
   --color-base-end: #{map.get($colors, 'base-dark')};
 
   --font-size: 14px;
-  --font-family: 'Pterra';
+  // [NEW-DAWN-EDIT] - FONTS
+  // --font-family: 'Pterra'; // NEW-DAWN-EDIT - ORIGINAL
+  --font-family: 'New Dawn Body', Georgia, serif;
+  // [/NEW-DAWN-EDIT]
   --color-text: #{map.get($colors, 'text')};
   --line-height: 170%;
 
@@ -121,7 +127,10 @@
 
   .TitleBar__title {
     padding-left: 12px;
-    font-family: 'Lora', Georgia, serif;
+    // [NEW-DAWN-EDIT] - FONTS
+    // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+    font-family: 'New Dawn Text', Georgia, serif;
+    // [/NEW-DAWN-EDIT]
     font-size: 15px;
     color: #{map.get($colors, 'section-title')};
     font-weight: bolder;
@@ -159,7 +168,10 @@
   }
 
   .Section__titleText {
-    font-family: 'Lora', Georgia, serif;
+    // [NEW-DAWN-EDIT] - FONTS
+    // font-family: 'Lora', Georgia, serif; // NEW-DAWN-EDIT - ORIGINAL
+    font-family: 'New Dawn Text', Georgia, serif;
+    // [/NEW-DAWN-EDIT]
     letter-spacing: 2px;
     text-transform: uppercase;
   }
@@ -227,8 +239,8 @@
 
     &.Button--selected {
       background-color: map.get($colors, 'btn-selected');
-      --button-color: #fff;
-      color: #fff !important;
+      --button-color: #{$selected-text};
+      color: $selected-text !important;
       border-color: transparent;
       outline: none;
       box-shadow: none;
