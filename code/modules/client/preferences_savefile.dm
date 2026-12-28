@@ -631,6 +631,11 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	_load_statpack(S)
 
 	_load_gear_list(S)
+	// [NEW-DAWN-ADD] - TAT
+	var/list/tat_data
+	S["tat_build"] >> tat_data
+	tat_build.load_tat_slots(tat_data)
+	// [/NEW-DAWN-ADD]
 
 	_load_combat_music(S)
 	_load_barks(S)
@@ -1026,6 +1031,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["nsfw_ooc_extra_img"], nsfw_ooc_extra_img)
 
 	WRITE_FILE(S["gear_list"], gear_list)
+	// [NEW-DAWN-ADD] - TAT
+	WRITE_FILE(S["tat_build"], tat_build.export_tat_slots())
+	// [/NEW-DAWN-ADD]
 
 	//Familiar Files
 	WRITE_FILE(S["familiar_names"] , familiar_prefs.familiar_names)

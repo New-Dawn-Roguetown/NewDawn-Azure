@@ -2,6 +2,12 @@
 	var/mob/user = ui.user
 
 	switch(action)
+		// [NEW-DAWN-ADD] - TAT
+		if("open_tat_build")
+			tat_build.ui_interact(user)
+			return CHARACTER_ACT_DATA_UPDATE
+		// [/NEW-DAWN-ADD]
+
 		if("race_title")
 			if(!length(pref_species.race_titles))
 				return CHARACTER_ACT_DATA_UPDATE

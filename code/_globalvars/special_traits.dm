@@ -52,6 +52,10 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
 		if(!LI)
 			continue
+		// [NEW-DAWN-ADD] - TAT
+		if(character.tat_consume_loadout_item(LI))
+			continue
+		// [/NEW-DAWN-ADD]
 		if(LI.triumph_cost)
 			// Tag triumph cost items so that it is charged properly
 			character.mind.special_items["[LI.name][TRIUMPH_STASH_SUFFIX]"] = LI.path

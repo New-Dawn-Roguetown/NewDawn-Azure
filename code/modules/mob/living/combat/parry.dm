@@ -207,6 +207,11 @@
 	if(m_intent == MOVE_INTENT_RUN)
 		prob2defend -= 15
 
+	// [NEW-DAWN-ADD] - TAT
+	if(HAS_TRAIT(defender, TRAIT_PARRYEXPERT))
+		prob2defend += 30
+	// [/NEW-DAWN-ADD]
+
 	prob2defend = clamp(prob2defend, 5, 90)
 	if(HAS_TRAIT(user, TRAIT_HARDSHELL) && defender.client)	//Dwarf-merc specific limitation w/ their armor on in pvp
 		prob2defend = clamp(prob2defend, 5, 70)
