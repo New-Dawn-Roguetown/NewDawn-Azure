@@ -78,6 +78,9 @@
 		if(ishuman(C))
 			var/mob/living/carbon/human/H = C
 			equipment_items += list(H.wear_armor, H.wear_pants, H.belt, H.s_store, H.wear_ring)
+			// [NEW-DAWN-ADD] - SECOND RING SLOT
+			equipment_items += H.wear_ring_l
+			// [/NEW-DAWN-ADD]
 
 	for(var/bp in equipment_items)
 		if(!bp)

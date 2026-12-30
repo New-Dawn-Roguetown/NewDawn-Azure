@@ -329,6 +329,10 @@
 	if(wear_ring)
 		if(istype(wear_ring, /obj/item/clothing/ring/duelist))
 			return TRUE
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(istype(wear_ring_l, /obj/item/clothing/ring/duelist))
+		return TRUE
+	// [/NEW-DAWN-ADD]
 	return FALSE
 
 /mob/living/carbon/human/proc/has_vendetta()
@@ -364,7 +368,10 @@
 		if(C.armor_class > cached_body_ac)
 			cached_body_ac = C.armor_class
 	cached_worn_ac = cached_body_ac
-	for(var/obj/item/clothing/C in list(wear_wrists, gloves, shoes, wear_neck, wear_mask, wear_ring, cloak))
+	// [NEW-DAWN-EDIT] - SECOND RING SLOT
+	// for(var/obj/item/clothing/C in list(wear_wrists, gloves, shoes, wear_neck, wear_mask, wear_ring, cloak)) // NEW-DAWN-EDIT - ORIGINAL
+	for(var/obj/item/clothing/C in list(wear_wrists, gloves, shoes, wear_neck, wear_mask, wear_ring, wear_ring_l, cloak))
+	// [/NEW-DAWN-EDIT]
 		if(C.armor_class > cached_worn_ac)
 			cached_worn_ac = C.armor_class
 	if(istype(head, /obj/item/clothing))

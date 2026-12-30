@@ -36,8 +36,14 @@
 	//before we shed our items, save our neck and ring, if we have any, so we can quickly rewear them
 	var/obj/item/stored_neck = wear_neck
 	var/obj/item/stored_ring = wear_ring
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	var/obj/item/stored_left_ring = wear_ring_l
+	// [/NEW-DAWN-ADD]
 	dropItemToGround(stored_neck)
 	dropItemToGround(stored_ring)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	dropItemToGround(stored_left_ring)
+	// [/NEW-DAWN-ADD]
 
 	wildshape_drop_items(allowed_equipment, disallowed_equipment)
 
@@ -67,6 +73,10 @@
 	// re-equip our stored neck and ring items, if we have them
 	if (stored_ring)
 		W.equip_to_slot_if_possible(stored_ring, SLOT_RING) // have to do this because we can wear psycrosses as rings even though we shouldn't be able to
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(stored_left_ring)
+		W.equip_to_slot_if_possible(stored_left_ring, SLOT_RING_L)
+	// [/NEW-DAWN-ADD]
 
 	if (stored_neck)
 		W.equip_to_slot_if_possible(stored_neck, SLOT_NECK)
@@ -147,8 +157,14 @@
 	// as before, save our worn stuff and prepare to move it back to the mob
 	var/obj/item/stored_neck = wear_neck
 	var/obj/item/stored_ring = wear_ring
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	var/obj/item/stored_left_ring = wear_ring_l
+	// [/NEW-DAWN-ADD]
 	dropItemToGround(stored_neck)
 	dropItemToGround(stored_ring)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	dropItemToGround(stored_left_ring)
+	// [/NEW-DAWN-ADD]
 
 	wildshape_drop_items()
 
@@ -169,6 +185,10 @@
 	// re-equip our stored neck and ring items, if we have them
 	if (stored_ring)
 		W.equip_to_slot_if_possible(stored_ring, SLOT_RING) // have to do this because we can wear psycrosses as rings even though we shouldn't be able to
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(stored_left_ring)
+		W.equip_to_slot_if_possible(stored_left_ring, SLOT_RING_L)
+	// [/NEW-DAWN-ADD]
 
 	if (stored_neck)
 		W.equip_to_slot_if_possible(stored_neck, SLOT_NECK)

@@ -168,7 +168,16 @@
 
 /obj/item/clothing/ring/griefflower/dropped(mob/living/carbon/human/user)
 	. = ..()
-	if(istype(user) && user?.wear_ring == src)
+	// [NEW-DAWN-EDIT] - SECOND RING SLOT
+	// if(istype(user) && user?.wear_ring == src) // NEW-DAWN-EDIT - ORIGINAL
+	if(!istype(user) || (user.wear_ring != src && user.wear_ring_l != src))
+		return
+
+	var/obj/item/other_ring = user.wear_ring
+	if(other_ring == src)
+		other_ring = user.wear_ring_l
+	if(!istype(other_ring, /obj/item/clothing/ring/griefflower))
+	// [/NEW-DAWN-EDIT]
 		user.remove_status_effect(/datum/status_effect/buff/griefflower)
 
 /obj/item/clothing/ring/griefflower/get_examine_highlight_status()

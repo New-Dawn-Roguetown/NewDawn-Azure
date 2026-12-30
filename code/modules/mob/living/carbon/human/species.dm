@@ -322,6 +322,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 /datum/species/New()
 	add_marking_sets_to_markings()
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(SLOT_RING in no_equip)
+		no_equip |= SLOT_RING_L
+	// [/NEW-DAWN-ADD]
 	if(!limbs_id)	//if we havent set a limbs id to use, just use our own id
 		limbs_id = name
 	if(!clothes_id)
@@ -949,6 +953,14 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			if( !(I.slot_flags & ITEM_SLOT_RING) )
 				return FALSE
 			return equip_delay_self_check(I, H, bypass_equip_delay_self)
+		// [NEW-DAWN-ADD] - SECOND RING SLOT
+		if(SLOT_RING_L)
+			if(H.wear_ring_l)
+				return FALSE
+			if(!(I.slot_flags & ITEM_SLOT_RING))
+				return FALSE
+			return equip_delay_self_check(I, H, bypass_equip_delay_self)
+		// [/NEW-DAWN-ADD]
 		if(SLOT_WRISTS)
 			if(H.wear_wrists)
 				return FALSE

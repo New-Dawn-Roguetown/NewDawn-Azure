@@ -142,6 +142,10 @@
 #define rogueui_lefthand "WEST-3:-16,SOUTH+7:8"
 
 #define rogueui_ringr "WEST-4,SOUTH+3"
+// [NEW-DAWN-ADD] - SECOND RING SLOT
+#define rogueui_ringr_item "WEST-4:8,SOUTH+3"
+#define rogueui_ringl_item "WEST-4:-8,SOUTH+3"
+// [/NEW-DAWN-ADD]
 #define rogueui_wrists "WEST-2,SOUTH+4"
 #define rogueui_mask "WEST-4,SOUTH+6"
 #define rogueui_neck "WEST-4,SOUTH+4"
