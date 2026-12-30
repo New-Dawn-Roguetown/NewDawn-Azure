@@ -513,7 +513,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		if(FARE_LAVISH)		parts += "Quality: Lavish"
 	parts += "Nutrition: [get_nutrition_to_text()]"
 	if(!portable)
-		parts += "Table: Required (For Nobles)"
+		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		// parts += "Table: Required (For Nobles)" // NEW-DAWN-EDIT - ORIGINAL
+		parts += "Table: Required for nobles"
+		// [/NEW-DAWN-EDIT]
 	if(!rotprocess)
 		parts += "Rot: None"
 	else
@@ -538,8 +541,12 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 			parts += "looks great"
 
 	var/list/lines = list()
-	var/info = parts.Join(" | ")
-	lines += span_smallnotice("[info].")
+	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// var/info = parts.Join(" | ") // NEW-DAWN-EDIT - ORIGINAL
+	// lines += span_smallnotice("[info].") // NEW-DAWN-EDIT - ORIGINAL
+	for(var/part in parts)
+		lines += format_item_detail(part)
+	// [/NEW-DAWN-EDIT]
 	var/list/tag_parts = list()
 	if(cuisine)
 		tag_parts += "Cuisine: [english_list(culinary_flags_names(GLOB.culinary_cuisines, cuisine))]"
@@ -547,7 +554,17 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 	if(length(dish_names))
 		tag_parts += "Dish: [english_list(dish_names)]"
 	if(length(tag_parts))
-		lines += span_smallnotice("[tag_parts.Join(" | ")].")
+		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		// lines += span_smallnotice("[tag_parts.Join(" | ")].") // NEW-DAWN-EDIT - ORIGINAL
+		for(var/tag_part in tag_parts)
+			lines += format_item_detail(tag_part)
+		// [/NEW-DAWN-EDIT]
+// [NEW-DAWN-ADD] - ITEM DETAILS
+	return lines
+
+/obj/item/reagent_containers/food/snacks/proc/get_food_warnings()
+	var/list/lines = list()
+// [/NEW-DAWN-ADD]
 	switch(eat_effect)
 		if(/datum/status_effect/debuff/uncookedfood)
 			lines += span_smallred("It is raw!")
@@ -568,7 +585,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 				. += span_smallnotice("[src] was bitten [bitecount] times!\n")
 			else
 				. += span_smallnotice("[src] was bitten multiple times!\n")
-	. += food_examine_lines(user)
+	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// . += food_examine_lines(user) // NEW-DAWN-EDIT - ORIGINAL
+	. += get_food_warnings()
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/reagent_containers/food/snacks/attackby(obj/item/W, mob/user, params)
 	if(istype(W, /obj/item/kitchen/fork))

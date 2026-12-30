@@ -387,6 +387,12 @@
 	if(SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_NAME, user, override) & COMPONENT_EXNAME_CHANGED)
 		. = override.Join("")
 
+	// [NEW-DAWN-ADD] - EXAMINE ICONS
+	var/examine_icon = get_examine_icon(user)
+	if(examine_icon)
+		. = "[examine_icon] [.]"
+	// [/NEW-DAWN-ADD]
+
 ///Generate the full examine string of this atom (including icon for goonchat)
 /atom/proc/get_examine_string(mob/user, thats = FALSE)
 	return "[thats? "That's ":""][get_examine_name(user)]"

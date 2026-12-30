@@ -100,7 +100,10 @@ const TransRecipe = (props: {
           title="Craft one"
           onClick={() => craft({})}
         >
-          &#128296;
+          {/* [NEW-DAWN-EDIT] - TEXT SYMBOLS */}
+          {/* &#128296; // NEW-DAWN-EDIT - ORIGINAL */}
+          &#9874;&#65038;
+          {/* [/NEW-DAWN-EDIT] */}
         </button>
         <button
           type="button"
