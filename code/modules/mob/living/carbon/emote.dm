@@ -11,7 +11,10 @@
 		if(M.client)
 			speech_bubble_recipients.Add(M.client)
 
-	INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), I, speech_bubble_recipients, 30)
+	// [NEW-DAWN-EDIT] - SPEECH BUBBLES
+	// INVOKE_ASYNC(GLOBAL_PROC, GLOBAL_PROC_REF(flick_overlay), I, speech_bubble_recipients, 30) // NEW-DAWN-EDIT - ORIGINAL
+	flick_speech_bubble(I, speech_bubble_recipients)
+	// [/NEW-DAWN-EDIT]
 
 /datum/emote/living/carbon/deathgurgle
 	key = "deathgurgle"

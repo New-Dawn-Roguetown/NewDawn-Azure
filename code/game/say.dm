@@ -72,6 +72,12 @@ GLOBAL_LIST_INIT(freqtospan, list(
 	//Message
 	var/messagepart = " <span class='message'>[lang_treat(speaker, message_language, raw_message, processed_spans, message_mode)]</span></span>"
 
+	// [NEW-DAWN-ADD] - SPEECH ICONS
+	var/speech_icon = speaker.get_speech_icon(src)
+	if(speech_icon)
+		namepart = "[namepart] [speech_icon]"
+	// [/NEW-DAWN-ADD]
+
 	var/arrowpart = ""
 
 	if(istype(src,/mob/living))

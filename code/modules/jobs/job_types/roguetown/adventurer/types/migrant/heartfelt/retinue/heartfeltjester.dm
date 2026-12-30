@@ -37,6 +37,9 @@
 	H.STAINT = rand(3, 20)
 	H.STAPER = rand(3, 20)
 	H.STALUC = rand(3, 20)
+	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	ADD_TRAIT(H, TRAIT_SHAKY_SPEECH, TRAIT_GENERIC)
+	// [/NEW-DAWN-ADD]
 	H.cmode_music = 'sound/music/combat_jester.ogg'
 	if(H.mind)
 		// Mime vs Jester.

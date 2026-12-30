@@ -274,6 +274,9 @@
 //Define this on the class via tempo-capable var or suffer our curse of woe
 //Genuinely, don't add-trait this, ask Dev general on discord how to impliment this or check tempo-related PRs.
 #define TRAIT_TEMPO	"Tempo Capable"
+// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+#define TRAIT_SHAKY_SPEECH "Shaky Speech"
+// [/NEW-DAWN-ADD]
 
 //Virtue related, also you need to add all of the guarded menu if you add this to make it function proper.
 #define TRAIT_DECEIVING_MEEKNESS "Deceiving Meekness" //obfusicates hit chance + faith salute + str/con examines + appraise readout + hit location popup
