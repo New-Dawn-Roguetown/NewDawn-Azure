@@ -56,9 +56,9 @@ export const SubtabIdentity = () => {
           <Stack.Item>
             <SubtabIdentityCardVoice />
           </Stack.Item>
-          <Stack.Item>
-            <SubtabIdentityCardBark />
-          </Stack.Item>
+          {/* [NEW-DAWN-EDIT] - BARKS */}
+          {/* <Stack.Item><SubtabIdentityCardBark /></Stack.Item> // NEW-DAWN-EDIT - ORIGINAL */}
+          {/* [/NEW-DAWN-EDIT] */}
           <Stack.Item>
             <SubtabIdentityCardToggles />
           </Stack.Item>
@@ -524,6 +524,8 @@ const SubtabIdentityCardVoice = () => {
   );
 };
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 const SubtabIdentityCardBark = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<IdentityData>();
@@ -634,6 +636,8 @@ const SubtabIdentityCardBark = () => {
     </Section>
   );
 };
+*/
+// [/NEW-DAWN-EDIT]
 
 const SubtabIdentityCardToggles = () => {
   const { act, data } = useBackendStrict<IdentityData>();

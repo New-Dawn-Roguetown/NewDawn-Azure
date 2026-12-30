@@ -57,9 +57,13 @@
 		mob.update_music_volume(CHANNEL_CMUSIC, prefs.musicvol)
 
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/show_rolls()
 	set category = "Preferences.Options"
 	set name = "ShowRolls"
+*/
+// [/NEW-DAWN-EDIT]
 
 	if(prefs)
 		prefs.showrolls = !prefs.showrolls

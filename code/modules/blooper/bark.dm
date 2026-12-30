@@ -1,3 +1,5 @@
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 GLOBAL_LIST_INIT(bark_list, init_bark_list())
 GLOBAL_LIST_INIT(bark_random_list, init_random_bark_list())
 
@@ -386,3 +388,5 @@ GLOBAL_LIST_INIT(bark_random_list, init_random_bark_list())
 	name = "Chitter2"
 	id = "chitter2"
 	soundpath = 'code/modules/blooper/voice/bloopers/kazooie/chitter1.ogg'
+*/
+// [/NEW-DAWN-EDIT]

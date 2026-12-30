@@ -118,11 +118,15 @@
 
 
 
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	// Barks
 	character.set_bark(bark_id)
 	character.vocal_speed = bark_speed
 	character.vocal_pitch = bark_pitch
 	character.vocal_pitch_range = bark_variance
+	*/
+	// [/NEW-DAWN-EDIT]
 
 	character.d_intent = (char_toggles & CHAR_TOGGLE_DODGE) ? INTENT_DODGE : INTENT_PARRY
 	character.freeuse = !!(char_toggles & CHAR_TOGGLE_FREEUSE)

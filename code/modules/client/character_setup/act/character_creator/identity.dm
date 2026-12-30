@@ -244,6 +244,8 @@
 			LM.ui_interact(user)
 			return CHARACTER_ACT_DATA_UPDATE
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 		if("set_barksound")
 			var/new_bork = params["barksound"]
 
@@ -327,6 +329,8 @@
 
 /datum/preferences/proc/preview_bark(mob/user, soundpath, pitch)
 	user.playsound_local(user, soundpath, vol = 100, vary = TRUE, frequency = pitch)
+*/
+// [/NEW-DAWN-EDIT]
 
 /datum/preferences/proc/process_virtue_text(datum/virtue/V)
 	var/dat
