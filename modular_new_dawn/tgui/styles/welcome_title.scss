@@ -1,0 +1,33 @@
+.WelcomeTitle {
+  font-family: 'New Dawn Logo', 'New Dawn Title', serif;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  animation: welcome-title-reveal 1.5s ease-out;
+}
+
+.WelcomeTitle__greeting {
+  font-size: 22px;
+}
+
+.WelcomeTitle__name {
+  line-height: 56px;
+}
+
+@keyframes welcome-title-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .WelcomeTitle {
+    animation: none;
+  }
+}

@@ -7,13 +7,17 @@ import {
   Icon,
   Section,
   Stack,
-  Tooltip,
+  // [NEW-DAWN-EDIT] - LOBBY HINTS
+  // Tooltip, // NEW-DAWN-EDIT - ORIGINAL
+  // [/NEW-DAWN-EDIT]
 } from 'tgui-core/components';
 import { round } from 'tgui-core/math';
 import type { BooleanLike } from 'tgui-core/react';
 import { toTitleCase } from 'tgui-core/string';
 
-import { TegakiAnimation } from './common/TegakiAnimation';
+// [NEW-DAWN-EDIT] - WELCOME TITLE
+// import { TegakiAnimation } from './common/TegakiAnimation'; // NEW-DAWN-EDIT - ORIGINAL
+// [/NEW-DAWN-EDIT]
 
 type Data = {
   server_name: string;
@@ -49,12 +53,18 @@ export const NewPlayerPanel = () => {
   switch (ticker_state) {
     case TickerState.Startup:
     case TickerState.Pregame:
-      calculatedHeight = 600;
+      // [NEW-DAWN-EDIT] - WELCOME TITLE
+      // calculatedHeight = 600; // NEW-DAWN-EDIT - ORIGINAL
+      calculatedHeight = 635;
+      // [/NEW-DAWN-EDIT]
       break;
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      calculatedHeight = 400;
+      // [NEW-DAWN-EDIT] - WELCOME TITLE
+      // calculatedHeight = 400; // NEW-DAWN-EDIT - ORIGINAL
+      calculatedHeight = 435;
+      // [/NEW-DAWN-EDIT]
       break;
   }
 
@@ -87,6 +97,8 @@ const WelcomeAnimation = () => {
   const { data } = useBackend<Data>();
   const { server_name } = data;
 
+  // [NEW-DAWN-EDIT] - WELCOME TITLE
+  /* NEW-DAWN-EDIT - ORIGINAL
   return (
     <Box mt={1}>
       <TegakiAnimation
@@ -98,6 +110,21 @@ const WelcomeAnimation = () => {
       </TegakiAnimation>
     </Box>
   );
+  */
+  const title = toTitleCase(server_name);
+
+  return (
+    <Box mt={1} className="WelcomeTitle">
+      <Box className="WelcomeTitle__greeting">Welcome to</Box>
+      <Box
+        className="WelcomeTitle__name"
+        style={{ fontSize: `${Math.min(50, 480 / title.length)}px` }}
+      >
+        {title}
+      </Box>
+    </Box>
+  );
+  // [/NEW-DAWN-EDIT]
 };
 
 const NewPlayerButtons = () => {
@@ -167,6 +194,8 @@ const PreGame = () => {
                     {ready ? 'Ready' : 'Not Ready'}
                   </Button.Checkbox>
                 </Stack.Item>
+                {/* [NEW-DAWN-EDIT] - LOBBY HINTS */}
+                {/* NEW-DAWN-EDIT - ORIGINAL
                 <Stack.Item>
                   <Tooltip content="Ready up for 20 mammons in a stashed pouch, full hydration, full nutrition, a great meal buff and +1 triumph!">
                     {ready ? (
@@ -176,6 +205,8 @@ const PreGame = () => {
                     )}
                   </Tooltip>
                 </Stack.Item>
+                */}
+                {/* [/NEW-DAWN-EDIT] */}
               </Stack>
             </Stack.Item>
           </Stack>

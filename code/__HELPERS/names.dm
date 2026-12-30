@@ -51,18 +51,18 @@ GLOBAL_VAR(command_name)
 #ifdef ROGUEWORLD
 	// [NEW-DAWN-EDIT] - REBRAND
 	// world.name = "AZURE PEAK" // NEW-DAWN-EDIT - ORIGINAL
-	world.name = "NEW DAWN"
+	world.name = "New Dawn"
 	// [/NEW-DAWN-EDIT]
 #else
 	// [NEW-DAWN-EDIT] - REBRAND
 	// world.name = "AZURE PEAK" // NEW-DAWN-EDIT - ORIGINAL
-	world.name = "NEW DAWN"
+	world.name = "New Dawn"
 	// [/NEW-DAWN-EDIT]
 #endif
 #ifdef TESTSERVER
 	// [NEW-DAWN-EDIT] - REBRAND
 	// world.name = "AZURE PEAK (TESTING)" // NEW-DAWN-EDIT - ORIGINAL
-	world.name = "NEW DAWN (TESTING)"
+	world.name = "New Dawn (TESTING)"
 	// [/NEW-DAWN-EDIT]
 #endif
 

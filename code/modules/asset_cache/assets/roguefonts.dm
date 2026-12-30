@@ -15,6 +15,7 @@
 		"newdawn_text_bold.ttf" = 'modular_new_dawn/fonts/text/newdawn_text_bold.ttf',
 		"newdawn_text_italic.ttf" = 'modular_new_dawn/fonts/text/newdawn_text_italic.ttf',
 		"newdawn_title.ttf" = 'modular_new_dawn/fonts/title/newdawn_title.ttf',
+		"newdawn_logo.ttf" = 'modular_new_dawn/fonts/logo/newdawn_logo.ttf',
 		"newdawn_quill.ttf" = 'modular_new_dawn/fonts/quill/newdawn_quill.ttf',
 		"newdawn_signature.ttf" = 'modular_new_dawn/fonts/signature/newdawn_signature.ttf',
 		"newdawn_cant.ttf" = 'modular_new_dawn/fonts/cant/newdawn_cant.ttf',
