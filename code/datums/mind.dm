@@ -1492,3 +1492,6 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 							else if(metadata["custom_desc"])
 								I.desc = html_encode(metadata["custom_desc"])
 							I.update_icon()
+						// [NEW-DAWN-ADD] - LOADOUT
+						user.mind.finish_loadout_item(item, I)
+						// [/NEW-DAWN-ADD]

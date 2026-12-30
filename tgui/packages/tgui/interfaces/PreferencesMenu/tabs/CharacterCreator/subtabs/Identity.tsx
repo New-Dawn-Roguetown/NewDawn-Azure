@@ -276,7 +276,9 @@ export const SubtabIdentityCardGameplay = () => {
     domhand,
     free_language,
     loadout_cost,
-    loadout_tri_cost,
+    // [NEW-DAWN-EDIT] - LOADOUT
+    // loadout_tri_cost, // NEW-DAWN-EDIT - ORIGINAL
+    // [/NEW-DAWN-EDIT]
     selected_faith,
     selected_patron,
     statpack_name,
@@ -351,8 +353,13 @@ export const SubtabIdentityCardGameplay = () => {
             mt={1}
             onClick={() => act('open_loadout')}
           >
+            {/* [NEW-DAWN-EDIT] - LOADOUT */}
+            {/* NEW-DAWN-EDIT - ORIGINAL
             Change Loadout ({loadout_cost || 0} points, {loadout_tri_cost || 0}{' '}
             TRI)
+            */}
+            Change Loadout ({loadout_cost || 0}/10 items)
+            {/* [/NEW-DAWN-EDIT] */}
           </Button>
         </Stack.Item>
       </Stack>
