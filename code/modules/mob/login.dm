@@ -100,6 +100,9 @@
 	if(isliving(src))
 		enable_client_mobs_in_contents(client)
 	SEND_SIGNAL(src, COMSIG_MOB_CLIENT_LOGIN, client)
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	client?.refresh_simple_shadows()
+	// [/NEW-DAWN-ADD]
 	return TRUE
 
 /**
