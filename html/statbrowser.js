@@ -632,6 +632,95 @@ function make_verb_onclick(command) {
   };
 }
 
+// [NEW-DAWN-ADD] - EMOTE PANEL
+var emote_favourites = [];
+var emote_favourites_only = false;
+
+function create_emote_view_button(label, favourites_only) {
+  var button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'emote-view';
+  button.textContent = label;
+  button.setAttribute('aria-pressed', emote_favourites_only == favourites_only);
+  button.onclick = () => {
+    emote_favourites_only = favourites_only;
+    draw_verbs('Emotes');
+  };
+  return button;
+}
+
+function add_emote_toolbar(searchBox) {
+  var toolbar = document.createElement('div');
+  toolbar.className = 'emote-toolbar';
+  statcontentdiv.insertBefore(toolbar, searchBox);
+  toolbar.appendChild(searchBox);
+  toolbar.appendChild(create_emote_view_button('All', false));
+  toolbar.appendChild(create_emote_view_button('Favourites', true));
+
+  var hint = document.createElement('p');
+  hint.id = 'emote-hint';
+  hint.textContent = 'Star an emote in the All view to keep it here.';
+  statcontentdiv.appendChild(hint);
+}
+
+function create_emote_cell(link, command) {
+  var cell = document.createElement('div');
+  cell.className = 'grid-item emote-cell';
+  cell.setAttribute('data-label', command);
+  link.className = 'emote-link';
+  link.removeAttribute('data-label');
+  cell.appendChild(link);
+
+  var star = document.createElement('button');
+  star.type = 'button';
+  star.className = 'emote-star';
+  star.setAttribute('aria-label', 'Favourite ' + command);
+  star.setAttribute('aria-pressed', emote_favourites.includes(command));
+  star.onclick = () => {
+    Byond.sendMessage('Emote-Favourite', {
+      name: command,
+      favourite: !emote_favourites.includes(command),
+    });
+  };
+  cell.appendChild(star);
+  return cell;
+}
+
+function matches_emote_view(item) {
+  if (lastVerbCat != 'Emotes' || !emote_favourites_only) return true;
+  return emote_favourites.includes(item.getAttribute('data-label'));
+}
+
+function update_emote_sections() {
+  if (lastVerbCat != 'Emotes') return;
+  var any_visible = false;
+  var sections = statcontentdiv.getElementsByClassName('grid-container');
+  for (var i = 0; i < sections.length; i++) {
+    var has_visible = Array.from(sections[i].children).some(
+      (item) => item.style.display != 'none',
+    );
+    any_visible = any_visible || has_visible;
+    var header = sections[i].previousElementSibling;
+    if (header.tagName === 'H3') header.hidden = !has_visible;
+  }
+  document.getElementById('emote-hint').hidden =
+    any_visible || !emote_favourites_only || verbSearch != '';
+}
+
+Byond.subscribeTo('update_emote_favourites', (payload) => {
+  emote_favourites = payload;
+  if (current_tab != 'Emotes') return;
+  var cells = statcontentdiv.getElementsByClassName('emote-cell');
+  for (var i = 0; i < cells.length; i++) {
+    cells[i].lastChild.setAttribute(
+      'aria-pressed',
+      emote_favourites.includes(cells[i].getAttribute('data-label')),
+    );
+  }
+  filterVerbs();
+});
+// [/NEW-DAWN-ADD]
+
 function draw_verbs(cat) {
   statcontentdiv.textContent = '';
   if (cat != lastVerbCat) {
@@ -648,6 +737,9 @@ function draw_verbs(cat) {
     filterVerbs();
   };
   statcontentdiv.appendChild(verbSearchBox);
+  // [NEW-DAWN-ADD] - EMOTE PANEL
+  if (cat == 'Emotes') add_emote_toolbar(verbSearchBox);
+  // [/NEW-DAWN-ADD]
   var table = document.createElement('div');
   var additions = {}; // additional sub-categories to be rendered
   table.className = 'grid-container';
@@ -687,6 +779,9 @@ function draw_verbs(cat) {
       t.textContent = command;
       t.className = 'grid-item-text';
       a.appendChild(t);
+      // [NEW-DAWN-ADD] - EMOTE PANEL
+      if (cat == 'Emotes') a = create_emote_cell(a, command);
+      // [/NEW-DAWN-ADD]
       (subCat ? additions[subCat] : table).appendChild(a);
     }
   }
@@ -715,8 +810,14 @@ function filterVerbs() {
     .getElementsByClassName('grid-item');
   for (var i = 0; i < items.length; i++) {
     var show = !q || items[i].textContent.toLowerCase().indexOf(q) !== -1;
+    // [NEW-DAWN-ADD] - EMOTE PANEL
+    show = show && matches_emote_view(items[i]);
+    // [/NEW-DAWN-ADD]
     items[i].style.display = show ? '' : 'none';
   }
+  // [NEW-DAWN-ADD] - EMOTE PANEL
+  update_emote_sections();
+  // [/NEW-DAWN-ADD]
 }
 
 function set_theme(which) {
