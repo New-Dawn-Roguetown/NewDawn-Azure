@@ -95,12 +95,20 @@
 			col_li = "#c0a860";			col_btn_bg = "#3a2a10"
 			col_btn_hover = "#4a3a18";	col_glow_r = "200"; col_glow_g = "160"; col_glow_b = "60"
 		else // conventional — default warm brown/gold
-			col_bg = "#1a1410";			col_text = "#d4c4a0"
-			col_header = "#c9a96e";		col_subheader = "#a08050"
-			col_border = "#8b7355";		col_divider = "#5a4a30"
-			col_gradient = "#2a2015";	col_em = "#e0d0b0"
-			col_li = "#b0a080";			col_btn_bg = "#3a2a15"
-			col_btn_hover = "#4a3a20";	col_glow_r = "139"; col_glow_g = "115"; col_glow_b = "85"
+			// [NEW-DAWN-EDIT] - THEME
+			// col_bg = "#1a1410";			col_text = "#d4c4a0" // NEW-DAWN-EDIT - ORIGINAL
+			// col_header = "#c9a96e";		col_subheader = "#a08050" // NEW-DAWN-EDIT - ORIGINAL
+			// col_border = "#8b7355";		col_divider = "#5a4a30" // NEW-DAWN-EDIT - ORIGINAL
+			// col_gradient = "#2a2015";	col_em = "#e0d0b0" // NEW-DAWN-EDIT - ORIGINAL
+			// col_li = "#b0a080";			col_btn_bg = "#3a2a15" // NEW-DAWN-EDIT - ORIGINAL
+			// col_btn_hover = "#4a3a20";	col_glow_r = "139"; col_glow_g = "115"; col_glow_b = "85" // NEW-DAWN-EDIT - ORIGINAL
+			col_bg = "#000000";			col_text = "#bbbbbb"
+			col_header = "#d3dae4";		col_subheader = "#949494"
+			col_border = "#4b4b4b";		col_divider = "#3b3b3b"
+			col_gradient = "#161616";	col_em = "#ffffff"
+			col_li = "#bbbbbb";			col_btn_bg = "#161616"
+			col_btn_hover = "#3b3b3b";	col_glow_r = "148"; col_glow_g = "148"; col_glow_b = "148"
+			// [/NEW-DAWN-EDIT]
 
 	var/html = {"<!DOCTYPE html>
 <html>

@@ -270,6 +270,9 @@
 	var/html = {"
 	<html>
 	<head>
+		<!-- \[NEW-DAWN-ADD\] - THEME -->
+		[new_dawn_theme_css()]
+		<!-- \[/NEW-DAWN-ADD\] -->
 		<style>
 			.hierarchy-container {
 				display: flex;

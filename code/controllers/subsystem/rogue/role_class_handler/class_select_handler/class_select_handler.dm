@@ -228,6 +228,9 @@
 			<!-- \[NEW-DAWN-ADD\] - FONTS -->
 			[new_dawn_font_css(linked_client)]
 			<!-- \[/NEW-DAWN-ADD\] -->
+			<!-- \[NEW-DAWN-ADD\] - THEME -->
+			[new_dawn_theme_css()]
+			<!-- \[/NEW-DAWN-ADD\] -->
 			<link rel='stylesheet' type='text/css' href='slop_menustyle2.css'>
 		</head>
 	"}
@@ -336,6 +339,9 @@
 			</style>
 			<!-- \[NEW-DAWN-ADD\] - FONTS -->
 			[new_dawn_font_css(linked_client)]
+			<!-- \[/NEW-DAWN-ADD\] -->
+			<!-- \[NEW-DAWN-ADD\] - THEME -->
+			[new_dawn_theme_css()]
 			<!-- \[/NEW-DAWN-ADD\] -->
 			<link rel='stylesheet' type='text/css' href='slop_menustyle2.css'>
 		</head>

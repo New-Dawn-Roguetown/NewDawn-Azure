@@ -3,6 +3,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<!-- \[NEW-DAWN-ADD\] - THEME -->
+[new_dawn_theme_css()]
+<!-- \[/NEW-DAWN-ADD\] -->
 <style>
 body {
 	background-color: #1a1410;
