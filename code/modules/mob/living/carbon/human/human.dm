@@ -282,6 +282,12 @@
 		dat += "<tr><td><font color=grey>Obscured</font></td></tr>"
 	else
 		dat += "<tr><td><A href='?src=[REF(src)];item=[SLOT_RING]'>[(wear_ring && !(wear_ring.item_flags & ABSTRACT)) ? wear_ring : "<font color=grey>Ring</font>"]</A></td></tr>"
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(SLOT_RING in obscured)
+		dat += "<tr><td><font color=grey>Obscured</font></td></tr>"
+	else
+		dat += "<tr><td><A href='?src=[REF(src)];item=[SLOT_RING_L]'>[(wear_ring_l && !(wear_ring_l.item_flags & ABSTRACT)) ? wear_ring_l : "<font color=grey>Ring</font>"]</A></td></tr>"
+	// [/NEW-DAWN-ADD]
 
 	if(SLOT_WRISTS in obscured)
 		dat += "<tr><td><font color=grey>Obscured</font></td></tr>"
@@ -843,6 +849,9 @@
 
 /mob/living/carbon/human/proc/is_shove_knockdown_blocked() //If you want to add more things that block shove knockdown, extend this
 	var/list/body_parts = list(head, wear_mask, wear_armor, wear_pants, back, gloves, shoes, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	body_parts += wear_ring_l
+	// [/NEW-DAWN-ADD]
 	for(var/bp in body_parts)
 		if(istype(bp, /obj/item/clothing))
 			var/obj/item/clothing/C = bp
@@ -898,6 +907,8 @@
 	gender = target.gender
 	pronouns = target.pronouns
 	real_name = target.real_name
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	vocal_bark = target.vocal_bark
 	vocal_bark_id = target.vocal_bark_id
 	vocal_current_bark = target.vocal_current_bark
@@ -905,6 +916,8 @@
 	vocal_pitch_range = target.vocal_pitch_range
 	vocal_speed = target.vocal_speed
 	vocal_volume = target.vocal_volume
+	*/
+	// [/NEW-DAWN-EDIT]
 	voice_color = target.voice_color
 	voice_pitch = target.voice_pitch
 	voice_type = target.voice_type
@@ -1079,10 +1092,14 @@
 	voice_color = client.prefs.voice_color
 	voice_pitch = client.prefs.voice_pitch
 	voice_type = client.prefs.voice_type
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	set_bark(client.prefs.bark_id)
 	vocal_speed = client.prefs.bark_speed
 	vocal_pitch = client.prefs.bark_pitch
 	vocal_pitch_range = client.prefs.bark_variance
+	*/
+	// [/NEW-DAWN-EDIT]
 	apply_voicepacks(src, client)
 	return TRUE
 

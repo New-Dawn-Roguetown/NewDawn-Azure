@@ -1,0 +1,103 @@
+html {
+	scrollbar-color: var(--new-dawn-border) var(--new-dawn-background);
+}
+
+body {
+	color: var(--new-dawn-text);
+}
+
+a,
+button,
+a:link,
+a:visited,
+a:active,
+.linkOn,
+.linkOff {
+	color: var(--new-dawn-link);
+}
+
+a:hover {
+	color: var(--new-dawn-highlight);
+}
+
+a.white,
+a.white:link,
+a.white:visited,
+a.white:active {
+	color: var(--new-dawn-link);
+}
+
+a.white:hover {
+	color: var(--new-dawn-highlight);
+}
+
+.linkOn,
+a.linkOn:link,
+a.linkOn:visited,
+a.linkOn:active,
+a.linkOn:hover {
+	color: var(--new-dawn-accent);
+	background: var(--new-dawn-selected);
+	border-color: var(--new-dawn-border);
+}
+
+.linkOff,
+a.linkOff:link,
+a.linkOff:visited,
+a.linkOff:active,
+a.linkOff:hover {
+	color: var(--new-dawn-muted);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	color: var(--new-dawn-heading);
+}
+
+.uiTitle {
+	color: var(--new-dawn-heading);
+}
+
+.highlight {
+	color: var(--new-dawn-accent);
+}
+
+.notice {
+	color: var(--new-dawn-heading);
+}
+
+.statusDisplay {
+	border: 1px solid var(--new-dawn-panel);
+}
+
+.statusLabel {
+	color: var(--new-dawn-heading);
+}
+
+.block {
+	border: 1px solid var(--new-dawn-panel);
+}
+
+.progressFill {
+	background: var(--new-dawn-border);
+}
+
+.slider {
+	background-color: var(--new-dawn-selected);
+}
+
+.slider:before {
+	background-color: var(--new-dawn-heading);
+}
+
+input:checked + .slider {
+	background-color: var(--new-dawn-border);
+}
+
+.severity {
+	background: var(--new-dawn-selected);
+}

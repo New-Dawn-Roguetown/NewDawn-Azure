@@ -48,7 +48,13 @@
 	if(client && hud_used)
 		var/atom/movable/screen/inventory/inv = hud_used.inv_slots[SLOT_RING]
 		inv.update_icon()
+		// [NEW-DAWN-ADD] - SECOND RING SLOT
+		inv = hud_used.inv_slots[SLOT_RING_L]
+		inv?.update_icon()
+		// [/NEW-DAWN-ADD]
 
+	// [NEW-DAWN-EDIT] - SECOND RING SLOT
+	/* NEW-DAWN-EDIT - ORIGINAL
 	var/mutable_appearance/id_overlay
 
 	if(wear_ring)
@@ -59,6 +65,23 @@
 		id_overlay = wear_ring.build_worn_icon(default_layer = RING_LAYER, default_icon_file = 'icons/mob/clothing/feet.dmi', female = FALSE)
 		apply_offset(id_overlay, OFFSET_ID, OFFSET_ID_F)
 		overlays_standing[RING_LAYER] = id_overlay
+	*/
+	if(wear_ring)
+		wear_ring.screen_loc = rogueui_ringr_item
+	if(wear_ring_l)
+		wear_ring_l.screen_loc = rogueui_ringl_item
+
+	var/list/ring_overlays = list()
+	for(var/obj/item/ring in list(wear_ring, wear_ring_l))
+		if(client && hud_used && hud_used.hud_shown)
+			client.screen += ring
+		update_observer_view(ring)
+		var/mutable_appearance/ring_overlay = ring.build_worn_icon(default_layer = RING_LAYER, default_icon_file = 'icons/mob/clothing/feet.dmi', female = FALSE)
+		apply_offset(ring_overlay, OFFSET_ID, OFFSET_ID_F)
+		ring_overlays += ring_overlay
+	if(length(ring_overlays))
+		overlays_standing[RING_LAYER] = ring_overlays
+	// [/NEW-DAWN-EDIT]
 
 	apply_overlay(RING_LAYER)
 

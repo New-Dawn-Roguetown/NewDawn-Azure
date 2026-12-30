@@ -50,13 +50,19 @@
 		return FALSE
 
 /atom/movable/screen/proc/examine_ui(mob/user)
-	var/list/inspec = list("----------------------")
-	inspec += "<br><span class='notice'><b>[name]</b></span>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
+	// inspec += "<br><span class='notice'><b>[name]</b></span>" // NEW-DAWN-EDIT - ORIGINAL
+	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
+	// [/NEW-DAWN-EDIT]
 	if(desc)
 		inspec += "<br>[desc]"
 
-	inspec += "<br>----------------------"
-	to_chat(user, "[inspec.Join()]")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
+	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
+	to_chat_boxed(user, inspec.Join())
+	// [/NEW-DAWN-EDIT]
 
 
 /atom/movable/screen/orbit()
@@ -98,42 +104,47 @@
 	var/list/modifiers = params2list(params)
 
 	if(modifiers["right"])
-		var/ht
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// var/ht // NEW-DAWN-EDIT - ORIGINAL
+		// [/NEW-DAWN-EDIT]
 		var/mob/living/L = usr
-		to_chat(L, "*----*")
-		if(ishuman(usr))
-			var/mob/living/carbon/human/M = usr
-			if(M.charflaws.len)
-				for(var/datum/charflaw/cf in M.charflaws)
-					var/datum/charflaw/addiction/ad_cf = null
-					if(istype(cf, /datum/charflaw/addiction))
-						ad_cf = cf
-					to_chat(M, span_danger("[cf.name] [ad_cf ? ad_cf.sated ? span_purple("SATED") : "" : ""]"))
-					to_chat(M, span_info("[cf.desc]"))
-				to_chat(M, "*----*")
-			if(M.mind)
-				if(M.mind.language_holder)
-					var/finn
-					for(var/X in M.mind.language_holder.languages)
-						if(!X || !ispath(X, /datum/language))
-							continue
-						var/datum/language/LA = new X()
-						finn = TRUE
-						to_chat(M, "<span class='info'>[LA.name] - ,[LA.key]</span>")
-					if(!finn)
-						to_chat(M, "<span class='warning'>I don't know any languages.</span>")
-					to_chat(M, "*----*")
-		for(var/X in GLOB.roguetraits)
-			if(!HAS_TRAIT(L, X))
-				continue
-			ht = TRUE
-			if(X == TRAIT_BADTRAINER && HAS_TRAIT_FROM(L, X, PROTEGE_TRAIT))
-				to_chat(L, "Protégé - <span class='info'>A veteran has taken me under their wing and can teach me up to one skill level below their own. I am too green to pass it on, though.</span>")
-				continue
-			to_chat(L, "[X] - <span class='info'>[GLOB.roguetraits[X]]</span>")
-		if(!ht)
-			to_chat(L, "<span class='warning'>I have no special traits.</span>")
-		to_chat(L, "*----*")
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(L, "*----*") // NEW-DAWN-EDIT - ORIGINAL
+		// if(ishuman(usr)) // NEW-DAWN-EDIT - ORIGINAL
+		// 	var/mob/living/carbon/human/M = usr // NEW-DAWN-EDIT - ORIGINAL
+		// 	if(M.charflaws.len) // NEW-DAWN-EDIT - ORIGINAL
+		// 		for(var/datum/charflaw/cf in M.charflaws) // NEW-DAWN-EDIT - ORIGINAL
+		// 			var/datum/charflaw/addiction/ad_cf = null // NEW-DAWN-EDIT - ORIGINAL
+		// 			if(istype(cf, /datum/charflaw/addiction)) // NEW-DAWN-EDIT - ORIGINAL
+		// 				ad_cf = cf // NEW-DAWN-EDIT - ORIGINAL
+		// 			to_chat(M, span_danger("[cf.name] [ad_cf ? ad_cf.sated ? span_purple("SATED") : "" : ""]")) // NEW-DAWN-EDIT - ORIGINAL
+		// 			to_chat(M, span_info("[cf.desc]")) // NEW-DAWN-EDIT - ORIGINAL
+		// 		to_chat(M, "*----*") // NEW-DAWN-EDIT - ORIGINAL
+		// 	if(M.mind) // NEW-DAWN-EDIT - ORIGINAL
+		// 		if(M.mind.language_holder) // NEW-DAWN-EDIT - ORIGINAL
+		// 			var/finn // NEW-DAWN-EDIT - ORIGINAL
+		// 			for(var/X in M.mind.language_holder.languages) // NEW-DAWN-EDIT - ORIGINAL
+		// 				if(!X || !ispath(X, /datum/language)) // NEW-DAWN-EDIT - ORIGINAL
+		// 					continue // NEW-DAWN-EDIT - ORIGINAL
+		// 				var/datum/language/LA = new X() // NEW-DAWN-EDIT - ORIGINAL
+		// 				finn = TRUE // NEW-DAWN-EDIT - ORIGINAL
+		// 				to_chat(M, "<span class='info'>[LA.name] - ,[LA.key]</span>") // NEW-DAWN-EDIT - ORIGINAL
+		// 			if(!finn) // NEW-DAWN-EDIT - ORIGINAL
+		// 				to_chat(M, "<span class='warning'>I don't know any languages.</span>") // NEW-DAWN-EDIT - ORIGINAL
+		// 			to_chat(M, "*----*") // NEW-DAWN-EDIT - ORIGINAL
+		// for(var/X in GLOB.roguetraits) // NEW-DAWN-EDIT - ORIGINAL
+		// 	if(!HAS_TRAIT(L, X)) // NEW-DAWN-EDIT - ORIGINAL
+		// 		continue // NEW-DAWN-EDIT - ORIGINAL
+		// 	ht = TRUE // NEW-DAWN-EDIT - ORIGINAL
+		// 	if(X == TRAIT_BADTRAINER && HAS_TRAIT_FROM(L, X, PROTEGE_TRAIT)) // NEW-DAWN-EDIT - ORIGINAL
+		// 		to_chat(L, "Protégé - <span class='info'>A veteran has taken me under their wing and can teach me up to one skill level below their own. I am too green to pass it on, though.</span>") // NEW-DAWN-EDIT - ORIGINAL
+		// 		continue // NEW-DAWN-EDIT - ORIGINAL
+		// 	to_chat(L, "[X] - <span class='info'>[GLOB.roguetraits[X]]</span>") // NEW-DAWN-EDIT - ORIGINAL
+		// if(!ht) // NEW-DAWN-EDIT - ORIGINAL
+		// 	to_chat(L, "<span class='warning'>I have no special traits.</span>") // NEW-DAWN-EDIT - ORIGINAL
+		// to_chat(L, "*----*") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(L, L.get_traits_report())
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(ishuman(usr))
@@ -561,7 +572,15 @@
 	var/static/list/px = list(64, 96, 64, 96)
 	var/static/list/py = list(16, 16, 0, 0)
 	border_vis1.icon = 'icons/mob/roguehud.dmi'
-	border_vis1.icon_state = "intentselected"
+	// [NEW-DAWN-EDIT] - HUD
+	// border_vis1.icon_state = "intentselected" // NEW-DAWN-EDIT - ORIGINAL
+	var/selection_state = "intentselected"
+	var/list/active_intents = hud.mymob.possible_a_intents
+	if(used_index <= length(active_intents))
+		var/datum/intent/selected_intent = active_intents[used_index]
+		selection_state = selected_intent.get_hud_selection_state()
+	border_vis1.icon_state = selection_state
+	// [/NEW-DAWN-EDIT]
 	border_vis1.pixel_x = px[used_index]
 	border_vis1.pixel_y = py[used_index]
 	border_vis2.icon = 'icons/mob/roguehud.dmi'
@@ -721,12 +740,20 @@
 			L.playsound_local(L, 'sound/misc/click.ogg', 100)
 			L.toggle_compliance()
 		else if(modifiers["shift"] && modifiers["left"])
-			to_chat(usr, span_info("* --- *\n\
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// to_chat(usr, span_info("* --- *\n\ // NEW-DAWN-EDIT - ORIGINAL
+			// Combat mode button.\n\ // NEW-DAWN-EDIT - ORIGINAL
+			// <b>Left click:</b> toggles combat mode at-will, allowing you to parry or dodge attacks. Usually costs energy (blue stamina) to keep active. Also allows some more destructive interactions with objects.\n\ // NEW-DAWN-EDIT - ORIGINAL
+			// <b>Right click:</b> makes you visibly surrender, showing a white flag above your head and rendering you temporarily unable to move or fight.\n\ // NEW-DAWN-EDIT - ORIGINAL
+			// <b>Middle click:</b> toggles compliance mode at-will, removing your defense against grapples and tackles. Also makes it faster to restrain and strip you.\n\ // NEW-DAWN-EDIT - ORIGINAL
+			// All of these have configurable keybinds; see the Keybinds settings in your preferences window.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat_boxed(usr, span_info("\
 			Combat mode button.\n\
 			<b>Left click:</b> toggles combat mode at-will, allowing you to parry or dodge attacks. Usually costs energy (blue stamina) to keep active. Also allows some more destructive interactions with objects.\n\
 			<b>Right click:</b> makes you visibly surrender, showing a white flag above your head and rendering you temporarily unable to move or fight.\n\
 			<b>Middle click:</b> toggles compliance mode at-will, removing your defense against grapples and tackles. Also makes it faster to restrain and strip you.\n\
 			All of these have configurable keybinds; see the Keybinds settings in your preferences window."))
+			// [/NEW-DAWN-EDIT]
 		else
 			L.playsound_local(L, 'sound/misc/click.ogg', 100)
 			L.toggle_cmode()
@@ -1872,50 +1899,53 @@
 	if(ishuman(usr))
 		var/mob/living/carbon/human/M = usr
 		if(modifiers["left"])
-			if(M.charflaws.len)
-				to_chat(M, "*----*")
-				for(var/datum/charflaw/cf in M.charflaws)
-					to_chat(M, span_info("[cf.desc]"))
-			to_chat(M, "*--------*")
-			var/list/already_printed = list()
-			var/list/pos_stressors = M.get_positive_stressors()
-			for(var/datum/stressevent/S in pos_stressors)
-				if(S in already_printed)
-					continue
-				var/cnt = 1
-				for(var/datum/stressevent/CS in pos_stressors)
-					if(CS == S)
-						continue
-					if(CS.type == S.type)
-						cnt++
-						already_printed += CS
-				var/ddesc = S.desc
-				if(islist(S.desc))
-					ddesc = pick(S.desc)
-				if(cnt > 1)
-					to_chat(M, "[ddesc] (x[cnt])")
-				else
-					to_chat(M, "[ddesc]")
-			var/list/neg_stressors = M.get_negative_stressors()
-			for(var/datum/stressevent/S in neg_stressors)
-				if(S in already_printed)
-					continue
-				var/cnt = 1
-				for(var/datum/stressevent/CS in neg_stressors)
-					if(CS == S)
-						continue
-					if(CS.type == S.type)
-						cnt++
-						already_printed += CS
-				var/ddesc = S.desc
-				if(islist(S.desc))
-					ddesc = pick(S.desc)
-				if(cnt > 1)
-					to_chat(M, "[ddesc] (x[cnt])")
-				else
-					to_chat(M, "[ddesc]")
-			already_printed = list()
-			to_chat(M, "*--------*")
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// if(M.charflaws.len) // NEW-DAWN-EDIT - ORIGINAL
+			// 	to_chat(M, "*----*") // NEW-DAWN-EDIT - ORIGINAL
+			// 	for(var/datum/charflaw/cf in M.charflaws) // NEW-DAWN-EDIT - ORIGINAL
+			// 		to_chat(M, span_info("[cf.desc]")) // NEW-DAWN-EDIT - ORIGINAL
+			// to_chat(M, "*--------*") // NEW-DAWN-EDIT - ORIGINAL
+			// var/list/already_printed = list() // NEW-DAWN-EDIT - ORIGINAL
+			// var/list/pos_stressors = M.get_positive_stressors() // NEW-DAWN-EDIT - ORIGINAL
+			// for(var/datum/stressevent/S in pos_stressors) // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(S in already_printed) // NEW-DAWN-EDIT - ORIGINAL
+			// 		continue // NEW-DAWN-EDIT - ORIGINAL
+			// 	var/cnt = 1 // NEW-DAWN-EDIT - ORIGINAL
+			// 	for(var/datum/stressevent/CS in pos_stressors) // NEW-DAWN-EDIT - ORIGINAL
+			// 		if(CS == S) // NEW-DAWN-EDIT - ORIGINAL
+			// 			continue // NEW-DAWN-EDIT - ORIGINAL
+			// 		if(CS.type == S.type) // NEW-DAWN-EDIT - ORIGINAL
+			// 			cnt++ // NEW-DAWN-EDIT - ORIGINAL
+			// 			already_printed += CS // NEW-DAWN-EDIT - ORIGINAL
+			// 	var/ddesc = S.desc // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(islist(S.desc)) // NEW-DAWN-EDIT - ORIGINAL
+			// 		ddesc = pick(S.desc) // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(cnt > 1) // NEW-DAWN-EDIT - ORIGINAL
+			// 		to_chat(M, "[ddesc] (x[cnt])") // NEW-DAWN-EDIT - ORIGINAL
+			// 	else // NEW-DAWN-EDIT - ORIGINAL
+			// 		to_chat(M, "[ddesc]") // NEW-DAWN-EDIT - ORIGINAL
+			// var/list/neg_stressors = M.get_negative_stressors() // NEW-DAWN-EDIT - ORIGINAL
+			// for(var/datum/stressevent/S in neg_stressors) // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(S in already_printed) // NEW-DAWN-EDIT - ORIGINAL
+			// 		continue // NEW-DAWN-EDIT - ORIGINAL
+			// 	var/cnt = 1 // NEW-DAWN-EDIT - ORIGINAL
+			// 	for(var/datum/stressevent/CS in neg_stressors) // NEW-DAWN-EDIT - ORIGINAL
+			// 		if(CS == S) // NEW-DAWN-EDIT - ORIGINAL
+			// 			continue // NEW-DAWN-EDIT - ORIGINAL
+			// 		if(CS.type == S.type) // NEW-DAWN-EDIT - ORIGINAL
+			// 			cnt++ // NEW-DAWN-EDIT - ORIGINAL
+			// 			already_printed += CS // NEW-DAWN-EDIT - ORIGINAL
+			// 	var/ddesc = S.desc // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(islist(S.desc)) // NEW-DAWN-EDIT - ORIGINAL
+			// 		ddesc = pick(S.desc) // NEW-DAWN-EDIT - ORIGINAL
+			// 	if(cnt > 1) // NEW-DAWN-EDIT - ORIGINAL
+			// 		to_chat(M, "[ddesc] (x[cnt])") // NEW-DAWN-EDIT - ORIGINAL
+			// 	else // NEW-DAWN-EDIT - ORIGINAL
+			// 		to_chat(M, "[ddesc]") // NEW-DAWN-EDIT - ORIGINAL
+			// already_printed = list() // NEW-DAWN-EDIT - ORIGINAL
+			// to_chat(M, "*--------*") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat_boxed(M, M.get_mood_report())
+			// [/NEW-DAWN-EDIT]
 		if(modifiers["right"])
 			if(M.get_triumphs() <= 0)
 				to_chat(M, span_warning("I haven't TRIUMPHED."))
@@ -1973,9 +2003,12 @@
 				show_intents(M)
 		if(modifiers["right"])
 			if(M.rmb_intent)
-				to_chat(M, "<span class='info'>* --- *</span>")
-				to_chat(M, "<span class='info'>[name]: [desc]</span>")
-				to_chat(M, "<span class='info'>* --- *</span>")
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
+				// to_chat(M, "<span class='info'>[name]: [desc]</span>") // NEW-DAWN-EDIT - ORIGINAL
+				// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
+				to_chat_boxed(M, span_info("[name]: [desc]"))
+				// [/NEW-DAWN-EDIT]
 
 /atom/movable/screen/rmbintent/proc/collapse_intents()
 	if(!showing)
@@ -2045,9 +2078,12 @@
 			if(stored_intent)
 				M.swap_rmb_intent(type = stored_intent)
 		if(modifiers["right"])
-			to_chat(M, "<span class='info'>* --- *</span>")
-			to_chat(M, "<span class='info'>[name]: [desc]</span>")
-			to_chat(M, "<span class='info'>* --- *</span>")
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
+			// to_chat(M, "<span class='info'>[name]: [desc]</span>") // NEW-DAWN-EDIT - ORIGINAL
+			// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat_boxed(M, span_info("[name]: [desc]"))
+			// [/NEW-DAWN-EDIT]
 
 /mob/living/proc/swap_rmb_intent(type, num)
 	if(QDELETED(src))
@@ -2136,7 +2172,10 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		var/remaining = max(L.max_stamina - L.stamina, 0)
-		to_chat(user, span_info("<b>Stamina:</b> [round(remaining, 0.1)] / [round(L.max_stamina, 0.1)]"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(user, span_info("<b>Stamina:</b> [round(remaining, 0.1)] / [round(L.max_stamina, 0.1)]")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info("<b>Stamina:</b> [round(remaining, 0.1)] / [round(L.max_stamina, 0.1)]"))
+		// [/NEW-DAWN-EDIT]
 	else
 		..()
 
@@ -2156,7 +2195,10 @@
 /atom/movable/screen/energy/examine_ui(mob/user)
 	if(isliving(user))
 		var/mob/living/L = user
-		to_chat(user, span_info("<b>Energy:</b> [round(L.energy, 0.1)] / [round(L.max_energy, 0.1)]"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(user, span_info("<b>Energy:</b> [round(L.energy, 0.1)] / [round(L.max_energy, 0.1)]")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info("<b>Energy:</b> [round(L.energy, 0.1)] / [round(L.max_energy, 0.1)]"))
+		// [/NEW-DAWN-EDIT]
 	else
 		..()
 

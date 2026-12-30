@@ -34,8 +34,15 @@
 @include meta.load-css('./themes/parchment_leatherbound.scss');
 @include meta.load-css('./themes/parchment_classic_black.scss');
 @include meta.load-css('./themes/marquette.scss');
+// [NEW-DAWN-ADD] - THEMES
+@include meta.load-css('~newdawn/styles/themes/new_dawn.scss');
+@include meta.load-css('~newdawn/styles/themes/parchment_new_dawn.scss');
+// [/NEW-DAWN-ADD]
 
 // Interfaces
+// [NEW-DAWN-ADD] - WELCOME TITLE
+@include meta.load-css('~newdawn/styles/welcome_title.scss');
+// [/NEW-DAWN-ADD]
 @include meta.load-css('./interfaces/AlertModal.scss');
 @include meta.load-css('./interfaces/AspectPicker.scss');
 @include meta.load-css('./interfaces/Changelog.scss');

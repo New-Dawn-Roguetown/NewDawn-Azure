@@ -14,6 +14,12 @@ export type GameSettingsData = {
   tgui_lock: BooleanLike;
   ambientocclusion: BooleanLike;
   windowflashing: BooleanLike;
+  // [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+  animated_runechat: BooleanLike;
+  // [/NEW-DAWN-ADD]
+  // [NEW-DAWN-ADD] - SIMPLE SHADOWS
+  simple_shadows: BooleanLike;
+  // [/NEW-DAWN-ADD]
   clientfps: number;
   auto_fit_viewport: BooleanLike;
   schizo_voice: BooleanLike;

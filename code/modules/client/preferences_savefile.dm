@@ -141,6 +141,15 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["stopdroning"]		>> stopdroning
 	S["masked_examine"]		>> masked_examine
 	S["full_examine"]		>> full_examine
+	// [NEW-DAWN-ADD] - EMOTE PANEL
+	S["emote_favourites"]	>> emote_favourites
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	S["animated_runechat"]	>> animated_runechat
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	S["simple_shadows"]	>> simple_shadows
+	// [/NEW-DAWN-ADD]
 	S["mute_animal_emotes"]	>> mute_animal_emotes
 	S["autoconsume"]		>> autoconsume
 	S["no_examine_blocks"]	>> no_examine_blocks
@@ -216,6 +225,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	default_slot		= sanitize_integer(default_slot, 1, max_save_slots, initial(default_slot))
 	toggles				= sanitize_integer(toggles, 0, INFINITY, initial(toggles))
 	combat_toggles		= sanitize_integer(combat_toggles, 0, INFINITY, initial(combat_toggles))
+	// [NEW-DAWN-ADD] - FIXED PREFERENCES
+	apply_fixed_preferences()
+	// [/NEW-DAWN-ADD]
 	ghost_toggles		= sanitize_integer(ghost_toggles, 0, INFINITY, initial(ghost_toggles))
 	admin_chat_toggles	= sanitize_integer(admin_chat_toggles, 0, INFINITY, initial(admin_chat_toggles))
 	if(admin_ghost_icon && !isicon(admin_ghost_icon))
@@ -232,8 +244,20 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	// lists
 	favorited_slots		= SANITIZE_LIST(favorited_slots)
+	// [NEW-DAWN-ADD] - EMOTE PANEL
+	emote_favourites	= SANITIZE_LIST(emote_favourites)
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	animated_runechat	= sanitize_bool(animated_runechat, initial(animated_runechat))
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	simple_shadows		= sanitize_bool(simple_shadows, initial(simple_shadows))
+	// [/NEW-DAWN-ADD]
 	tgui_theme			= sanitize_inlist(tgui_theme, GLOB.tgui_themes, initial(tgui_theme))
-	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound")
+	// [NEW-DAWN-EDIT] - THEMES
+	// parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound") // NEW-DAWN-EDIT - ORIGINAL
+	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, initial(parchment_skin))
+	// [/NEW-DAWN-EDIT]
 	statbrowser_theme	= sanitize_inlist(statbrowser_theme, GLOB.statbrowser_themes, "dark")
 	exp					= SANITIZE_LIST(exp)
 	menuoptions			= SANITIZE_LIST(menuoptions)
@@ -302,6 +326,15 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["stopdroning"], stopdroning)
 	WRITE_FILE(S["masked_examine"], masked_examine)
 	WRITE_FILE(S["full_examine"], full_examine)
+	// [NEW-DAWN-ADD] - EMOTE PANEL
+	WRITE_FILE(S["emote_favourites"], emote_favourites)
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	WRITE_FILE(S["animated_runechat"], animated_runechat)
+	// [/NEW-DAWN-ADD]
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	WRITE_FILE(S["simple_shadows"], simple_shadows)
+	// [/NEW-DAWN-ADD]
 	WRITE_FILE(S["mute_animal_emotes"], mute_animal_emotes)
 	WRITE_FILE(S["autoconsume"], autoconsume)
 	WRITE_FILE(S["no_examine_blocks"], no_examine_blocks)
@@ -536,6 +569,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	else
 		combat_music = GLOB.cmode_tracks_by_type[default_cmusic_type]
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 /datum/preferences/proc/_load_barks(S)
 	S["bark_id"] >> bark_id
 	S["bark_speed"] >> bark_speed
@@ -551,6 +586,8 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	bark_pitch = clamp(bark_pitch, B::minpitch, B::maxpitch)
 	bark_variance = clamp(bark_variance, B::minvariance, B::maxvariance)
 	mute_barks = sanitize_bool(mute_barks, initial(mute_barks))
+*/
+// [/NEW-DAWN-EDIT]
 
 /datum/preferences/proc/_load_appearence(S)
 	S["real_name"]			>> real_name
@@ -633,7 +670,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	_load_gear_list(S)
 
 	_load_combat_music(S)
-	_load_barks(S)
+	// [NEW-DAWN-EDIT] - BARKS
+	// _load_barks(S) // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 
 	//Character
 	_load_appearence(S)
@@ -957,12 +996,16 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["descriptor_entries"] , descriptor_entries)
 	WRITE_FILE(S["custom_descriptors"] , custom_descriptors)
 
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	//Barks
 	WRITE_FILE(S["bark_id"]					, bark_id)
 	WRITE_FILE(S["bark_speed"]				, bark_speed)
 	WRITE_FILE(S["bark_pitch"]				, bark_pitch)
 	WRITE_FILE(S["bark_variance"]			, bark_variance)
 	WRITE_FILE(S["mute_barks"]				, mute_barks)
+	*/
+	// [/NEW-DAWN-EDIT]
 
 	WRITE_FILE(S["char_toggles"] , char_toggles)
 	WRITE_FILE(S["update_mutant_colors"] , update_mutant_colors)

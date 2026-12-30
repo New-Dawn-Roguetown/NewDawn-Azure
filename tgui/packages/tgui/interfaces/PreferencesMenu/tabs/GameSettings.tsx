@@ -116,6 +116,26 @@ const Settings = () => {
             {windowflashing ? 'Yes' : 'No'}
           </Button>
         </LabeledGridList.Item>
+        {/* [NEW-DAWN-ADD] - ANIMATED RUNECHAT */}
+        <LabeledGridList.Item
+          label="Animated Runechat"
+          tooltip="Overhead speech is typed out letter by letter. When off, it appears all at once."
+        >
+          <Button onClick={() => act('animated_runechat')}>
+            {data.animated_runechat ? 'Enabled' : 'Disabled'}
+          </Button>
+        </LabeledGridList.Item>
+        {/* [/NEW-DAWN-ADD] */}
+        {/* [NEW-DAWN-ADD] - SIMPLE SHADOWS */}
+        <LabeledGridList.Item
+          label="Wall Shadows"
+          tooltip="Walls and closed doors cast shadows over the floor and items. Experimental, turn it off if the game stutters."
+        >
+          <Button onClick={() => act('simple_shadows')}>
+            {data.simple_shadows ? 'Enabled' : 'Disabled'}
+          </Button>
+        </LabeledGridList.Item>
+        {/* [/NEW-DAWN-ADD] */}
         <LabeledGridList.Item
           label="FPS"
           tooltip="Target FPS for the client to run on, higher values mean smoother animations"

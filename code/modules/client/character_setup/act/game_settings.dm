@@ -29,6 +29,9 @@
 			return TRUE
 		if("parchment_skin")
 			cycle_parchment_skin()
+			// [NEW-DAWN-ADD] - THEMES
+			save_preferences()
+			// [/NEW-DAWN-ADD]
 			return TRUE
 		if("statbrowser_theme")
 			cycle_statbrowser_theme()
@@ -52,6 +55,19 @@
 		if("windowflashing")
 			windowflashing = !windowflashing
 			return TRUE
+		// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+		if("animated_runechat")
+			animated_runechat = !animated_runechat
+			save_preferences()
+			return TRUE
+		// [/NEW-DAWN-ADD]
+		// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+		if("simple_shadows")
+			simple_shadows = !simple_shadows
+			save_preferences()
+			parent?.refresh_simple_shadows()
+			return TRUE
+		// [/NEW-DAWN-ADD]
 		if("clientfps")
 			var/desiredfps = tgui_input_number(user, "Choose your desired fps. (0 = synced with server tick rate (currently: [world.fps]))", "Client FPS", clientfps, 1000, 0)
 			if(!isnull(desiredfps))

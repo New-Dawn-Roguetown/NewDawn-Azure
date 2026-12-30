@@ -827,6 +827,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>ARMOR CLASS:</b> [str]"
 			inspec += "\n<b>MOVEMENT SPD CAP:</b> [spdcap ? spdcap : "None"]"
 
+		// [NEW-DAWN-ADD] - ITEM DETAILS
+		for(var/detail_line in get_item_details(usr))
+			inspec += "\n[detail_line]"
+		// [/NEW-DAWN-ADD]
 		var/output = inspec.Join()
 		if(!usr.client.prefs.no_examine_blocks)
 			output = examine_block(output)
@@ -1255,7 +1259,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			H.update_inv_wear_mask()
 		else if(H.shoes == src)
 			H.update_inv_shoes()
-		else if(H.wear_ring == src)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// else if(H.wear_ring == src) // NEW-DAWN-EDIT - ORIGINAL
+		else if(H.wear_ring == src || H.wear_ring_l == src)
+		// [/NEW-DAWN-EDIT]
 			H.update_inv_wear_id()
 		else if(H.wear_wrists == src)
 			H.update_inv_wrists()
