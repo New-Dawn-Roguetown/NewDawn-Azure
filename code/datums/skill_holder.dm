@@ -344,18 +344,42 @@
 		if(known_skills[i]) //Do we actually have a level in this?
 			shown_skills += i
 	if(!length(shown_skills))
-		to_chat(user, span_warning("I don't have any skills."))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(user, span_warning("I don't have any skills.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_warning("I don't have any skills."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	var/list/sorted_skills = sortList(shown_skills, GLOBAL_PROC_REF(cmp_skills_for_display))
-	var/bc = "#555555"
-	var/msg = {"<table style='border-collapse: collapse; border: 1px solid [bc];'>"}
-	msg += {"<tr style='border-bottom: 1px solid [bc];'>"}
-	msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>Skill</b></td>"}
-	msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>Level</b></td>"}
-	msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>XP</b></td>"}
-	msg += {"<td style='padding: 1px 2px;'></td>"}
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/bc = "#555555" // NEW-DAWN-EDIT - ORIGINAL
+	// var/msg = {"<table style='border-collapse: collapse; border: 1px solid [bc];'>"} // NEW-DAWN-EDIT - ORIGINAL
+	// msg += {"<tr style='border-bottom: 1px solid [bc];'>"} // NEW-DAWN-EDIT - ORIGINAL
+	// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>Skill</b></td>"} // NEW-DAWN-EDIT - ORIGINAL
+	// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>Level</b></td>"} // NEW-DAWN-EDIT - ORIGINAL
+	// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; color: #aaaaaa;'><b>XP</b></td>"} // NEW-DAWN-EDIT - ORIGINAL
+	// msg += {"<td style='padding: 1px 2px;'></td>"} // NEW-DAWN-EDIT - ORIGINAL
+	var/cell_style = "padding: 1px 1em 1px 0; white-space: nowrap;"
+	var/header_style = "[cell_style] border-bottom: 1px solid #333333; color: #949494;"
+	var/static/list/level_styles = alist(
+		SKILL_LEVEL_NOVICE = "color: #777777;",
+		SKILL_LEVEL_APPRENTICE = "color: #a0a0a0;",
+		SKILL_LEVEL_JOURNEYMAN = "color: #c8c8c8;",
+		SKILL_LEVEL_EXPERT = "color: #ffffff;",
+		SKILL_LEVEL_MASTER = "color: #ffffff; font-weight: bold;",
+		SKILL_LEVEL_LEGENDARY = "color: #00ff00; font-weight: bold;",
+	)
+	var/msg = "<table style='border-collapse: collapse; width: 100%;'>"
+	msg += "<tr>"
+	msg += "<td style='[header_style]'><b>Skill</b></td>"
+	msg += "<td style='[header_style]'><b>Level</b></td>"
+	msg += "<td style='[header_style]'><b>XP</b></td>"
+	msg += "<td style='[header_style] width: 100%;'></td>"
+	// [/NEW-DAWN-EDIT]
 	msg += "</tr>"
+	// [NEW-DAWN-ADD] - CHAT BOXES
+	var/last_category
+	// [/NEW-DAWN-ADD]
 	for(var/datum/skill/i in sorted_skills)
 		var/skill_level = known_skills[i]
 		var/effective_cap = get_effective_skill_cap(i)
@@ -394,15 +418,29 @@
 			var/pct_color = get_progress_color(percent)
 			progress_col = "<span style='color: [pct_color];'>[percent]%</span>"
 
-		msg += "<tr style='border-bottom: 1px solid [bc];'>"
-		msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc];'><span style='color: [i.color]'>[i]</span></td>"}
-		msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; white-space: nowrap;'>[SSskills.level_names[skill_level]][rankup_postfix]</td>"}
-		msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; white-space: nowrap;'>[progress_col]</td>"}
-		msg += {"<td style='padding: 1px 2px;'><a href='?src=[REF(i)];skill_detail=1' style='font-size: 0.5em;'>{?}</a></td>"}
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// msg += "<tr style='border-bottom: 1px solid [bc];'>" // NEW-DAWN-EDIT - ORIGINAL
+		// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc];'><span style='color: [i.color]'>[i]</span></td>"} // NEW-DAWN-EDIT - ORIGINAL
+		// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; white-space: nowrap;'>[SSskills.level_names[skill_level]][rankup_postfix]</td>"} // NEW-DAWN-EDIT - ORIGINAL
+		// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; white-space: nowrap;'>[progress_col]</td>"} // NEW-DAWN-EDIT - ORIGINAL
+		// msg += {"<td style='padding: 1px 2px;'><a href='?src=[REF(i)];skill_detail=1' style='font-size: 0.5em;'>{?}</a></td>"} // NEW-DAWN-EDIT - ORIGINAL
+		var/row_border = "#262626"
+		if(last_category && last_category != i.abstract_type)
+			row_border = "#6b6b6b"
+		last_category = i.abstract_type
+		msg += "<tr style='border-top: 1px solid [row_border];'>"
+		msg += "<td style='[cell_style]'><span style='color: [i.color]'>[i]</span></td>"
+		msg += "<td style='[cell_style]'><span style='[level_styles[skill_level]]'>[SSskills.level_names_plain[skill_level]]</span>[rankup_postfix]</td>"
+		msg += "<td style='[cell_style]'>[progress_col]</td>"
+		msg += "<td style='[cell_style]'><a href='?src=[REF(i)];skill_detail=1' style='color: #777777; text-decoration: none;'>(?)</a></td>"
+		// [/NEW-DAWN-EDIT]
 		msg += "</tr>"
 
 	msg += "</table>"
-	to_chat(user, msg)
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// to_chat(user, msg) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat_boxed(user, msg)
+	// [/NEW-DAWN-EDIT]
 
 /mob/proc/get_inspirational_bonus()
 	return 0

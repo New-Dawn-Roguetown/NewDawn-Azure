@@ -67,12 +67,18 @@
 		#endif
 		#ifdef USES_TRAIT_SKILL_GATING
 		if(max_untraited_level < SKILL_LEVEL_LEGENDARY)
-			msg += "------ <br>"
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// msg += "------ <br>" // NEW-DAWN-EDIT - ORIGINAL
+			msg += "<hr>"
+			// [/NEW-DAWN-EDIT]
 			msg += "This skill is capped at [skill_to_string(max_untraited_level)] without the proper traits. The following traits increase the maximum level you can reach:<br>"
 		if(LAZYLEN(trait_uncap))
 			for(var/trait_name in trait_uncap)
 				var/trait_level = trait_uncap[trait_name]
 				msg += "[span_greentext(trait_name)]: [skill_to_string(trait_level)]. <br>"
 		#endif
-		to_chat(usr, span_info(msg))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(usr, span_info(msg)) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(usr, span_info(msg))
+		// [/NEW-DAWN-EDIT]
 

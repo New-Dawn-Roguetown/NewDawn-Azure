@@ -141,8 +141,11 @@
 	return ..()
 
 /datum/intent/proc/examine(mob/user)
-	var/list/inspec = list("----------------------")
-	inspec += "<br><span class='notice'><b>[name]</b> intent</span>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
+	// inspec += "<br><span class='notice'><b>[name]</b> intent</span>" // NEW-DAWN-EDIT - ORIGINAL
+	var/list/inspec = list("<span class='notice'><b>[name]</b> intent</span>")
+	// [/NEW-DAWN-EDIT]
 	if(desc)
 		inspec += "\n[desc]"
 	var/damage_type = get_damage_type()
@@ -247,9 +250,14 @@
 		if(cleave.diagonal_desc)
 			inspec += "\n	[cleave.diagonal_desc]"
 		inspec += "\n<tt>[cleave.get_pattern_display()]</tt>"
-	inspec += "<br>----------------------"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 
-	to_chat(user, "[inspec.Join()]")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
+	to_chat_boxed(user, inspec.Join())
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/proc/get_damage_type()
 	if(no_attack)

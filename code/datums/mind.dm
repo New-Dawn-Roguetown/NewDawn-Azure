@@ -295,7 +295,10 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	if(!known_people.len)
 		return
 	known_people = sortList(known_people)
-	var/contents = "<center>People that [name] knows:</center><BR>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/contents = "<center>People that [name] knows:</center><BR>" // NEW-DAWN-EDIT - ORIGINAL
+	var/list/people = list()
+	// [/NEW-DAWN-EDIT]
 	for(var/P in known_people)
 		var/fcolor = known_people[P]["VCOLOR"]
 		if(!fcolor)
@@ -319,14 +322,31 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 				known_people[P]["FJOB"] = (H.get_role_title() || "unknown")
 				fjob = known_people[P]["FJOB"]
 		if(fcolor && fjob)
+			// [NEW-DAWN-ADD] - CHAT BOXES
+			var/person = ""
+			// [/NEW-DAWN-ADD]
 			if (fheresy)
-				contents +="<B><font color=#f1d669>[fheresy]</font></B> "
-			contents += "<B>[link ? "<a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_headshot;overridevisible=1'>" : ""]<font color=#[fcolor];text-shadow:0 0 10px #8d5958, 0 0 20px #8d5958, 0 0 30px #8d5958, 0 0 40px #8d5958, 0 0 50px #e60073, 0 0 60px #8d5958, 0 0 70px #8d5958;>[P]</font>[link ? "</a>" : ""]</B>[rumors ? " <a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_rumours_gossip;'>?</a>" : ""]<BR>[fjob], [capitalize(fgender)], [fspecies], [fage]"
-			contents += "<BR>"
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// 	contents +="<B><font color=#f1d669>[fheresy]</font></B> " // NEW-DAWN-EDIT - ORIGINAL
+			// contents += "<B>[link ? "<a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_headshot;overridevisible=1'>" : ""]<font color=#[fcolor];text-shadow:0 0 10px #8d5958, 0 0 20px #8d5958, 0 0 30px #8d5958, 0 0 40px #8d5958, 0 0 50px #e60073, 0 0 60px #8d5958, 0 0 70px #8d5958;>[P]</font>[link ? "</a>" : ""]</B>[rumors ? " <a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_rumours_gossip;'>?</a>" : ""]<BR>[fjob], [capitalize(fgender)], [fspecies], [fage]" // NEW-DAWN-EDIT - ORIGINAL
+			// contents += "<BR>" // NEW-DAWN-EDIT - ORIGINAL
+				person += "<b><span style='color:#f1d669'>[fheresy]</span></b> "
+			var/displayed_name = "<span style='color:[sanitize_hexcolor(fcolor, 6, TRUE)]'>[P]</span>"
+			if(link)
+				displayed_name = "<a href='?src=[REF(H)];task=view_headshot;overridevisible=1'>[displayed_name]</a>"
+			person += "<b>[displayed_name]</b>"
+			if(rumors)
+				person += " <a href='?src=[REF(H)];task=view_rumours_gossip;'>?</a>"
+			person += "<br>[fjob], [capitalize(fgender)], [fspecies], [fage]"
+			people += person
+			// [/NEW-DAWN-EDIT]
 
-	var/datum/browser/popup = new(user, "PEOPLEIKNOW", "", 260, 400)
-	popup.set_content(contents)
-	popup.open()
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/datum/browser/popup = new(user, "PEOPLEIKNOW", "", 260, 400) // NEW-DAWN-EDIT - ORIGINAL
+	// popup.set_content(contents) // NEW-DAWN-EDIT - ORIGINAL
+	// popup.open() // NEW-DAWN-EDIT - ORIGINAL
+	to_chat_boxed(user, "[span_info("People that [name] knows:")]<hr><div style='max-height: 20em; overflow-y: auto'>[people.Join("<br>")]</div>")
+	// [/NEW-DAWN-EDIT]
 
 
 /datum/mind/proc/get_language_holder()

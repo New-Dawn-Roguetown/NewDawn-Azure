@@ -280,12 +280,20 @@
 	if(!..())
 		if(ishuman(usr))
 			var/mob/living/carbon/human/H = usr
-			var/list/msg = list("***\n")
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// var/list/msg = list("***\n") // NEW-DAWN-EDIT - ORIGINAL
+			var/list/msg = list()
+			// [/NEW-DAWN-EDIT]
 			for(var/obj/item/bodypart/BP as anything in H.bodyparts)
 				for(var/obj/item/I as anything in BP.embedded_objects)
-					msg += "<a href='?src=[REF(H)];embedded_object=[REF(I)];embedded_limb=[REF(BP)]' class='warning'>[I] - [BP.name]</a>\n"
-			msg += "***"
-			to_chat(H, "[msg.Join()]")
+			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// 		msg += "<a href='?src=[REF(H)];embedded_object=[REF(I)];embedded_limb=[REF(BP)]' class='warning'>[I] - [BP.name]</a>\n" // NEW-DAWN-EDIT - ORIGINAL
+			// msg += "***" // NEW-DAWN-EDIT - ORIGINAL
+			// to_chat(H, "[msg.Join()]") // NEW-DAWN-EDIT - ORIGINAL
+					msg += "<a href='?src=[REF(H)];embedded_object=[REF(I)];embedded_limb=[REF(BP)]' class='warning'>[I] - [BP.name]</a>"
+			if(length(msg))
+				to_chat_boxed(H, msg.Join("\n"))
+			// [/NEW-DAWN-EDIT]
 
 /atom/movable/screen/alert/weightless
 	name = "Weightless"
