@@ -217,7 +217,10 @@
 	// Validate — reject meme themes and unknown keys, fall back to default
 	if(char_examine_theme)
 		if(!(char_examine_theme in GLOB.tgui_themes) || char_examine_theme == "trey_liam")
-			char_examine_theme = "azure_default"
+			// [NEW-DAWN-EDIT] - THEMES
+			// char_examine_theme = "azure_default" // NEW-DAWN-EDIT - ORIGINAL
+			char_examine_theme = "new_dawn"
+			// [/NEW-DAWN-EDIT]
 
 	var/list/data = list(
 		// Identity

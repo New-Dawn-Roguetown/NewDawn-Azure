@@ -1,0 +1,40 @@
+@use '~tgui/styles/themes/azure_base' as *;
+
+.theme-new_dawn:root {
+  @include azure-theme(
+    (
+      'base': #000000,
+      'base-light': #000000,
+      'base-dark': #000000,
+      'section': hsla(0, 0%, 0%, 0.33),
+      'section-title': #949494,
+      'text': #bbbbbb,
+      'label': #bbbbbb,
+      'accent': #4b4b4b,
+      'accent-bright': #949494,
+      'border': #161616,
+      'btn-text': #a4aebb,
+      'btn-selected': #3b3b3b,
+      'btn-disabled': #5e5e5e,
+      'scrollbar-thumb': #4b4b4b,
+      'glow': transparent,
+      'link': #a4aebb,
+      'link-visited': #d3dae4,
+      'link-hover': #ffffff,
+    ),
+    '../assets/azure_default/topbar_red.svg'
+  );
+
+  scrollbar-color: #4b4b4b #000000;
+
+  .TitleBar {
+    border-bottom: 2px solid #161616;
+    box-shadow: none;
+  }
+
+  .TitleBar__title,
+  .Section__titleText {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

@@ -23,13 +23,19 @@ const PARCHMENT_VARIANTS: Record<string, (cfg: any) => string> = {
     const skin = cfg?.window?.parchment_skin;
     if (skin === 'leatherbound') return 'parchment-leatherbound';
     if (skin === 'classic_black') return 'parchment-classic-black';
+    // [NEW-DAWN-ADD] - THEMES
+    if (skin === 'new_dawn') return 'parchment-new-dawn';
+    // [/NEW-DAWN-ADD]
     if (skin === 'vellum') return 'parchment-vellum';
     return 'parchment';
   },
 };
 
 export function Layout(props: Props) {
-  const { className, theme = 'azure_default', children, ...rest } = props;
+  // [NEW-DAWN-EDIT] - THEMES
+  // const { className, theme = 'azure_default', children, ...rest } = props; // NEW-DAWN-EDIT - ORIGINAL
+  const { className, theme = 'new_dawn', children, ...rest } = props;
+  // [/NEW-DAWN-EDIT]
   const { config } = useBackend();
 
   const resolveVariant = PARCHMENT_VARIANTS[theme];

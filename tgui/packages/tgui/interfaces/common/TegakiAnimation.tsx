@@ -69,7 +69,14 @@ export const TegakiAnimation = (props: TegakiAnimationProps) => {
       </Box>
     );
   } else {
-    inner = <TegakiRenderer font={font} {...props} />;
+    // [NEW-DAWN-EDIT] - THEMES
+    // inner = <TegakiRenderer font={font} {...props} />; // NEW-DAWN-EDIT - ORIGINAL
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const time = reducedMotion ? '100%' : props.time;
+    inner = <TegakiRenderer font={font} {...props} time={time} />;
+    // [/NEW-DAWN-EDIT]
   }
 
   return (
