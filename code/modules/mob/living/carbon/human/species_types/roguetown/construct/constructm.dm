@@ -577,13 +577,19 @@
 	if(isturf(src))
 		var/turf/T = src
 		if(!isnull(T.turf_integrity) && T.turf_integrity > IRONMAN_MAX_HARDNESS)
-			to_chat(user, span_warning("This is too hard!!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("This is too hard!!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("This is too hard!"))
+			// [/NEW-DAWN-EDIT]
 			return
 
 	else if(isobj(src))
 		var/obj/O = src
 		if(!isnull(O.obj_integrity) && O.obj_integrity > IRONMAN_MAX_HARDNESS)
-			to_chat(user, span_warning("This is too hard!!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("This is too hard!!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("This is too hard!"))
+			// [/NEW-DAWN-EDIT]
 			return
 
 	user.visible_message(
@@ -702,7 +708,10 @@
 				CL.take_damage(max(damage_to_deal, min_damage), BRUTE, "blunt", FALSE)
 
 			else if(!isnull(O.obj_integrity))
-				O.obj_integrity -= damage_to_deal
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// O.obj_integrity -= damage_to_deal // NEW-DAWN-EDIT - ORIGINAL
+				O.set_integrity(O.obj_integrity - damage_to_deal)
+				// [/NEW-DAWN-EDIT]
 
 				if(O.obj_integrity <= 0)
 					qdel(O)

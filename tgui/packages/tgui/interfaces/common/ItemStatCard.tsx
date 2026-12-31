@@ -13,6 +13,9 @@ import {
   INK_SOFT,
   sectionHeaderStyle,
   SERIF,
+  // [NEW-DAWN-ADD] - ROGUESTYLE
+  tintedInk,
+  // [/NEW-DAWN-ADD]
   titleStyle,
 } from './parchment';
 
@@ -22,6 +25,9 @@ export type StatRow = {
   tier?: number;
   max_tier?: number;
   hint?: string;
+  // [NEW-DAWN-ADD] - ROGUESTYLE
+  color?: string;
+  // [/NEW-DAWN-ADD]
 };
 
 export type StatIntent = {
@@ -110,7 +116,15 @@ const Rows = (props: { rows: StatRow[] }) => (
           </div>
           {!labelOnly && (
             <div style={fieldValueStyle}>
-              {row.value}
+              {/* [NEW-DAWN-EDIT] - ROGUESTYLE */}
+              {/* {row.value} */}
+              {/* NEW-DAWN-EDIT - ORIGINAL */}
+              {row.color ? (
+                <span style={{ color: tintedInk(row.color) }}>{row.value}</span>
+              ) : (
+                row.value
+              )}
+              {/* [/NEW-DAWN-EDIT] */}
               {row.tier !== undefined && (
                 <span style={{ marginLeft: row.value ? '8px' : 0 }}>
                   <TierDots tier={row.tier} max={row.max_tier || 4} />

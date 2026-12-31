@@ -158,7 +158,10 @@
 							water_overlay.layer = BELOW_MOB_LAYER
 							water_overlay.plane = GAME_PLANE
 			var/drained = get_stamina_drain(user, get_dir(src, newloc))
-			if(drained && !user.stamina_add(drained))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(drained && !user.stamina_add(drained)) // NEW-DAWN-EDIT - ORIGINAL
+			if(drained && !user.stamina_add(drained, skill_used = /datum/skill/misc/swimming))
+			// [/NEW-DAWN-EDIT]
 				user.Immobilize(30)
 				addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living, Knockdown), 30), 1 SECONDS)
 
@@ -815,6 +818,7 @@
 		if(!A.anchored)
 			found_movable = TRUE
 			if((A.loc == src))
+				A.set_glide_size(MOVEMENT_ADJUSTED_GLIDE_SIZE(SSrivers.wait, 1))
 				A.ConveyorMove(dir)
 
 	// stop processing once there's nothing left to move

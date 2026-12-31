@@ -210,8 +210,12 @@
 	var/favorite_dish = NONE
 	var/favorite_drink = NONE
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	/// List of mobs that have attacked us. Only relevant to someone with TRAIT_TEMPO.
 	var/list/tempo_attackers = list()
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	var/next_tempo_cull
 

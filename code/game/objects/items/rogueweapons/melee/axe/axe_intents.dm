@@ -7,7 +7,10 @@
 	attack_verb = list("cuts", "slashes")
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
 	animname = "cut"
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.3
 	demolition_mod = 2.5
 	clickcd = CLICK_CD_CHARGED // Shield DPS: 10 / 1.4 = 8.9. Will out DPS sword no matter what.
@@ -31,7 +34,10 @@
 	name = "ćiupaga lunge"
 	desc = "Grip your ćiupaga by the tail-end of the handle and swing in a circular motion to reach further ahead. It will deal extra damage if perfectly positioned, otherwise you'll just hit them with the handle."
 	damfactor = 1.75
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	effective_range = 2
 	effective_range_type = EFF_RANGE_EXACT
 	sharpness_penalty = 2
@@ -53,7 +59,10 @@
 	attack_verb = list("chops", "hacks")
 	animname = "chop"
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.5
 	demolition_mod = 2.5
 	swingdelay = 0.8 SECONDS
@@ -65,7 +74,10 @@
 	reach = 2
 
 /datum/intent/axe/chop/stone
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/axe/chop/halberd
 	damfactor = 1.3
@@ -80,7 +92,10 @@
 /datum/intent/axe/chop/heavy
 	name = "hack"
 	icon_state = "inhack"
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.5
 	swingdelay = 1.3 SECONDS
 	clickcd = 1.4 SECONDS
@@ -94,7 +109,10 @@
 	animname = "stab"
 	icon_state = "instab"
 	warnie = "mobwarning"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	clickcd = CLICK_CD_CHARGED
 	damfactor = 0.9
 	item_d_type = "stab"
@@ -123,7 +141,10 @@
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 5
 	damfactor = NONBLUNT_BLUNT_DAMFACTOR //Not a real blunt weapon, so less damage.
 	item_d_type = "blunt"
@@ -141,7 +162,10 @@
 	attack_verb = list("sweeps through", "cuts across")
 	animname = "cut"
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.1
 	demolition_mod = 2
 	clickcd = CLICK_CD_MASSIVE

@@ -115,7 +115,10 @@
 	You will steal their form... assuming a mortal could easily assume their shape. " + span_info("Skinthiefing will not work on constructs, gnolls, or most NPCs.")
 	icon_state = "inpeculate"
 	attack_verb = list("steals", "peculates", "skinthiefs")
-	max_intent_damage = 0
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// max_intent_damage = 0 // NEW-DAWN-EDIT - ORIGINAL
+	damfactor = 0
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/peculate/examine(mob/user)
 	if(!HAS_TRAIT(user, TRAIT_ASSASSIN))

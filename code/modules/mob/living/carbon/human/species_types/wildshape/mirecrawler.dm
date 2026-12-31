@@ -159,7 +159,10 @@
 	attack_verb = list("bites, chomps")
 	animname = "cut"
 	hitsound = "genslash"
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air with its fangs!"

@@ -1,6 +1,10 @@
 #define MIN_BOLT_RANGE		2
 #define MAX_BOLT_RANGE		9
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 #define DAM_FALLOFF_BOLT	0.75
+*/
+// [/NEW-DAWN-REMOVE]
 
 // Bolts.
 	// For when you only need one shot.
@@ -24,7 +28,10 @@
 	damage = 70
 	damage_type = BRUTE
 	antibeast_factor = ANTIBEAST_GREATER
-	armor_penetration = PEN_HEAVY // Meant to punch through plate without issue
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // Meant to punch through plate without issue // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY // Meant to punch through plate without issue
+	// [/NEW-DAWN-EDIT]
 	icon_state = "bolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt
 	range = 15
@@ -36,7 +43,11 @@
 	speed = 0.4
 	min_range = MIN_BOLT_RANGE
 	max_range = MAX_BOLT_RANGE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_BOLT
+	*/
+	// [/NEW-DAWN-REMOVE]
 	var/trains_ranged_skill = TRUE
 
 /obj/projectile/bullet/reusable/bolt/on_hit(atom/target)
@@ -75,7 +86,10 @@
 
 /obj/projectile/bullet/reusable/bolt/aalloy
 	damage = 40
-	armor_penetration = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_MEDIUM
+	// [/NEW-DAWN-EDIT]
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/aalloy
 	icon_state = "ancientbolt_proj"
 
@@ -88,7 +102,10 @@
 
 /obj/projectile/bullet/reusable/bolt/bronze
 	damage = 70
-	armor_penetration = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_MEDIUM
+	// [/NEW-DAWN-EDIT]
 	antibeast_factor = ANTIBEAST_SUPERIOR
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/bronze
 	icon_state = "bronzebolt_proj"
@@ -104,7 +121,10 @@
 
 /obj/projectile/bullet/reusable/bolt/blunt
 	damage = 25
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	embedchance = 0
 	woundclass = BCLASS_BLUNT
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/blunt
@@ -144,7 +164,10 @@
 	name = "silver bolt"
 	damage = 80 //One shot. Make it count. Pray your aim is true - and that whoever's on the other side isn't packing a shield or knows how to sidestep.
 	antibeast_factor = ANTIBEAST_SUPREME
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	icon_state = "silvbolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/silver
 	embedchance = 100
@@ -230,7 +253,10 @@
 /obj/projectile/bullet/reusable/bolt/blacksteel
 	name = "blacksteel bolt"
 	damage = 70
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	antibeast_factor = ANTIBEAST_SUPREME
 	icon_state = "blacksteelbolt_proj"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/blacksteel
@@ -251,7 +277,11 @@
 	speed = 0.8
 	min_range = MIN_BOLT_RANGE - 1 // pointblank
 	max_range = MAX_BOLT_RANGE - 1
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_BOLT
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /obj/item/ammo_casing/caseless/rogue/bolt/light/holy
 	name = "light sunderbolt"
@@ -273,7 +303,11 @@
 	speed = 0.8
 	min_range = MIN_BOLT_RANGE - 1
 	max_range = MAX_BOLT_RANGE - 1
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_BOLT
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 // Siegebolts.
 	// Sniper, hit the deck!
@@ -310,7 +344,10 @@
 	name = "heavy bolt"
 	damage = 100 // +30 damage over the regular bolt.
 	damage_type = BRUTE
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	object_damage_multiplier = 14 //Determines the multiplier that's applied to the bolt's damage value, when striking a structure. By default, it can destroy any wooden defense - a door, barricade, wall - in one shot.
 	wall_impact_break_probability = 100 //Determines the chance that a bolt will destroy itself, when striking a structure. By default, it will always destroy itself after successfully impacting a wall.
 	damages_turf_walls = TRUE //Determines whether the bolt can damage turfs or not. By default, yes.
@@ -353,7 +390,10 @@
 
 /obj/projectile/bullet/reusable/heavy_bolt/blunt
 	name = "blunt heavy bolt"
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	embedchance = 0 //'If you're reading this, duck!'
 	woundclass = BCLASS_BLUNT
 	flag = "blunt"
@@ -420,7 +460,10 @@
 /obj/projectile/bullet/reusable/heavy_bolt/silver
 	name = "heavy silver bolt"
 	damage = 110
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/heavy_bolt/silver
 	icon_state = "silvheavybolt_proj"
 	hitsound = 'sound/combat/hits/hi_bolt (3).ogg'
@@ -448,7 +491,10 @@
 	name = "shotstake"
 	damage = 25
 	damage_type = BRUTE
-	armor_penetration = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/stake
 	icon_state = "stake_proj"
 	hitsound = 'sound/combat/hits/hi_bolt (1).ogg'
@@ -459,7 +505,11 @@
 	speed = 0.4
 	min_range = MIN_BOLT_RANGE - 1
 	max_range = MAX_BOLT_RANGE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_BOLT
+	*/
+	// [/NEW-DAWN-REMOVE]
 	embedchance = 100
 	woundclass = BCLASS_PIERCE
 	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
@@ -501,7 +551,10 @@
 /obj/projectile/bullet/reusable/heavy_bolt/stake
 	name = "siegestake"
 	damage = 67
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/heavy_bolt/stake
 	icon_state = "heavystake_proj"
 	hitsound = 'sound/combat/hits/hi_bolt (2).ogg'
@@ -525,7 +578,10 @@
 /obj/projectile/bullet/reusable/heavy_bolt/stake_silver
 	name = "silver-tipped siegestake"
 	damage = 78 // In essence, a lesser version of the traditional silver siegebolts.
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/heavy_bolt/stake_silver
 	icon_state = "silvheavystake_proj"
 	hitsound = 'sound/combat/hits/hi_bolt (2).ogg'
@@ -536,4 +592,8 @@
 
 #undef MIN_BOLT_RANGE
 #undef MAX_BOLT_RANGE
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 #undef DAM_FALLOFF_BOLT
+*/
+// [/NEW-DAWN-REMOVE]

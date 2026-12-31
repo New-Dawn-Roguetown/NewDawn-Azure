@@ -86,6 +86,9 @@
 	/// Damage value shown in spell examine. For non-projectile spells that want to display damage.
 	/// Projectile spells auto-display from the projectile type.
 	var/displayed_damage = 0
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/damage_variance = 0
+	// [/NEW-DAWN-ADD]
 
 	/// The sound played on cast.
 	var/sound = 'sound/magic/whiteflame.ogg'
@@ -2244,6 +2247,10 @@
 	sound = (mode["sound"] || sound)
 	if(!isnull(mode["radius"]))
 		impact_radius = mode["radius"]
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(!isnull(mode["variance"]))
+		damage_variance = mode["variance"]
+	// [/NEW-DAWN-ADD]
 	build_all_button_icons()
 	update_mode_maptext()
 	return

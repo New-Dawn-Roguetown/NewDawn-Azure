@@ -170,7 +170,10 @@
 	attack_verb = list("gores", "rams", "skewers")
 	animname = "stab"
 	hitsound = 'sound/combat/rend_hit.ogg'
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 40
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "stab"
 	candodge = TRUE
 	canparry = TRUE
@@ -201,7 +204,10 @@
 
 /obj/structure/fluff/walldeco/mounted_head/attack_hand(mob/user)
 	if(do_after(user, 50, target = src)) // Heavier than a painting
-		to_chat(user, span_notice("You carefully pry [src] off the wall."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You carefully pry [src] off the wall.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I carefully pry [src] off the wall."))
+		// [/NEW-DAWN-EDIT]
 		var/obj/item/I = new stolen_item(user.loc)
 		user.put_in_hands(I)
 		qdel(src)
@@ -216,7 +222,10 @@
 	if(!(dir_to_wall in GLOB.cardinals))
 		return ..()
 
-	to_chat(user, span_notice("You begin mounting [src] to the wall..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You begin mounting [src] to the wall...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I begin mounting [src] to the wall..."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(user, 30, target = T))
 		var/obj/structure/fluff/walldeco/mounted_head/S = new(user.loc)
 
@@ -232,7 +241,10 @@
 			if(EAST)
 				S.pixel_x = 16
 
-		to_chat(user, span_notice("You mount [src] firmly."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You mount [src] firmly.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I mount [src] firmly."))
+		// [/NEW-DAWN-EDIT]
 		qdel(src)
 		return
 	..()

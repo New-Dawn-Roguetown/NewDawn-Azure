@@ -21,10 +21,19 @@
 
 /obj/item/repair_kit/examine()
 	. = ..()
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(src.obj_integrity > 0)
 		. += span_bold("It has [src.obj_integrity] left.")
 	else
 		. += span_bold("It has no uses left.")
+	*/
+	if(src.obj_integrity > 0)
+		. += span_remains("It has [src.obj_integrity] left.")
+	else
+		. += span_remains("It has no uses left.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/repair_kit/proc/self_del()
 	if(repair_type == 0)
@@ -56,7 +65,10 @@
 		if(I.anvilrepair && !I.sewrepair && repair_type == 0)
 			return
 		if(I.max_integrity)
-			if(I.obj_integrity == I.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(I.obj_integrity == I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+			if(!I.integrity_needs_repair())
+			// [/NEW-DAWN-EDIT]
 				to_chat(user, span_warning("This is not broken."))
 				return
 			if(!I.ontable() && table_need == TRUE)
@@ -85,9 +97,17 @@
 						user.mind.add_sleep_experience(I.anvilrepair, user.STAINT * XP_ON_SUCCESS)
 					else
 						user.mind.add_sleep_experience(/datum/skill/craft/sewing, user.STAINT * XP_ON_SUCCESS)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				I.obj_integrity = min(I.obj_integrity + (max_integrity/10), I.max_integrity) //10%
 				src.obj_integrity = min(src.obj_integrity - 10, src.max_integrity) //can restore 700% for good cloth kits, and 300% for bad cloth, 400% for bad metal,	1000% for good metal kit.
 				if(I.obj_broken && I.obj_integrity >= I.max_integrity)
+				*/
+				I.adjust_integrity(I.max_integrity/10) //10%
+				src.obj_integrity = min(src.obj_integrity - 10, src.max_integrity) //can restore 700% for good cloth kits, and 300% for bad cloth, 400% for bad metal,	1000% for good metal kit.
+				if(I.obj_broken && !I.integrity_needs_repair())
+				// [/NEW-DAWN-EDIT]
 					var/obj/item/T = I
 					T.obj_fix()
 					return

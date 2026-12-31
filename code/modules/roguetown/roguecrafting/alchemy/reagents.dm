@@ -610,11 +610,17 @@ If you want to expand on poisons theres tons of fun effects TG chemistry has tha
 	// Default chance to vomit with WIL 12 - 40%
 	// With WIL 10 - 48%; With WIL 14 - 32% and so on.
 	if(prob(40 - ((M.STAWIL - 12) * 4)))
-		to_chat(M, span_userdanger("You suddenly feel very sick... Mayhaps, eating the fermented crab wasn't the best idea..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(M, span_userdanger("You suddenly feel very sick... Mayhaps, eating the fermented crab wasn't the best idea...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(M, span_userdanger("I suddenly feel very sick... Mayhaps, eating the fermented crab wasn't the best idea..."))
+		// [/NEW-DAWN-EDIT]
 		carbon_consumer.vomit(5, blood = FALSE, stun = TRUE)
 		M.add_stress(/datum/stressevent/fermented_crab_bad)
 	else
-		to_chat(M, span_userdanger("You feel a bit queasy, but otherwise okay. And even greatly invigorated!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(M, span_userdanger("You feel a bit queasy, but otherwise okay. And even greatly invigorated!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(M, span_userdanger("I feel a bit queasy, but otherwise okay. And even greatly invigorated!"))
+		// [/NEW-DAWN-EDIT]
 		M.add_stress(/datum/stressevent/fermented_crab_good)
 	M.apply_status_effect(/datum/status_effect/buff/fermented_crab)
 	return ..()
@@ -824,7 +830,10 @@ If you want to expand on poisons theres tons of fun effects TG chemistry has tha
 		if(isitem(O) && !isturf(O.loc))
 			O.visible_message(span_warning("The mending elixir spills off of [O]. It needs to be on a stable surface to mend!"))
 			break
-		O.obj_integrity = min(O.max_integrity, O.obj_integrity + REPAIR_ELIXIR_STRENGTH)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// O.obj_integrity = min(O.max_integrity, O.obj_integrity + REPAIR_ELIXIR_STRENGTH) // NEW-DAWN-EDIT - ORIGINAL
+		O.adjust_integrity(REPAIR_ELIXIR_STRENGTH)
+		// [/NEW-DAWN-EDIT]
 		if(O.obj_integrity == O.max_integrity)
 			if(O.obj_broken)
 				O.obj_fix()

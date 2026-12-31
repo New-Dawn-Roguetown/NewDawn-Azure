@@ -17,7 +17,10 @@
 	clickcd = CLICK_CD_QUICK // Versatile, this create 26 EDPS instead of 20. But still easily beaten by the Sabre
 
 /datum/intent/sword/cut/militia
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.2
 	clickcd = CLICK_CD_CHARGED
 	no_early_release = TRUE
@@ -41,7 +44,10 @@
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
 	reach = 1
 	swingdelay = 15
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 2.5
 	clickcd = CLICK_CD_CHARGED
 	no_early_release = TRUE
@@ -57,7 +63,10 @@
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	chargetime = 0
 	swingdelay = 0
 	item_d_type = "stab"
@@ -65,34 +74,52 @@
 /datum/intent/sword/thrust/short
 	clickcd = CLICK_CD_FAST
 	damfactor = 1.1
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/thrust/arming
 	clickcd = CLICK_CD_QUICK // Less than rapier
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/thrust/heavy
 	name = "heavy thrust"
 	icon_state = "inlunge"
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.3
 	swingdelay = 0.9 SECONDS
 	swingdelay_type = SWINGDELAY_PENALTY
 
 /datum/intent/sword/thrust/long
-	penfactor = PEN_LIGHT // Longsword thrust — same pen tier, higher base damage
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // Longsword thrust — same pen tier, higher base damage // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1 // Longsword thrust — same pen tier, higher base damage
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/thrust/long/deep
 	name = "deep lunge"
 	icon_state = "inlunge"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.2
 	swingdelay = 0.6 SECONDS
 
 /datum/intent/sword/thrust/long/deep/halfsword
 	name = "deep lunge"
 	icon_state = "inlunge"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	swingdelay = 0.6 SECONDS
 
@@ -101,7 +128,10 @@
 	desc = "A precise thrust over the opponent's weapon aimed for the gaps in one's armor instead of damaging the armor. Leaves you exposed during the swing."
 	icon_state = "inlunge"
 	// Same as standard frei grip's deep lunge.
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	swingdelay_type = SWINGDELAY_PENALTY
 	intent_intdamage_factor = 0.5
 
@@ -109,7 +139,10 @@
 	name = "halfsword thrust"
 	icon_state = "inimpale"
 	clickcd = CLICK_CD_CHARGED
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	attack_verb = list("skewers", "impales")
 	damfactor = 1
 	swingdelay = 1 SECONDS
@@ -122,7 +155,10 @@
 	name = "jab"
 	icon_state = "instab"
 	attack_verb = list("jabs")
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	clickcd = CLICK_CD_QUICK
 	swingdelay = 0
@@ -134,7 +170,10 @@
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
 	attack_verb = list("prods", "pokes")
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "blunt"
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
@@ -145,7 +184,10 @@
 	animname = "chop"
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 8
 	damfactor = 1.0
 	item_d_type = "slash"
@@ -157,14 +199,20 @@
 	reach = 2
 
 /datum/intent/sword/chop/militia
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	clickcd = CLICK_CD_CHARGED
 	swingdelay = 0
 	damfactor = 1.0
 	no_early_release = TRUE
 
 /datum/intent/sword/chop/heavy
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 6
 	damfactor = 1.3
 
@@ -179,7 +227,10 @@
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 0
 	damfactor = NONBLUNT_BLUNT_DAMFACTOR
 	item_d_type = "blunt"
@@ -254,7 +305,10 @@
 	// You do more damage to exposed areas than stabbing, but your damage to armor is slightly less effective than a normal longsword.
 	// This effectively means you do 1.2x damage to flesh, but 0.9x damage to armor.
 	damfactor = 1.2
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	intent_intdamage_factor = 0.75
 
 /datum/intent/sword/thrust/long/master
@@ -264,7 +318,10 @@
 	attack_verb =  list("skillfully impales", "artfully punctures", "deftly stabs")
 	// Your stabs are more effective at breaking heavy armor, and penetrating light armor like a rapier. But do less damage.
 	// This effectively means you do 1.2x damage to armor, but 0.8x damage to flesh.
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	intent_intdamage_factor = 1.5
 
@@ -275,7 +332,10 @@
 	attack_verb = list("furiously chops", "powerfully cleaves", "fiercely hacks")
 	// This is almost x2 slower than a regular longsword's chop, giving the opponent more time to riposte you.
 	// This however will penetrate all Light AC armor except for brigandine parts. Also does x2 damage to shields.
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	demolition_mod = 2.0
 	swingdelay = 0.8 SECONDS
 	clickcd = CLICK_CD_CHARGED
@@ -287,7 +347,10 @@
 	attack_verb = list("carefully pierces", "precisely thrusts", "accurately impales")
 	// Stab someone directly. 50% damage to armor.
 	// Best used like an estoc.
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	swingdelay_type = SWINGDELAY_PENALTY
 	damfactor = 1.1
 	swingdelay = 0.6 SECONDS
@@ -316,7 +379,10 @@
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
 	// This does the exact same damage through steel armor as a normal longsword but can crit through armor.
 	// You're going to be disappointed if you use it on anything without armor. 0.8x damage to unarmored body parts.
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	blade_class = BCLASS_PICK
 	damfactor = 0.8
 
@@ -351,8 +417,14 @@
 	attack_verb = list("masterfully cuts", "deftly slits", "quarts")
 	clickcd = 7
 	damfactor = 1.25
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	penfactor = PEN_MEDIUM
 	max_intent_damage = 25
+	*/
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/effect/daze/freisabre
 	name = "uszkodzić"
@@ -375,9 +447,15 @@
 	attack_verb = list("power-strikes")
 	chargetime = 7
 	swingdelay = 9
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	min_intent_damage = 30
 	max_intent_damage = 32
 	penfactor = PEN_MEDIUM
+	*/
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	chargedrain = 1.2
 
 /datum/intent/sword/cut/short/banded
@@ -385,8 +463,12 @@
 	desc = "Swing your sword wildly without much purpose to deal a static amount of damage."
 	clickcd = 6		//Faster than a sabre
 	damfactor = 2.17	//Base damage of 15
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	max_intent_damage = 16 //Never better than ANY real sword
 	min_intent_damage = 7.5	//I've decided after testing that even with the big sharpness buff you'll still get cucked out of your damage pretty fast. This is a stopgap that leaves you at ~50% minimum damage.
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 // Rapier-specific intents.
 /datum/intent/sword/cut/rapier
@@ -396,13 +478,19 @@
 /datum/intent/sword/thrust/rapier
 	clickcd = 8
 	damfactor = 1.1
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/thrust/rapier/lunge
 	name = "deep lunge"
 	icon_state = "inlunge"
 	damfactor = 1.3
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 
 	swingdelay_type = SWINGDELAY_CANCELSLOW
 	canparry = FALSE
@@ -421,7 +509,10 @@
 	icon_state = "intake"
 	animname = "strike"
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 2	//Small delay to hook
 	clickcd = 22	//Can't spam this; long delay.
 	attack_verb = list("hooks", "pries")
@@ -436,14 +527,20 @@
 	demolition_mod = 1.25
 
 /datum/intent/sword/chop/falx
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/cut/falx/heavy
 	name = "heavy swing"
 	icon_state = "inhack"
 	blade_class = BCLASS_CHOP
 	damfactor = 1.4
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	demolition_mod = 3
 	swingdelay = 1.2 SECONDS
 	clickcd = 1.3 SECONDS
@@ -462,19 +559,28 @@
 // Sabre-specific intents.
 /datum/intent/sword/chop/sabre
 	damfactor = 1.15
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/cut/sabre
 	clickcd = 8		//Faster than sword by 4
 	damfactor = 1.25	//Better than rapier (Base is 1.1 for swords)
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/cut/sabre/heavy
 	name = "precise swing"
 	icon_state = "inhack"
 	blade_class = BCLASS_CHOP
 	damfactor = 1.5
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 1.1 SECONDS
 	clickcd = 1.3 SECONDS
 	swingdelay_type = SWINGDELAY_CANCEL
@@ -484,7 +590,10 @@
 /datum/intent/sword/thrust/sabre
 	clickcd = 9			//Fast but still not as fast as rapier n' shittier.
 	damfactor = 0.9		//10% worse	than base
-	penfactor = PEN_LIGHT	//Curved blade — can poke through cloth but not mail.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT	//Curved blade — can poke through cloth but not mail. // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1	//Curved blade — can poke through cloth but not mail.
+	// [/NEW-DAWN-EDIT]
 
 // Greatsword-specific intents.
 /datum/intent/sword/cut/zwei
@@ -516,7 +625,10 @@
 /datum/intent/sword/cut/zhanmadao
 	reach = 2
 	damfactor = 1.2 // For all purpose, this is basically the Naginata cut but on a sword
-	penfactor = PEN_LIGHT // Good vs NPC with 1 pip slash??
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // Good vs NPC with 1 pip slash?? // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1 // Good vs NPC with 1 pip slash??
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/sword/cut/zhanmadao/sweep
 	name = "sweeping cut"
@@ -530,14 +642,20 @@
 
 /datum/intent/sword/thrust/zhanmadao
 	reach = 2
-	penfactor = PEN_LIGHT // It is called ZHANMADAO not PENMANDAO for a reason
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // It is called ZHANMADAO not PENMANDAO for a reason // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1 // It is called ZHANMADAO not PENMANDAO for a reason
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 
 // Estoc-specific intents.
 /datum/intent/sword/thrust/estoc
 	name = "thrust"
 	icon_state = "thrust"
-	penfactor = PEN_HEAVY	// Penetrates mail/plate at same-tier 20%. Estoc's purpose — point blank, telegraphed.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY	// Penetrates mail/plate at same-tier 20%. Estoc's purpose — point blank, telegraphed. // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3	// Penetrates mail/plate at same-tier 20%. Estoc's purpose — point blank, telegraphed.
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.2
 	swingdelay = 0.5 SECONDS
 
@@ -545,7 +663,10 @@
 	name = "lunge"
 	icon_state = "inlunge"
 	attack_verb = list("lunges")
-	penfactor = PEN_LIGHT	// Fast attrition thrust — light pen, no swingdelay, quick clickcd.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT	// Fast attrition thrust — light pen, no swingdelay, quick clickcd. // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1	// Fast attrition thrust — light pen, no swingdelay, quick clickcd.
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.1
 	swingdelay = 0
 	clickcd = CLICK_CD_QUICK
@@ -565,7 +686,10 @@
 // Executioner-specific intents.
 /datum/intent/sword/thrust/exe
 	swingdelay = 4	//Slight delay to stab; big and heavy.
-	penfactor = PEN_NONE //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more. // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0 //Flat tip? I don't know, man. This intent is won't penetrate anything but it damages armor more.
+	// [/NEW-DAWN-EDIT]
 	intent_intdamage_factor = 1.3 //This is basically like getting hit by a mace.
 
 /datum/intent/sword/cut/exe/cleave
@@ -632,4 +756,7 @@
 
 /datum/intent/sword/chop/cleave/super
 	name = "unstoppable cleave"
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]

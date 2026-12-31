@@ -1,3 +1,5 @@
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /mob/living/carbon/human/getarmor(def_zone, type, damage, armor_penetration = PEN_NONE, blade_dulling, intdamfactor, used_weapon, pen_info, no_debuff = FALSE)
 	var/armorval = 0
 	var/organnum = 0
@@ -157,7 +159,8 @@
 		return protection + 1
 
 	return protection
-
+*/
+// [/NEW-DAWN-REMOVE]
 /*
 /mob/proc/checkwornweight()
 	return 0
@@ -196,6 +199,10 @@
 				return martial_art_result
 
 	if(!(P.original == src && P.firer == src)) //can't block or reflect when shooting yourself
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		if(try_parry_pointblank_ranged(P))
+			return BULLET_ACT_MISS
+		// [/NEW-DAWN-ADD]
 		if(P.reflectable & REFLECT_NORMAL)
 			if(check_reflect(def_zone)) // Checks if you've passed a reflection% check
 				visible_message(span_danger("The [P.name] gets reflected by [src]!"), \
@@ -289,7 +296,10 @@
 				var/turf/current_turf = get_turf(I)
 				I.get_deflected(src)
 				do_sparks(2, TRUE, current_turf)
-				visible_message(span_warning("[src] deflects \the [I]!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// visible_message(span_warning("[src] deflects \the [I]!")) // NEW-DAWN-EDIT - ORIGINAL
+				visible_message(span_evasion("[src] deflects \the [I]!"))
+				// [/NEW-DAWN-EDIT]
 				return
 
 	if(I && !blocked)
@@ -325,9 +335,19 @@
 	affecting = get_bodypart(check_zone(useder)) //precise attacks, on yourself or someone you are grabbing
 //	else
 //		affecting = get_bodypart_complex(user.used_intent.height2limb(user.aimheight)) //this proc picks a bodypart at random as long as it's in the height list
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(!affecting) //missing limb
 		to_chat(user, span_warning("Unfortunately, there's nothing there."))
 		return 0
+	*/
+	if(!affecting)
+		useder = BODY_ZONE_CHEST
+		affecting = get_bodypart(BODY_ZONE_CHEST)
+	if(!affecting)
+		return 0
+	// [/NEW-DAWN-EDIT]
 
 	SEND_SIGNAL(I, COMSIG_ITEM_ATTACK_ZONE, src, user, affecting)
 
@@ -360,6 +380,9 @@
 		var/obj/item/bodypart/affecting = get_bodypart(M.ckey ? ran_zone(dam_zone) : check_zone(dam_zone))
 		if(!affecting)
 			affecting = get_bodypart(BODY_ZONE_CHEST)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		var/datum/intent/attack_intent = M.a_intent
 		var/d_type = attack_intent.item_d_type
 		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
@@ -373,10 +396,33 @@
 		else
 			SEND_SIGNAL(M, COMSIG_MOB_AFTERATTACK_SUCCESS, src, affecting)
 			affecting.bodypart_attacked_by(M.a_intent.blade_class, damage - armor, M, dam_zone, crit_message = TRUE)
+		*/
+		var/datum/intent/attack_intent = M.a_intent
+		var/d_type = attack_intent.item_d_type
+		var/ap = (d_type == "blunt") ? 0 : attack_intent.penfactor
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = ap, damage = damage, blade_dulling = attack_intent.blade_class)
+		next_attack_msg.Cut()
+
+		var/actual_damage = armor_actual_damage(damage, armor, d_type)
+		var/nodmg = FALSE
+		if(!apply_damage(actual_damage, M.melee_damage_type, affecting, 0))
+			nodmg = TRUE
+			next_attack_msg += VISMSG_ARMOR_BLOCKED
+		else
+			SEND_SIGNAL(M, COMSIG_MOB_AFTERATTACK_SUCCESS, src, affecting)
+			affecting.bodypart_attacked_by(M.a_intent.blade_class, actual_damage, M, dam_zone, crit_message = TRUE)
+		// [/NEW-DAWN-EDIT]
 		var/attack_verb = pick(M.a_intent.attack_verb)
 		var/hit_area = parse_zone(affecting.body_zone, affecting)
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hit_area)]![next_attack_msg.Join()]"), \
 					span_danger("\The [M] [attack_verb] me in the [span_userdanger(hit_area)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
+		*/
+		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hit_area)]![next_attack_msg.Join()]"), \
+					span_hit_taken("\The [M] [attack_verb] me in the [span_userdanger(hit_area)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
+		// [/NEW-DAWN-EDIT]
 		next_attack_msg.Cut()
 		if(nodmg)
 			return FALSE
@@ -681,6 +727,11 @@
 	else
 		examination += span_dead("[m1] dead.")
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(stat < DEAD && HAS_TRAIT(src, TRAIT_BP_CRASH))
+		examination += span_artery("<B>[user == src ? "My" : p_their(TRUE)] pulse is acutely weak.</B>")
+
+	// [/NEW-DAWN-ADD]
 	switch(blood_volume)
 		if(-INFINITY to BLOOD_VOLUME_SURVIVE)
 			examination += span_artery("<B>[m1] extremely anemic.</B>")
@@ -714,6 +765,22 @@
 			continue
 		examination += bodypart.check_for_injuries(user, deep_examination)
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	for(var/obj/item/organ/organ as anything in internal_organs)
+		if(organ.damage <= organ.low_threshold)
+			continue
+		var/organ_status
+		if(organ.organ_flags & ORGAN_FAILING)
+			organ_status = span_dead("<B>destroyed</B>")
+		else if(organ.damage > organ.high_threshold)
+			organ_status = span_artery("<B>heavily damaged</B>")
+		else
+			organ_status = span_warning("damaged")
+		examination += span_info("☼ [capitalize(organ.name)] is [organ_status].")
+	for(var/missing_slot in missing_organ_slots())
+		examination += span_info("☼ [capitalize(missing_slot)] is [span_dead("<B>missing</B>")].")
+
+	// [/NEW-DAWN-ADD]
 	// [NEW-DAWN-EDIT] - CHAT BOXES
 	// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
@@ -819,6 +886,9 @@
 			torn_items |= leg_clothes
 
 	for(var/obj/item/I as anything in torn_items)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		I.take_damage(damage_amount, damage_type, damage_flag, 0)
 
 /// Helper proc that returns the worn item ref that has the highest rating covering the def_zone (targeted zone) for the d_type (damage type)
@@ -889,6 +959,13 @@
 				if(val > 0 || ((d_type in ARMOR_DR_RESIST_TYPES) && C.max_integrity && C.has_armor_value()))
 					used_armor[C] = val
 	return used_armor
+		*/
+		var/obj/item/clothing/zoned_clothing = I
+		if(def_zone && istype(zoned_clothing) && zoned_clothing.has_zone_integrity(def_zone))
+			zoned_clothing.damage_zone(def_zone, damage_amount, damage_type, damage_flag, 0)
+		else
+			I.take_damage(damage_amount, damage_type, damage_flag, 0)
+		// [/NEW-DAWN-EDIT]
 
 /mob/living/carbon/human/on_fire_stack(seconds_per_tick, datum/status_effect/fire_handler/fire_stacks/fire_handler)
 	//SEND_SIGNAL(src, COMSIG_HUMAN_BURNING)

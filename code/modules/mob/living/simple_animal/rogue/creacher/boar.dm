@@ -104,7 +104,10 @@
 	clickcd = BOAR_ATTACK_SPEED
 	name = "tusks"
 	attack_verb = list("gores", "impales", "eviscerates")
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	blade_class = BCLASS_STAB
 
 /mob/living/simple_animal/hostile/retaliate/rogue/boar/death()

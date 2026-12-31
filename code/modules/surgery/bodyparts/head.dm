@@ -66,6 +66,10 @@
 
 /obj/item/bodypart/head/grabbedintents(mob/living/user, precise)
 	var/used_limb = precise
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(used_limb != BODY_ZONE_PRECISE_NECK && !isdullahan(owner))
+		return list(/datum/intent/grab/move, /datum/intent/grab/smash)
+	// [/NEW-DAWN-ADD]
 	switch(used_limb)
 		if(BODY_ZONE_HEAD)
 			return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash)
@@ -233,5 +237,8 @@
 				eyes_overlay.color = "#" + eyes.eye_color
 
 /obj/item/bodypart/head/MiddleClick(mob/living/user, params)
-	to_chat(user, span_notice("You contemplate carving what little scraps of meat you can from \the [src], but then think better of it. Probably worth something to someone, somewhere..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You contemplate carving what little scraps of meat you can from \the [src], but then think better of it. Probably worth something to someone, somewhere...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I contemplate carving what little scraps of meat I can from \the [src], but then think better of it. Probably worth something to someone, somewhere..."))
+	// [/NEW-DAWN-EDIT]
 	return

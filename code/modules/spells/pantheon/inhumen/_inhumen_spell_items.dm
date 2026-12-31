@@ -1215,12 +1215,18 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	user.visible_message(span_info("[user] restores [I] with alchemical precision."))
 	if(I.body_parts_covered != I.body_parts_covered_dynamic)
 		I.repair_coverage()
-	I.obj_integrity = I.max_integrity
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// I.obj_integrity = I.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+	I.set_integrity(I.max_integrity)
+	// [/NEW-DAWN-EDIT]
 	if(I.obj_broken)
 		I.obj_fix()
 	uses--
 	if(uses > 0)
-		to_chat(user, span_notice("The mixture settles, awkwardly. You estimate [uses] uses remain."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("The mixture settles, awkwardly. You estimate [uses] uses remain.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("The mixture settles, awkwardly. I estimate [uses] uses remain."))
+		// [/NEW-DAWN-EDIT]
 	else
 		to_chat(user, span_warning("The vial burns out, its contents fully spent."))
 		playsound(user.loc,'sound/misc/smelter_sound.ogg', 50, FALSE)
@@ -1545,7 +1551,10 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 			uses--
 
 	if(uses > 0)
-		to_chat(user, span_notice("The tincture settles uneasily. You estimate [uses] uses remain."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("The tincture settles uneasily. You estimate [uses] uses remain.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("The tincture settles uneasily. I estimate [uses] uses remain."))
+		// [/NEW-DAWN-EDIT]
 	else
 		to_chat(user, span_warning("The vial empties, its contents spent."))
 		playsound(user.loc,'sound/misc/smelter_sound.ogg', 50, FALSE)

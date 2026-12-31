@@ -2,7 +2,10 @@
 	name = "strike"
 	blade_class = BCLASS_BLUNT
 	attack_verb = list("whips", "strikes", "smacks")
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	chargetime = 5
 	item_d_type = "slash"
 

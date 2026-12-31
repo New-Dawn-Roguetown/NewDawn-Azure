@@ -97,10 +97,19 @@
 				return
 
 			// Animate filling
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_notice("[user] begins filling the [src] with [container]."),
 				span_notice("You begin filling the [src] with [container].")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] begins filling the [src] with [container]."),
+				span_notice("I begin filling the [src] with [container].")
+			)
+			// [/NEW-DAWN-EDIT]
 
 			var/skill_mod = get_user_skill(H)
 			var/transferred = 0
@@ -131,9 +140,15 @@
 				playsound(src, 'sound/items/drink_bottle (2).ogg', 30, TRUE)
 
 			if(transferred > 0)
-				to_chat(user, span_notice("You transfer [transferred] units of elixir to [src]. It now has [current_brew]/[max_brew] units."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_notice("You transfer [transferred] units of elixir to [src]. It now has [current_brew]/[max_brew] units.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_notice("I transfer [transferred] units of elixir to [src]. It now has [current_brew]/[max_brew] units."))
+				// [/NEW-DAWN-EDIT]
 			else
-				to_chat(user, span_warning("You were interrupted while filling [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You were interrupted while filling [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I was interrupted while filling [src]."))
+				// [/NEW-DAWN-EDIT]
 
 			update_icon()
 			return TRUE
@@ -219,10 +234,19 @@
 		return
 
 	// Start cranking
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	user.visible_message(
 		span_notice("[user] begins cranking [src]."),
 		span_notice("You start cranking [src]...")
 	)
+	*/
+	user.visible_message(
+		span_notice("[user] begins cranking [src]."),
+		span_notice("I start cranking [src]...")
+	)
+	// [/NEW-DAWN-EDIT]
 
 	start_cranking_animation()
 
@@ -247,9 +271,15 @@
 	stop_cranking_animation()
 
 	if(cranks > 0)
-		to_chat(user, span_notice("You crank [src] [cranks] times."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You crank [src] [cranks] times.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I crank [src] [cranks] times."))
+		// [/NEW-DAWN-EDIT]
 	else
-		to_chat(user, span_warning("You stop cranking it."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You stop cranking it.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I stop cranking it."))
+		// [/NEW-DAWN-EDIT]
 
 	return TRUE
 
@@ -284,12 +314,18 @@
 		return
 
 	// Tell the user WE HAVE FLIPPED THE SWITCH.
-	H.visible_message(span_warning("[user] PULLS THE FULMEN-LEVER! Wait for it...!"), span_warning("You pull the FULMEN-LEVER! Wait for it...!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// H.visible_message(span_warning("[user] PULLS THE FULMEN-LEVER! Wait for it...!"), span_warning("You pull the FULMEN-LEVER! Wait for it...!")) // NEW-DAWN-EDIT - ORIGINAL
+	H.visible_message(span_warning("[user] PULLS THE FULMEN-LEVER! Wait for it...!"), span_warning("I pull the FULMEN-LEVER! Wait for it...!"))
+	// [/NEW-DAWN-EDIT]
 	// We actually want to call it BEFORE the check because otherwise you still wont know if you actually pulled it 1/2 the time.
 
 	// Check if occupant is valid
 	if(!occupant.check_revive(user))
 		return
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	warn_untreated_flesh(H, occupant)
+	// [/NEW-DAWN-ADD]
 
 	// Prompt ghost
 	var/mob/dead/observer/underworld_spirit = occupant.get_spirit()
@@ -319,14 +355,24 @@
 		occupant.emote("gasp")
 		occupant.Jitter(100)
 		occupant.electrocute_act(100, src, 1)
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		occupant.visible_message(span_notice("[occupant] jerks awake with a gasp!"),
 								span_userdanger("You awaken with agonizing pain as unnatural energy courses through your veins!"))
+		*/
+		occupant.visible_message(span_notice("[occupant] jerks awake with a gasp!"),
+								span_userdanger("I awaken with agonizing pain as unnatural energy courses through my veins!"))
+		// [/NEW-DAWN-EDIT]
 		current_brew -= brew_required
 		charge = 0
 		update_icon()
 
 		// Apply debuffs
-		occupant.mind.remove_antag_datum(/datum/antagonist/zombie)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// occupant.mind.remove_antag_datum(/datum/antagonist/zombie) // NEW-DAWN-EDIT - ORIGINAL
+		occupant.unzombify_keeping_rot()
+		// [/NEW-DAWN-EDIT]
 		addtimer(CALLBACK(src, GLOBAL_PROC_REF(deathmark), occupant), DEATHMARK_GRACE_PERIOD) //Performs a check after the listed time has elapsed, post-resurrection. If the target is still alive by then, it'll apply the 'DNR' trait.
 		return TRUE
 

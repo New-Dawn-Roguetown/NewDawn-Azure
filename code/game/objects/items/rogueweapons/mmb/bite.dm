@@ -119,6 +119,11 @@
 				def_zone = BODY_ZONE_L_LEG
 
 	var/obj/item/bodypart/affecting = get_bodypart(def_zone)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(!affecting)
+		def_zone = BODY_ZONE_CHEST
+		affecting = get_bodypart(BODY_ZONE_CHEST)
+	// [/NEW-DAWN-ADD]
 	if(!affecting)
 		to_chat(user, span_warning("Nothing to bite."))
 		return
@@ -128,13 +133,19 @@
 	user.do_attack_animation_simple(src, ATTACK_EFFECT_BITE)
 	playsound(user, 'sound/gore/flesh_eat_01.ogg', vol = 50, vary = FALSE, extrarange = -2, ignore_walls = FALSE, quiet = TRUE)
 	var/nodmg = FALSE
-	var/dam2do = 10*(user.STASTR/20)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/dam2do = 10*(user.STASTR/20) // NEW-DAWN-EDIT - ORIGINAL
+	var/dam2do = user.get_punch_dmg()
+	// [/NEW-DAWN-EDIT]
 	if(HAS_TRAIT(user, TRAIT_STRONGBITE))
 		dam2do *= 2
 	if(!HAS_TRAIT(user, TRAIT_STRONGBITE))
 		if(!affecting.has_wound(/datum/wound/bite))
 			nodmg = TRUE
 	if(!nodmg)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		var/armor_block = run_armor_check(def_zone, "stab", armor_penetration = PEN_NONE, blade_dulling=BCLASS_BITE, damage = dam2do)
 
 		var/vamp = user.mind?.has_antag_datum(/datum/antagonist/vampire)
@@ -164,6 +175,11 @@
 			var/recoil = round(dam2do * recoil_mult)
 			user.apply_damage(recoil, BRUTE, BODY_ZONE_PRECISE_MOUTH)// cleaner, basically! this will recoil 25% damage to your mouth if you bite flesh, and 50% if you bite armor
 		if(!apply_damage(dam2do, BRUTE, def_zone, armor_block, user))
+		*/
+		var/armor_block = run_armor_check(def_zone, "stab", armor_penetration = HAS_TRAIT(user, TRAIT_STRONGBITE) ? user.STASTR : AP_NONE, blade_dulling=BCLASS_BITE, damage = dam2do)
+
+		if(!apply_damage(armor_reduced_damage(dam2do, armor_block, null), BRUTE, def_zone, 0, user))
+		// [/NEW-DAWN-EDIT]
 			nodmg = TRUE
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else if(!nodmg && (HAS_TRAIT(user, TRAIT_VAMPBITE)) && !(src.dna?.species?.species_traits && (NOSTOMACH in src.dna?.species?.species_traits)))
@@ -176,6 +192,10 @@
 		caused_wound = affecting.bodypart_attacked_by(BCLASS_BITE, dam2do, user, def_zone, crit_message = TRUE)
 	visible_message(span_danger("[user] bites [src]'s [parse_zone(def_zone)]![next_attack_msg.Join()]"), \
 					span_userdanger("[user] bites my [parse_zone(def_zone)]![next_attack_msg.Join()]"))
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(VISMSG_ARMOR_BLOCKED in next_attack_msg)
+		to_chat(user, span_warning("My teeth can't get through [p_their()] armor."))
+	// [/NEW-DAWN-ADD]
 
 	next_attack_msg.Cut()
 //nodmg if they don't have an open wound
@@ -210,12 +230,18 @@
 			if(zombie_antag && zombie_antag.has_turned)
 				zombie_antag.last_bite = world.time
 				if(bite_victim.zombie_infect_attempt())	// infect_attempt on bite
-					to_chat(user, span_danger("You feel your gift trickling from your mouth into [bite_victim]'s wound..."))
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// to_chat(user, span_danger("You feel your gift trickling from your mouth into [bite_victim]'s wound...")) // NEW-DAWN-EDIT - ORIGINAL
+					to_chat(user, span_danger("I feel my gift trickling from my mouth into [bite_victim]'s wound..."))
+					// [/NEW-DAWN-EDIT]
 	var/obj/item/grabbing/bite/B = new()
 	user.equip_to_slot_or_del(B, SLOT_MOUTH)
 	if(user.mouth == B)
 		B.name = "[src]'s [parse_zone(def_zone)]"
-		LAZYADD(affecting.grabbedby, B)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// LAZYADD(affecting.grabbedby, B) // NEW-DAWN-EDIT - ORIGINAL
+		affecting.add_grab(B)
+		// [/NEW-DAWN-EDIT]
 		B.grabbed = src
 		B.grabbee = user
 		B.limb_grabbed = affecting
@@ -321,6 +347,9 @@
 	var/damage = user.get_punch_dmg()
 	if(HAS_TRAIT(user, TRAIT_STRONGBITE))
 		damage = damage*2
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	SEND_SIGNAL(C, COMSIG_MOB_CHEWED, user, damage)
 	var/armor_block = C.run_armor_check(sublimb_grabbed, d_type, armor_penetration = PEN_NONE, damage = damage)
 
@@ -350,10 +379,17 @@
 
 		var/recoil = round(damage * recoil_mult)
 		user.apply_damage(recoil, BRUTE, BODY_ZONE_PRECISE_MOUTH) // cleaner, basically! this will recoil 25% damage to your mouth if you bite flesh, and 50% if you bite armor
+	*/
+	var/armor_block = C.run_armor_check(sublimb_grabbed, d_type, armor_penetration = max(BLUNT_DEFAULT_PENFACTOR * (user.STASTR - 10), 0) + (HAS_TRAIT(user, TRAIT_STRONGBITE) ? user.STASTR : 0), damage = damage)
+
+	// [/NEW-DAWN-EDIT]
 
 	C.next_attack_msg.Cut()
 	user.do_attack_animation_simple(C, ATTACK_EFFECT_BITE)
-	if(C.apply_damage(damage, BRUTE, limb_grabbed, armor_block))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(C.apply_damage(damage, BRUTE, limb_grabbed, armor_block)) // NEW-DAWN-EDIT - ORIGINAL
+	if(C.apply_damage(C.armor_reduced_damage(damage, armor_block, null), BRUTE, limb_grabbed, 0))
+	// [/NEW-DAWN-EDIT]
 		playsound(C.loc, "smallslash", vol = 50, vary = FALSE, extrarange = -1, ignore_walls = FALSE, quiet = TRUE)
 		var/datum/wound/caused_wound = limb_grabbed.bodypart_attacked_by(BCLASS_BITE, damage, user, sublimb_grabbed, crit_message = TRUE)
 		if(user.mind && caused_wound)
@@ -371,7 +407,10 @@
 			if(zombie_antag && zombie_antag.has_turned)
 				var/datum/antagonist/zombie/existing_zombie = C.mind?.has_antag_datum(/datum/antagonist/zombie) //If the bite target is a zombie
 				if(!existing_zombie && caused_wound?.zombie_infect_attempt(user))	// infect_attempt on wound
-					to_chat(user, span_danger("You feel your gift trickling into [C]'s wound...")) //message to the zombie they infected the target
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// to_chat(user, span_danger("You feel your gift trickling into [C]'s wound...")) //message to the zombie they infected the target // NEW-DAWN-EDIT - ORIGINAL
+					to_chat(user, span_danger("I feel my gift trickling into [C]'s wound...")) //message to the zombie they infected the target
+					// [/NEW-DAWN-EDIT]
 		else if(caused_wound && C.mind && HAS_TRAIT(user, TRAIT_DEADITE) && !HAS_TRAIT(C, TRAIT_ZOMBIE_IMMUNE) && prob(LERP(25, 2.5, (clamp(C.STALUC, 1, 20) - 1) / 19))) // NPC deadite: with the attempt's own 20% roll, 5% per wound at 1 fortune down to 0.5% at 20
 			caused_wound.zombie_infect_attempt(user)
 /*
@@ -405,10 +444,16 @@
 /obj/item/grabbing/bite/proc/drinklimb(mob/living/user)
 	if(sippy)
 		sippy = FALSE
-		to_chat(user, span_warning("You relax your mouth."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You relax your mouth.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I relax my mouth."))
+		// [/NEW-DAWN-EDIT]
 		return
 	sippy = TRUE
-	to_chat(user, span_warning("You tighten your lips and attempt to drink blood!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_warning("You tighten your lips and attempt to drink blood!")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_warning("I tighten my lips and attempt to drink blood!"))
+	// [/NEW-DAWN-EDIT]
 
 	while(src && user && grabbed && sippy)
 		var/mob/living/carbon/C = grabbed

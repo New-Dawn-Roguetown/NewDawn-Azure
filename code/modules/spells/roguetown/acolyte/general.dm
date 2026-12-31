@@ -310,8 +310,14 @@
 		if(!do_after(owner, (delay - (0.5 SECONDS * HU.get_skill_level(associated_skill)))))
 			to_chat(owner, span_warning("We were interrupted!"))
 			return FALSE
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		var/restored = affecting.miracle_restore_limb()
+		// [/NEW-DAWN-ADD]
 		var/foundwound = FALSE
-		if(length(affecting.wounds))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(length(affecting.wounds)) // NEW-DAWN-EDIT - ORIGINAL
+		if(length(affecting.wounds) || restored)
+		// [/NEW-DAWN-EDIT]
 			for(var/datum/wound/wound in affecting.wounds)
 				if(!isnull(wound) && wound.healable_by_miracles)
 					wound.heal_wound(wound.whp)

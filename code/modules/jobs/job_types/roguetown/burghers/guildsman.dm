@@ -32,7 +32,11 @@
 	spells = list()
 
 /datum/advclass/guildsman
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = FALSE
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/advclass/guildsman/blacksmith
 	name = "Guild Blacksmith"

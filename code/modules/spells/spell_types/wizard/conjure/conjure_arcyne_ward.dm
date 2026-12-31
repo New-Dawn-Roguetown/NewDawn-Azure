@@ -310,7 +310,10 @@
 	if(ward.obj_broken)
 		ward.obj_fix(H, full_repair = TRUE)
 	else
-		ward.obj_integrity = ward.max_integrity
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// ward.obj_integrity = ward.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+		ward.set_integrity(ward.max_integrity)
+		// [/NEW-DAWN-EDIT]
 	ward.recalculate_coverage(force_full = TRUE)
 	return TRUE
 

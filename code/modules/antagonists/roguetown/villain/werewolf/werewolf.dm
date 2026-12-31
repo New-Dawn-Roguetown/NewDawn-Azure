@@ -57,7 +57,11 @@
 	var/transforming
 	var/untransforming
 	var/wolfname = "Verewolf"
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	has_tempo = TRUE
+	*/
+	// [/NEW-DAWN-REMOVE]
 	var/static/list/dendor_cries = list('sound/effects/werewolf_sounds/wscream1.ogg',
 								'sound/effects/werewolf_sounds/wscream2.ogg',
 								'sound/effects/werewolf_sounds/wscream3.ogg',
@@ -252,7 +256,10 @@
 	attack_verb = list("claws", "mauls", "eviscerates")
 	animname = "chop"
 	hitsound = "genslash"
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	candodge = TRUE
 	canparry = TRUE
 	miss_text = "slashes the air!"
@@ -265,7 +272,10 @@
 	icon_state = "insmash"
 	maxrange = 5
 	chargetime = 1
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/werewolf_claw
 	name = "Verevolf Claw"

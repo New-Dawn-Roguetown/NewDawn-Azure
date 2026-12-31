@@ -80,10 +80,16 @@
 			qdel(src)
 			return
 
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	// Bodies that ever belonged to a player are exempt from auto-decay/dusting, unless contract spawned.
 	var/was_player = C.mind || C.last_mind || C.ckey
 	if(was_player && !is_zombie && !HAS_TRAIT(C, TRAIT_CONTRACT_SPAWNED))
 		return
+	*/
+	var/was_player = C.mind || C.last_mind || C.ckey
+	// [/NEW-DAWN-EDIT]
 
 	var/area/A = get_area(C)
 	if (istype(A, /area/rogue/indoors/town))	//Stops rotting inside town buildings; will stop your zombification such as at church or appothocary.
@@ -97,12 +103,26 @@
 		qdel(src)
 		return
 
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(amount > DEAD_TO_ZOMBIE_TIME)
 		if(is_zombie)
 			var/datum/antagonist/zombie/Z = C.mind.has_antag_datum(/datum/antagonist/zombie)
 			if(Z && !Z.has_turned && !Z.revived && C.stat == DEAD)
 				C.infected = TRUE
 				wake_zombie(C, infected_wake = TRUE, converted = FALSE)
+	*/
+	if(is_zombie)
+		var/datum/antagonist/zombie/Z = C.mind.has_antag_datum(/datum/antagonist/zombie)
+		if(Z && !Z.has_turned && !Z.revived && C.stat == DEAD && amount > Z.rise_time)
+			C.infected = TRUE
+			wake_zombie(C, infected_wake = TRUE, converted = FALSE)
+	// [/NEW-DAWN-EDIT]
+
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 
 	var/findonerotten = FALSE
 	var/shouldupdate = FALSE
@@ -129,6 +149,13 @@
 			if(!is_zombie)
 				if(B.skeletonized)
 					dustme = TRUE
+	*/
+	var/shouldupdate = rot_flesh(C, C.stat == DEAD || is_zombie)
+	var/findonerotten = flesh_rotting
+	if(shouldupdate && necrotic)
+		C.apply_status_effect(/datum/status_effect/debuff/rotted_zombie)
+	var/dustme = !is_zombie && !was_player && ready_to_dust()
+	// [/NEW-DAWN-EDIT]
 
 	if(dustme)
 		qdel(src)

@@ -113,13 +113,19 @@
 
 /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns/attack_self(mob/living/user)
 	. = ..()
-	user.visible_message(span_warning("[user] starts to reshape the [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_warning("[user] starts to reshape the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] starts to reshape the [src]."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(user, 4 SECONDS))
 		var/obj/item/clothing/wrists/roguetown/bracers/psythorns/P = new /obj/item/clothing/wrists/roguetown/bracers/psythorns(get_turf(src.loc))
 		if(user.is_holding(src))
 			user.dropItemToGround(src)
 			user.put_in_hands(P)
-		P.obj_integrity = src.obj_integrity
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// P.obj_integrity = src.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+		P.copy_integrity_from(src)
+		// [/NEW-DAWN-EDIT]
 		user.adjustBruteLoss(25)
 		qdel(src)
 	else

@@ -64,7 +64,10 @@
 	if(observer_privilege || location_accessible)
 		if(skeletonized)
 			bodypart_status += "[src] is skeletonized."
-		else if(rotted)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// else if(rotted) // NEW-DAWN-EDIT - ORIGINAL
+		else if(rotted && (observer_privilege || !bandage))
+		// [/NEW-DAWN-EDIT]
 			bodypart_status += "[src] is necrotic."
 
 		var/brute = brute_dam
@@ -103,6 +106,11 @@
 				if(bandage.return_blood_DNA())
 					usedclass = "bloody"
 					extra_text = " (bloodied)"
+					// [NEW-DAWN-ADD] - VRCOMBAT
+					var/obj/item/natural/cloth/soaked_cloth = bandage
+					if(istype(soaked_cloth) && soaked_cloth.rancid)
+						extra_text = " (rancid)"
+					// [/NEW-DAWN-ADD]
 				else if(istype(bandage, /obj/item/natural/cloth))
 					var/obj/item/natural/cloth/cloth = bandage
 					if(cloth.medicine_amount)
@@ -192,7 +200,12 @@
 			crazy_infection ||= wound?.has_special_infection()
 			if(!wound.check_name)
 				continue
-			wound_strings |= wound.get_check_name(user)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// wound_strings |= wound.get_check_name(user) // NEW-DAWN-EDIT - ORIGINAL
+			var/wound_check_name = wound.get_check_name(user)
+			if(wound_check_name)
+				wound_strings |= wound_check_name
+			// [/NEW-DAWN-EDIT]
 	status += wound_strings
 
 	if(crazy_infection)
@@ -200,7 +213,10 @@
 
 	if(skeletonized)
 		status += span_dead("SKELETON")
-	else if(rotted)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// else if(rotted) // NEW-DAWN-EDIT - ORIGINAL
+	else if(rotted && (!bandage || isobserver(user)))
+	// [/NEW-DAWN-EDIT]
 		status += span_necrosis("NECROSIS")
 
 	var/owner_ref = owner ? REF(owner) : REF(src)

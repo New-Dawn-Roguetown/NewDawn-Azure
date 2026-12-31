@@ -96,7 +96,10 @@
 		target.gib(TRUE, TRUE, FALSE, TRUE)
 		return
 	target.visible_message(span_crit("<b>Critical hit!</b> The explosive deals devastating damage!"))
-	target.apply_damage(blastdmg, damtype, BODY_ZONE_CHEST, armor)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// target.apply_damage(blastdmg, damtype, BODY_ZONE_CHEST, armor) // NEW-DAWN-EDIT - ORIGINAL
+	target.apply_damage(target.armor_reduced_damage(blastdmg, armor, null), damtype, BODY_ZONE_CHEST, 0)
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/explosive/ex_act()
 	if(isobj(loc) && !explodes_in_sacks)
@@ -249,7 +252,10 @@
 
 		var/scorched = get_scorch_stacks(target)
 		var/armor = target.run_armor_check(BODY_ZONE_CHEST, "fire", blade_dulling = BCLASS_BURN, damage = blastdmg, no_debuff = TRUE)
-		target.apply_damage(blastdmg, BURN, BODY_ZONE_CHEST, armor)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// target.apply_damage(blastdmg, BURN, BODY_ZONE_CHEST, armor) // NEW-DAWN-EDIT - ORIGINAL
+		target.apply_damage(target.armor_reduced_damage(blastdmg, armor, null), BURN, BODY_ZONE_CHEST, 0)
+		// [/NEW-DAWN-EDIT]
 		target.apply_status_effect(/datum/status_effect/debuff/staggered)
 
 		if(can_crit && !target.mind && ((target.stat != CONSCIOUS && target.can_be_gibbed()) || (scorched && prob(critbang))))
@@ -290,7 +296,10 @@
 			var/mob/living/L = A
 			var/dmg = blastdmg * falloff
 			var/armor = L.run_armor_check(BODY_ZONE_CHEST, "blunt", blade_dulling = BCLASS_BLUNT, damage = dmg, no_debuff = TRUE)
-			L.apply_damage(dmg, BRUTE, BODY_ZONE_CHEST, armor)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// L.apply_damage(dmg, BRUTE, BODY_ZONE_CHEST, armor) // NEW-DAWN-EDIT - ORIGINAL
+			L.apply_damage(L.armor_reduced_damage(dmg, armor, null), BRUTE, BODY_ZONE_CHEST, 0)
+			// [/NEW-DAWN-EDIT]
 			L.apply_status_effect(/datum/status_effect/debuff/staggered)
 		else if(razes && isstructure(A))
 			var/obj/structure/S = A
@@ -439,8 +448,14 @@
 	var/mob/owner = payload.setter?.resolve()
 	if(owner && victim == owner && HAS_TRAIT(owner, TRAIT_BOMBER_EXPERT))
 		return
-	if(victim.STALUC >= 10 && prob((victim.STALUC - 10) * 10))
-		to_chat(victim, span_warning("Your foot narrowly misses [src]. Be careful!"))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(victim.STALUC >= 10 && prob((victim.STALUC - 10) * 10)) // NEW-DAWN-EDIT - ORIGINAL
+	if(get_stat_roll(victim.STALUC) >= 18)
+	// [/NEW-DAWN-EDIT]
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(victim, span_warning("Your foot narrowly misses [src]. Be careful!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(victim, span_warning("My foot narrowly misses [src]. Be careful!"))
+		// [/NEW-DAWN-EDIT]
 		return
 	triggered = TRUE
 	playsound(victim, 'sound/items/knife_open.ogg', 100, TRUE)
@@ -495,7 +510,10 @@
 		target.mob_timers[MT_BOMB_HIT] = world.time
 
 		var/armor = target.run_armor_check(BODY_ZONE_CHEST, "blunt", blade_dulling = BCLASS_BLUNT, damage = blastdmg, no_debuff = TRUE)
-		target.apply_damage(blastdmg, BRUTE, BODY_ZONE_CHEST, armor)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// target.apply_damage(blastdmg, BRUTE, BODY_ZONE_CHEST, armor) // NEW-DAWN-EDIT - ORIGINAL
+		target.apply_damage(target.armor_reduced_damage(blastdmg, armor, null), BRUTE, BODY_ZONE_CHEST, 0)
+		// [/NEW-DAWN-EDIT]
 		target.apply_status_effect(/datum/status_effect/debuff/staggered)
 		embed_bomb_shrapnel(target, /obj/item/bomb_shrapnel, 2)
 

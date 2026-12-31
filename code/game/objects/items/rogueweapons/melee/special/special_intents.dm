@@ -5,7 +5,10 @@
 	blade_class = BCLASS_BLUNT
 	icon_state = "inbash"
 	attack_verb = list("bashes", "strikes")
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "blunt"
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
@@ -59,7 +62,10 @@
 	animname = "cut"
 	blade_class = BCLASS_CUT
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	chargetime = 0
 	swingdelay = 0
 	damfactor = 1.2
@@ -73,7 +79,10 @@
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_MEDIUM // This make them good vs other light armor users
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // This make them good vs other light armor users // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2 // This make them good vs other light armor users
+	// [/NEW-DAWN-EDIT]
 	// So they don't need extra bonus damage on top
 	chargetime = 0
 	clickcd = CLICK_CD_QUICK
@@ -88,7 +97,10 @@
 	clickcd = CLICK_CD_QUICK //Same speed as a katar, but with reduced penetration and half-damage. Main appeal's the chopper.
 
 /datum/intent/katar/thrust/arbelos
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	clickcd = CLICK_CD_QUICK //Slower than a regular thrust, with slightly less penetration and damage. Inverse to the katar.
 
@@ -101,7 +113,10 @@
 	clickcd = CLICK_CD_FAST //Same speed as a katar, but with reduced penetration and half-damage. Main appeal's the chopper.
 
 /datum/intent/katar/thrust/arbelos
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	clickcd = CLICK_CD_QUICK //Slower than a regular thrust, with slightly less penetration and damage. Inverse to the katar.
 
@@ -114,13 +129,19 @@
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
 	item_d_type = "slash"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.1
 	swingdelay = 10
 	clickcd = CLICK_CD_HEAVY
 
 /datum/intent/claw/chop/gronn
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.7
 	intent_intdamage_factor = 3
 	swingdelay = 11
@@ -134,7 +155,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
 	item_d_type = "slash"
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.8
 	clickcd = CLICK_CD_MELEE
 
@@ -150,7 +174,10 @@
 	animname = "cut"
 	blade_class = BCLASS_CHOP
 	reach = 1
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 20
 	damfactor = 2.5
 	clickcd = CLICK_CD_HEAVY

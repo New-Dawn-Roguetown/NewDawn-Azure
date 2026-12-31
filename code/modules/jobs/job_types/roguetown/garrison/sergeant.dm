@@ -156,7 +156,10 @@
 	name = "Armor"
 	slot = "armor"
 	options = list(
-		"Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// "Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/retinue, // NEW-DAWN-EDIT - ORIGINAL
+		"Lightweight Brigandine" = /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue,
+		// [/NEW-DAWN-EDIT]
 		"Steel Cuirass" = /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
 		"Scalemail" = /obj/item/clothing/suit/roguetown/armor/plate/scale,
 	)

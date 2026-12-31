@@ -30,6 +30,9 @@
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 3
 	spell_impact_intensity = SPELL_IMPACT_HIGH
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	damage_variance = SPELL_VARIANCE_LOW
+	// [/NEW-DAWN-ADD]
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN
 
@@ -70,9 +73,17 @@
 	for(var/turf/T as anything in get_impact_turfs(centerpoint))
 		new /obj/effect/temp_visual/telegraph/thunderstrike/fadein(T, ts_telegraph)
 	playsound(centerpoint, 'sound/magic/charging.ogg', 80, TRUE)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, owner, ts_radius, ts_damage, src, "Thunderstrike", SPELL_DAMAGE_INTEGRITY_MODIFIER), ts_telegraph)
 
 /proc/thunderstrike_erupt(turf/centerpoint, mob/living/caster, radius = 2, damage = 50, datum/action/cooldown/spell/guard_source, spell_name = "Thunderstrike", intdamage_mult = 1)
+	*/
+	addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(thunderstrike_erupt), centerpoint, owner, ts_radius, ts_damage, src, "Thunderstrike", SPELL_DAMAGE_INTEGRITY_MODIFIER, damage_variance), ts_telegraph)
+
+/proc/thunderstrike_erupt(turf/centerpoint, mob/living/caster, radius = 2, damage = 50, datum/action/cooldown/spell/guard_source, spell_name = "Thunderstrike", intdamage_mult = 1, variance_range = 0)
+	// [/NEW-DAWN-EDIT]
 	if(!centerpoint)
 		return
 	playsound(centerpoint, 'sound/magic/lightning.ogg', 100, TRUE, 8)
@@ -91,13 +102,27 @@
 			if(guard_source && !QDELETED(guard_source) && guard_source.spell_guard_check(L, TRUE))
 				L.visible_message(span_warning("[L] weathers the lightning strike!"))
 				continue
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(!QDELETED(caster) && ishuman(L))
 				if(arcyne_strike(caster, L, null, damage, aim_zone, \
 					BCLASS_BURN, spell_name = spell_name, \
 					damage_type = BURN, \
 					skip_animation = TRUE, intdamage_mult = intdamage_mult, spell_aim = TRUE) == ARCYNE_STRIKE_WARDED)
+			*/
+			var/actual_damage = caster_varied_spell_damage(damage, variance_range, caster)
+			if(!QDELETED(caster) && ishuman(L))
+				if(arcyne_strike(caster, L, null, actual_damage, aim_zone, \
+					BCLASS_ELECTRICAL, spell_name = spell_name, \
+					damage_type = BURN, \
+					skip_animation = TRUE, intdamage_mult = intdamage_mult, spell_aim = TRUE) == ARCYNE_STRIKE_WARDED)
+			// [/NEW-DAWN-EDIT]
 					continue
 			else
-				L.electrocute_act(SPELL_DMG_VS(L, damage), caster, 1, SHOCK_NOSTUN)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// L.electrocute_act(SPELL_DMG_VS(L, damage), caster, 1, SHOCK_NOSTUN) // NEW-DAWN-EDIT - ORIGINAL
+				L.electrocute_act(SPELL_DMG_VS(L, actual_damage), caster, 1, SHOCK_NOSTUN)
+				// [/NEW-DAWN-EDIT]
 			L.electrocute_act(0, caster, 1, SHOCK_NOSTUN|SHOCK_VISUAL_ONLY)
 			new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_LIGHTNING, SPELL_IMPACT_HIGH)

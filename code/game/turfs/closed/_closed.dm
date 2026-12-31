@@ -55,7 +55,10 @@
 	user.wallpressed = dir2wall
 	user.update_wallpress_slowdown()
 	if(user.m_intent == MOVE_INTENT_SNEAK)
-		to_chat(user, span_info("You press yourself against [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_info("You press yourself against [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_info("I press myself against [src]."))
+		// [/NEW-DAWN-EDIT]
 	else
 		user.visible_message(pressing_mob ? span_info("[user] is pushed against [src] by [pressing_mob].") : span_info("[user] leans against [src]."))
 	switch(dir2wall)
@@ -132,7 +135,10 @@
 			var/mob/living/carbon/human/H = AM
 			if(H.dir == get_dir(H,src) && H.m_intent == MOVE_INTENT_RUN && (H.mobility_flags & MOBILITY_STAND))
 				H.Immobilize(10)
-				H.apply_damage(15, BRUTE, "head", H.run_armor_check("head", "blunt", damage = 15))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// H.apply_damage(15, BRUTE, "head", H.run_armor_check("head", "blunt", damage = 15)) // NEW-DAWN-EDIT - ORIGINAL
+				H.apply_damage(H.armor_reduced_damage(15, H.run_armor_check("head", "blunt", damage = 15), "blunt"), BRUTE, "head", 0)
+				// [/NEW-DAWN-EDIT]
 				H.toggle_rogmove_intent(MOVE_INTENT_WALK, TRUE)
 				playsound(src, "genblunt", 100, TRUE)
 				H.visible_message(span_warning("[H] runs into [src]!"), span_warning("I run into [src]!"))
@@ -251,7 +257,10 @@
 				return
 			if(user.m_intent != MOVE_INTENT_SNEAK)
 				playsound(user, climbsound, 100, TRUE)
-			user.visible_message(span_warning("[user] starts to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]."), span_warning("I start to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]..."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_warning("[user] starts to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]."), span_warning("I start to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]...")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_notice("[user] starts to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]."), span_notice("I start to climb [src][length(helping_items) ? " with the help of \the [english_list(helping_items)]" : ""]..."))
+			// [/NEW-DAWN-EDIT]
 			var/climbed = do_after(L, used_time, target = src, extra_checks = L.climb_check_callback())
 			L.end_climb()
 			if(climbed)
@@ -266,7 +275,10 @@
 				var/hadflying = (user.movement_type & FLYING)
 				if((climber_armor_class <= ARMOR_CLASS_LIGHT) && !(ismob(pulling))) // if our armour is not light or none OR we are pulling someone we eat shit and die and can't climb vertically at all, except for 'vaulting' aka we got a sold turf we can walk on in front of us
 					user.movement_type |= FLYING
-				L.stamina_add(stamina_cost_final)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// L.stamina_add(stamina_cost_final) // NEW-DAWN-EDIT - ORIGINAL
+				L.stamina_add(stamina_cost_final, skill_used = /datum/skill/misc/climbing)
+				// [/NEW-DAWN-EDIT]
 				user.forceMove(target)
 				if(!hadflying)
 					user.movement_type &= ~FLYING

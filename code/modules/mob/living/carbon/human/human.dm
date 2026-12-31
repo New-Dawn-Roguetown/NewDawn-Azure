@@ -127,9 +127,15 @@
 		if(4)
 			affecting = get_bodypart(BODY_ZONE_HEAD)
 			chat_message = span_danger("I fall on my head!")
-	if(affecting && apply_damage(dam, BRUTE, affecting, run_armor_check(affecting, "blunt", damage = dam)))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(affecting && apply_damage(dam, BRUTE, affecting, run_armor_check(affecting, "blunt", damage = dam))) // NEW-DAWN-EDIT - ORIGINAL
+	if(affecting && apply_damage(armor_reduced_damage(dam, run_armor_check(affecting, "blunt", damage = dam), "blunt"), BRUTE, affecting, 0))
+	// [/NEW-DAWN-EDIT]
 		update_damage_overlays()
-		if(levels >= 1)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(levels >= 1) // NEW-DAWN-EDIT - ORIGINAL
+		if(levels >= 1 && !affecting.crit_immune_to())
+		// [/NEW-DAWN-EDIT]
 			//absurd damage to guarantee a crit
 			affecting.try_crit(BCLASS_TWIST, 300)
 
@@ -613,7 +619,10 @@
 /mob/living/carbon/human/update_stamina_hud()
 	if(!client || !hud_used?.stamina || stat == DEAD)
 		return
-	hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// hud_used.stamina.set_meter_fill(max_stamina ? 1 - stamina / max_stamina : 0) // NEW-DAWN-EDIT - ORIGINAL
+	hud_used.stamina.set_meter_fill(max_stamina_base ? (max_stamina - stamina) / max_stamina_base : 0)
+	// [/NEW-DAWN-EDIT]
 
 /mob/living/carbon/human/update_energy_hud()
 	if(!client || !hud_used?.energy || stat == DEAD)
@@ -777,14 +786,20 @@
 		if(stat == CONSCIOUS && can_piggyback(target))
 			// if the user dragged themselves onto the person, prompt the person
 			if(user == target)
-				to_chat(user, span_notice("You request a piggyback ride from [src]..."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_notice("You request a piggyback ride from [src]...")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_notice("I request a piggyback ride from [src]..."))
+				// [/NEW-DAWN-EDIT]
 				var/response = tgui_alert(src, "[user.name] is requesting a piggyback ride.", "Piggyback Ride", list("Yes, let them on", "No"))
 				if(response == "No")
 					to_chat(user, span_warning("[src] has denied you a piggyback ride!"))
 					return TRUE
 			// if the person dragged the user onto themselves, prompt the user
 			else
-				to_chat(src, span_notice("You offer a piggyback ride to [target]..."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(src, span_notice("You offer a piggyback ride to [target]...")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(src, span_notice("I offer a piggyback ride to [target]..."))
+				// [/NEW-DAWN-EDIT]
 				var/response = tgui_alert(target, "[src.name] is offering to give you a piggyback ride.", "Piggyback Ride", list("Yes, get on", "No"))
 				if(response == "No")
 					to_chat(src, span_warning("[target] has denied your piggyback ride!"))
@@ -811,9 +826,15 @@
 
 	if(can_be_firemanned(target) && !incapacitated(FALSE, TRUE))
 		if(backnotshoulder)
-			visible_message(span_notice("[src] starts lifting [target] onto their back.."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] starts lifting [target] onto their back..")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] starts lifting [target] onto their back..."))
+			// [/NEW-DAWN-EDIT]
 		else
-			visible_message(span_notice("[src] starts lifting [target] onto their shoulder.."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] starts lifting [target] onto their shoulder..")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] starts lifting [target] onto their shoulder..."))
+			// [/NEW-DAWN-EDIT]
 		if(do_after(src, carrydelay, TRUE, target))
 			//Second check to make sure they're still valid to be carried
 			if(can_be_firemanned(target) && !incapacitated(FALSE, TRUE))

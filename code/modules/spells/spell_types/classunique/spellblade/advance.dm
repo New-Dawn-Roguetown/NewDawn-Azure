@@ -143,7 +143,10 @@
 		if(spell_guard_check(victim, FALSE, H, punish_caster = deflected ? FALSE : null))
 			deflected = TRUE
 			continue
-		arcyne_strike(H, victim, held_weapon, impact_damage, def_zone, BCLASS_STAB, spell_name = "Advance!", skip_animation = TRUE)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// arcyne_strike(H, victim, held_weapon, impact_damage, def_zone, BCLASS_STAB, spell_name = "Advance!", skip_animation = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+		arcyne_strike(H, victim, held_weapon, impact_damage, def_zone, BCLASS_STAB, spell_name = "Advance!", skip_animation = TRUE, full_crit = TRUE)
+		// [/NEW-DAWN-EDIT]
 		struck += victim
 		hit_count++
 
@@ -177,7 +180,10 @@
 			if(spell_guard_check(victim, FALSE, H, punish_caster = deflected ? FALSE : null))
 				deflected = TRUE
 				continue
-			arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_CUT, spell_name = "Advance!", skip_animation = TRUE)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_CUT, spell_name = "Advance!", skip_animation = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+			arcyne_strike(H, victim, held_weapon, damage, def_zone, BCLASS_CUT, spell_name = "Advance!", skip_animation = TRUE, full_crit = TRUE)
+			// [/NEW-DAWN-EDIT]
 			struck += victim
 			hit_count++
 

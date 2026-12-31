@@ -12,7 +12,10 @@
 	subclass_choices = list(
 		/datum/class_choice/forlorn_weapon,
 	)
-	traits_applied = list(TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE) // We're going back to the original gimmick of Forlorn Hope, having Critical Resistance
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// traits_applied = list(TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE) // We're going back to the original gimmick of Forlorn Hope, having Critical Resistance // NEW-DAWN-EDIT - ORIGINAL
+	traits_applied = list(TRAIT_NOPAINSTUN, TRAIT_CRITICAL_RESISTANCE, TRAIT_MEDIUMARMOR) // We're going back to the original gimmick of Forlorn Hope, having Critical Resistance
+	// [/NEW-DAWN-EDIT]
 	// Since we demoted them to light armor, I think it is fair they have access to expert weapons as that is also the unarmed barbarian gimmick
 	// And unarmed now have weapons in AP's new meta. So nothing wrong with it.
 	subclass_stats = list(

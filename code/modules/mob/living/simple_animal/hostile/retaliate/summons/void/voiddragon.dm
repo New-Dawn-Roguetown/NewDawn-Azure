@@ -122,7 +122,10 @@ It will also call down lightning strikes from the sky, and fling people with it'
 	animname = "cut"
 	blade_class = BCLASS_CHOP
 	hitsound = "genslash"
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "slash"
 	damfactor = 40
 	candodge = TRUE

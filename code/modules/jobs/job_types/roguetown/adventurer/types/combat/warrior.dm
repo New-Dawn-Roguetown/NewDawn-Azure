@@ -468,6 +468,15 @@
 			"neck" = /obj/item/clothing/neck/roguetown/gorget,
 			"pants" = /obj/item/clothing/under/roguetown/tights/black,
 		),
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		"Brigandine, Gambeson, & Chausses" = list(
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine,
+			"shirt" = /obj/item/clothing/suit/roguetown/armor/gambeson,
+			"gloves" = /obj/item/clothing/gloves/roguetown/chain/iron,
+			"neck" = /obj/item/clothing/neck/roguetown/bevor/iron,
+			"pants" = /obj/item/clothing/under/roguetown/chainlegs/iron,
+		),
+		// [/NEW-DAWN-ADD]
 	)
 
 /datum/class_choice/ironclad_weapon

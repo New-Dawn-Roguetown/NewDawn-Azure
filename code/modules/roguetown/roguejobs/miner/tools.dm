@@ -49,14 +49,21 @@
 	icon_state = "inpick"
 	attack_verb = list("picks","impales")
 	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	animname = "strike"
 	item_d_type = "stab"
 	blade_class = BCLASS_PICK
 	chargetime = 0
 	clickcd = 14 // Just like knife pick!
 	swingdelay = 12
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	max_intent_damage = 9999
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/intent/pick/heavy //Slightly faster swing delay AKA easier to use.
 	name = "heavy pick"
@@ -68,14 +75,21 @@
 	icon_state = "inpick"
 	attack_verb = list("picks","impales")
 	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	animname = "strike"
 	item_d_type = "stab"
 	blade_class = BCLASS_PICK
 	chargetime = 0
 	clickcd = 16 // Just like knife pick!
 	swingdelay = 16
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	max_intent_damage = 9999
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/intent/pick/good //Blacksteel-exclusive. Mine a little better, a little faster, and a little harder.
 	name = "mastered pick"
@@ -83,32 +97,49 @@
 	icon_state = "inpick"
 	attack_verb = list("masterfully picks","deftly impales")
 	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	animname = "strike"
 	item_d_type = "stab"
 	blade_class = BCLASS_PICK
 	chargetime = 0
 	clickcd = 12 // Just like knife pick.. but not!
 	swingdelay = 10
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	max_intent_damage = 9999
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/intent/pick/ranged
 	name = "ranged pick"
 	icon_state = "inpick"
 	attack_verb = list("stabs", "impales")
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.1
 	clickcd = CLICK_CD_CHARGED
 	releasedrain = 4
 	reach = 2
 	no_early_release = TRUE
 	blade_class = BCLASS_PICK
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	max_intent_damage = 9999
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/intent/stab/militia
 	name = "militia stab"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/pick/stone
 	name = "stone pick"

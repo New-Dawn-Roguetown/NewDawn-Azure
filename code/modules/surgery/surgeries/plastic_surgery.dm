@@ -20,6 +20,9 @@
 	possible_locs = list(BODY_ZONE_HEAD)
 	time = 6.4 SECONDS
 	surgery_flags = SURGERY_BLOODY | SURGERY_INCISED | SURGERY_CLAMPED | SURGERY_RETRACTED
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	surgery_flags_blocked = SURGERY_CONSTRUCT
+	// [/NEW-DAWN-ADD]
 	skill_min = SKILL_LEVEL_JOURNEYMAN
 	skill_median = SKILL_LEVEL_EXPERT
 

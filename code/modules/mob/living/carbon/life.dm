@@ -10,6 +10,9 @@
 
 	//Reagent processing needs to come before breathing, to prevent edge cases.
 	handle_organs()
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	handle_missing_organs()
+	// [/NEW-DAWN-ADD]
 
 	. = ..()
 
@@ -23,6 +26,9 @@
 	handle_embedded_objects()
 	handle_blood()
 	handle_roguebreath()
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	handle_choke_recovery()
+	// [/NEW-DAWN-ADD]
 
 	var/bprv = handle_bodyparts()
 	if(bprv & BODYPART_LIFE_UPDATE_HEALTH)
@@ -119,13 +125,24 @@
 	if(HAS_TRAIT(src, TRAIT_NOBREATH))
 		return TRUE
 	if(HAS_TRAIT(src, TRAIT_HOLDBREATH))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		adjustOxyLoss(10)
 	if(istype(loc, /obj/structure/closet/dirthole))
 		adjustOxyLoss(5)
+		*/
+		adjustChokeOxyLoss(10)
+	if(istype(loc, /obj/structure/closet/dirthole))
+		adjustChokeOxyLoss(5)
+		// [/NEW-DAWN-EDIT]
 	if(istype(loc, /obj/structure/closet/burial_shroud))
 		var/obj/O = loc
 		if(istype(O.loc, /obj/structure/closet/dirthole))
-			adjustOxyLoss(10)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// adjustOxyLoss(10) // NEW-DAWN-EDIT - ORIGINAL
+			adjustChokeOxyLoss(10)
+			// [/NEW-DAWN-EDIT]
 	if(isopenturf(loc))
 		var/turf/open/T = loc
 		if(reagents && T.pollution)
@@ -147,7 +164,10 @@
 			record_round_statistic(STATS_PEOPLE_DROWNED)
 			GLOB.dream_omens_handler.handle_drown(src)
 		var/drown_damage = has_world_trait(/datum/world_trait/abyssor_rage) ? 10 : 5
-		adjustOxyLoss(drown_damage)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// adjustOxyLoss(drown_damage) // NEW-DAWN-EDIT - ORIGINAL
+		adjustChokeOxyLoss(drown_damage)
+		// [/NEW-DAWN-EDIT]
 		emote("drown")
 
 	if(istype(onturf, /turf/open/water/sewer) && !HAS_TRAIT(src, TRAIT_HOLDBREATH))
@@ -176,6 +196,12 @@
 		if(has_adrenaline)
 			bodypart_pain *= 0.5
 		. += bodypart_pain
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	. += get_joint_lock_pain()
+	// [/NEW-DAWN-ADD]
+	. = round(., 0.1)
+	// [/NEW-DAWN-ADD]
 
 #undef BURN_PAIN_WEIGHT
 
@@ -183,6 +209,9 @@
 	. = ..()
 	if(physiology)
 		. *= physiology.pain_mod
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	. = round(., 0.1)
+	// [/NEW-DAWN-ADD]
 
 ///////////////
 // BREATHING //
@@ -217,6 +246,9 @@
 				continue
 
 			if(prob(embedded.embedding.embedded_pain_chance))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				bodypart.receive_damage(embedded.w_class*embedded.embedding.embedded_pain_multiplier)
 				to_chat(src, span_danger("[embedded] in my [bodypart.name] hurts!"))
 
@@ -224,7 +256,18 @@
 				bodypart.receive_damage(embedded.w_class*embedded.embedding.embedded_fall_pain_multiplier)
 				bodypart.remove_embedded_object(embedded)
 				to_chat(src,span_danger("[embedded] falls out of my [bodypart.name]!"))
+				*/
+				var/datum/wound/dynamic/puncture/stab_wound = bodypart.has_wound(/datum/wound/dynamic/puncture)
+				if(stab_wound)
+					stab_wound.jiggle_pain += embedded.w_class * 8
+					stab_wound.woundpain = stab_wound.base_woundpain + stab_wound.jiggle_pain
+				else
+					bodypart.receive_damage(embedded.w_class * embedded.embedding.embedded_pain_multiplier)
+					stab_wound = bodypart.has_wound(/datum/wound/dynamic/puncture)
+					stab_wound?.set_bleed_rate(0)
+				to_chat(src, span_danger("[embedded] in my [bodypart.name] hurts!"))
 
+				// [/NEW-DAWN-EDIT]
 /*
 Alcohol Poisoning Chart
 Note that all higher effects of alcohol poisoning will inherit effects for smaller amounts (i.e. light poisoning inherts from slight poisoning)
@@ -420,7 +463,10 @@ GLOBAL_LIST_INIT(ballmer_windows_me_msg, list("Yo man, what if, we like, uh, put
 	reagents.end_metabolization(src, keep_liverless = TRUE) // Stops trait-based effects on reagents, to prevent permanent buffs
 	reagents.metabolize(src, can_overdose = FALSE, liverless = TRUE)
 
-	if(HAS_TRAIT(src, TRAIT_STABLELIVER) || HAS_TRAIT(src, TRAIT_NOMETABOLISM))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(HAS_TRAIT(src, TRAIT_STABLELIVER) || HAS_TRAIT(src, TRAIT_NOMETABOLISM)) // NEW-DAWN-EDIT - ORIGINAL
+	if(mind && (HAS_TRAIT(src, TRAIT_STABLELIVER) || HAS_TRAIT(src, TRAIT_NOMETABOLISM)))
+	// [/NEW-DAWN-EDIT]
 		return
 
 	adjustToxLoss(4, TRUE,	TRUE)

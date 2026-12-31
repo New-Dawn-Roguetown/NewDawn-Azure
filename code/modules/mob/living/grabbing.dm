@@ -104,7 +104,10 @@
 			if(part)
 				var/held_index = part.held_index
 				var/body_zone = part.body_zone
-				LAZYREMOVE(part.grabbedby, src)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// LAZYREMOVE(part.grabbedby, src) // NEW-DAWN-EDIT - ORIGINAL
+				part.remove_grab(src)
+				// [/NEW-DAWN-EDIT]
 				carbonmob.update_hud_hand_slot(held_index)
 				var/datum/hud/hud_used = carbonmob.hud_used
 				if(hud_used?.zone_select)
@@ -118,6 +121,9 @@
 			grabbee.l_grab = null
 		if(grabbee.mouth == src)
 			grabbee.mouth = null
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		grabbee.refresh_grab_state()
+		// [/NEW-DAWN-ADD]
 	for(var/datum/D in dependents)
 		D.grabdropped(src)
 	return ..()
@@ -175,17 +181,27 @@
 		clickcd = CLICK_CD_WRESTLING
 	user.changeNext_move(clickcd)
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	var/skill_diff = 0
 	var/combat_modifier = 1
 	if(user.mind)
 		skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling))
 	if(M.mind)
 		skill_diff -= (M.get_skill_level(/datum/skill/combat/wrestling))
+	*/
+	// [/NEW-DAWN-REMOVE]
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(!(user.used_intent.type in list(/datum/intent/grab/joint_lock, /datum/intent/grab/dislocate)))
+		stop_joint_lock()
+	// [/NEW-DAWN-ADD]
 	if(HAS_TRAIT(M, TRAIT_GRABIMMUNE))
 		if(M.cmode)
 			to_chat(user, span_warning("Can't get a grip on this one!"))
 			return
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(M.compliance || M.surrendering)
 		combat_modifier = 2
 
@@ -200,25 +216,40 @@
 
 	else if(!user.cmode && M.cmode)
 		combat_modifier -= 0.3
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	if(sublimb_grabbed == BODY_ZONE_PRECISE_NECK && grab_state > 0) //grabbing aggresively the neck
 		if(user && (M.dir == turn(get_dir(M,user), 180))) //is behind the grabbed
 			chokehold = TRUE
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(chokehold)
 		combat_modifier += 0.15
+	*/
+	// [/NEW-DAWN-REMOVE]
 	switch(user.used_intent.type)
 		if(/datum/intent/grab/upgrade)
 			if(!(M.status_flags & CANPUSH) || HAS_TRAIT(M, TRAIT_PUSHIMMUNE))
 				to_chat(user, span_warning("Can't get a grip!"))
 				return FALSE
-			user.stamina_add(rand(7,15))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// user.stamina_add(rand(7,15)) // NEW-DAWN-EDIT - ORIGINAL
+			user.spend_wrestling_stamina(rand(7,15))
+			// [/NEW-DAWN-EDIT]
 			M.grippedby(user)			//Aggro grip
 			if(grab_state >= GRAB_AGGRESSIVE)
-				bleed_suppressing = 0.25	//Better bleed suppression
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// bleed_suppressing = 0.25	//Better bleed suppression // NEW-DAWN-EDIT - ORIGINAL
+				set_bleed_suppressing(0.25)
+				// [/NEW-DAWN-EDIT]
 		if(/datum/intent/grab/choke)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
-				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("Why would I do this? Am I insane?"))
+				// [/NEW-DAWN-EDIT]
 				return FALSE
 			if(user.buckled)
 				to_chat(user, span_warning("I can't do this while buckled!"))
@@ -227,6 +258,9 @@
 				badluckmessage(user)
 				user.stop_pulling(TRUE)
 				return FALSE
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(limb_grabbed && grab_state > 0) //this implies a carbon victim
 				if(iscarbon(M))
 					playsound(src.loc, 'sound/foley/struggle.ogg', 100, FALSE, -1)
@@ -254,9 +288,15 @@
 							span_userdanger("[user] [pick("chokes", "strangles")] me[chokehold ? " with a chokehold" : ""]!"), span_hear("I hear a sickening sound of pugilism!"), COMBAT_MESSAGE_RANGE, user)
 					to_chat(user, span_danger("I [pick("choke", "strangle")] [C][chokehold ? " with a chokehold" : ""]!"))
 					user.changeNext_move(CLICK_CD_GRABBING)	//Stops spam for choking.
+			*/
+			try_choke(user)
+			// [/NEW-DAWN-EDIT]
 		if(/datum/intent/grab/hostage)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
-				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("Why would I do this? Am I insane?"))
+				// [/NEW-DAWN-EDIT]
 				return FALSE
 			if(user.buckled)
 				to_chat(user, span_warning("I can't do this while buckled!"))
@@ -282,7 +322,10 @@
 						H.hostagetaker = U
 		if(/datum/intent/grab/twist)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
-				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("Why would I do this? Am I insane?"))
+				// [/NEW-DAWN-EDIT]
 				return FALSE
 			if(user.buckled)
 				to_chat(user, span_warning("I can't do this while buckled!"))
@@ -293,11 +336,17 @@
 				return FALSE
 			if(limb_grabbed && grab_state > 0) //this implies a carbon victim
 				if(iscarbon(M))
-					user.stamina_add(rand(3,8))
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// user.stamina_add(rand(3,8)) // NEW-DAWN-EDIT - ORIGINAL
+					user.stamina_add(rand(3,8), skill_used = /datum/skill/combat/wrestling)
+					// [/NEW-DAWN-EDIT]
 					twistlimb(user)
 		if(/datum/intent/grab/twistitem)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
-				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("Why would I do this? Am I insane?"))
+				// [/NEW-DAWN-EDIT]
 				return FALSE
 			if(user.buckled)
 				to_chat(user, span_warning("I can't do this while buckled!"))
@@ -308,7 +357,10 @@
 				return FALSE
 			if(limb_grabbed && grab_state > 0) //this implies a carbon victim
 				if(ismob(M))
-					user.stamina_add(rand(3,8))
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// user.stamina_add(rand(3,8)) // NEW-DAWN-EDIT - ORIGINAL
+					user.stamina_add(rand(3,8), skill_used = /datum/skill/combat/wrestling)
+					// [/NEW-DAWN-EDIT]
 					twistitemlimb(user)
 		if(/datum/intent/grab/remove)
 			if(user.buckled)
@@ -318,11 +370,17 @@
 				badluckmessage(user)
 				user.stop_pulling(TRUE)
 				return FALSE
-			user.stamina_add(rand(3,13))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// user.stamina_add(rand(3,13)) // NEW-DAWN-EDIT - ORIGINAL
+			user.stamina_add(rand(3,13), skill_used = /datum/skill/combat/wrestling)
+			// [/NEW-DAWN-EDIT]
 			if(isitem(sublimb_grabbed))
 				removeembeddeditem(user)
 			else
 				user.stop_pulling()
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		if(/datum/intent/grab/shove)
 			if(user.buckled)
 				to_chat(user, span_warning("I can't do this while buckled!"))
@@ -376,7 +434,20 @@
 				else
 					M.visible_message(span_warning("[user] tries to shove [M]!"), \
 									span_danger("[user] tries to shove me!"), span_hear("I hear a sickening sound of pugilism!"), COMBAT_MESSAGE_RANGE)
+		*/
+		if(/datum/intent/grab/takedown)
+			try_takedown(user)
+		if(/datum/intent/grab/throw_down)
+			try_throw(user)
+		if(/datum/intent/grab/joint_lock)
+			start_joint_lock(user)
+		if(/datum/intent/grab/dislocate)
+			try_dislocate(user)
+		// [/NEW-DAWN-EDIT]
 		if(/datum/intent/grab/disarm)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(user.badluck(10))
 				badluckmessage(user)
 				user.stop_pulling(TRUE)
@@ -426,6 +497,9 @@
 			else
 				to_chat(user, span_warning("They aren't holding anything on that hand!"))
 				return
+			*/
+			try_disarm(user)
+			// [/NEW-DAWN-EDIT]
 
 /obj/item/grabbing/proc/twistlimb(mob/living/user) //implies limb_grabbed and sublimb are things -- Kunai: that's fucked up, but hope this fixes that
 	if(user.badluck(5))
@@ -434,7 +508,10 @@
 		return
 	var/mob/living/carbon/C = grabbed
 	var/damage = user.get_punch_dmg()
-	var/armor_block = C.run_armor_check(limb_grabbed, "slash", armor_penetration = PEN_NONE, damage = damage)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/armor_block = C.run_armor_check(limb_grabbed, "slash", armor_penetration = PEN_NONE, damage = damage) // NEW-DAWN-EDIT - ORIGINAL
+	var/armor_block = C.run_armor_check(limb_grabbed, "slash", armor_penetration = AP_NONE, damage = damage)
+	// [/NEW-DAWN-EDIT]
 	if(grabbed == user && limb_grabbed.status == BODYPART_ROBOTIC)	//removing ones own prosthetic should not be violent, nor damaging
 		C.visible_message(span_notice("[user] starts twisting [limb_grabbed] of [C], twisting it out of its socket!"), span_notice("I start twisting [limb_grabbed] from [src]."))
 		playsound(user, 'sound/misc/blackbag2.ogg', 100)
@@ -444,7 +521,11 @@
 			return
 	playsound(C.loc, "genblunt", 100, FALSE, -1)
 	C.next_attack_msg.Cut()
-	C.apply_damage(damage, BRUTE, limb_grabbed, armor_block)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// C.apply_damage(damage, BRUTE, limb_grabbed, armor_block) // NEW-DAWN-EDIT - ORIGINAL
+	damage = C.armor_reduced_damage(damage, armor_block, null)
+	C.apply_damage(damage, BRUTE, limb_grabbed, 0)
+	// [/NEW-DAWN-EDIT]
 	limb_grabbed.bodypart_attacked_by(BCLASS_TWIST, damage, user, sublimb_grabbed, crit_message = TRUE)
 	C.visible_message(span_danger("[user] twists [C]'s [parse_zone(sublimb_grabbed)]![C.next_attack_msg.Join()]"), \
 					span_userdanger("[user] twists my [parse_zone(sublimb_grabbed)]![C.next_attack_msg.Join()]"), span_hear("I hear a sickening sound of pugilism!"), COMBAT_MESSAGE_RANGE, user)
@@ -490,7 +571,10 @@
 
 /obj/item/grabbing/proc/headbutt(mob/living/carbon/human/H)
 	if(HAS_TRAIT(H, TRAIT_PACIFISM))
-		to_chat(H, span_warning("Why would I do this! Am I insane?!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("Why would I do this? Am I insane?"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	var/mob/living/carbon/C = grabbed
 	var/obj/item/bodypart/Chead = C.get_bodypart(BODY_ZONE_HEAD)
@@ -500,14 +584,25 @@
 	var/damage = H.get_punch_dmg()
 	C.next_attack_msg.Cut()
 	playsound(C.loc, "genblunt", 100, FALSE, -1)
-	C.apply_damage(damage*1.5, , Chead, armor_block)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// C.apply_damage(damage*1.5, , Chead, armor_block) // NEW-DAWN-EDIT - ORIGINAL
+	C.apply_damage(C.armor_reduced_damage(damage*1.5, armor_block, null), , Chead, 0)
+	// [/NEW-DAWN-EDIT]
 	Chead.bodypart_attacked_by(BCLASS_SMASH, damage*1.5, H, crit_message=TRUE)
 	H.apply_damage(damage, BRUTE, Hhead, armor_block_user)
 	Hhead.bodypart_attacked_by(BCLASS_SMASH, damage/1.2, H, crit_message=TRUE)
 	C.stop_pulling(TRUE)
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	C.Immobilize(10)
+	*/
+	// [/NEW-DAWN-REMOVE]
 	C.OffBalance(10)
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	H.Immobilize(5)
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	C.visible_message("<span class='danger'>[H] headbutts [C]'s [parse_zone(sublimb_grabbed)]![C.next_attack_msg.Join()]</span>", \
 					"<span class='userdanger'>[H] headbutts my [parse_zone(sublimb_grabbed)]![C.next_attack_msg.Join()]</span>", "<span class='hear'>I hear a sickening sound of pugilism!</span>", COMBAT_MESSAGE_RANGE, H)
@@ -517,7 +612,10 @@
 
 /obj/item/grabbing/proc/twistitemlimb(mob/living/user) //implies limb_grabbed and sublimb are things
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
-		to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("Why would I do this? Am I insane?"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	var/mob/living/M = grabbed
 	var/damage = rand(5,10)
@@ -541,6 +639,15 @@
 
 		if(!(HAS_TRAIT(M, TRAIT_LEECHRESIST) && istype(I, /obj/item/natural/worms/leech)))
 			L.receive_damage(I.embedding.embedded_unsafe_removal_pain_multiplier * I.w_class) //It hurts to rip it out, get surgery you dingus.
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		var/datum/wound/dynamic/puncture/stab_wound = L.has_wound(/datum/wound/dynamic/puncture)
+		if(stab_wound)
+			stab_wound.jiggle_pain = max(stab_wound.jiggle_pain - (I.w_class * 8), 0)
+			stab_wound.woundpain = stab_wound.base_woundpain + stab_wound.jiggle_pain
+			if(I.embed_bleed_contribution)
+				stab_wound.set_bleed_rate(stab_wound.bleed_rate + I.embed_bleed_contribution + (I.w_class * 0.4))
+		I.set_embed_bleed_contribution(0)
+		// [/NEW-DAWN-ADD]
 		user.dropItemToGround(src) // this will unset vars like limb_grabbed
 		user.put_in_hands(I)
 		C.emote("paincrit", TRUE)
@@ -568,6 +675,9 @@
 /obj/item/grabbing/attack_turf(turf/T, mob/living/user)
 	if(!valid_check())
 		return
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	stop_joint_lock()
+	// [/NEW-DAWN-ADD]
 	if(user.badluck(5))
 		badluckmessage(user)
 		user.stop_pulling(TRUE)
@@ -579,10 +689,16 @@
 				user.Move_Pulled(T)
 		if(/datum/intent/grab/smash)
 			if(HAS_TRAIT(user, TRAIT_PACIFISM))
-				to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("Why would I do this? Am I insane?"))
+				// [/NEW-DAWN-EDIT]
 				return FALSE
 			if(!(user.mobility_flags & MOBILITY_STAND))
-				to_chat(user, span_warning("I must stand.."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("I must stand..")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I must stand."))
+				// [/NEW-DAWN-EDIT]
 				return
 			if(limb_grabbed && grab_state > 0) //this implies a carbon victim
 				if(isopenturf(T))
@@ -607,6 +723,9 @@
 /obj/item/grabbing/attack_obj(obj/O, mob/living/user)
 	if(!valid_check())
 		return
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	stop_joint_lock()
+	// [/NEW-DAWN-ADD]
 	if(user.badluck(5))
 		badluckmessage(user)
 		user.stop_pulling(TRUE)
@@ -614,11 +733,17 @@
 	user.changeNext_move(CLICK_CD_GRABBING)
 	if(user.used_intent.type == /datum/intent/grab/smash)
 		if(HAS_TRAIT(user, TRAIT_PACIFISM))
-			to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("Why would I do this? Am I insane?"))
+			// [/NEW-DAWN-EDIT]
 			return FALSE
 		if(isstructure(O) && O.blade_dulling != DULLING_CUT)
 			if(!(user.mobility_flags & MOBILITY_STAND))
-				to_chat(user, span_warning("I must stand.."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("I must stand..")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I must stand."))
+				// [/NEW-DAWN-EDIT]
 				return
 			if(limb_grabbed && grab_state > 0) //this implies a carbon victim
 				if(iscarbon(grabbed))
@@ -631,19 +756,29 @@
 
 /obj/item/grabbing/proc/smashlimb(atom/A, mob/living/user) //implies limb_grabbed and sublimb are things
 	if(HAS_TRAIT(user, TRAIT_PACIFISM))
-		to_chat(user, span_warning("Why would I do this! Am I insane?!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Why would I do this! Am I insane?!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("Why would I do this? Am I insane?"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(user.badluck(10))
 		badluckmessage(user)
 		user.stop_pulling(TRUE)
 		return
 	var/mob/living/carbon/C = grabbed
-	var/armor_block = C.run_armor_check(limb_grabbed, d_type, armor_penetration = PEN_NONE)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/armor_block = C.run_armor_check(limb_grabbed, d_type, armor_penetration = PEN_NONE) // NEW-DAWN-EDIT - ORIGINAL
+	var/armor_block = C.run_armor_check(limb_grabbed, d_type, armor_penetration = limb_smash_penetration(user))
+	// [/NEW-DAWN-EDIT]
 	var/damage = user.get_punch_dmg()
 	var/unarmed_skill = user.get_skill_level(/datum/skill/combat/unarmed)
 	damage *= (1 + (unarmed_skill / 10))	//1.X multiplier where X is the unarmed skill.
 	C.next_attack_msg.Cut()
-	if(C.apply_damage(damage, BRUTE, limb_grabbed, armor_block))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(C.apply_damage(damage, BRUTE, limb_grabbed, armor_block)) // NEW-DAWN-EDIT - ORIGINAL
+	damage = C.armor_reduced_damage(damage, armor_block, null)
+	if(C.apply_damage(damage, BRUTE, limb_grabbed, 0))
+	// [/NEW-DAWN-EDIT]
 		limb_grabbed.bodypart_attacked_by(BCLASS_BLUNT, damage, user, sublimb_grabbed, crit_message = TRUE)
 		playsound(C.loc, "smashlimb", 100, FALSE, -1)
 	else
@@ -696,10 +831,14 @@
 	desc = ""
 	icon_state = "inhostage"
 
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /datum/intent/grab/shove
 	name = "shove"
 	desc = ""
 	icon_state = "intackle"
+*/
+// [/NEW-DAWN-REMOVE]
 
 /datum/intent/grab/twistitem
 	name = "twist in wound"

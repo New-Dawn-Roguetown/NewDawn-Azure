@@ -22,7 +22,11 @@
 		"Swordsmanship" = CHOICE_SWORDSMANSHIP,
 		"Deep Pockets (Extra Money)" = CHOICE_MONEY,
 	)
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	has_tempo = TRUE
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/antagonist/aspirant/proc/give_equipment_prompt()
 	var/chosen = tgui_input_list(owner.current, "How shall I rise to power?", "YOUR ADVANTAGE", equipment_selection)

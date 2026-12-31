@@ -22,6 +22,9 @@
 	target_mobtypes = list(/mob/living/carbon/human)
 	time = 8 SECONDS
 	surgery_flags = SURGERY_BLOODY | SURGERY_INCISED | SURGERY_CLAMPED | SURGERY_RETRACTED | SURGERY_BROKEN
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	surgery_flags_blocked = SURGERY_CONSTRUCT
+	// [/NEW-DAWN-ADD]
 	skill_min = SKILL_LEVEL_JOURNEYMAN
 	preop_sound = 'sound/surgery/organ2.ogg'
 	success_sound = 'sound/surgery/organ1.ogg'
@@ -48,6 +51,9 @@
 		return FALSE
 	if(HAS_TRAIT(target, TRAIT_UNFORGIVABLE))
 		to_chat(user, span_warning("There's violet-ochre flames flickering inside of the cracks in their ribs, there is no Lux to extract, a <b>Vheslynite abomination.</b>"))
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		return FALSE
+		// [/NEW-DAWN-ADD]
 
 /datum/surgery_step/extract_lux/preop(mob/user, mob/living/target, target_zone, obj/item/tool, datum/intent/intent)
 	display_results(user, target, span_notice("I begin to scrape lux from [target]'s heart..."),
@@ -59,14 +65,30 @@
 	if (!target.has_status_effect(/datum/status_effect/buff/ozium))
 		target.emote("painscream")
 	if(target.has_status_effect(/datum/status_effect/debuff/devitalised))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		display_results(user, target, span_notice("You cannot draw lux from [target]; they have none left to give."),
 		"[user] fails to extract lux from [target]'s innards.",
 		"[user] fails to extract lux from [target]'s innards.")
+		*/
+		display_results(user, target, span_notice("I cannot draw lux from [target]; they have none left to give."),
+		"[user] fails to extract lux from [target]'s innards.",
+		"[user] fails to extract lux from [target]'s innards.")
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	else
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		display_results(user, target, span_notice("You extract a single dose of lux from [target]'s heart."),
 			"[user] extracts lux from [target]'s innards.",
 			"[user] extracts lux from [target]'s innards.")
+		*/
+		display_results(user, target, span_notice("I extract a single dose of lux from [target]'s heart."),
+			"[user] extracts lux from [target]'s innards.",
+			"[user] extracts lux from [target]'s innards.")
+		// [/NEW-DAWN-EDIT]
 
 		var/apply_greater
 		if(isaasimar(target) && !(HAS_TRAIT(target, TRAIT_ANCIENT_HAG) || HAS_TRAIT(target, TRAIT_FEYBOUND)))

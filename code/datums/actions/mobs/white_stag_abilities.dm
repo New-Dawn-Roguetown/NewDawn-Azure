@@ -6,7 +6,10 @@
 	desc = "Swings its antlers in a full ring around itself."
 	cooldown_time = 25 SECONDS
 	damage = 80
-	strike_armor_pen = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// strike_armor_pen = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	strike_armor_pen = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	telegraph_sound = list('sound/combat/rend_hit.ogg')
 	band_sound = list('sound/combat/wooshes/bladed/wooshlarge (3).ogg')
 	hit_sound = list('sound/combat/sp_gsword_hit.ogg')

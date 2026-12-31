@@ -44,7 +44,11 @@
 	return ..()
 
 /datum/advclass/heir
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = FALSE
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/outfit/job/roguetown/heir/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -381,7 +385,10 @@
 				return
 
 			guy.say("I serve you, [src]!")
-			src.visible_message(span_warning("[src] begins tying the golden ribbon to [guy]'s wrist."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// src.visible_message(span_warning("[src] begins tying the golden ribbon to [guy]'s wrist.")) // NEW-DAWN-EDIT - ORIGINAL
+			src.visible_message(span_notice("[src] begins tying the golden ribbon to [guy]'s wrist."))
+			// [/NEW-DAWN-EDIT]
 			if(do_after(src, 10 SECONDS))
 				src.visible_message(span_warning("[src] ties a golden ribbon to [guy]'s wrist."))
 				guy.mind.ward = src
@@ -401,7 +408,10 @@
 			return
 
 		else
-			src.visible_message(span_warning("[src] begins untying the golden ribbon from [src.mind.champion]'s wrist."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// src.visible_message(span_warning("[src] begins untying the golden ribbon from [src.mind.champion]'s wrist.")) // NEW-DAWN-EDIT - ORIGINAL
+			src.visible_message(span_notice("[src] begins untying the golden ribbon from [src.mind.champion]'s wrist."))
+			// [/NEW-DAWN-EDIT]
 			if(do_after(src, 10 SECONDS))
 				src.visible_message(span_warning("[src] unties a golden ribbon from [src.mind.champion]'s wrist."))
 				src.say("I revoke your championship, [target]!")

@@ -349,7 +349,10 @@
 		H.adjustBruteLoss(bruthealval)
 		H.adjustFireLoss(burnhealval)
 		H.devotion?.update_devotion(-15)
-		to_chat(owner, "<font color='purple'>I lose 15 devotion!</font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(owner, "<font color='purple'>I lose 15 devotion!</font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(owner, "<span class='purple'>I lose 15 devotion!</span>")
+		// [/NEW-DAWN-EDIT]
 		if(conditional_buff)
 			to_chat(owner, span_info("My pain gives way to a sense of furthered clarity before returning again, dulled."))
 
@@ -459,7 +462,10 @@
 		H.adjustBruteLoss(bruthealval)
 		H.adjustFireLoss(burnhealval)
 		H.devotion?.update_devotion(-25)
-		to_chat(user, "<font color='purple'>I lose 25 devotion!</font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<font color='purple'>I lose 25 devotion!</font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='purple'>I lose 25 devotion!</span>")
+		// [/NEW-DAWN-EDIT]
 		if(conditional_buff)
 			to_chat(user, span_info("My pain gives way to a sense of furthered clarity before returning again, dulled."))
 
@@ -569,7 +575,10 @@
 		H.adjustBruteLoss(bruthealval)
 		H.adjustFireLoss(burnhealval)
 		user.devotion?.update_devotion(-50)
-		to_chat(user, "<font color='purple'>I lose 50 devotion!</font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<font color='purple'>I lose 50 devotion!</font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='purple'>I lose 50 devotion!</span>")
+		// [/NEW-DAWN-EDIT]
 		if(conditional_buff)
 			to_chat(user, span_info("My pain gives way to a sense of furthered clarity before returning again, dulled."))
 
@@ -1047,6 +1056,10 @@
 /proc/translate_wound_for_target(datum/wound/W, mob/living/carbon/human/recipient)
 	if(!W || !recipient)
 		return null
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(istype(W, /datum/wound/slash/incision))
+		return null
+	// [/NEW-DAWN-ADD]
 	var/is_construct = HAS_TRAIT(recipient, TRAIT_IRONMAN)
 	switch(W.type)
 		if(/datum/wound/artery)

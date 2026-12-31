@@ -98,7 +98,10 @@
 				var/mob/living/L = user
 				if(L.STASTR >= initial(kickthresh))
 					kickthresh--
-				if((prob(L.STASTR * 0.5) || kickthresh == 0) && (L.STASTR >= initial(kickthresh)))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// if((prob(L.STASTR * 0.5) || kickthresh == 0) && (L.STASTR >= initial(kickthresh))) // NEW-DAWN-EDIT - ORIGINAL
+				if((get_stat_roll(L.STASTR) >= 20 || kickthresh == 0) && (L.STASTR >= initial(kickthresh)))
+				// [/NEW-DAWN-EDIT]
 					playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
 					user.visible_message(span_warning("[user] kicks open [src]!"), \
 						span_notice("I kick open [src]!"))
@@ -425,7 +428,10 @@
 		var/obj/item/lockpickring/pickring = I
 		if(pickring.picks.len)
 			pickring.removefromring(user)
-			to_chat(user, span_warning("You clumsily drop a lockpick off the ring as you try to pick the lock with it."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You clumsily drop a lockpick off the ring as you try to pick the lock with it.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I clumsily drop a lockpick off the ring as I try to pick the lock with it."))
+			// [/NEW-DAWN-EDIT]
 		return
 	else
 		if(repairable && (user.get_skill_level(repair_skill) > 0) && ((istype(I, repair_cost_first)) || (istype(I, repair_cost_second)))) // At least 1 skill level needed
@@ -447,7 +453,10 @@
 				playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 			return
 		else if(istype(I, /obj/item/rogueweapon/chisel/assembly))
-			to_chat(user, span_warning("You must use both hands to rename doors."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You must use both hands to rename doors.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I must use both hands to rename doors."))
+			// [/NEW-DAWN-EDIT]
 		else
 			return ..()
 

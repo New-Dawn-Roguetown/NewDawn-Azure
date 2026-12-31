@@ -48,7 +48,10 @@
 				to_chat(owner, span_warning("Not even magic can mend this item!"))
 			return FALSE
 
-		if(I.obj_integrity >= I.max_integrity && I.body_parts_covered_dynamic == I.body_parts_covered)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(I.obj_integrity >= I.max_integrity && I.body_parts_covered_dynamic == I.body_parts_covered) // NEW-DAWN-EDIT - ORIGINAL
+		if(!I.integrity_needs_repair() && I.body_parts_covered_dynamic == I.body_parts_covered)
+		// [/NEW-DAWN-EDIT]
 			if(owner)
 				to_chat(owner, span_info("[I] appears to be in perfect condition."))
 			return FALSE
@@ -100,12 +103,19 @@
 		repair_percent += int_bonus
 		repair_percent *= I.max_integrity
 
-		I.obj_integrity = min(I.obj_integrity + repair_percent, I.max_integrity)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// I.obj_integrity = min(I.obj_integrity + repair_percent, I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+		I.adjust_integrity(repair_percent)
+		// [/NEW-DAWN-EDIT]
 
 		user.visible_message(span_info("[I] glows in a faint mending light."))
 		playsound(I, 'sound/magic/mending.ogg', 35, TRUE, -2)
 
-		if(I.obj_integrity >= I.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(I.obj_integrity >= I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+		if(!I.integrity_needs_repair())
+			to_chat(user, span_info("The [I.name] has been fully repaired."))
+			// [/NEW-DAWN-EDIT]
 			if(I.obj_broken)
 				I.obj_fix()
 			if(I.body_parts_covered_dynamic != I.body_parts_covered)

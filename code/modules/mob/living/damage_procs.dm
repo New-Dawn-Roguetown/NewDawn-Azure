@@ -8,7 +8,10 @@
 	Returns
 	standard 0 if fail
 */
-/mob/living/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, forced = FALSE, spread_damage = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, forced = FALSE, spread_damage = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/proc/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = 0, forced = FALSE, spread_damage = FALSE, bclass = null, wounds_handled = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/signal_result = SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE, damage, damagetype, def_zone)
 	if(signal_result & COMPONENT_DAMAGE_HANDLED)
 		return 0
@@ -151,7 +154,10 @@
 /mob/living/proc/getBruteLoss()
 	return bruteloss
 
-/mob/living/proc/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/proc/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/proc/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status, bclass = null)
+// [/NEW-DAWN-EDIT]
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
 
@@ -180,6 +186,10 @@
 	. = oxyloss
 	oxyloss = CLAMP((oxyloss + (amount * CONFIG_GET(number/damage_multiplier))), 0, maxHealth * 2)
 	. -= oxyloss
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(choke_oxyloss > oxyloss)
+		choke_oxyloss = oxyloss
+	// [/NEW-DAWN-ADD]
 
 	if(updating_health)
 		updatehealth()
@@ -189,10 +199,36 @@
 	if(status_flags & GODMODE)
 		return 0
 	oxyloss = amount
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(choke_oxyloss > oxyloss)
+		choke_oxyloss = oxyloss
+	// [/NEW-DAWN-ADD]
 	if(updating_health)
 		updatehealth()
 	return amount
 
+// [NEW-DAWN-ADD] - VRCOMBAT
+/mob/living/proc/adjustChokeOxyLoss(amount, updating_health = TRUE, forced = FALSE)
+	if(amount > 0)
+		amount *= dying_oxy_mult()
+	var/before = oxyloss
+	. = adjustOxyLoss(amount, updating_health, forced)
+	if(amount <= 0)
+		return
+	var/applied = oxyloss - before
+	if(applied > 0)
+		choke_oxyloss = min(choke_oxyloss + applied, oxyloss)
+		choke_oxy_active = TRUE
+
+/mob/living/proc/handle_choke_recovery()
+	if(choke_oxyloss > 0 && !choke_oxy_active)
+		var/heal = min(CHOKE_OXY_RECOVERY_PER_TICK, choke_oxyloss)
+		choke_oxyloss -= heal
+		adjustOxyLoss(-heal)
+	choked_last_tick = choke_oxy_active
+	choke_oxy_active = FALSE
+
+// [/NEW-DAWN-ADD]
 /mob/living/proc/getToxLoss()
 	return toxloss
 
@@ -219,7 +255,10 @@
 /mob/living/proc/getFireLoss()
 	return fireloss
 
-/mob/living/proc/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/proc/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/proc/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE, bclass = null)
+// [/NEW-DAWN-EDIT]
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
 
@@ -285,7 +324,10 @@
 		updatehealth()
 
 // damage ONE external organ, organ gets randomly selected from damaged ones.
-/mob/living/proc/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/proc/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/proc/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE, bclass = null)
+// [/NEW-DAWN-EDIT]
 	adjustBruteLoss(brute, FALSE) //zero as argument for no instant health update
 	adjustFireLoss(burn, FALSE)
 	adjustStaminaLoss(stamina, FALSE)
@@ -312,7 +354,10 @@
 		updatehealth()
 
 // damage MANY bodyparts, in random order
-/mob/living/proc/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status = null)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/proc/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status = null) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/proc/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status = null, bclass = null)
+// [/NEW-DAWN-EDIT]
 	adjustBruteLoss(brute, FALSE) //zero as argument for no instant health update
 	adjustFireLoss(burn, FALSE)
 	adjustStaminaLoss(stamina, FALSE)

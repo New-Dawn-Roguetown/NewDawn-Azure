@@ -10,6 +10,9 @@
 	)
 	target_mobtypes = list(/mob/living/carbon/human)
 	surgery_flags = SURGERY_INCISED
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	surgery_flags_blocked = SURGERY_CONSTRUCT
+	// [/NEW-DAWN-ADD]
 	skill_min = SKILL_LEVEL_NOVICE
 	skill_median = SKILL_LEVEL_JOURNEYMAN
 

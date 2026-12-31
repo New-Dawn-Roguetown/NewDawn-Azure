@@ -55,15 +55,22 @@
 	/// Multiplied damage modifier.
 	var/damfactor = 1
 	/// Multiplied armour penetration modifier.
-	var/penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	var/penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	/// Whether the intent itself has integrity damage modifier. Used for rend.
 	var/intent_intdamage_factor = 1
 	/// Intent's demolition mod. Applied to structures / objects and shields.
 	var/demolition_mod = 1
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	/// Minimum damage from the intent.
 	var/min_intent_damage = 0
 	/// Maximum damage from the intent.
 	var/max_intent_damage = 200
+	*/
+	// [/NEW-DAWN-REMOVE]
 	/// Changes the item's attack type ("blunt" - area-pressure attack, "slash" - line-pressure attack, "stab" - point-pressure attack)
 	var/item_d_type = "blunt"
 	var/charging_slowdown = 0
@@ -168,11 +175,20 @@
 				CRASH("effective_range found without a valid effective_range_type on [src] intent by [user]")
 		inspec += "\n<b>Effective Range:</b> [suffix] [effective_range] paces"
 	if(damfactor != 1)
-		inspec += "\n<b>Damage:</b> [damfactor]"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// inspec += "\n<b>Damage:</b> [damfactor]" // NEW-DAWN-EDIT - ORIGINAL
+		inspec += "\n<b>Damage:</b> [damfactor_rating_text(damfactor)]"
+		// [/NEW-DAWN-EDIT]
 	if(penfactor > PEN_NONE)
-		inspec += "\n<b>Armor Penetration:</b> [colorgrade_rating(capitalize(item_d_type), penfactor)]"
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// inspec += "\n<b>Armor Penetration:</b> [colorgrade_rating(capitalize(item_d_type), penfactor)]" // NEW-DAWN-EDIT - ORIGINAL
+		inspec += "\n<b>Armor Penetration:</b> [intent_penetration_text(item_d_type, penfactor)]"
+		// [/NEW-DAWN-EDIT]
 		if(masteritem)
-			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explainpenfactor=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += " <span class='info'><a href='?src=[REF(masteritem)];explainpenfactor=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explainpenfactor=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 	if(get_chargetime())
 		inspec += "\n<b>Charge Time</b>"
 	if(movement_interrupt)
@@ -189,19 +205,37 @@
 		inspec += "\n<b>Drain On Miss:</b> [misscost]"
 	var/speed_text
 	if(clickcd <= CLICK_CD_FAST)
-		speed_text = "<font color='#4af'>Very Quick</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#4af'>Very Quick</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#8fb8cf'>Very Quick</font>"
+		// [/NEW-DAWN-EDIT]
 	else if(clickcd <= CLICK_CD_QUICK)
-		speed_text = "<font color='#8f8'>Quick</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#8f8'>Quick</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#9bbf7d'>Quick</font>"
+		// [/NEW-DAWN-EDIT]
 	else if(clickcd <= CLICK_CD_MELEE)
 		speed_text = null
 	else if(clickcd <= CLICK_CD_CHARGED)
-		speed_text = "<font color='#fa4'>Sluggish</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#fa4'>Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#e0a958'>Sluggish</font>"
+		// [/NEW-DAWN-EDIT]
 	else if(clickcd <= CLICK_CD_HEAVY)
-		speed_text = "<font color='#f44'>Very Sluggish</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#f44'>Very Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#dd7c48'>Very Sluggish</font>"
+		// [/NEW-DAWN-EDIT]
 	else if(clickcd <= CLICK_CD_MASSIVE)
-		speed_text = "<font color='#f22'>Extremely Sluggish</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#f22'>Extremely Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#d95c4f'>Extremely Sluggish</font>"
+		// [/NEW-DAWN-EDIT]
 	else
-		speed_text = "<font color='#d11'>Glacial</font>"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// speed_text = "<font color='#d11'>Glacial</font>" // NEW-DAWN-EDIT - ORIGINAL
+		speed_text = "<font color='#d95c4f'>Glacial</font>"
+		// [/NEW-DAWN-EDIT]
 	if(speed_text)
 		inspec += "\n<b>Attack Speed:</b> [speed_text]"
 	if(!allow_offhand)
@@ -218,11 +252,17 @@
 	if(intent_intdamage_factor != 1)
 		inspec += "\n<b>Integrity[intent_intdamage_factor < 1 ? " / Part" : ""] Damage:</b> [intent_intdamage_factor * 100]%"
 		if(masteritem)
-			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 	if(demolition_mod != 1)
 		inspec += "\n<b>Demolition Modifier:</b> [demolition_mod * 100]%"
 		if(masteritem)
-			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += " <span class='info'><a href='?src=[REF(masteritem)];explaindemolitionmod=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 	if(sharpness_penalty)
 		inspec += "\nThis intent will cost some sharpness for every attack made."
 	if(unarmed)
@@ -231,18 +271,33 @@
 	if(swingdelay > 0)
 		inspec += "\n<b>Attack Delay:</b> "
 		if(swingdelay <= 4)
-			inspec += "<font color='#fa4'>Moderate</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// inspec += "<font color='#fa4'>Moderate</font>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "<font color='#e0a958'>Moderate</font>"
+			// [/NEW-DAWN-EDIT]
 		else if(swingdelay <= 8)
-			inspec += "<font color='#f44'>Significant</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// inspec += "<font color='#f44'>Significant</font>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "<font color='#dd7c48'>Significant</font>"
+			// [/NEW-DAWN-EDIT]
 		else
-			inspec += "<font color='#f22'>Heavy</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// inspec += "<font color='#f22'>Heavy</font>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "<font color='#d95c4f'>Heavy</font>"
+			// [/NEW-DAWN-EDIT]
 	if(swingdelay_type && swingdelay_type != SWINGDELAY_NORMAL)
 		inspec += swingdelay > 0 ? " | Type: " : "\n<b>Type:</b> "
 		switch(swingdelay_type)
 			if(SWINGDELAY_PENALTY)
-				inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#dab141'><u>Difficult</u></font>")
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#dab141'><u>Difficult</u></font>") // NEW-DAWN-EDIT - ORIGINAL
+				inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#e0a958'><u>Difficult</u></font>")
+				// [/NEW-DAWN-EDIT]
 			if(SWINGDELAY_CANCEL, SWINGDELAY_CANCELSLOW)
-				inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#a70d0d'><u>Rigid</u></font>")
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#a70d0d'><u>Rigid</u></font>") // NEW-DAWN-EDIT - ORIGINAL
+				inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#d95c4f'><u>Rigid</u></font>")
+				// [/NEW-DAWN-EDIT]
 
 	if(cleave)
 		inspec += "\n<b>Cleave:</b> [cleave.desc]"
@@ -531,7 +586,10 @@
 	icon_state = "inpick"
 	attack_verb = list("drills","augers")
 	hitsound = list('sound/combat/hits/pick/genpick (1).ogg', 'sound/combat/hits/pick/genpick (2).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	animname = "strike"
 	item_d_type = "stab"
 	blade_class = BCLASS_DRILL
@@ -734,7 +792,10 @@
 	misscost = 1
 	releasedrain = 1	//More than punch cus pen factor.
 	swingdelay = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	rmb_ranged = TRUE //for taunt sovl
 	candodge = TRUE
 	canparry = TRUE
@@ -893,7 +954,10 @@
 	blade_class = BCLASS_BLUNT
 	hitsound = "punch_hard"
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 0
 	candodge = TRUE
 	canparry = TRUE
@@ -909,7 +973,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = "smallslash"
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 3
 	candodge = TRUE
 	canparry = TRUE
@@ -918,7 +985,10 @@
 	item_d_type = "slash"
 
 /datum/intent/simple/claw/simplewwnpc
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	clickcd = WOLF_ATTACK_SPEED
 
 /datum/intent/simple/bite
@@ -929,7 +999,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = "smallslash"
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 3
 	candodge = TRUE
 	canparry = TRUE
@@ -945,7 +1018,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = list("genchop", "genslash")
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 3
 	candodge = TRUE
 	canparry = TRUE
@@ -961,7 +1037,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = list("genthrust", "genstab")
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 3
 	candodge = TRUE
 	canparry = TRUE

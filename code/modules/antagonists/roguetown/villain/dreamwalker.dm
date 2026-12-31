@@ -16,7 +16,11 @@
 		"HIS FORM IS MAGNICIFENT!",
 	)
 	rogue_enabled = TRUE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	has_tempo = TRUE
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	var/traits_dreamwalker = list(
 		TRAIT_NOHUNGER,

@@ -154,7 +154,10 @@
 				L.adjustFireLoss(30)
 				L.adjustOxyLoss(30)
 				L.fire_act(99, 99)
-				arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, PEN_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, PEN_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10) // NEW-DAWN-EDIT - ORIGINAL
+				arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, AP_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10)
+				// [/NEW-DAWN-EDIT]
 				to_chat(L, span_userdanger("THE LAVA BURNS!"))
 				if(prob(50))
 					L.emote("superagony")
@@ -244,13 +247,19 @@
 					continue
 				C.obj_integrity -= C.max_integrity * 0.1
 				if(C.obj_integrity <= 0)
-					to_chat(L, span_danger("Your [C.name] is destroyed by the acid!"))
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// to_chat(L, span_danger("Your [C.name] is destroyed by the acid!")) // NEW-DAWN-EDIT - ORIGINAL
+					to_chat(L, span_danger("My [C.name] is destroyed by the acid!"))
+					// [/NEW-DAWN-EDIT]
 					qdel(C)
 			var/def_zone_random = pick(BODY_ZONE_CHEST, BODY_ZONE_HEAD, BODY_ZONE_L_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_ARM, BODY_ZONE_R_LEG)
 			L.adjustFireLoss(30)
 			L.adjustToxLoss(15)
 			L.adjustOxyLoss(15)
-			arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, PEN_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, PEN_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10) // NEW-DAWN-EDIT - ORIGINAL
+			arcyne_strike(L, L, null, 70, def_zone_random, BCLASS_BURN, AP_BSTEEL, "acid", TRUE, FALSE, FALSE, BURN, 0, 0, 10)
+			// [/NEW-DAWN-EDIT]
 			to_chat(L, span_userdanger("THE ACID BURNS!"))
 			if(prob(50))
 				L.emote("superagony")

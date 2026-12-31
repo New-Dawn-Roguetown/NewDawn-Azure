@@ -104,7 +104,10 @@
 	clickcd = REIVER_LANCE_ATTACK_SPEED
 	chargetime = 1
 	animname = "stab"
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/simple/reiver_rider_sabre
 	name = "hack"
@@ -114,7 +117,10 @@
 	blade_class = BCLASS_CUT
 	hitsound = list("genchop", "genslash")
 	chargetime = 0
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	swingdelay = 2
 	candodge = TRUE
 	canparry = TRUE

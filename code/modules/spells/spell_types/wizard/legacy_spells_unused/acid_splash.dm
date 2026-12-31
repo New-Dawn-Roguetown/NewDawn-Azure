@@ -41,7 +41,11 @@
 	expose_caster_on_deflect = TRUE
 	damage = 10
 	damage_type = BURN
-	flag = "fire"
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// flag = "fire" // NEW-DAWN-EDIT - ORIGINAL
+	woundclass = BCLASS_ACID
+	flag = "acid"
+	// [/NEW-DAWN-EDIT]
 	range = 15
 	speed = 5 //higher is slower
 	var/aoe_range = 1
@@ -73,8 +77,18 @@
 	owner.emote("scream")
 
 /datum/status_effect/buff/acidsplash/tick()
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/mob/living/target = owner
 	target.adjustFireLoss(10)
+	*/
+	if(iscarbon(owner))
+		var/mob/living/carbon/carbon_owner = owner
+		carbon_owner.take_bodypart_damage(0, 10, check_armor = TRUE, bclass = BCLASS_ACID)
+	else
+		owner.adjustFireLoss(10, bclass = BCLASS_ACID)
+	// [/NEW-DAWN-EDIT]
 
 /atom/movable/screen/alert/status_effect/buff/acidsplash
 	name = "Acid Burn"

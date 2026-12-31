@@ -14,14 +14,23 @@ Exercise Verbs
 		return
 
 	setDir(EAST)
-	visible_message(span_notice("[src] gets down and prepares to do some pushups."), span_notice("You get down for some pushups."), span_notice("You hear rustling."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// visible_message(span_notice("[src] gets down and prepares to do some pushups."), span_notice("You get down for some pushups."), span_notice("You hear rustling.")) // NEW-DAWN-EDIT - ORIGINAL
+	visible_message(span_notice("[src] gets down and prepares to do some pushups."), span_notice("I get down for some pushups."), span_notice("I hear rustling."))
+	// [/NEW-DAWN-EDIT]
 
 	switch(alert(src, "Regular pushups or on your knees?", "Pushups", "Regular", "On Knees"))
 		if("Regular")
-			visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] hands and feet."), span_notice("You move your weight onto your hands and feet."), span_notice("You hear rustling."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] hands and feet."), span_notice("You move your weight onto your hands and feet."), span_notice("You hear rustling.")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] hands and feet."), span_notice("I move my weight onto my hands and feet."), span_notice("I hear rustling."))
+			// [/NEW-DAWN-EDIT]
 			execute_pushups(on_knees = FALSE)
 		if("On Knees")
-			visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] knees."), span_notice("You move your weight onto your knees."), span_notice("You hear rustling."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] knees."), span_notice("You move your weight onto your knees."), span_notice("You hear rustling.")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] shifts [p_their()] weight onto [p_their()] knees."), span_notice("I move my weight onto my knees."), span_notice("I hear rustling."))
+			// [/NEW-DAWN-EDIT]
 			execute_pushups(on_knees = TRUE)
 
 /mob/living/carbon/human/proc/stop_pushups()
@@ -40,20 +49,29 @@ Exercise Verbs
 			return
 		animate(src, pixel_y = target_y, time = 0.8 SECONDS, easing = QUAD_EASING) //down to the floor
 		if(!lying || !do_after(src, 0.6 SECONDS, needhand = TRUE, progress = FALSE))
-			visible_message(span_notice("[src] stops doing pushups."), span_notice("You stop doing pushups."), span_notice("You hear movements."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] stops doing pushups."), span_notice("You stop doing pushups."), span_notice("You hear movements.")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] stops doing pushups."), span_notice("I stop doing pushups."), span_notice("I hear movements."))
+			// [/NEW-DAWN-EDIT]
 			animate(src, pixel_y = 0, time = 0.2 SECONDS, easing = QUAD_EASING)
 			stop_pushups()
 			return
 		animate(src, pixel_y = 0, time = 0.8 SECONDS, easing = QUAD_EASING) //back up
 		if(!lying || !do_after(src, 0.6 SECONDS, needhand = TRUE, progress = FALSE))
-			visible_message(span_notice("[src] stops doing pushups."), span_notice("You stop doing pushups."), span_notice("You hear movements."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// visible_message(span_notice("[src] stops doing pushups."), span_notice("You stop doing pushups."), span_notice("You hear movements.")) // NEW-DAWN-EDIT - ORIGINAL
+			visible_message(span_notice("[src] stops doing pushups."), span_notice("I stop doing pushups."), span_notice("I hear movements."))
+			// [/NEW-DAWN-EDIT]
 			animate(src, pixel_y = 0, time = 0.2 SECONDS, easing = QUAD_EASING)
 			stop_pushups()
 			return
 		pushups_in_a_row++
 		var/number_words = numberToWords(pushups_in_a_row)
 		balloon_alert_to_viewers(number_words, number_words, 7, y_offset = -12)
-		stamina_add(stamina_loss)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// stamina_add(stamina_loss) // NEW-DAWN-EDIT - ORIGINAL
+		stamina_add(stamina_loss, skill_used = /datum/skill/misc/athletics)
+		// [/NEW-DAWN-EDIT]
 
 		/// For healable skin armor. This is unideal, but I'm a mapper, sire, and I don't know how signals work.
 		if(pushups_in_a_row % 10 == 0 && !on_knees)
@@ -68,7 +86,10 @@ Exercise Verbs
 				skin_armor.armour_regen()
 
 
-	to_chat(src, span_warning("You slump down to the floor, too tired to keep going."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(src, span_warning("You slump down to the floor, too tired to keep going.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(src, span_warning("I slump down to the floor, too tired to keep going."))
+	// [/NEW-DAWN-EDIT]
 	stop_pushups()
 
 /mob/living/carbon/human/proc/can_do_pushup()
@@ -76,20 +97,32 @@ Exercise Verbs
 		return FALSE
 
 	if(!resting)
-		to_chat(src, span_warning("You need to lie on the floor to do a push-up."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You need to lie on the floor to do a push-up.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I need to lie on the floor to do a push-up."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	if(buckling)
-		to_chat(src, span_warning("You need to lie on the floor to do a push-up."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You need to lie on the floor to do a push-up.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I need to lie on the floor to do a push-up."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	var/list/missing_limbs = get_missing_limbs()
 	if(length(missing_limbs))
-		to_chat(src, span_warning("You can't do pushups with missing limbs."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You can't do pushups with missing limbs.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I can't do pushups with missing limbs."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	if(!isturf(loc))
-		to_chat(src, span_warning("You cannot do that here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You cannot do that here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I cannot do that here!"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	return TRUE

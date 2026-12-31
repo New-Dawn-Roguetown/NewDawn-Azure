@@ -148,6 +148,14 @@
 				done_step = possible_steps[possible_steps[1]]
 			if(done_step?.try_op(user, src, user.zone_selected, I, user.used_intent, try_to_fail))
 				return TRUE
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		else if(istype(I, /obj/item/flashlight/flare/torch) || I.get_temperature() >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST || I.tool_behaviour == TOOL_CAUTERY)
+			var/datum/surgery_step/cauterize/cauterize_step = locate() in GLOB.surgery_steps
+			var/reason = cauterize_step?.explain_infection_failure(user, src, user.zone_selected, I)
+			if(reason)
+				to_chat(user, span_warning(reason))
+				return TRUE
+		// [/NEW-DAWN-ADD]
 		if(I.item_flags & SURGICAL_TOOL)
 			return TRUE
 	/*
@@ -162,15 +170,26 @@
 /mob/living/carbon/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
 	var/hurt = TRUE
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/was_jumping = is_jumping
+	var/knockback_impact = smash_knockback_impact(hit_atom, throwingdatum)
+	// [/NEW-DAWN-ADD]
 	if(hit_atom.density && isturf(hit_atom))
 		if(hurt)
-			take_bodypart_damage(10,check_armor = TRUE)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// take_bodypart_damage(10,check_armor = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+			if(!knockback_impact)
+				take_bodypart_damage(10,check_armor = TRUE)
+			// [/NEW-DAWN-EDIT]
 			if(IsOffBalanced())
 				Paralyze(20)
 	if(iscarbon(hit_atom) && hit_atom != src)
 		var/mob/living/carbon/victim = hit_atom
 		if(victim.movement_type & FLYING)
 			return
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		if(cmode && m_intent == MOVE_INTENT_RUN)
 			if(ishuman(src))
 				var/mob/living/carbon/human/H = src
@@ -185,9 +204,29 @@
 							visible_message("<span class='danger'>[src] leaps onto [victim]!",\
 								"<span class='danger'>I leap onto [victim]!</span>")
 							return
+		*/
+		var/tackled = FALSE
+		if(ishuman(src) && cmode && m_intent == MOVE_INTENT_RUN && !get_active_held_item() && istype(a_intent, INTENT_GRAB) && was_jumping)
+			var/mob/living/carbon/human/H = src
+			tackled = TRUE
+			if(H.try_tackle(victim, throwingdatum))
+				hurt = FALSE
+		// [/NEW-DAWN-EDIT]
 		if(hurt)
-			victim.take_bodypart_damage(10,check_armor = TRUE)
-			take_bodypart_damage(10,check_armor = TRUE)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// victim.take_bodypart_damage(10,check_armor = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+			if(!tackled)
+				victim.take_bodypart_damage(10,check_armor = TRUE)
+			// [/NEW-DAWN-EDIT]
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// take_bodypart_damage(10,check_armor = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+			if(!knockback_impact)
+				take_bodypart_damage(10,check_armor = TRUE)
+			// [/NEW-DAWN-EDIT]
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			if(victim.IsOffBalanced())
+				victim.Knockdown(30)
+			// [/NEW-DAWN-ADD]
 			visible_message("<span class='danger'>[src] crashes into [victim]!",\
 				"<span class='danger'>I violently crash into [victim]!</span>")
 			playsound(src,"genblunt",100,TRUE)
@@ -464,7 +503,10 @@
 
 /mob/living/carbon/proc/cuff_resist(obj/item/I, breakouttime = 600, cuff_break = 0)
 	if(I.item_flags & BEING_REMOVED)
-		to_chat(src, "<span class='warning'>You're already attempting to remove [I]!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, "<span class='warning'>You're already attempting to remove [I]!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, "<span class='warning'>I'm already attempting to remove [I]!</span>")
+		// [/NEW-DAWN-EDIT]
 		return
 	I.item_flags |= BEING_REMOVED
 	breakouttime = I.slipouttime
@@ -1099,7 +1141,10 @@
 			death()
 			cure_blind(UNCONSCIOUS_BLIND)
 			return
-		if(((blood_volume in -INFINITY to BLOOD_VOLUME_SURVIVE) && !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)) || IsUnconscious() || IsSleeping() || getOxyLoss() > 75 || (HAS_TRAIT(src, TRAIT_DEATHCOMA)) || (health <= HEALTH_THRESHOLD_FULLCRIT && !HAS_TRAIT(src, TRAIT_NOHARDCRIT)))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(((blood_volume in -INFINITY to BLOOD_VOLUME_SURVIVE) && !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)) || IsUnconscious() || IsSleeping() || getOxyLoss() > 75 || (HAS_TRAIT(src, TRAIT_DEATHCOMA)) || (health <= HEALTH_THRESHOLD_FULLCRIT && !HAS_TRAIT(src, TRAIT_NOHARDCRIT))) // NEW-DAWN-EDIT - ORIGINAL
+		if(((blood_volume in -INFINITY to BLOOD_VOLUME_SURVIVE) && !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)) || HAS_TRAIT(src, TRAIT_BP_CRASH) || IsUnconscious() || IsSleeping() || getOxyLoss() > 75 || (HAS_TRAIT(src, TRAIT_DEATHCOMA)) || (health <= HEALTH_THRESHOLD_FULLCRIT && !HAS_TRAIT(src, TRAIT_NOHARDCRIT)))
+		// [/NEW-DAWN-EDIT]
 			if(stat != UNCONSCIOUS) // Transition into hardcrit — announce once
 				var/bled_out = (blood_volume in -INFINITY to BLOOD_VOLUME_SURVIVE) && !HAS_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE)
 				var/suffocating = getOxyLoss() > 75
@@ -1120,6 +1165,10 @@
 					visible_message(span_danger("<b>[src] collapses, broken and bloodied!</b>"), \
 						span_userdanger("My bones are shattered... I cannot go on."))
 					balloon_alert_to_viewers("<font color='#bb2b2b'>beaten down!</font>")
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				else if(HAS_TRAIT(src, TRAIT_BP_CRASH))
+					to_chat(src, span_danger("I suddenly feel extremely faint."))
+				// [/NEW-DAWN-ADD]
 			set_stat(UNCONSCIOUS)
 			if(ishuman(src))
 				var/mob/living/carbon/human/H = src
@@ -1170,8 +1219,14 @@
 		CR.amount = 0
 	if(admin_revive) //reset rot on admin revives
 		for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			bodypart.rotted = FALSE
 			bodypart.skeletonized = FALSE
+			*/
+			bodypart.cure_rot()
+			// [/NEW-DAWN-EDIT]
 	if(admin_revive)
 		suiciding = FALSE
 		regenerate_limbs()

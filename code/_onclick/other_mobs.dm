@@ -37,7 +37,10 @@
 			playsound(get_turf(src), pick(GLOB.unarmed_swingmiss), 100, FALSE)
 //			src.emote("attackgrunt")
 		if(used_intent.releasedrain)
-			stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty)) // NEW-DAWN-EDIT - ORIGINAL
+			stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty), skill_used = /datum/skill/combat/unarmed)
+			// [/NEW-DAWN-EDIT]
 		var/dualwield_armed = FALSE
 		if(HAS_TRAIT(src, TRAIT_DUALWIELDER) && !dualwield_processing && L != src && cmode)
 			var/datum/intent/dualwield_cached_intent = used_intent
@@ -77,18 +80,27 @@
 				item_skip = TRUE
 		if(!item_skip)
 			if(used_intent.releasedrain && !used_intent.type == INTENT_GRAB)
-				stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty)) // NEW-DAWN-EDIT - ORIGINAL
+				stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty), skill_used = /datum/skill/combat/unarmed)
+				// [/NEW-DAWN-EDIT]
 			if(used_intent.type == INTENT_GRAB)
 				var/obj/AM = A
 				if(istype(AM) && !AM.anchored)
 					start_pulling(A) //add params to grab bodyparts based on loc
-					stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty))
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty)) // NEW-DAWN-EDIT - ORIGINAL
+					stamina_add(ceil(used_intent.releasedrain * rmb_stam_penalty), skill_used = /datum/skill/combat/wrestling)
+					// [/NEW-DAWN-EDIT]
 					return
 			if(used_intent.type == INTENT_DISARM)
 				var/obj/AM = A
 				if(istype(AM) && !AM.anchored)
 					var/jadded = max(100-(STASTR*10),5)
-					if(stamina_add(jadded))
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// if(stamina_add(jadded)) // NEW-DAWN-EDIT - ORIGINAL
+					if(stamina_add(jadded, skill_used = /datum/skill/misc/athletics))
+					// [/NEW-DAWN-EDIT]
 						visible_message(span_info("[src] pushes [AM]."))
 						PushAM(AM, MOVE_FORCE_STRONG)
 					else
@@ -96,7 +108,10 @@
 					changeNext_move(CLICK_CD_MELEE)
 					return
 		if(cmode && used_intent.type == INTENT_HARM && isitem(A) && !ismob(A.loc))
-			if(stamina_add(8))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(stamina_add(8)) // NEW-DAWN-EDIT - ORIGINAL
+			if(stamina_add(8, skill_used = /datum/skill/combat/unarmed))
+			// [/NEW-DAWN-EDIT]
 				var/dmg = get_punch_dmg()
 				var/obj/item/I = A
 				I.take_damage(dmg)
@@ -290,7 +305,10 @@
 			var/obj/structure/AM = A
 			if(istype(AM) && !AM.anchored)
 				var/jadded = max(100-(STASTR*10),5)
-				if(stamina_add(jadded))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// if(stamina_add(jadded)) // NEW-DAWN-EDIT - ORIGINAL
+				if(stamina_add(jadded, skill_used = /datum/skill/misc/athletics))
+				// [/NEW-DAWN-EDIT]
 					visible_message(span_info("[src] pushes [AM]."))
 					PushAM(AM, MOVE_FORCE_STRONG)
 				else

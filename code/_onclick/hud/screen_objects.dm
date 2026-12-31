@@ -171,7 +171,10 @@
 		if(modifiers["right"])
 			var/area/A = get_area(H)
 			if(!A.can_craft_here())
-				to_chat(H, span_warning("You cannot craft here."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(H, span_warning("You cannot craft here.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(H, span_warning("I cannot craft here."))
+				// [/NEW-DAWN-EDIT]
 				return
 			if(H.craftingthing && (H.mind?.lastrecipe != null))
 				last_craft = world.time
@@ -1420,12 +1423,20 @@
 /atom/movable/screen/zone_sel/proc/_has_visible_bleed(obj/item/bodypart/BP)
 	if(!BP)
 		return FALSE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/bleed_rate = BP.bleeding
 	if(BP.bandage && !HAS_BLOOD_DNA(BP.bandage))
 		var/obj/item/natural/cloth/cloth = BP.bandage
 		if(istype(cloth))
 			bleed_rate *= cloth.bandage_effectiveness
 		return bleed_rate > 1
+	*/
+	if(BP.is_bandaged())
+		return FALSE
+	var/bleed_rate = BP.bleeding
+	// [/NEW-DAWN-EDIT]
 	for(var/obj/item/embedded as anything in BP.embedded_objects)
 		if(!embedded.embedding?.embedded_bloodloss)
 			continue

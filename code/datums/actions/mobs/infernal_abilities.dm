@@ -28,7 +28,10 @@
 	damage = 45
 	strike_damage_type = BURN
 	blade_class = BCLASS_BURN
-	strike_armor_pen = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// strike_armor_pen = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	strike_armor_pen = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	damage_structures = TRUE
 	structure_damage = 45
 	strike_sound = null

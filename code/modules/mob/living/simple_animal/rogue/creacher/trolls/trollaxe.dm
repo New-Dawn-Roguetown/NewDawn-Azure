@@ -27,6 +27,9 @@
 	hitsound = "genchop"
 	blade_class = BCLASS_CHOP
 	chargetime = 20
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "slash"
 	swingdelay = 3

@@ -118,7 +118,10 @@
 		"Medium Armor" = list(
 			"traits" = list(TRAIT_MEDIUMARMOR),
 			"pants" = /obj/item/clothing/under/roguetown/chainlegs,
-			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine,
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// "armor" = /obj/item/clothing/suit/roguetown/armor/brigandine, // NEW-DAWN-EDIT - ORIGINAL
+			"armor" = /obj/item/clothing/suit/roguetown/armor/brigandine/light,
+			// [/NEW-DAWN-EDIT]
 		),
 	)
 

@@ -143,12 +143,19 @@
 	dropshrink = 0.9
 	detail_tag = "_soaked"
 	var/wet = 0
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	/// Effectiveness when used as a bandage, how much it'll lower the bloodloss, bloodloss will get multiplied by this.
 	var/bandage_effectiveness = 0.5
 	var/bandage_speed = 7 SECONDS
 	///How much you can bleed into the bandage until it needs to be changed
 	var/bandage_health = 150 //75 total blood stopped
 	//bandage_health * (1 - bandage_effectiveness) = total amount of blood saved from one bandage
+	*/
+	var/bandage_effectiveness = 0.9
+	var/bandage_speed = 7 SECONDS
+	// [/NEW-DAWN-EDIT]
 	/// If the bandage is soaked in some kind of medicine.
 	var/medicine_quality
 	var/medicine_amount = 0
@@ -235,7 +242,11 @@
 /obj/item/natural/cloth/wash_act()
 	. = ..()
 	wet = 10
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	bandage_health = initial(bandage_health)
+	*/
+	// [/NEW-DAWN-REMOVE]
 	medicine_amount = 0
 	medicine_quality = 0
 	detail_color = null
@@ -247,7 +258,10 @@
 	if(!istype(C))
 		return ..()
 	if(C.reagents.has_reagent(/datum/reagent/medicine/healthpot, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in lyfeblood..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start soaking the [src] in lyfeblood...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start soaking the [src] in lyfeblood..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/medicine/healthpot, 10)
 			medicine_quality = 1
@@ -256,7 +270,10 @@
 			detail_color = "#ff0000"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/medicine/stronghealth, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in strong lyfeblood..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start soaking the [src] in strong lyfeblood...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start soaking the [src] in strong lyfeblood..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/medicine/stronghealth, 10)
 			medicine_quality = 2
@@ -265,7 +282,10 @@
 			detail_color = "#820000"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/consumable/ethanol/aqua_vitae, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in aqua vitae..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start soaking the [src] in aqua vitae...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start soaking the [src] in aqua vitae..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/consumable/ethanol/aqua_vitae, 10)
 			medicine_quality = 0.5 //slower than health potions, more healing overall. Good for fractures or other big wounds.
@@ -274,7 +294,10 @@
 			detail_color = "#6e6e6e"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/water/blessed, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in blessed water..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start soaking the [src] in blessed water...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start soaking the [src] in blessed water..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/water/blessed, 10)
 			medicine_quality = 0.2 //cheap, easy to get, doesn't even heal wounds if it's not on a bandage
@@ -283,7 +306,10 @@
 			detail_color = "#6a9295"
 			update_icon()
 	if(C.reagents.has_reagent(/datum/reagent/water/medicine, 10) && !medicine_amount)
-		to_chat(user, span_notice("You start soaking the [src] in Pestran medicine..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start soaking the [src] in Pestran medicine...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start soaking the [src] in Pestran medicine..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 3 SECONDS, target = src))
 			C.reagents.remove_reagent(/datum/reagent/water/medicine, 10)
 			medicine_quality = 0.6 //cheap yet not very common
@@ -521,7 +547,10 @@
 
 /obj/item/natural/bundle/stick/attackby(obj/item/W, mob/living/user)
 	if(istype(W, /obj/item/grown/log/tree/stick) && W.type != stacktype)
-		to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot bundle dowels with sticks! Unthinkable!"))
+		// [/NEW-DAWN-EDIT]
 		return
 	. = ..()
 	user.changeNext_move(CLICK_CD_MELEE)

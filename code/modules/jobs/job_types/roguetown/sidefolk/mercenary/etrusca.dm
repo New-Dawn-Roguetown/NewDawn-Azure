@@ -42,7 +42,10 @@
 	gloves = /obj/item/clothing/gloves/roguetown/plate
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt
 	head = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan //Literally Etruscan. You don't get a choice, you're wearing this, sire.
-	armor = /obj/item/clothing/suit/roguetown/armor/brigandine //It's THE Etruscan armor, come on!
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor = /obj/item/clothing/suit/roguetown/armor/brigandine //It's THE Etruscan armor, come on! // NEW-DAWN-EDIT - ORIGINAL
+	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light //It's THE Etruscan armor, come on!
+	// [/NEW-DAWN-EDIT]
 	backl = /obj/item/storage/backpack/rogue/satchel
 	shirt = /obj/item/clothing/suit/roguetown/shirt/shadowshirt //padded is too strong I guess.
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants

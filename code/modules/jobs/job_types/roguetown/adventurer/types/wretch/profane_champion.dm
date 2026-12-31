@@ -33,7 +33,11 @@
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = TRUE
+	*/
+	// [/NEW-DAWN-REMOVE]
 	subclass_choices = list(
 		/datum/class_choice/profane_champion_weapon,
 	)

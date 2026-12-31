@@ -1003,7 +1003,10 @@ Inquisitorial armory down here
 		if(do_after(user, 8 SECONDS, TRUE, src))
 			qdel(I)
 			obj_broken = FALSE
-			obj_integrity = max_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// obj_integrity = max_integrity // NEW-DAWN-EDIT - ORIGINAL
+			set_integrity(max_integrity)
+			// [/NEW-DAWN-EDIT]
 			icon_state = initial(icon_state)
 			icon_angle = initial(icon_angle)
 			name = initial(name)
@@ -1053,9 +1056,17 @@ Inquisitorial armory down here
 		playsound(loc, pick('sound/items/garrotechoke1.ogg', 'sound/items/garrotechoke2.ogg', 'sound/items/garrotechoke3.ogg', 'sound/items/garrotechoke4.ogg', 'sound/items/garrotechoke5.ogg'), 100, TRUE)
 		if(prob(40))
 			C.emote("choke")
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		C.adjustOxyLoss(choke_damage)
 		if(!C.mind) // NPCs can be choked out twice as fast
 			C.adjustOxyLoss(choke_damage)
+		*/
+		C.adjustChokeOxyLoss(choke_damage)
+		if(!C.mind) // NPCs can be choked out twice as fast
+			C.adjustChokeOxyLoss(choke_damage)
+		// [/NEW-DAWN-EDIT]
 		C.visible_message(span_danger("[user] [pick("garrotes", "asphyxiates")] [C]!"), \
 		span_userdanger("[user] [pick("garrotes", "asphyxiates")] me!"), span_hear("I hear the sickening sound of cordage!"), COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_danger("I [pick("garrote", "asphyxiate")] [C]!"))
@@ -1163,7 +1174,10 @@ Inquisitorial armory down here
 /obj/item/clothing/head/inqarticles/blackbag/equipped(mob/living/carbon/human/user, slot)
 	. = ..()
 	if(user.head == src)
-		obj_integrity = max_integrity
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// obj_integrity = max_integrity // NEW-DAWN-EDIT - ORIGINAL
+		set_integrity(max_integrity)
+		// [/NEW-DAWN-EDIT]
 		bagging = FALSE
 		user.become_blind("blindfold_[REF(src)]")
 		playsound(user, pick('sound/misc/blackbagequip.ogg', 'sound/misc/blackbagequip2.ogg'), 100, TRUE, 4)
@@ -1176,7 +1190,10 @@ Inquisitorial armory down here
 	if(worn == TRUE)
 		user.cure_blind("blindfold_[REF(src)]")
 		worn = FALSE
-		obj_integrity = max_integrity
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// obj_integrity = max_integrity // NEW-DAWN-EDIT - ORIGINAL
+		set_integrity(max_integrity)
+		// [/NEW-DAWN-EDIT]
 		REMOVE_TRAIT(user, TRAIT_BAGGED, TRAIT_GENERIC)
 		user.equip_to_slot(headgear, SLOT_HEAD)
 		var/list/datum/wound/w_List = user.get_wounds()

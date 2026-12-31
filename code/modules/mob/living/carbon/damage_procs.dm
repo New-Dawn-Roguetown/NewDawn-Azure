@@ -1,6 +1,9 @@
 
 
-/mob/living/carbon/apply_damage(damage, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/carbon/apply_damage(damage, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/carbon/apply_damage(damage, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, bclass = null, wounds_handled = FALSE)
+// [/NEW-DAWN-EDIT]
 	SEND_SIGNAL(src, COMSIG_MOB_APPLY_DAMGE, damage, damagetype, def_zone)
 	var/hit_percent = 1
 	damage = max(damage-blocked,0)
@@ -24,6 +27,9 @@
 	switch(damagetype)
 		if(BRUTE)
 			if(BP)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				if(BP.receive_damage(damage_amount, 0))
 					update_damage_overlays()
 			else //no bodypart, we deal damage with a more general method.
@@ -34,6 +40,18 @@
 					update_damage_overlays()
 			else
 				adjustFireLoss(damage_amount, forced = forced)
+				*/
+				if(BP.receive_damage(damage_amount, 0, bclass = bclass, wounds_handled = wounds_handled))
+					update_damage_overlays()
+			else //no bodypart, we deal damage with a more general method.
+				adjustBruteLoss(damage_amount, forced = forced, bclass = bclass)
+		if(BURN)
+			if(BP)
+				if(BP.receive_damage(0, damage_amount, bclass = bclass, wounds_handled = wounds_handled))
+					update_damage_overlays()
+			else
+				adjustFireLoss(damage_amount, forced = forced, bclass = bclass)
+				// [/NEW-DAWN-EDIT]
 		if(TOX)
 			adjustToxLoss(damage_amount, forced = forced)
 		if(OXY)
@@ -64,20 +82,32 @@
 	for(var/obj/item/bodypart/BP as anything in bodyparts)
 		. += BP.burn_dam
 
-/mob/living/carbon/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/carbon/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/carbon/adjustBruteLoss(amount, updating_health = TRUE, forced = FALSE, required_status, bclass = null)
+// [/NEW-DAWN-EDIT]
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
 	if(amount > 0)
-		take_overall_damage(amount, 0, 0, updating_health, required_status)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// take_overall_damage(amount, 0, 0, updating_health, required_status) // NEW-DAWN-EDIT - ORIGINAL
+		take_overall_damage(amount, 0, 0, updating_health, required_status, bclass)
+		// [/NEW-DAWN-EDIT]
 	else
 		heal_overall_damage(abs(amount), 0, 0, required_status ? required_status : BODYPART_ORGANIC, updating_health)
 	return amount
 
-/mob/living/carbon/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE, required_status)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/carbon/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE, required_status) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/carbon/adjustFireLoss(amount, updating_health = TRUE, forced = FALSE, required_status, bclass = null)
+// [/NEW-DAWN-EDIT]
 	if(!forced && (status_flags & GODMODE))
 		return FALSE
 	if(amount > 0)
-		take_overall_damage(0, amount, 0, updating_health, required_status)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// take_overall_damage(0, amount, 0, updating_health, required_status) // NEW-DAWN-EDIT - ORIGINAL
+		take_overall_damage(0, amount, 0, updating_health, required_status, bclass)
+		// [/NEW-DAWN-EDIT]
 	else
 		heal_overall_damage(0, abs(amount), 0, required_status ? required_status : BODYPART_ORGANIC, updating_health)
 	return amount
@@ -184,12 +214,18 @@
 //Damages ONE bodypart randomly selected from damagable ones.
 //It automatically updates damage overlays if necessary
 //It automatically updates health status
-/mob/living/carbon/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/carbon/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/carbon/take_bodypart_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, check_armor = FALSE, bclass = null)
+// [/NEW-DAWN-EDIT]
 	var/list/obj/item/bodypart/parts = get_damageable_bodyparts(required_status)
 	if(!parts.len)
 		return
 	var/obj/item/bodypart/picked = pick(parts)
-	if(picked.receive_damage(brute, burn, stamina,check_armor ? run_armor_check(picked, (brute ? "blunt" : burn ? "fire" : stamina ? "bullet" : null)) : FALSE))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(picked.receive_damage(brute, burn, stamina,check_armor ? run_armor_check(picked, (brute ? "blunt" : burn ? "fire" : stamina ? "bullet" : null)) : FALSE)) // NEW-DAWN-EDIT - ORIGINAL
+	if(picked.receive_damage(brute, burn, stamina,check_armor ? run_armor_check(picked, (brute ? "blunt" : burn ? (bclass ? bclass_to_armor_type(bclass) : "fire") : stamina ? "bullet" : null)) : FALSE, updating_health, required_status, bclass))
+	// [/NEW-DAWN-EDIT]
 		update_damage_overlays()
 
 //Heal MANY bodyparts, in random order
@@ -222,7 +258,10 @@
 		update_damage_overlays()
 
 // damage MANY bodyparts, in random order
-/mob/living/carbon/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/carbon/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/carbon/take_overall_damage(brute = 0, burn = 0, stamina = 0, updating_health = TRUE, required_status, bclass = null)
+// [/NEW-DAWN-EDIT]
 	if(status_flags & GODMODE)
 		return	//godmode
 
@@ -249,7 +288,10 @@
 			var/stamina_was = picked.stamina_dam
 
 
-			update |= picked.receive_damage(brute_per_part, burn_per_part, stamina_per_part, FALSE, required_status)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// update |= picked.receive_damage(brute_per_part, burn_per_part, stamina_per_part, FALSE, required_status) // NEW-DAWN-EDIT - ORIGINAL
+			update |= picked.receive_damage(brute_per_part, burn_per_part, stamina_per_part, 0, FALSE, required_status, bclass)
+			// [/NEW-DAWN-EDIT]
 
 			brute	= round(brute - (picked.brute_dam - brute_was), DAMAGE_PRECISION)
 			burn	= round(burn - (picked.burn_dam - burn_was), DAMAGE_PRECISION)

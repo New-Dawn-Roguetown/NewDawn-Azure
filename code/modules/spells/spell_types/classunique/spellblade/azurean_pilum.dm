@@ -71,8 +71,15 @@
 	. = ..()
 
 /datum/action/cooldown/spell/projectile/azurean_pilum/ready_projectile(obj/projectile/to_fire, atom/target, mob/user, iteration)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	..()
 	to_fire.damage = cached_damage
+	*/
+	to_fire.damage = cached_damage
+	..()
+	// [/NEW-DAWN-EDIT]
 
 /obj/projectile/magic/azurean_pilum
 	name = "Azurean Pilum"

@@ -100,7 +100,10 @@
 	You know the power silver and gold has on a man's mortal soul, and you know just what lengths they'll go to in order to get even more."
 	outfit = /datum/outfit/job/roguetown/heartfelt/hand/steward
 	category_tags = list(CTAG_HFT_HAND)
-	traits_applied = list(TRAIT_SEEPRICES, TRAIT_HEARTFELT)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// traits_applied = list(TRAIT_SEEPRICES, TRAIT_HEARTFELT) // NEW-DAWN-EDIT - ORIGINAL
+	traits_applied = list(TRAIT_SEEPRICES, TRAIT_HEARTFELT, TRAIT_MEDIUMARMOR)
+	// [/NEW-DAWN-EDIT]
 	subclass_stats = list(
 		STATKEY_SPD = 2,
 		STATKEY_INT = 2,

@@ -1832,8 +1832,15 @@
 	if(!awakens || awakened)
 		return
 	awakened = TRUE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	max_integrity += 50
 	obj_integrity = max_integrity
+	*/
+	set_max_integrity(max_integrity + 50)
+	set_integrity(max_integrity)
+	// [/NEW-DAWN-EDIT]
 	restore_bintegrity()
 	awaken_edge()
 

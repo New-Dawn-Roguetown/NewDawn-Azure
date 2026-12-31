@@ -39,6 +39,9 @@
 
 /obj/item/needle/examine()
 	. = ..()
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(!infinite)
 		if(stringamt > 0)
 			. += span_bold("It has [stringamt] uses left.")
@@ -46,6 +49,15 @@
 			. += span_bold("It has no uses left.")
 	else
 		. += "Can be used indefinitely."
+	*/
+	if(!infinite)
+		if(stringamt > 0)
+			. += span_remains("It has [stringamt] uses left.")
+		else
+			. += span_remains("It has no uses left.")
+	else
+		. += span_remains("Can be used indefinitely.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/needle/get_mechanics_examine(mob/user)
 	. = ..()
@@ -130,7 +142,10 @@
 			to_chat(user, span_warning("The needle has no thread left!"))
 			return
 		if(I.sewrepair && I.max_integrity)
-			if(I.obj_integrity == I.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(I.obj_integrity == I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+			if(!I.integrity_needs_repair())
+			// [/NEW-DAWN-EDIT]
 				to_chat(user, span_warning("This is not broken."))
 				return
 			if(!I.ontable())
@@ -184,7 +199,10 @@
 				// We do DAMAGE_REDUCTION_PER_LEVEL less damage per level.
 				// You could write this as I.obj_integrity - BASE_SEW_DAMAGE + (skill * DAMAGE_REDUCTION_PER_LEVEL)
 				// but that's less obvious and makes it look like it could repair it if your skill was high enough (false).
-				I.obj_integrity = max(0, I.obj_integrity - (BASE_SEW_DAMAGE - (skill * DAMAGE_REDUCTION_PER_LEVEL)))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// I.obj_integrity = max(0, I.obj_integrity - (BASE_SEW_DAMAGE - (skill * DAMAGE_REDUCTION_PER_LEVEL))) // NEW-DAWN-EDIT - ORIGINAL
+				I.adjust_integrity(-(BASE_SEW_DAMAGE - (skill * DAMAGE_REDUCTION_PER_LEVEL)))
+				// [/NEW-DAWN-EDIT]
 				user.visible_message(span_info("[user] damages [I] due to a lack of skill!"))
 				playsound(src, 'sound/foley/cloth_rip.ogg', 50, TRUE)
 				if(XP_ON_FAIL > 0)
@@ -200,8 +218,16 @@
 					I.repair_coverage()
 				if(XP_ON_SUCCESS > 0)
 					user.mind.add_sleep_experience(/datum/skill/craft/sewing, user.STAINT * XP_ON_SUCCESS)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				I.obj_integrity = min(I.obj_integrity + BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL, I.max_integrity)
 				if(I.obj_broken && istype(I, /obj/item) && I.obj_integrity >= I.max_integrity)
+				*/
+				// I.obj_integrity = min(I.obj_integrity + BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL, I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+				I.adjust_integrity(BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL)
+				if(I.obj_broken && istype(I, /obj/item) && !I.integrity_needs_repair())
+				// [/NEW-DAWN-EDIT]
 					var/obj/item/cloth = I
 					cloth.obj_fix()
 					return
@@ -275,8 +301,12 @@
 			var/datum/wound/dynamic/dynwound = target_wound
 			if(dynwound.is_maxed)
 				dynwound.is_maxed = FALSE
+			// [NEW-DAWN-REMOVE] - VRCOMBAT
+			/*
 			if(dynwound.is_armor_maxed)
 				dynwound.is_armor_maxed = FALSE
+			*/
+			// [/NEW-DAWN-REMOVE]
 		if(target_wound.sew_progress < target_wound.sew_threshold)
 			if(doctor.mind)
 				doctor.mind.add_sleep_experience(/datum/skill/misc/medicine, doctor.STAINT * SEW_EXP_PER_STEP)

@@ -258,14 +258,20 @@
 	var/mob/living/carbon/victim = grab.grabbed
 	if(!istype(victim))
 		return
-	user.visible_message(span_danger("[user] starts to put [victim] under [src]!"), span_danger("You start to put [victim] under [src]!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_danger("[user] starts to put [victim] under [src]!"), span_danger("You start to put [victim] under [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_danger("[user] starts to put [victim] under [src]!"), span_danger("I start to put [victim] under [src]!"))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 10 SECONDS, src))
 		return
 
 	if (user.get_skill_level(/datum/skill/craft/engineering) < 3)
 		var/fiftyfifty = pick(TRUE,FALSE)
 		if(fiftyfifty)
-			user.visible_message(span_danger("[user] gets their arm caught in [src] instead!"), span_danger("You get your arm caught in [src]!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_danger("[user] gets their arm caught in [src] instead!"), span_danger("You get your arm caught in [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_danger("[user] gets their arm caught in [src] instead!"), span_danger("I get my arm caught in [src]!"))
+			// [/NEW-DAWN-EDIT]
 			user.apply_damage(4 * max(1, (rotations_per_minute / 8)), BRUTE, active_arm_zone(user))
 			playsound(src, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
 			return
@@ -528,7 +534,10 @@
 		new_item = new current.created_item(drop_target)
 		new_item.add_seals(current_seals & ITEM_SEALS_SURVIVE_CRAFTING)
 		if(new_item.obj_integrity < new_item.max_integrity)
-			new_item.obj_integrity = new_item.max_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// new_item.obj_integrity = new_item.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+			new_item.set_integrity(new_item.max_integrity)
+			// [/NEW-DAWN-EDIT]
 		created_items += new_item
 		if(hopper && !QDELETED(hopper) && hopper.insert(new_item))
 			continue
@@ -583,14 +592,21 @@
 	if (engineering_skill < 3)
 		var/fiftyfifty = pick(TRUE,FALSE)
 		if(fiftyfifty)
-			user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("You get your arm caught in [src]!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("You get your arm caught in [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("I get my arm caught in [src]!"))
+			// [/NEW-DAWN-EDIT]
 			user.apply_damage(startup_injury(), BRUTE, active_arm_zone(user))
 			playsound(src, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
 			return
 
 	if(next_step != step_type)
-		user.visible_message(span_danger("[user] messes with [src]! The sequence is reset!"), span_danger("You mess with [src]! The sequence is reset!"))
-		user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("You get your arm caught in [src]!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_danger("[user] messes with [src]! The sequence is reset!"), span_danger("You mess with [src]! The sequence is reset!")) // NEW-DAWN-EDIT - ORIGINAL
+		// user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("You get your arm caught in [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_danger("[user] messes with [src]! The sequence is reset!"), span_danger("I mess with [src]! The sequence is reset!"))
+		user.visible_message(span_danger("[user] gets their arm caught in [src]!"), span_danger("I get my arm caught in [src]!"))
+		// [/NEW-DAWN-EDIT]
 		user.apply_damage(startup_injury(engineering_skill), BRUTE, active_arm_zone(user))
 		playsound(src, pick('sound/combat/gib (1).ogg','sound/combat/gib (2).ogg'), 200, FALSE, 3)
 		step_list = list()
@@ -599,7 +615,10 @@
 	if(!do_after(user, 1.2 SECONDS, src))
 		return
 
-	to_chat(user, span_notice("You [step_type]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You [step_type].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I [step_type]."))
+	// [/NEW-DAWN-EDIT]
 	step_list |= step_type
 
 	if(working)

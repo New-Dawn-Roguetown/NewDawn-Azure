@@ -32,7 +32,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	var/ignite_chance = 2
 	var/stat_bonus_martyr = 3
 	/// Traits granted by every ult
-	var/list/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/list/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE, TRAIT_TEMPO) // NEW-DAWN-EDIT - ORIGINAL
+	var/list/traits_applied = list(TRAIT_NOPAIN, TRAIT_NOPAINSTUN, TRAIT_NOMOOD, TRAIT_NOHUNGER, TRAIT_NOBREATH, TRAIT_DEATHLESS, TRAIT_BLOODLOSS_IMMUNE, TRAIT_LONGSTRIDER, TRAIT_STRONGBITE, TRAIT_STRENGTH_UNCAPPED, TRAIT_GRABIMMUNE)
+	// [/NEW-DAWN-EDIT]
 	/// Traits granted on top for the lethal ult
 	var/list/vow_traits = list(TRAIT_ZJUMP, TRAIT_NOFALLDAMAGE2)
 	/// Skills raised for the 2-min ult
@@ -326,7 +329,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	I.possible_item_intents = active_intents
 	I.gripped_intents = active_intents_wielded
 	I.slot_flags = null	//Can't sheathe a burning sword
-	I.obj_integrity = I.max_integrity
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// I.obj_integrity = I.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+	I.set_integrity(I.max_integrity)
+	// [/NEW-DAWN-EDIT]
 
 	H.energy = H.max_energy
 	H.stamina = 0
@@ -408,7 +414,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	I.update_force_dynamic()
 	I.resistance_flags = initial(I.resistance_flags)
 	I.slot_flags = initial(I.slot_flags)	//Returns its ability to be sheathed
-	I.obj_integrity = I.max_integrity
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// I.obj_integrity = I.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+	I.set_integrity(I.max_integrity)
+	// [/NEW-DAWN-EDIT]
 	I.max_blade_int = initial(I.max_blade_int)
 	I.blade_int = I.max_blade_int
 	I.override_state = null
@@ -436,7 +445,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	var/condition = I.obj_broken ? 1 : I.obj_integrity / I.max_integrity
 	SSroguemachine.martyrweapon = null
 	var/obj/item/rogueweapon/newweapon = new weapontype(location || get_turf(I))
-	newweapon.obj_integrity = round(newweapon.max_integrity * condition)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// newweapon.obj_integrity = round(newweapon.max_integrity * condition) // NEW-DAWN-EDIT - ORIGINAL
+	newweapon.set_integrity(round(newweapon.max_integrity * condition))
+	// [/NEW-DAWN-EDIT]
 	var/datum/component/martyrweapon/heir = newweapon.GetComponent(/datum/component/martyrweapon)
 	heir.next_activation = next_activation
 	newweapon.visible_message(span_danger("[I] dissolves into mere dust, and [newweapon] hardens in its stead."))
@@ -549,7 +561,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 	give_bank_account = TRUE
 
 	cmode_music = 'sound/music/combat_martyrsafe.ogg'
-	job_traits = list(TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_MEDICINE_EXPERT, TRAIT_DUALWIELDER, TRAIT_CLERGY, TRAIT_TEMPO)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// job_traits = list(TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_MEDICINE_EXPERT, TRAIT_DUALWIELDER, TRAIT_CLERGY, TRAIT_TEMPO) // NEW-DAWN-EDIT - ORIGINAL
+	job_traits = list(TRAIT_HEAVYARMOR, TRAIT_STEELHEARTED, TRAIT_SILVER_BLESSED, TRAIT_EMPATH, TRAIT_MEDICINE_EXPERT, TRAIT_DUALWIELDER, TRAIT_CLERGY)
+	// [/NEW-DAWN-EDIT]
 
 	//No undeath-adjacent virtues for a role that can sacrifice itself. The Ten like their sacrifices 'pure'. (I actually didn't want to code returning those virtue traits post-sword use)
 	//They get those traits during sword activation, anyway.

@@ -102,7 +102,10 @@
 				// Animation and sound
 				playsound(user, 'sound/misc/ratchet.ogg', 100, TRUE)
 				do_sparks(8, TRUE, human_target)
-				human_target.visible_message(span_danger("[user] starts to tune up [human_target]'s core!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// human_target.visible_message(span_danger("[user] starts to tune up [human_target]'s core!")) // NEW-DAWN-EDIT - ORIGINAL
+				human_target.visible_message(span_notice("[user] starts to tune up [human_target]'s core!"))
+				// [/NEW-DAWN-EDIT]
 				if(do_after(usr, 10 SECONDS, target = human_target))
 					for(var/obj/item/rogueweapon/contraption/I in user.held_items)
 						if((istype(I, /obj/item/rogueweapon/contraption/linker))||(istype(I, /obj/item/rogueweapon/contraption/linker/master)))
@@ -151,7 +154,10 @@
 			// Animation and sound
 			playsound(user, 'sound/misc/ratchet.ogg', 100, TRUE)
 			do_sparks(8, TRUE, structurerepair)
-			user.visible_message(span_danger("[user] starts to repair [structurerepair]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_danger("[user] starts to repair [structurerepair].")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_notice("[user] starts to repair [structurerepair]."))
+			// [/NEW-DAWN-EDIT]
 			if(do_after(usr, 10 SECONDS, target = structurerepair))
 				if(structurerepair.obj_integrity < structurerepair.max_integrity)
 					if(do_after(user, (150 / user.get_skill_level(/datum/skill/craft/engineering)), target = structurerepair)) // making this generic carpentry, even though it could be masonry
@@ -214,7 +220,10 @@
 			// Animation and sound
 			playsound(user, 'sound/misc/ratchet.ogg', 100, TRUE)
 			do_sparks(8, TRUE, contraptionrepair)
-			user.visible_message(span_danger("[user] starts to repair [contraptionrepair]"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_danger("[user] starts to repair [contraptionrepair]")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_notice("[user] starts to repair [contraptionrepair]"))
+			// [/NEW-DAWN-EDIT]
 			if(do_after(usr, 3 SECONDS, target = contraptionrepair))
 				if(contraptionrepair.obj_integrity < contraptionrepair.max_integrity)
 					if(do_after(user, (150 / user.get_skill_level(/datum/skill/craft/engineering)), target = contraptionrepair)) // making this generic carpentry, even though it could be masonry
@@ -226,7 +235,10 @@
 								else
 									I.current_charge -= 2
 									playsound(user, 'sound/misc/ratchet.ogg', 100, TRUE)
-									contraptionrepair.obj_integrity = contraptionrepair.max_integrity
+									// [NEW-DAWN-EDIT] - VRCOMBAT
+									// contraptionrepair.obj_integrity = contraptionrepair.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+									contraptionrepair.set_integrity(contraptionrepair.max_integrity)
+									// [/NEW-DAWN-EDIT]
 									user.visible_message(span_notice("[user] repaired [contraptionrepair.name]."), \
 															span_notice("I repaired [contraptionrepair.name]."))
 									return

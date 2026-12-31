@@ -295,6 +295,9 @@
 			)
 			attached_count++
 			to_chat(user, span_green("Successfully attached [limb]"))
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			limb.rot_festering_flesh()
+			// [/NEW-DAWN-ADD]
 			missing_limbs -= limb.body_zone
 		else
 			to_chat(user, span_warning("Failed to attach [limb]"))
@@ -347,10 +350,14 @@
 			to_chat(user, span_warning("Failed to attach [organ]"))
 
 	if(attached_count > 0)
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		if(!(human_target.mob_biotypes & MOB_UNDEAD))
 			for(var/obj/item/bodypart/limb in human_target.bodyparts)
 				limb.rotted = FALSE
 				limb.skeletonized = FALSE
+		*/
+		// [/NEW-DAWN-REMOVE]
 		human_target.update_body()
 	else
 		to_chat(user, span_warning("No body parts were attached."))
@@ -413,6 +420,9 @@
 			return TRUE
 		M.visible_message(span_warning("[M] is surrounded by a cloud of pestilent vermin!"), span_notice("You surround [M] in a cloud of pestilent vermin!"))
 		M.apply_status_effect(/datum/status_effect/buff/infestation/) //apply debuff
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		M.vermin_strip_rot()
+		// [/NEW-DAWN-ADD]
 		SEND_SIGNAL(src, COMSIG_INFESTATION_CHARGE_ADD, 10)
 		return TRUE
 	if(SSchimeric_tech.get_node_status("INFESTATION_ROT_SNACKS") && istype(target, /obj/item/reagent_containers/food/snacks))
@@ -560,9 +570,12 @@
 				to_chat(user, span_warning("[target] is already infused with Pestra's black blessing."))
 				revert_cast()
 				return FALSE
-		if(!target.mind.has_spell(/datum/action/cooldown/spell/summon_bed/pestra) && target.patron?.type == /datum/patron/divine/pestra && target.get_skill_level(/datum/skill/magic/holy) >= 1 && SSchimeric_tech.get_node_status("BLACK_ROSE"))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(!target.mind.has_spell(/datum/action/cooldown/spell/summon_bed/pestra) && target.patron?.type == /datum/patron/divine/pestra && target.get_skill_level(/datum/skill/magic/holy) >= 1 && SSchimeric_tech.get_node_status("BLACK_ROSE")) // NEW-DAWN-EDIT - ORIGINAL
+		if(target.mind && !target.mind.has_spell(/datum/action/cooldown/spell/summon_bed/pestra) && target.patron?.type == /datum/patron/divine/pestra && target.get_skill_level(/datum/skill/magic/holy) >= 1 && SSchimeric_tech.get_node_status("BLACK_ROSE"))
 			target.visible_message(span_green("[target]'s body seems to jitter for a moment, their eyes flash with black rot momentarily."), span_green("Thanks to your affinity to Pestra, you can now create black rose petal beds."))
 			target.mind.AddSpell(new /datum/action/cooldown/spell/summon_bed/pestra)
+		// [/NEW-DAWN-EDIT]
 
 		if(GLOB.tod == "night")
 			to_chat(user, span_warning("Let there be light."))

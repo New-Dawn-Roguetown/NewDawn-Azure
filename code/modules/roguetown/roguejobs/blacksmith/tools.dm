@@ -37,7 +37,10 @@
 
 /obj/item/rogueweapon/hammer/attack_hand(mob/living/user)
 	if(HAS_TRAIT(user, TRAIT_CURSE_MALUM))
-		to_chat(user, span_warning("Your cursed hands burn at the touch of the hammer!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Your cursed hands burn at the touch of the hammer!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("My cursed hands burn at the touch of the hammer!"))
+		// [/NEW-DAWN-EDIT]
 		user.freak_out()
 		return
 	. = ..()
@@ -95,7 +98,10 @@
 			attacked_prosthetic.wounds = null //Fixing fractures
 			attacked_prosthetic.disabled = BODYPART_NOT_DISABLED
 			if(repair_percent == 0.01) // If an inexperienced repair attempt has been successful
-				to_chat(user, span_warning("You fumble your way into slightly repairing [attacked_prosthetic]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You fumble your way into slightly repairing [attacked_prosthetic].")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I fumble my way into slightly repairing [attacked_prosthetic]."))
+				// [/NEW-DAWN-EDIT]
 			else
 				user.visible_message(span_info("[user] repairs [attacked_prosthetic]!"))
 			user.mind.add_sleep_experience(attacked_prosthetic.anvilrepair, exp_gained/2) //We gain as much exp as we fix divided by 2
@@ -109,8 +115,15 @@
 	repair_busy = FALSE
 
 /obj/item/rogueweapon/hammer/proc/repair_item(obj/item/attacked_item, mob/living/user)
-	if(!attacked_item.anvilrepair || (attacked_item.obj_integrity >= attacked_item.max_integrity) || !isturf(attacked_item.loc))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(!attacked_item.anvilrepair || !attacked_item.integrity_needs_repair() || !isturf(attacked_item.loc)) // NEW-DAWN-EDIT - ORIGINAL
+	if(!attacked_item.anvilrepair || !isturf(attacked_item.loc))
 		return
+	if(!attacked_item.integrity_needs_repair())
+		if(attacked_item.ontable())
+			to_chat(user, span_info("The [attacked_item.name] has been fully repaired."))
+		return
+	// [/NEW-DAWN-EDIT]
 
 	if(!attacked_item.ontable())
 		to_chat(user, span_warning("I should put this on a table or an anvil first."))
@@ -139,22 +152,35 @@
 		playsound(src,'sound/items/bsmithfail.ogg', 40, FALSE)
 		if(repair_percent)
 			repair_percent *= attacked_item.max_integrity
-			var/exp_gained = min(attacked_item.obj_integrity + repair_percent, attacked_item.max_integrity) - attacked_item.obj_integrity
-			attacked_item.obj_integrity = min(attacked_item.obj_integrity + repair_percent, attacked_item.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// var/exp_gained = min(attacked_item.obj_integrity + repair_percent, attacked_item.max_integrity) - attacked_item.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+			// attacked_item.obj_integrity = min(attacked_item.obj_integrity + repair_percent, attacked_item.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+			var/exp_gained = max(attacked_item.adjust_integrity(repair_percent), 0)
+			// [/NEW-DAWN-EDIT]
 			if(repair_percent == 0.01) // If an inexperienced repair attempt has been successful
-				to_chat(user, span_warning("You fumble your way into slightly repairing [attacked_item]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You fumble your way into slightly repairing [attacked_item].")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I fumble my way into slightly repairing [attacked_item]."))
+				// [/NEW-DAWN-EDIT]
 			else
 				user.visible_message(span_info("[user] repairs [attacked_item]!"))
 				if(attacked_item.body_parts_covered != attacked_item.body_parts_covered_dynamic)
 					user.visible_message(span_info("[user] repairs [attacked_item]'s coverage!"))
 					attacked_item.repair_coverage()
-			if(attacked_item.obj_broken && attacked_item.obj_integrity == attacked_item.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(attacked_item.obj_broken && attacked_item.obj_integrity == attacked_item.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+			if(attacked_item.obj_broken && !attacked_item.integrity_needs_repair())
+			// [/NEW-DAWN-EDIT]
 				attacked_item.obj_fix()
 			user.mind.add_sleep_experience(attacked_item.anvilrepair, exp_gained/2) //We gain as much exp as we fix divided by 2
 		else
 			user.visible_message(span_warning("[user] fumbles trying to repair [attacked_item]!"))
 
-		if(attacked_item.obj_integrity >= attacked_item.max_integrity)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(attacked_item.obj_integrity >= attacked_item.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+		if(!attacked_item.integrity_needs_repair())
+			to_chat(user, span_info("The [attacked_item.name] has been fully repaired."))
+			// [/NEW-DAWN-EDIT]
 			break
 
 	while(do_after(user, CLICK_CD_QUICK, target = attacked_item))
@@ -164,7 +190,10 @@
 	if(!attacked_structure.hammer_repair || !attacked_structure.max_integrity)
 		return
 	if(user.get_skill_level(attacked_structure.hammer_repair) <= 0)
-		to_chat(user, span_warning("I don't know how to repair this.."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("I don't know how to repair this..")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't know how to repair this."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(repair_busy)
 		return
@@ -461,6 +490,25 @@
 	icon_state = "hammer_s"
 	smeltresult = /obj/item/ingot/steel
 
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// NEW-DAWN-EDIT - ORIGINAL
+// /*
+// /obj/item/rogueweapon/hammer/steel/attack_turf(turf/T, mob/living/user)
+// 	if(!user.cmode)
+// 		if(T.hammer_repair && T.max_integrity && !T.obj_broken)
+// 			var/repair_percent = 0.05
+// 			if(user.mind)
+// 				if(user.get_skill_level(I.hammer_repair) <= 0)
+// 					to_chat(user, span_warning("I don't know how to repair this.."))
+// 					return
+// 				repair_percent = max(user.get_skill_level(I.hammer_repair) * 0.05, 0.05)
+// 			repair_percent = repair_percent * I.max_integrity
+// 			I.obj_integrity = min(obj_integrity+repair_percent, I.max_integrity)
+// 			playsound(src,'sound/items/bsmithfail.ogg', 100, FALSE)
+// 			user.visible_message(span_info("[user] repairs [I]!"))
+// 			return
+// 	..()
+// */
 /*
 /obj/item/rogueweapon/hammer/steel/attack_turf(turf/T, mob/living/user)
 	if(!user.cmode)
@@ -472,12 +520,13 @@
 					return
 				repair_percent = max(user.get_skill_level(I.hammer_repair) * 0.05, 0.05)
 			repair_percent = repair_percent * I.max_integrity
-			I.obj_integrity = min(obj_integrity+repair_percent, I.max_integrity)
+			I.set_integrity(min(I.obj_integrity + repair_percent, I.max_integrity))
 			playsound(src,'sound/items/bsmithfail.ogg', 100, FALSE)
 			user.visible_message(span_info("[user] repairs [I]!"))
 			return
 	..()
 */
+// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/hammer/blacksteel
 	name = "blacksteel hammer"

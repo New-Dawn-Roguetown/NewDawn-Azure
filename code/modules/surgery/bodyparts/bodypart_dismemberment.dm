@@ -2,6 +2,8 @@
 /obj/item/bodypart/proc/can_dismember(obj/item/I)
 	return dismemberable
 
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /obj/item/bodypart/proc/get_spell_dismemberment_chance(force, bclass, zone_precise = src.body_zone)
 	if(!can_dismember())
 		return 0
@@ -35,7 +37,8 @@
 	else if(easy_dismember)
 		return probability * 1.5
 	return probability
-
+*/
+// [/NEW-DAWN-REMOVE]
 /obj/item/bodypart/proc/can_disable(obj/item/I)
 	return disableable
 
@@ -76,23 +79,32 @@
 				var/has_mind = TRUE	// DEBUG: Temporarily forced to TRUE for testing
 				var/not_buckled = !C.buckled
 
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				// Check if currently standing OR within grace period after being knocked down
 				var/can_stand = (C.mobility_flags & MOBILITY_STAND)
 				if(!can_stand && C.mob_timers && C.mob_timers["last_standing"])
 					// Within 2 seconds of being knocked down? Still count as standing
 					if(world.time < C.mob_timers["last_standing"] + STANDING_DECAP_GRACE_PERIOD)
 						can_stand = TRUE
+				*/
+				var/can_stand = (C.mobility_flags & MOBILITY_STAND)
+				// [/NEW-DAWN-EDIT]
 
 				if(has_mind && can_stand && not_buckled) //Only allows upright decapitations if it's not a player. Unless they're buckled.
 					return FALSE
 
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		if(body_zone != BODY_ZONE_HEAD)
 			var/mob/living/carbon/human/victim = owner
 			var/d_type = "slash"
 			if(victim.run_armor_check(zone_precise, d_type, armor_penetration = PEN_NONE, damage = damage))
 				to_chat(victim, span_warning("My armour just saved me from losing my [C.get_bodypart(body_zone).name]!"))
 				return FALSE
-
+		*/
+		// [/NEW-DAWN-REMOVE]
 	if(C.status_flags & GODMODE)
 		return FALSE
 	if(HAS_TRAIT(C, TRAIT_NODISMEMBER))
@@ -104,17 +116,23 @@
 	if(SEND_SIGNAL(src, COMSIG_MOB_DISMEMBER, src) & COMPONENT_CANCEL_DISMEMBER)
 		return FALSE //signal handled the dropping
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(!skip_checks)
 		if(C.try_resist_critical())
 			C.visible_message(span_danger("Critical resistance! [C]'s [src.name] hangs on by a thread!</span>"))
 			return FALSE
-
+	*/
+	// [/NEW-DAWN-REMOVE]
 	var/obj/item/bodypart/affecting = C.get_bodypart(BODY_ZONE_CHEST)
 	if(affecting && dismember_wound && !isooze(C))
 		affecting.add_wound(dismember_wound)
 	else if(affecting && dismember_wound && isooze(C))
 		C.visible_message(span_danger("[C]'s wound closes rapidly to stem the flow of plasm."))
-	playsound(C, pick(dismemsound), 50, FALSE, -1)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// playsound(C, pick(dismemsound), 50, FALSE, -1) // NEW-DAWN-EDIT - ORIGINAL
+	playsound(C, (bclass in GLOB.crush_bclasses) ? crush_sound() : pick(dismemsound), 50, FALSE, -1)
+	// [/NEW-DAWN-EDIT]
 
 	var/stress2give = /datum/stressevent/viewdismember
 	var/guillotine_execution = FALSE
@@ -145,7 +163,16 @@
 				return
 		else
 			// we're greviously wounded OR we don't give a shit about two-stage death (guillotines, npcs, etc)
-			C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>"))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// C.visible_message(span_danger("<B>[C] is [pick("BRUTALLY","VIOLENTLY","BLOODILY","MESSILY")] DECAPITATED!</B>")) // NEW-DAWN-EDIT - ORIGINAL
+			C.visible_message(span_danger("<B>[C] is [decapitation_adverb()] DECAPITATED!</B>"))
+			// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	else if(bclass in GLOB.crush_bclasses)
+		announce_crush(C)
+	else if(bclass in GLOB.charring_bclasses)
+		C.visible_message(span_danger("<B>[C]'s [src.name] [pick("burns to ash", "disintegrates", "is vaporized")]!</B>"))
+	// [/NEW-DAWN-ADD]
 	else
 		C.visible_message(span_danger("<B>The [src.name] is [pick("torn off", "sundered", "severed", "separated", "unsewn")]!</B>"))
 
@@ -180,6 +207,9 @@
 					grabbedby.Cut()
 				return TRUE
 
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		release_limb_grabs()
+		// [/NEW-DAWN-ADD]
 		if(grabbedby)
 			grabbedby.Cut()
 
@@ -187,6 +217,11 @@
 		for(var/datum/wound/wound in wounds)
 			remove_wound(wound.type)
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(bclass in GLOB.crush_bclasses)
+		pulp(C)
+		return TRUE
+	// [/NEW-DAWN-ADD]
 
 	drop_limb()
 	if(dam_type == BURN)
@@ -211,6 +246,10 @@
 	return TRUE
 
 /obj/item/bodypart/chest/dismember(dam_type = BRUTE, bclass = BCLASS_CUT, mob/living/user, zone_precise = src.body_zone, damage = 0, vorpal = FALSE, skip_checks = FALSE)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(!skip_checks && !(bclass in GLOB.disembowel_bclasses))
+		return FALSE
+	// [/NEW-DAWN-ADD]
 	if(!owner)
 		return FALSE
 	var/mob/living/carbon/C = owner
@@ -224,7 +263,10 @@
 	return TRUE
 
 //limb removal. The "special" argument is used for swapping a limb with a new one without the effects of losing a limb kicking in.
-/obj/item/bodypart/proc/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/proc/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/proc/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	if(!owner)
 		return FALSE
 
@@ -235,15 +277,25 @@
 		from_player = TRUE
 	update_limb(dropping_limb = TRUE)
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	release_limb_grabs()
+	// [/NEW-DAWN-ADD]
 	if(length(wounds))
 		var/list/stored_wounds = list()
 		for(var/datum/wound/wound as anything in wounds)
 			if(wound)
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				var/stored_bleed = wound.bleed_rate
+				// [/NEW-DAWN-ADD]
 				wound.remove_from_bodypart()
 				if(wound.qdel_on_droplimb)
 					qdel(wound)
 				else
 					stored_wounds += wound //store for later when the limb is reattached
+					// [NEW-DAWN-ADD] - VRCOMBAT
+					// Keeps the bleed for reattachment.
+					wound.bleed_rate = stored_bleed
+					// [/NEW-DAWN-ADD]
 		wounds = stored_wounds
 	//if we had an ongoing surgery on this limb, we stop it
 	for(var/body_zone in was_owner.surgeries)
@@ -284,7 +336,10 @@
 	was_owner.update_mobility()
 
 	// drop_location = null happens when a "dummy human" used for rendering icons on prefs screen gets its limbs replaced.
-	if(!drop_location)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(!drop_location) // NEW-DAWN-EDIT - ORIGINAL
+	if(!drop_location || destroy)
+	// [/NEW-DAWN-EDIT]
 		qdel(src)
 		return TRUE
 
@@ -340,12 +395,18 @@
 		LB.tongue = src
 	return ..()
 
-/obj/item/bodypart/chest/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/chest/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/chest/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	if(special)
 		return ..()
 	return FALSE
 
-/obj/item/bodypart/r_arm/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/r_arm/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/r_arm/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/C = owner
 	. = ..()
 	if(isooze(C) && !is_prosthetic_limb())
@@ -366,7 +427,10 @@
 		C.update_inv_armor()
 
 
-/obj/item/bodypart/l_arm/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/l_arm/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/l_arm/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/C = owner
 	. = ..()
 	if(isooze(C) && !is_prosthetic_limb())
@@ -386,7 +450,10 @@
 		C.update_inv_gloves() //to remove the bloody hands overlay
 		C.update_inv_armor()
 
-/obj/item/bodypart/r_leg/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/r_leg/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/r_leg/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/C = owner
 	. = ..()
 	if(isooze(C) && !is_prosthetic_limb())
@@ -402,7 +469,10 @@
 		C.update_inv_shoes()
 		C.update_inv_pants()
 
-/obj/item/bodypart/l_leg/drop_limb(special) //copypasta
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/l_leg/drop_limb(special) //copypasta // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/l_leg/drop_limb(special, destroy = FALSE) //copypasta
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/C = owner
 	. = ..()
 	if(isooze(C) && !is_prosthetic_limb())
@@ -418,7 +488,10 @@
 		C.update_inv_shoes()
 		C.update_inv_pants()
 
-/obj/item/bodypart/taur/drop_limb(special) //copypasta
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/taur/drop_limb(special) //copypasta // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/taur/drop_limb(special, destroy = FALSE) //copypasta
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/C = owner
 	. = ..()
 	if(C && !special)
@@ -432,7 +505,10 @@
 		C.update_inv_shoes()
 		C.update_inv_pants()
 
-/obj/item/bodypart/head/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/head/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/head/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	if(!special)
 		//Drop all worn head items
 		var/list/worn_items = list(
@@ -618,25 +694,37 @@
 	sync_overclock_spell(H)
 
 //we check each prosthetic on limb removal rather than organic limbs
-/obj/item/bodypart/l_arm/prosthetic/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/l_arm/prosthetic/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/l_arm/prosthetic/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/human/was_owner = owner
 	. = ..()
 	if(ishuman(was_owner))
 		sync_overclock_spell(was_owner)
 
-/obj/item/bodypart/r_arm/prosthetic/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/r_arm/prosthetic/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/r_arm/prosthetic/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/human/was_owner = owner
 	. = ..()
 	if(ishuman(was_owner))
 		sync_overclock_spell(was_owner)
 
-/obj/item/bodypart/l_leg/prosthetic/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/l_leg/prosthetic/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/l_leg/prosthetic/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/human/was_owner = owner
 	. = ..()
 	if(ishuman(was_owner))
 		sync_overclock_spell(was_owner)
 
-/obj/item/bodypart/r_leg/prosthetic/drop_limb(special)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/r_leg/prosthetic/drop_limb(special) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/r_leg/prosthetic/drop_limb(special, destroy = FALSE)
+// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/human/was_owner = owner
 	. = ..()
 	if(ishuman(was_owner))

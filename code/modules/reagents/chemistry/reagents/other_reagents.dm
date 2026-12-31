@@ -301,6 +301,11 @@
 		return
 	if(method == TOUCH)
 		M.adjust_fire_stacks(-(reac_volume / 10))
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		if(reac_volume >= 15 && M.fire_stacks > 0 && !HAS_TRAIT(M, TRAIT_NO_EXTINGUISH))
+			M.set_fire_stacks(0)
+			M.extinguish_mob()
+		// [/NEW-DAWN-ADD]
 		M.SoakMob(FULL_BODY)
 //		for(var/obj/effect/decal/cleanable/blood/target in M)
 //			qdel(target)
@@ -393,7 +398,10 @@
 	return ..()
 
 /datum/reagent/fuel/unholywater/on_mob_life(mob/living/carbon/M)
-	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 3, 150)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 3, 150) // NEW-DAWN-EDIT - ORIGINAL
+	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 3, 90)
+	// [/NEW-DAWN-EDIT]
 	M.adjustToxLoss(2, 0)
 	M.adjustFireLoss(2, 0)
 	M.adjustOxyLoss(2, 0)
@@ -411,7 +419,10 @@
 	M.ignite_mob()			//Only problem with igniting people is currently the commonly availible fire suits make you immune to being on fire
 	M.adjustToxLoss(1, 0)
 	M.adjustFireLoss(1, 0)		//Hence the other damages... ain't I a bastard?
-	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5, 150)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5, 150) // NEW-DAWN-EDIT - ORIGINAL
+	M.adjustOrganLoss(ORGAN_SLOT_BRAIN, 5, 90)
+	// [/NEW-DAWN-EDIT]
 	holder.remove_reagent(type, 1)
 
 /datum/reagent/medicine/omnizine/godblood
@@ -578,7 +589,10 @@
 		var/datum/species/species_type = race
 		H.set_species(species_type)
 		H.reagents.del_reagent(type)
-		to_chat(H, "<span class='warning'>You've become \a [LOWER_TEXT(initial(species_type.name))]!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, "<span class='warning'>You've become \a [LOWER_TEXT(initial(species_type.name))]!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, "<span class='warning'>I've become \a [LOWER_TEXT(initial(species_type.name))]!</span>")
+		// [/NEW-DAWN-EDIT]
 	..()
 
 #undef MUT_MSG_IMMEDIATE

@@ -26,7 +26,11 @@
 			L = loc
 
 	if(L)
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		amt -= L.get_tempo_bonus(TEMPO_TAG_DEF_SHARPNESSFACTOR)
+		*/
+		// [/NEW-DAWN-REMOVE]
 		amt = max(amt, 0)
 
 	if(L && max_blade_int)

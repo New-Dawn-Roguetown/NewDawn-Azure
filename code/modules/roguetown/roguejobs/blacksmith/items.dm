@@ -148,7 +148,10 @@
 
 /obj/item/polishing_cream/examine(mob/user)
 	. = ..()
-	. += span_info("It has [uses] uses left.")
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// . += span_info("It has [uses] uses left.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_remains("It has [uses] uses left.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/polishing_cream/attack_obj(obj/O, mob/living/user)
 	if(!isitem(O) || !uses)
@@ -237,9 +240,17 @@
 			force -= 2
 			force_wielded -= 3
 			update_force_dynamic()
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			max_integrity -= polish_bonus
 			polish_bonus = 0
 			obj_integrity = min(obj_integrity, max_integrity)
+			*/
+			set_max_integrity(max_integrity - polish_bonus)
+			polish_bonus = 0
+			set_integrity(min(obj_integrity, max_integrity))
+			// [/NEW-DAWN-EDIT]
 			var/datum/component/glint = GetComponent(/datum/component/metal_glint)
 			qdel(glint)
 			if(polish_dulled)
@@ -254,8 +265,16 @@
 		return
 	polished = 4
 	polish_bonus = ceil(max_integrity * 0.10)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	max_integrity += polish_bonus
 	obj_integrity += polish_bonus
+	*/
+	var/polished_integrity = obj_integrity + polish_bonus
+	set_max_integrity(max_integrity + polish_bonus)
+	set_integrity(polished_integrity)
+	// [/NEW-DAWN-EDIT]
 	force += 2
 	force_wielded += 3
 	update_force_dynamic()

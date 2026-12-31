@@ -242,7 +242,10 @@
 				return
 			if(!do_after(user, 20, target = user))
 				return
-			if(prob(L.STASTR * 8))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(prob(L.STASTR * 8)) // NEW-DAWN-EDIT - ORIGINAL
+			if(get_stat_roll(L.STASTR) >= 5)
+			// [/NEW-DAWN-EDIT]
 				torn_sleeve_number += 1
 				r_sleeve_status = SLEEVE_TORN
 				user.visible_message(span_notice("[user] tears [src]."))
@@ -256,7 +259,10 @@
 				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
-				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("I try and fail to tear [src]."))
+				// [/NEW-DAWN-EDIT]
 				return
 		if(user.zone_selected == l_sleeve_zone)
 			if(l_sleeve_status == SLEEVE_NOMOD)
@@ -269,7 +275,10 @@
 				return
 			if(!do_after(user, 20, target = user))
 				return
-			if(prob(L.STASTR * 8))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(prob(L.STASTR * 8)) // NEW-DAWN-EDIT - ORIGINAL
+			if(get_stat_roll(L.STASTR) >= 5)
+			// [/NEW-DAWN-EDIT]
 				torn_sleeve_number += 1
 				l_sleeve_status = SLEEVE_TORN
 				user.visible_message(span_notice("[user] tears [src]."))
@@ -283,7 +292,10 @@
 				Sr.add_seals(get_seals())
 				user.put_in_hands(Sr)
 			else
-				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("You try and fail to tear [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				user.visible_message(span_warning("[user] tries and fails to tear [src]."), span_warning("I try and fail to tear [src]."))
+				// [/NEW-DAWN-EDIT]
 				return
 	if(loc == L)
 		L.regenerate_clothes()
@@ -448,8 +460,12 @@
 /obj/item/clothing/proc/get_flung_off()
 	if(ishuman(loc))
 		var/mob/living/carbon/human/H = loc
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		if(!H.get_tempo_bonus(TEMPO_TAG_EQUIPTOSS))
 			return
+		*/
+		// [/NEW-DAWN-REMOVE]
 		var/max_range = (H.mind ? 2 : 3)
 		var/throwprob = (H.mind ? 8 : 80) + ((10 - H.STALUC))	// More FOR we have the less likely it is to happen.
 		if(!prob(throwprob))
@@ -494,6 +510,10 @@
 
 /obj/item/clothing/obj_fix(mob/user, full_repair = TRUE)
 	..()
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(full_repair)
+		restore_all_zones()
+	// [/NEW-DAWN-ADD]
 	armor = original_armor
 
 /*
@@ -683,11 +703,25 @@ BLIND		// can't see anything
 	return (picked_sound ? picked_sound : FALSE)
 
 /obj/item/clothing/take_damage(damage_amount, damage_type = BRUTE, damage_flag, sound_effect, attack_dir, armor_penetration)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/newdam = run_obj_armor(damage_amount, damage_type, damage_flag, attack_dir, armor_penetration)
 	var/eff_maxint = max_integrity - (max_integrity * integrity_failure)
 	var/eff_currint = max(obj_integrity - (max_integrity * integrity_failure), 0)
 	var/ratio =	(eff_currint / eff_maxint)
 	var/ratio_newinteg = (eff_currint - newdam) / eff_maxint
+	*/
+	var/watched_zone = zone_damage_target
+	var/ratio = integrity_display_ratio(watched_zone)
+	var/broken_before = uses_zone_integrity() ? length(broken_zones) : -1
+	. = ..()
+	if(QDELETED(src))
+		return
+	var/ratio_newinteg = integrity_display_ratio(watched_zone)
+	if(broken_before >= 0 && length(broken_zones) > broken_before)
+		announce_breaches(broken_before)
+	// [/NEW-DAWN-EDIT]
 	var/text
 	var/y_offset
 	var/chunkicon
@@ -707,6 +741,13 @@ BLIND		// can't see anything
 		sfx = pick_damage_sound(3)
 		chunkicon = "chunkfall3"
 		y_offset = 30
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(ratio > 0 && ratio_newinteg <= 0)
+		text = "Armor <br><font color = '#8b2b2b'>breached</font>"
+		sfx = pick_damage_sound(3)
+		chunkicon = "chunkfall3"
+		y_offset = 30
+	// [/NEW-DAWN-ADD]
 	if(text)
 		if(isliving(loc))
 			var/mob/living/L = loc
@@ -715,7 +756,11 @@ BLIND		// can't see anything
 				L.last_integ_sound = world.time + INT_NOISE_DELAY
 			new /obj/effect/temp_visual/armor_chunk(get_turf(src), 0.7 SECONDS, chunkcolor, chunkicon)
 		filtered_balloon_alert(TRAIT_COMBAT_AWARE, text, -20, y_offset)
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	. = ..()
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 
 /obj/proc/generate_tooltip(examine_text)
@@ -743,6 +788,9 @@ BLIND		// can't see anything
 			return examine_text
 
 	var/str
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	// [NEW-DAWN-EDIT] - TEXT SYMBOLS
 	// str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>" // NEW-DAWN-EDIT - ORIGINAL
 	// str += "<b>BLOCK:</b> " // NEW-DAWN-EDIT - ORIGINAL
@@ -760,6 +808,25 @@ BLIND		// can't see anything
 		// str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)]" // NEW-DAWN-EDIT - ORIGINAL
 		str += "<br><b>RESIST:</b> [colorgrade_rating("♨︎ Fire", armor.fire, elaborate = TRUE)]"
 		// [/NEW-DAWN-EDIT]
+	*/
+	str += "<b>PROTECTION:</b> [colorgrade_rating("⚒︎ Blunt", armor.blunt, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("⚔︎ Slash", armor.slash, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("† Stab", armor.stab, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("➶ Pierce", armor.piercing, elaborate = TRUE)]"
+	var/list/resists = list()
+	if(armor.fire > NONE)
+		resists += colorgrade_rating("♨︎ Fire", armor.fire, elaborate = TRUE)
+	if(armor.acid > NONE)
+		resists += colorgrade_rating("Acid", armor.acid, elaborate = TRUE)
+	if(armor.frost > NONE)
+		resists += colorgrade_rating("Frost", armor.frost, elaborate = TRUE)
+	if(armor.electrical > NONE)
+		resists += colorgrade_rating("Electrical", armor.electrical, elaborate = TRUE)
+	if(armor.magic > NONE)
+		resists += colorgrade_rating("Magic", armor.magic, elaborate = TRUE)
+	if(length(resists))
+		str += "<br><b>RESIST:</b> [jointext(resists, " | ")]"
+	// [/NEW-DAWN-EDIT]
 
 	if(examine_highlight_status)
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)
@@ -773,10 +840,11 @@ BLIND		// can't see anything
 		examine_text = "<font color = '#808080'>[examine_text]</font>"
 	return SPAN_TOOLTIP_DANGEROUS_HTML(str, examine_text)
 
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// NEW-DAWN-EDIT - ORIGINAL
+/*
 /obj/item/clothing/proc/get_armor_integ()
-	var/eff_maxint = max_integrity - (max_integrity * integrity_failure)
-	var/eff_currint = max(obj_integrity - (max_integrity * integrity_failure), 0)
-	var/ratio =	(eff_currint / eff_maxint)
+	var/ratio = get_integrity_fraction()
 	switch(ratio)
 		if(0.75 to 1)
 			return null
@@ -786,6 +854,17 @@ BLIND		// can't see anything
 			return VISMSG_ARMOR_INT_STAGETWO
 		if(0 to 0.24)
 			return VISMSG_ARMOR_INT_STAGETHREE
+*/
+/obj/item/clothing/proc/get_armor_integ(def_zone)
+	var/ratio = integrity_display_ratio(def_zone)
+	if(ratio >= 0.75)
+		return null
+	if(ratio >= 0.5)
+		return VISMSG_ARMOR_INT_STAGEONE
+	if(ratio >= 0.25)
+		return VISMSG_ARMOR_INT_STAGETWO
+	return VISMSG_ARMOR_INT_STAGETHREE
+// [/NEW-DAWN-EDIT]
 
 
 /// Pardon the goofy name, but this proc in essence turns the item into an aesthetic-only loadout variant.
@@ -795,8 +874,16 @@ BLIND		// can't see anything
 	if(armor)
 		qdel(armor)
 		armor = new /datum/armor()
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	max_integrity = ARMOR_INT_CHEST_CIVILIAN
 	obj_integrity = max_integrity
+	*/
+	set_max_integrity(ARMOR_INT_CHEST_CIVILIAN)
+	set_integrity(max_integrity)
+	restore_all_zones()
+	// [/NEW-DAWN-EDIT]
 	blocksound = null
 	if(slot_flags & (ITEM_SLOT_ARMOR | ITEM_SLOT_SHIRT | ITEM_SLOT_CLOAK))
 		slot_flags |= ITEM_SLOT_ARMOR | ITEM_SLOT_SHIRT | ITEM_SLOT_CLOAK

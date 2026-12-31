@@ -18,6 +18,9 @@
 	target_mobtypes = list(/mob/living/carbon/human)
 	time = 10 SECONDS
 	surgery_flags = SURGERY_BLOODY | SURGERY_INCISED | SURGERY_CLAMPED | SURGERY_RETRACTED | SURGERY_BROKEN
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	surgery_flags_blocked = SURGERY_CONSTRUCT
+	// [/NEW-DAWN-ADD]
 	skill_min = SKILL_LEVEL_APPRENTICE
 	preop_sound = 'sound/surgery/organ2.ogg'
 	success_sound = 'sound/surgery/organ1.ogg'
@@ -39,14 +42,25 @@
 	display_results(user, target, span_notice("I begin to revive [target]... will their heart respond?"),
 		span_notice("[user] begins to work leechtick into [target]'s heart."),
 		span_notice("[user] begins to work leechtick into [target]'s heart."))
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	warn_untreated_flesh(user, target)
+	// [/NEW-DAWN-ADD]
 	return TRUE
 
 /datum/surgery_step/infuse_tick/success(mob/user, mob/living/target, target_zone, obj/item/tool, datum/intent/intent)
 	var/revive_pq = PQ_GAIN_REVIVE
 	if(target.mob_biotypes & MOB_UNDEAD)
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		display_results(user, target, span_notice("You cannot infuse life into the undead! The rot must be cured first."),
 			"[user] works the leechtick into [target]'s innards.",
 			"[user] works the leechtick into [target]'s innards.")
+		*/
+		display_results(user, target, span_notice("I cannot infuse life into the undead! The rot must be cured first."),
+			"[user] works the leechtick into [target]'s innards.",
+			"[user] works the leechtick into [target]'s innards.")
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if (target.mind)
 		var/mob/dead/observer/underworld_spirit = target.get_spirit()
@@ -61,9 +75,17 @@
 			"[user] works the leechtick into [target]'s innards, but nothing happens.",
 			"[user] works the leechtick into [target]'s innards, but nothing happens.")
 		return FALSE
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	display_results(user, target, span_notice("You succeed in restarting [target]'s heart with the infusion of the leechtick's viscera."),
 		"[user] works the leechtick into [target]'s innards.",
 		"[user] works the leechtick into [target]'s innards.")
+	*/
+	display_results(user, target, span_notice("I succeed in restarting [target]'s heart with the infusion of the leechtick's viscera."),
+		"[user] works the leechtick into [target]'s innards.",
+		"[user] works the leechtick into [target]'s innards.")
+	// [/NEW-DAWN-EDIT]
 	target.grab_ghost(force = TRUE) // even suicides
 	target.emote("breathgasp")
 	target.Jitter(100)
@@ -75,7 +97,10 @@
 		if(revive_pq && !HAS_TRAIT(target, TRAIT_IWASREVIVED) && user?.ckey)
 			adjust_playerquality(revive_pq, user.ckey)
 			ADD_TRAIT(target, TRAIT_IWASREVIVED, "[type]")
-	target.mind.remove_antag_datum(/datum/antagonist/zombie)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// target.mind.remove_antag_datum(/datum/antagonist/zombie) // NEW-DAWN-EDIT - ORIGINAL
+	target.unzombify_keeping_rot()
+	// [/NEW-DAWN-EDIT]
 	target.remove_status_effect(/datum/status_effect/debuff/rotted_zombie)	//Removes the rotted-zombie debuff if they have it - Failsafe for it.
 	target.apply_status_effect(/datum/status_effect/debuff/leech_schizophrenia)	//Temp debuff on revive, your stats get hit temporarily. Doubly so if having rotted.
 	addtimer(CALLBACK(src, GLOBAL_PROC_REF(deathmark), target), 5 MINUTES) //Performs a check after the listed time has elapsed, post-resurrection. If the target is still alive by then, it'll apply the 'DNR' trait.

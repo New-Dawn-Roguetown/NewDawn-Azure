@@ -640,6 +640,9 @@
 
 	for(var/obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/pelt as anything in H.get_gnoll_pelts())
 		var/heal_amount = round(pelt.max_integrity * (percent / 100))
-		pelt.obj_integrity = min(pelt.obj_integrity + heal_amount, pelt.max_integrity)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// pelt.obj_integrity = min(pelt.obj_integrity + heal_amount, pelt.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+		pelt.adjust_integrity(heal_amount)
+		// [/NEW-DAWN-EDIT]
 		if(pelt.obj_broken && pelt.obj_integrity > 0)
 			pelt.obj_fix(null, FALSE)

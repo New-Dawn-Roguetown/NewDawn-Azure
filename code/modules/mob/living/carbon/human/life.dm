@@ -56,8 +56,12 @@
 	else if(leprosy == 2)
 		if(client)
 			leprosy = 3
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	//heart attack stuff
 	handle_heart()
+	*/
+	// [/NEW-DAWN-REMOVE]
 	update_energy()
 	update_stamina()
 	update_health_hud()
@@ -65,7 +69,10 @@
 		if(!cf.ephemeral && mind)
 			cf.flaw_on_life(src)
 	if(health <= 0)
-		adjustOxyLoss(0.5)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// adjustOxyLoss(0.5) // NEW-DAWN-EDIT - ORIGINAL
+		adjust_dying_oxyloss(0.5)
+		// [/NEW-DAWN-EDIT]
 #ifndef LOCALTEST
 	if(!client && !ai_controller && !HAS_TRAIT(src, TRAIT_NOSLEEP))
 		if(mob_timers["slo"])
@@ -85,9 +92,13 @@
 
 	handle_gas_mask_sound()
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(world.time > next_tempo_cull)
 		cull_tempo_list()
 		next_tempo_cull = world.time + TEMPO_CULL_DELAY
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	if(stat != DEAD)
 		return 1
@@ -333,7 +344,10 @@
 		return
 
 	if(we_breath)
-		adjustOxyLoss(8)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// adjustOxyLoss(8) // NEW-DAWN-EDIT - ORIGINAL
+		adjust_dying_oxyloss(8)
+		// [/NEW-DAWN-EDIT]
 		Unconscious(80)
 	// Tissues die without blood circulation
 	adjustBruteLoss(2)

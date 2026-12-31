@@ -9,7 +9,10 @@
 	maximum_possible_slots = 2
 	class_select_category = CLASS_CAT_BATTLEMAGE
 	category_tags = list(CTAG_WRETCH)
-	traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_ARCYNE)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_ARCYNE) // NEW-DAWN-EDIT - ORIGINAL
+	traits_applied = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_ARCYNE, TRAIT_MEDIUMARMOR)
+	// [/NEW-DAWN-EDIT]
 	subclass_stats = list(
 		STATKEY_STR = 2,
 		STATKEY_WIL = 2,

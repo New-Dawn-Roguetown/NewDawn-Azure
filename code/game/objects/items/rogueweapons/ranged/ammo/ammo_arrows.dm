@@ -1,7 +1,11 @@
 //arrows ฅ^•ﻌ•^ฅ
 #define MIN_ARROW_RANGE		2
 #define MAX_ARROW_RANGE		14
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 #define DAM_FALLOFF_ARROW	0.5
+*/
+// [/NEW-DAWN-REMOVE]
 #define MIN_SPLINTER_RANGE	1
 #define MAX_SPLINTER_RANGE	5
 
@@ -28,7 +32,10 @@
 	name = "arrow"
 	damage = 20
 	damage_type = BRUTE
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	antibeast_factor = ANTIBEAST_DEFAULT
 	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "arrow_proj"
@@ -41,7 +48,11 @@
 	speed = 0.4
 	min_range = MIN_ARROW_RANGE
 	max_range = MAX_ARROW_RANGE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_ARROW
+	*/
+	// [/NEW-DAWN-REMOVE]
 	var/trains_ranged_skill = TRUE
 
 /obj/projectile/bullet/reusable/arrow/on_hit(atom/target)
@@ -98,7 +109,10 @@
 	name = "blunt arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/blunt
 	damage = 15
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	embedchance = 0
 	woundclass = BCLASS_BLUNT
 
@@ -138,7 +152,10 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/bronze // Will have to see how this one plays out - may be a utility pick for chasedowns?
 	icon_state = "bronzearrow_proj"
 	damage = 50
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	embedchance = 70
 	speed = 0.15 // Faster!
 
@@ -153,8 +170,14 @@
 /obj/projectile/bullet/reusable/arrow/iron
 	name = "broadhead arrow" // Broadheads are high damage, low AP. Very high base damage - relies on breaking armor
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron // Broadheads check against slash armor instead of piercing.
-	damage = 35
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// damage = 35 // NEW-DAWN-EDIT - ORIGINAL
+	damage = 45
+	// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 	flag = "piercing"
 	embedchance = 30
 
@@ -169,7 +192,10 @@
 	name = "bodkin arrow" // Bodkins should penetrate essentially any armour in the game with decent perception, as
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/steel // recompense for their very low damage. Better for lower perception characters without
 	damage = 25 // enough raw damage to consistently penetrate armour.
-	armor_penetration = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	embedchance = 80 // Easy embeds!
 
 /obj/item/ammo_casing/caseless/rogue/arrow/steel/paalloy
@@ -185,7 +211,10 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/steel/paalloy // Note that it's pretty likely the skeleton using these has a longbow, which penetrates more stuff.
 	icon_state = "ancientarrow_proj"
 	damage = 30
-	armor_penetration = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	embedchance = 60
 
 /obj/item/ammo_casing/caseless/rogue/arrow/iron/aalloy
@@ -202,7 +231,10 @@
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/iron/aalloy
 	icon_state = "ancientarrow_proj"
 	damage = 35
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 	flag = "piercing"
 
 /obj/item/ammo_casing/caseless/rogue/arrow/silver
@@ -219,7 +251,10 @@
 	name = "silver arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/silver
 	damage = 60 //The rarest, but most powerful arrow subtype. Intended to be incredibly scarce, in practice - a 'silver bullet', to the most literal extent.
-	armor_penetration = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	embedchance = 100
 	is_silver_proj = TRUE
 
@@ -234,7 +269,10 @@
 	name = "blacksteel arrow"
 	ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow/blacksteel
 	damage = 50
-	armor_penetration = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	icon_state = "blacksteelarrow_proj"
 	embedchance = 80
 
@@ -284,7 +322,10 @@
 	name = "elemental arrow"
 	damage = 40
 	damage_type = BRUTE
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 	flag = "slash"
 	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "arrowpyro_proj"
@@ -294,7 +335,11 @@
 	speed = 1.25
 	min_range = MIN_ARROW_RANGE
 	max_range = MAX_ARROW_RANGE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = DAM_FALLOFF_ARROW
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /obj/item/ammo_casing/caseless/rogue/arrow/elemental/fire
 	name = "fire arrow"
@@ -405,7 +450,10 @@
 	ammo_type = null
 	icon_state = "paint_arrow_proj"
 	damage = 10
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 	flag = "piercing"
 	/// Track if this projectile was primed by the paint bow when shot
 	var/primed = FALSE
@@ -531,6 +579,10 @@
 
 #undef MIN_ARROW_RANGE
 #undef MAX_ARROW_RANGE
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 #undef DAM_FALLOFF_ARROW
+*/
+// [/NEW-DAWN-REMOVE]
 #undef MIN_SPLINTER_RANGE
 #undef MAX_SPLINTER_RANGE

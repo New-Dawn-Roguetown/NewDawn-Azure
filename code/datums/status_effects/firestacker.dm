@@ -155,7 +155,10 @@
 		qdel(src)
 		return TRUE
 
-	if(!on_fire)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(!on_fire) // NEW-DAWN-EDIT - ORIGINAL
+	if(!on_fire && owner.stat != DEAD)
+	// [/NEW-DAWN-EDIT]
 		return TRUE
 
 	if(owner.surrendering)
@@ -177,7 +180,11 @@
 		qdel(src)
 		return TRUE
 
-	deal_damage(wait)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// deal_damage(wait) // NEW-DAWN-EDIT - ORIGINAL
+	if(on_fire)
+		deal_damage(wait)
+	// [/NEW-DAWN-EDIT]
 
 /datum/status_effect/fire_handler/fire_stacks/proc/update_particles()
 	pass()

@@ -55,7 +55,10 @@
 				return
 			else
 				if(T.hingot)
-					to_chat(user, span_warning("You're already holding something with your tongs!"))
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// to_chat(user, span_warning("You're already holding something with your tongs!")) // NEW-DAWN-EDIT - ORIGINAL
+					to_chat(user, span_warning("I'm already holding something with my tongs!"))
+					// [/NEW-DAWN-EDIT]
 					return
 				hingot.forceMove(T)
 				T.hingot = hingot
@@ -113,9 +116,15 @@
 					if(carbon_user.domhand)
 						used_str = carbon_user.get_str_arms(carbon_user.used_hand)
 					if(HAS_TRAIT(carbon_user, TRAIT_FORGEBLESSED) || HAS_TRAIT(carbon_user, TRAIT_TRAINED_SMITH))
-						carbon_user.stamina_add(max(21 - (used_str * 3), 0)*advance_multiplier)
+						// [NEW-DAWN-EDIT] - VRCOMBAT
+						// carbon_user.stamina_add(max(21 - (used_str * 3), 0)*advance_multiplier) // NEW-DAWN-EDIT - ORIGINAL
+						carbon_user.stamina_add(max(21 - (used_str * 3), 0)*advance_multiplier, skill_used = hingot.currecipe.appro_skill)
+						// [/NEW-DAWN-EDIT]
 					else
-						carbon_user.stamina_add(max(40 - (used_str * 3), 0)*advance_multiplier)
+						// [NEW-DAWN-EDIT] - VRCOMBAT
+						// carbon_user.stamina_add(max(40 - (used_str * 3), 0)*advance_multiplier) // NEW-DAWN-EDIT - ORIGINAL
+						carbon_user.stamina_add(max(40 - (used_str * 3), 0)*advance_multiplier, skill_used = hingot.currecipe.appro_skill)
+						// [/NEW-DAWN-EDIT]
 				var/total_chance = 7 * user.get_skill_level(hingot.currecipe.appro_skill) * user.STAPER/10 * hammer.quality
 				var/breakthrough = 0
 				if(prob((1 + total_chance)*advance_multiplier))
@@ -166,7 +175,10 @@
 			to_chat(user, span_warning("[src] can now be moved."))
 		else
 			anchored = TRUE
-			to_chat(user, span_warning("You anchor [src]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You anchor [src].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I anchor [src]."))
+			// [/NEW-DAWN-EDIT]
 		playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
 		return
 	..()

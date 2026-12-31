@@ -54,7 +54,10 @@
 	button_icon_state = "sorcerers_lance"
 	invocations = list("Hasta Perforans!")
 	blade_class = BCLASS_STAB
-	strike_armor_pen = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// strike_armor_pen = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	strike_armor_pen = AP_HEAVY
+	// [/NEW-DAWN-EDIT]
 	windup_time = TELEGRAPH_QUICK
 	sweep_step = 0
 	lock_direction = TRUE
@@ -63,7 +66,10 @@
 	damage = SPELL_DMG(45)
 	var/line_length = 3
 	var/shaft_damage = SPELL_DMG(35)
-	var/shaft_armor_pen = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/shaft_armor_pen = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	var/shaft_armor_pen = AP_MEDIUM
+	// [/NEW-DAWN-EDIT]
 
 /datum/action/cooldown/spell/ferramancy_strike/sorcerers_lance/get_strike_damage()
 	return band_index >= line_length ? damage : shaft_damage

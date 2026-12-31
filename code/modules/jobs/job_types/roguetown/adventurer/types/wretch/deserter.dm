@@ -266,7 +266,10 @@ we limit this so you have to look moderately evil or suspiciously wearing old-st
 	slot = "armor"
 	options = list(
 		"Cuirass"			= /obj/item/clothing/suit/roguetown/armor/plate/cuirass,
-		"Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// "Brigandine"		= /obj/item/clothing/suit/roguetown/armor/brigandine, // NEW-DAWN-EDIT - ORIGINAL
+		"Lightweight Brigandine"	= /obj/item/clothing/suit/roguetown/armor/brigandine/light,
+		// [/NEW-DAWN-EDIT]
 		"Scalemail"			= /obj/item/clothing/suit/roguetown/armor/plate/scale,
 	)
 

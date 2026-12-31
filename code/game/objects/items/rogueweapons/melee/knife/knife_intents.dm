@@ -10,7 +10,10 @@
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	chargetime = 0
 	clickcd = CLICK_CD_QUICK
 	item_d_type = "stab"
@@ -21,14 +24,20 @@
 	attack_verb = list("quickly thrusts")
 	damfactor = 0.8
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	clickcd = CLICK_CD_FAST
 
 /datum/intent/dagger/thrust/weak
 	name = "lopsided thrust"  // A slightly weaker thrust for daggers with a curved blade, or which otherwise aren't very good at stabbing.
 	damfactor = 0.8
 	swingdelay = 0.5 SECONDS
-	penfactor = PEN_MEDIUM // Slightly more pen, to compensate in penetration for the lower damage.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // Slightly more pen, to compensate in penetration for the lower damage. // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2 // Slightly more pen, to compensate in penetration for the lower damage.
+	// [/NEW-DAWN-EDIT]
 	// You're still doing less damage than with a stabbier dagger, but your AP isn't penalised.
 	clickcd = CLICK_CD_QUICK
 
@@ -37,7 +46,10 @@
 	icon_state = "inpick"
 	attack_verb = list("stabs", "impales")
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 4
+	// [/NEW-DAWN-EDIT]
 	clickcd = 1.4 SECONDS
 	swingdelay = 1.2 SECONDS
 	damfactor = 1.1
@@ -46,7 +58,10 @@
 /datum/intent/dagger/thrust/blunt
 	blade_class = BCLASS_BLUNT // Training dagger-exclusive(?) thrust. Could potentially be reused for other blunt-edged handweapons.
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
 /datum/intent/dagger/thrust/blunt
@@ -60,7 +75,10 @@
 	icon_state = "inpick"
 	attack_verb = list("stabs", "impales")
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	clickcd = 12
 	swingdelay = 6 //Halfway point between a 'stab' and 'pick'.
 	damfactor = 1.05
@@ -71,7 +89,10 @@
 	icon_state = "inpick"
 	attack_verb = list("stabs", "impales")
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	clickcd = 12
 	swingdelay = 6 //Halfway point between a 'stab' and 'pick'.
 	damfactor = 1.05
@@ -84,7 +105,10 @@
 	animname = "stab"
 	blade_class = BCLASS_STAB
 	hitsound = list('sound/combat/hits/bladed/genstab (1).ogg', 'sound/combat/hits/bladed/genstab (2).ogg', 'sound/combat/hits/bladed/genstab (3).ogg')
-	penfactor = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 1
+	// [/NEW-DAWN-EDIT]
 	damfactor = 0.9
 	chargetime = 0
 	clickcd = 8
@@ -98,7 +122,10 @@
 	animname = "cut"
 	blade_class = BCLASS_CUT
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	chargetime = 0
 	swingdelay = 0
 	clickcd = CLICK_CD_QUICK
@@ -107,13 +134,19 @@
 /datum/intent/dagger/cut/blunt
 	blade_class = BCLASS_BLUNT // Training dagger-exclusive(?) slash. Could potentially be reused for other blunt-edged handweapons.
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	intent_intdamage_factor = BLUNT_DEFAULT_INT_DAMAGEFACTOR
 
 /datum/intent/dagger/cut/heavy
 	name = "heavy cut" /// For unusually heavy daggers with a strong cutting edge.
 	damfactor = 1.2
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 	clickcd = 11
 
 /datum/intent/dagger/cut/quick //8CD, making it a faster, lower-pen sidegrade to the 10CD stab. Good on flesh.
@@ -129,7 +162,10 @@
 	animname = "cut"
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	chargetime = 0
 	swingdelay = 0
 	clickcd = CLICK_CD_QUICK
@@ -143,7 +179,10 @@
 	blade_class = BCLASS_CHOP
 	reach = 1
 	swingdelay = 10
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 2
 	clickcd = CLICK_CD_CHARGED
 	no_early_release = TRUE
@@ -160,7 +199,10 @@
 	animname = "chop"
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.5
 	swingdelay = 5
 	clickcd = CLICK_CD_QUICK
@@ -168,7 +210,10 @@
 
 /datum/intent/dagger/chop/cleaver
 	hitsound = list('sound/combat/hits/bladed/genchop (1).ogg', 'sound/combat/hits/bladed/genchop (2).ogg', 'sound/combat/hits/bladed/genchop (3).ogg')
-	penfactor = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 2
+	// [/NEW-DAWN-EDIT]
 
 /datum/intent/dagger/chop/bronze
 	name = "wedged chop"
@@ -177,7 +222,10 @@
 	animname = "chop"
 	blade_class = BCLASS_CHOP
 	hitsound = list('sound/combat/hits/bladed/smallslash (1).ogg', 'sound/combat/hits/bladed/smallslash (2).ogg', 'sound/combat/hits/bladed/smallslash (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.3
 	swingdelay = 5
 	clickcd = CLICK_CD_QUICK
@@ -190,7 +238,10 @@
 	animname = "chop"
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/blunt/metalblunt (1).ogg', 'sound/combat/hits/blunt/metalblunt (2).ogg', 'sound/combat/hits/blunt/metalblunt (3).ogg')
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	damfactor = 1.3
 	swingdelay = 5
 	clickcd = CLICK_CD_QUICK
@@ -244,7 +295,10 @@
 
 					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
-						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair...")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("I begin styling [H == user ? "my" : "[H]'s"] hair..."))
+						// [/NEW-DAWN-EDIT]
 						if(!do_after(user, 30 SECONDS, target = H))
 							to_chat(user, span_warning("The styling was interrupted!"))
 							return
@@ -277,7 +331,10 @@
 								head.add_bodypart_feature(new_hair)
 								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
-								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
+								// [NEW-DAWN-EDIT] - ROGUESTYLE
+								// user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair.")) // NEW-DAWN-EDIT - ORIGINAL
+								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("I finish styling [H == user ? "my" : "[H]'s"] hair."))
+								// [/NEW-DAWN-EDIT]
 
 				if("facial hairstyle")
 					if(H.gender != MALE)
@@ -291,7 +348,10 @@
 
 					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
-						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair...")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("I begin styling [H == user ? "my" : "[H]'s"] facial hair..."))
+						// [/NEW-DAWN-EDIT]
 						if(!do_after(user, 60 SECONDS, target = H))
 							to_chat(user, span_warning("The styling was interrupted!"))
 							return
@@ -316,7 +376,10 @@
 								head.add_bodypart_feature(new_facial)
 								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
-								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
+								// [NEW-DAWN-EDIT] - ROGUESTYLE
+								// user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair.")) // NEW-DAWN-EDIT - ORIGINAL
+								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("I finish styling [H == user ? "my" : "[H]'s"] facial hair."))
+								// [/NEW-DAWN-EDIT]
 			return TRUE
 	// If not using snip intent on head/skull or not a human, proceed with normal attack
 	if(user.used_intent.type == /datum/intent/snip)
@@ -337,7 +400,10 @@
 
 					var/new_style = tgui_input_list(user, "Choose their hairstyle", "Hair Styling", null|valid_hairstyles)
 					if(new_style)
-						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair..."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair...")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] begins styling [H]'s hair..."), span_notice("I begin styling [H == user ? "my" : "[H]'s"] hair..."))
+						// [/NEW-DAWN-EDIT]
 						if(!do_after(user, 60 SECONDS, target = H))
 							to_chat(user, span_warning("The styling was interrupted!"))
 							return
@@ -370,7 +436,10 @@
 								head.add_bodypart_feature(new_hair)
 								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
-								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair."))
+								// [NEW-DAWN-EDIT] - ROGUESTYLE
+								// user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair.")) // NEW-DAWN-EDIT - ORIGINAL
+								user.visible_message(span_notice("[user] finishes styling [H]'s hair."), span_notice("I finish styling [H == user ? "my" : "[H]'s"] hair."))
+								// [/NEW-DAWN-EDIT]
 
 				if("facial hairstyle")
 					if(H.gender != MALE)
@@ -384,7 +453,10 @@
 
 					var/new_style = tgui_input_list(user, "Choose their facial hairstyle", "Hair Styling", null|valid_facial_hairstyles)
 					if(new_style)
-						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair..."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair...")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] begins styling [H]'s facial hair..."), span_notice("I begin styling [H == user ? "my" : "[H]'s"] facial hair..."))
+						// [/NEW-DAWN-EDIT]
 						if(!do_after(user, 60 SECONDS, target = H))
 							to_chat(user, span_warning("The styling was interrupted!"))
 							return
@@ -409,7 +481,10 @@
 								head.add_bodypart_feature(new_facial)
 								H.rebuild_obscured_flags()
 								playsound(src, 'sound/items/flint.ogg', 50, TRUE)
-								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair."))
+								// [NEW-DAWN-EDIT] - ROGUESTYLE
+								// user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair.")) // NEW-DAWN-EDIT - ORIGINAL
+								user.visible_message(span_notice("[user] finishes styling [H]'s facial hair."), span_notice("I finish styling [H == user ? "my" : "[H]'s"] facial hair."))
+								// [/NEW-DAWN-EDIT]
 			return
 	return ..()
 
@@ -455,7 +530,10 @@
 	blade_class = BCLASS_BLUNT
 	hitsound = list('sound/combat/hits/punch/punch_hard (1).ogg', 'sound/combat/hits/punch/punch_hard (2).ogg', 'sound/combat/hits/punch/punch_hard (3).ogg')
 	damfactor = 0.6 // Less damage than a normal attack I don't want this to be better than stabbing
-	penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	clickcd = 14
 	recovery = 10
 	item_d_type = "blunt"

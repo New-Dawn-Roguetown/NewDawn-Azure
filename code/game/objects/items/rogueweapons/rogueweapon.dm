@@ -13,7 +13,10 @@
 	throwforce = 10
 	w_class = WEIGHT_CLASS_NORMAL
 	block_chance = 0
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	sharpness = IS_SHARP
 	possible_item_intents = list(SWORD_CUT, SWORD_THRUST)
 	can_parry = TRUE

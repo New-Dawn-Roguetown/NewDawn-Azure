@@ -161,26 +161,49 @@
 	return appearance_list
 
 /obj/item/bodypart/grabbedintents(mob/living/user, precise)
-	return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash) // NEW-DAWN-EDIT - ORIGINAL
+	return limb_grab_intents(user, precise)
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/bodypart/l_arm/grabbedintents(mob/living/user, precise)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/used_limb = precise
 	if(used_limb == BODY_ZONE_PRECISE_L_HAND)
 		return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash, /datum/intent/grab/disarm)
 	else
 		return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash)
+	*/
+	return limb_grab_intents(user, precise)
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/bodypart/r_arm/grabbedintents(mob/living/user, precise)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/used_limb = precise
 	if(used_limb == BODY_ZONE_PRECISE_R_HAND)
 		return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash, /datum/intent/grab/disarm)
 	else
 		return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/smash)
+	*/
+	return limb_grab_intents(user, precise)
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/bodypart/chest/grabbedintents(mob/living/user, precise)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(precise == BODY_ZONE_PRECISE_GROIN)
 		return list(/datum/intent/grab/move, /datum/intent/grab/twist, /datum/intent/grab/shove)
 	return list(/datum/intent/grab/move, /datum/intent/grab/shove)
+	*/
+	if(owner == user)
+		return list(/datum/intent/grab/move)
+	return list(/datum/intent/grab/move, /datum/intent/grab/takedown, /datum/intent/grab/throw_down)
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/bodypart/Destroy()
 	if(owner)
@@ -337,7 +360,10 @@
 //Applies brute and burn damage to the organ. Returns 1 if the damage-icon states changed at all.
 //Damage will not exceed max_damage using this proc
 //Cannot apply negative damage
-/obj/item/bodypart/proc/receive_damage(brute = 0, burn = 0, stamina = 0, blocked = 0, updating_health = TRUE, required_status = null)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /obj/item/bodypart/proc/receive_damage(brute = 0, burn = 0, stamina = 0, blocked = 0, updating_health = TRUE, required_status = null) // NEW-DAWN-EDIT - ORIGINAL
+/obj/item/bodypart/proc/receive_damage(brute = 0, burn = 0, stamina = 0, blocked = 0, updating_health = TRUE, required_status = null, bclass, wounds_handled = FALSE)
+// [/NEW-DAWN-EDIT]
 	update_HP()
 	var/hit_percent = (100-blocked)/100
 	if((!brute && !burn && !stamina) || hit_percent <= 0)
@@ -358,6 +384,9 @@
 
 	if(!brute && !burn && !stamina)
 		return FALSE
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/was_max_burn = (burn_dam >= max_damage)
+	// [/NEW-DAWN-ADD]
 	//cap at maxdamage
 	if(brute_dam + brute > max_damage)
 		brute_dam = max(brute_dam, max_damage)
@@ -371,6 +400,14 @@
 	//We've dealt the physical damages, if there's room lets apply the stamina damage.
 	stamina_dam += round(CLAMP(stamina, 0, max_stamina_damage - stamina_dam), DAMAGE_PRECISION)
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(burn > 0 && owner && !wounds_handled)
+		bclass = bclass || BCLASS_BURN
+		apply_burn_wound(burn, bclass)
+		if(!was_max_burn && owner && should_dismember(bclass, burn, null, body_zone, 0, burn, null))
+			dismember(BURN, bclass)
+
+	// [/NEW-DAWN-ADD]
 	if(owner)
 		if(owner.show_redflash())
 			if((brute + burn) < 10)

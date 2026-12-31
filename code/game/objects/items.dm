@@ -681,10 +681,16 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>NO HALVING ON WIELD</b>"
 
 		if(force)
-			inspec += "\n<b>FORCE:</b> [get_force_string(force_dynamic)] <span class='info'><a href='?src=[REF(src)];showforce=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// inspec += "\n<b>FORCE:</b> [get_force_string(force_dynamic)] <span class='info'><a href='?src=[REF(src)];showforce=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>FORCE:</b> [force_rating_text(force_dynamic)] <span class='info'><a href='?src=[REF(src)];showforce=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 		if(gripped_intents && !wielded)
 			if(force_wielded)
-				inspec += "\n<b>WIELDED FORCE:</b> [get_force_string(force_wielded)] <span class='info'><a href='?src=[REF(src)];showforcewield=1'>{?}</a></span>"
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// inspec += "\n<b>WIELDED FORCE:</b> [get_force_string(force_wielded)] <span class='info'><a href='?src=[REF(src)];showforcewield=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+				inspec += "\n<b>WIELDED FORCE:</b> [force_rating_text(force_wielded)] <span class='info'><a href='?src=[REF(src)];showforcewield=1'>(?)</a></span>"
+				// [/NEW-DAWN-EDIT]
 
 		if(wbalance)
 			inspec += "\n<b>BALANCE: </b>"
@@ -692,7 +698,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 				inspec += "Heavy"
 			if(wbalance == WBALANCE_SWIFT)
 				inspec += "Swift"
-			inspec += " <span class='info'><a href='?src=[REF(src)];explainbalance=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += " <span class='info'><a href='?src=[REF(src)];explainbalance=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += " <span class='info'><a href='?src=[REF(src)];explainbalance=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(wlength != WLENGTH_NORMAL)
 			inspec += "\n<b>LENGTH:</b> "
@@ -703,7 +712,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 					inspec += "Long"
 				if(WLENGTH_GREAT)
 					inspec += "Great"
-			inspec += " <span class='info'><a href='?src=[REF(src)];explainlength=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += " <span class='info'><a href='?src=[REF(src)];explainlength=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += " <span class='info'><a href='?src=[REF(src)];explainlength=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(has_altgrip_modes())
 			inspec += "\n<b>ALT-GRIP (RCLICK/HOTKEY(B)/CTRL+SCRLWHL)</b>"
@@ -714,7 +726,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 		var/shafttext = get_blade_dulling_text(src, verbose = TRUE)
 		if(shafttext)
-			inspec += "\n<b>SHAFT:</b> [shafttext] <span class='info'><a href='?src=[REF(src)];explainshaft=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<b>SHAFT:</b> [shafttext] <span class='info'><a href='?src=[REF(src)];explainshaft=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>SHAFT:</b> [shafttext] <span class='info'><a href='?src=[REF(src)];explainshaft=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(gripped_intents)
 			inspec += "\n<b>TWO-HANDED</b>"
@@ -723,12 +738,18 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>BULKY</b>"
 
 		if(can_parry)
-			inspec += "\n<b>DEFENSE:</b> [wdefense_dynamic] <span class='info'><a href='?src=[REF(src)];explaindef=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<b>DEFENSE:</b> [wdefense_dynamic] <span class='info'><a href='?src=[REF(src)];explaindef=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>DEFENSE:</b> [wdefense_dynamic] <span class='info'><a href='?src=[REF(src)];explaindef=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(max_blade_int)
 			inspec += "\n<b>SHARPNESS:</b> "
 			var/percent = round(((blade_int / max_blade_int) * 100), 1)
-			inspec += "[percent]% ([blade_int]) <span class='info'><a href='?src=[REF(src)];explainsharpness=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "[percent]% ([blade_int]) <span class='info'><a href='?src=[REF(src)];explainsharpness=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "[percent]% ([blade_int]) <span class='info'><a href='?src=[REF(src)];explainsharpness=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(has_wskill())
 			var/list/lines = list()
@@ -741,7 +762,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 					var/datum/skill/secondary = sk
 					lines += "- [initial(secondary.name)] ([ordered[sk]]x)"
 				LAZYCLEARLIST(ordered)
-			inspec += "\n<details><summary><b>ASSOCIATED SKILLS</b> <span class='info'><a href='?src=[REF(src)];explainskill=1'>{?}</a></span></summary>[jointext(lines, "<br>")]</details>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<details><summary><b>ASSOCIATED SKILLS</b> <span class='info'><a href='?src=[REF(src)];explainskill=1'>{?}</a></span></summary>[jointext(lines, "<br>")]</details>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<details><summary><b>ASSOCIATED SKILLS</b> <span class='info'><a href='?src=[REF(src)];explainskill=1'>(?)</a></span></summary>[jointext(lines, "<br>")]</details>"
+			// [/NEW-DAWN-EDIT]
 
 		if(istype(src, /obj/item/rogueweapon))
 			var/obj/item/rogueweapon/W = src
@@ -750,30 +774,52 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 		if(istype(src, /obj/item/rogueweapon/shield))
 			var/obj/item/rogueweapon/shield/S = src
-			inspec += "\n<b>PASSIVE PROJECTILE BLOCK:</b> [S.coverage]% <span class='info'><a href='?src=[REF(src)];explainshieldcoverage=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<b>PASSIVE PROJECTILE BLOCK:</b> [S.coverage]% <span class='info'><a href='?src=[REF(src)];explainshieldcoverage=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>PASSIVE PROJECTILE BLOCK:</b> [S.coverage]% <span class='info'><a href='?src=[REF(src)];explainshieldcoverage=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(intdamage_factor != 1 && force >= 5)
-			inspec += "\n<b>INTEGRITY DAMAGE:</b> [intdamage_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainintdamage=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<b>INTEGRITY DAMAGE:</b> [intdamage_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainintdamage=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>INTEGRITY DAMAGE:</b> [intdamage_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainintdamage=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(antibeast_factor != 1 && force >= 5)
-			inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>"
+			// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+			// inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+			inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>(?)</a></span>"
+			// [/NEW-DAWN-EDIT]
 
 		if(istype(src, /obj/item/ammo_casing/caseless/rogue))
 			var/obj/item/ammo_casing/caseless/rogue/rog_ammo = src
 			if(rog_ammo.BB) //javelins are in the same path but have no projectile variables, causing a runtime when you exmaine them, lets check if there are actual projectile attributes first
 				if(rog_ammo.BB.damage)
-					inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]"
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// inspec += "\n<b>PROJECTILE DAMAGE:</b> [rog_ammo.BB.damage]" // NEW-DAWN-EDIT - ORIGINAL
+					inspec += "\n<b>PROJECTILE DAMAGE:</b> [force_rating_text(rog_ammo.BB.damage)]"
+					// [/NEW-DAWN-EDIT]
 				if(rog_ammo.BB.flag)
 					inspec += "\n<b>Damage Type:</b> [capitalize(rog_ammo.BB.flag)]"
-				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(capitalize(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]"
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > PEN_NONE ? colorgrade_rating(capitalize(rog_ammo.BB.flag), rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]" // NEW-DAWN-EDIT - ORIGINAL
+				inspec += "\n<b>Armor Penetration:</b> [rog_ammo.BB.armor_penetration > AP_NONE ? projectile_penetration_text(rog_ammo.BB.flag, rog_ammo.BB.armor_penetration) : "<font color='#808080'>None</font>"]"
+				// [/NEW-DAWN-EDIT]
 				if(rog_ammo.BB.min_range)
 					inspec += "\n<b>MINIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.min_range] tile(s)"
 				if(rog_ammo.BB.max_range)
 					inspec += "\n<b>MAXIMUM EFFECTIVE RANGE:</b> [rog_ammo.BB.max_range] tile(s)"
+				// [NEW-DAWN-REMOVE] - VRCOMBAT
+				/*
 				if(rog_ammo.BB.dam_falloff_factor)
 					inspec += "\n<b>DAMAGE FALLOFF:</b> [get_falloff_string(rog_ammo.BB.dam_falloff_factor)]"
+				*/
+				// [/NEW-DAWN-REMOVE]
 				if(rog_ammo.BB.antibeast_factor != 1)
-					inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [rog_ammo.BB.antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>"
+					// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+					// inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [rog_ammo.BB.antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+					inspec += "\n<b>ANTI-BEAST MODIFIER:</b> [rog_ammo.BB.antibeast_factor * 100]% <span class='info'><a href='?src=[REF(src)];explainantibeast=1'>(?)</a></span>"
+					// [/NEW-DAWN-EDIT]
 
 //**** CLOTHING STUFF
 
@@ -799,15 +845,34 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 //**** General durability
 
-		if(max_integrity)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+		var/obj/item/clothing/zoned_clothing = src
+		if(max_integrity && istype(zoned_clothing) && zoned_clothing.uses_zone_integrity())
+			var/durability_help = ""
+			if(force >= 5)
+				durability_help = " <span class='info'><a href='?src=[REF(src)];explaindurability=1'>(?)</a></span>"
+			inspec += zoned_clothing.durability_inspect_text(durability_help)
+		else if(max_integrity)
+		// [/NEW-DAWN-EDIT]
 			inspec += "\n<b>DURABILITY:</b> "
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			var/eff_maxint = max_integrity - (max_integrity * integrity_failure)
 			var/eff_currint = max(obj_integrity - (max_integrity * integrity_failure), 0)
 			var/ratio =	(eff_currint / eff_maxint)
 			var/percent = round((ratio * 100), 1)
 			inspec += "[percent]% ([floor(eff_currint)])"
+			*/
+			var/percent = round((get_integrity_fraction() * 100), 1)
+			inspec += "[percent]% ([floor(max(obj_integrity - (max_integrity * integrity_failure), 0))])"
+			// [/NEW-DAWN-EDIT]
 			if(force >= 5) // Durability is rather obvious for non-weapons
-				inspec += " <span class='info'><a href='?src=[REF(src)];explaindurability=1'>{?}</a></span>"
+				// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+				// inspec += " <span class='info'><a href='?src=[REF(src)];explaindurability=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+				inspec += " <span class='info'><a href='?src=[REF(src)];explaindurability=1'>(?)</a></span>"
+				// [/NEW-DAWN-EDIT]
 		if(istype(src, /obj/item/clothing))	//awful
 			var/obj/item/clothing/C = src
 			var/str
@@ -840,7 +905,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/simpleton_price = FALSE
 
 /obj/item/get_inspect_button()
-	return " <span class='info'><a href='?src=[REF(src)];inspect=1'>{?}</a></span>"
+	// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+	// return " <span class='info'><a href='?src=[REF(src)];inspect=1'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+	return " <span class='info'><a href='?src=[REF(src)];inspect=1'>(?)</a></span>"
+	// [/NEW-DAWN-EDIT]
 
 
 /obj/item/interact(mob/user)
@@ -1146,7 +1214,10 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 
 	if(M.is_eyes_covered())
 		// you can't stab someone in the eyes wearing a mask!
-		to_chat(user, span_warning("You're going to need to remove [M.p_their()] eye protection first!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You're going to need to remove [M.p_their()] eye protection first!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I'm going to need to remove [M.p_their()] eye protection first!"))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(isbrain(M))
@@ -1333,6 +1404,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			max_sharp = max(max_sharp, IS_SHARP)
 	return max_sharp
 
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /obj/item/proc/get_dismemberment_chance(obj/item/bodypart/affecting, mob/user, zone_sel)
 	if(!get_sharpness() || !affecting.can_dismember(src))
 		return 0
@@ -1351,7 +1424,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return 0
 
 	return affecting.dismemberment_chance_from_force(nuforce, zone_sel)
-
+*/
+// [/NEW-DAWN-REMOVE]
 /obj/item/proc/get_dismember_sound()
 	if(damtype == BURN)
 		. = 'sound/blank.ogg'
@@ -1437,6 +1511,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		else
 			return "Mighty"
 
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /obj/item/proc/get_falloff_string(falloff)
 	switch(falloff)
 		if(0 to 0.25)
@@ -1449,7 +1525,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return "Marginal"
 		else
 			return "None"
-
+*/
+// [/NEW-DAWN-REMOVE]
 /obj/item/MouseEntered(location, control, params)
 	. = ..()
 
@@ -1759,6 +1836,9 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			if(!def_armor.blunt && !def_armor.slash && !def_armor.stab && !def_armor.piercing)
 				str += "<b>NO ARMOR!</b>"
 			else
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				var/defense = "[SPAN_TOOLTIP(stat_hint_absorb(), "<u><b>ABSORB:</b></u>")] [colorgrade_rating("Blunt", def_armor.blunt, elaborate = TRUE, max_tier = 5)]"
 				defense += "<br>"
 				defense += "[SPAN_TOOLTIP(stat_hint_reduce(), "<u><b>REDUCE:</b></u>")] [colorgrade_rating("Burn", def_armor.fire, elaborate = TRUE, max_tier = 5)]"
@@ -1767,6 +1847,18 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 				defense += "[colorgrade_rating("Slash", def_armor.slash, elaborate = TRUE)] | "
 				defense += "[colorgrade_rating("Stab", def_armor.stab, elaborate = TRUE)] | "
 				defense += "[colorgrade_rating("Piercing", def_armor.piercing, elaborate = TRUE)]"
+				*/
+				var/defense = "[SPAN_TOOLTIP("Weapon AP and armor wear effectively lower these ratings. Attacks dealing less than half the rating in damage are absorbed. Attacks dealing more than half the armor rating have their damage reduced by armor%. Edged attacks below the armor rating are blunted and their damage halved.", "<u><b>PROTECTION:</b></u>")] "
+				defense += "[colorgrade_rating("Blunt", def_armor.blunt, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Slash", def_armor.slash, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Stab", def_armor.stab, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Piercing", def_armor.piercing, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Fire", def_armor.fire, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Acid", def_armor.acid, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Frost", def_armor.frost, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Electrical", def_armor.electrical, elaborate = TRUE)] | "
+				defense += "[colorgrade_rating("Magic", def_armor.magic, elaborate = TRUE)]"
+				// [/NEW-DAWN-EDIT]
 				str += "[defense]<br>"
 		else
 			str += "<b>NO ARMOR!</b>"

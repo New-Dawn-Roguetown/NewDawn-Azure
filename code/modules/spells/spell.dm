@@ -629,7 +629,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 			var/mob/living/L = user
 			var/fatigue = calculate_fatigue_drain(L)
 			if(fatigue > 0)
-				L.stamina_add(fatigue)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// L.stamina_add(fatigue) // NEW-DAWN-EDIT - ORIGINAL
+				L.stamina_add(fatigue, skill_used = associated_skill)
+				// [/NEW-DAWN-EDIT]
 		invocation(user)
 		start_recharge()
 		if(sound)
@@ -638,7 +641,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 		if(isliving(user))
 			var/mob/living/L = user
 			if(releasedrain > 0)
-				L.stamina_add(calculate_fatigue_drain(L))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// L.stamina_add(calculate_fatigue_drain(L)) // NEW-DAWN-EDIT - ORIGINAL
+				L.stamina_add(calculate_fatigue_drain(L), skill_used = associated_skill)
+				// [/NEW-DAWN-EDIT]
 			if(L.has_status_effect(/datum/status_effect/buff/clash))
 				var/mob/living/carbon/human/H = user
 				H.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
@@ -699,7 +705,10 @@ GLOBAL_LIST_INIT(spells, typesof(/obj/effect/proc_holder/spell)) //needed for th
 	if(devotion_cost && ishuman(user))
 		var/mob/living/carbon/human/devotee = user
 		devotee.devotion?.update_devotion(-devotion_cost)
-		to_chat(devotee, "<font color='purple'>I [devotion_cost > 0 ? "lost" : "gained"] [abs(devotion_cost)] devotion.</font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(devotee, "<font color='purple'>I [devotion_cost > 0 ? "lost" : "gained"] [abs(devotion_cost)] devotion.</font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(devotee, "<span class='purple'>I [devotion_cost > 0 ? "lost" : "gained"] [abs(devotion_cost)] devotion.</span>")
+		// [/NEW-DAWN-EDIT]
 
 	if(user.mmb_intent && user.mmb_intent.mob_light)
 		QDEL_NULL(user.mmb_intent.mob_light)

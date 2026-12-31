@@ -139,7 +139,10 @@
 
 	var/mob/living/L = src
 	if(L?.wallpressed && L.m_intent == MOVE_INTENT_SNEAK && !istype(L.loc, /turf/open/transparent/openspace))
-		to_chat(src, span_warning("You need to step away from the wall first."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You need to step away from the wall first.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I need to step away from the wall first."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(modifiers["right"] && !modifiers["shift"] && !modifiers["alt"] && !modifiers["ctrl"])
@@ -178,6 +181,11 @@
 				var/adf = used_intent.clickcd
 				if(istype(rmb_intent, /datum/rmb_intent/aimed))
 					adf = round(adf * CLICK_CD_MOD_AIMED)
+					// [NEW-DAWN-ADD] - VRCOMBAT
+					if(ishuman(src))
+						var/mob/living/carbon/human/aimer = src
+						adf = max(round(adf * clamp(1 - ((aimer.STAPER - 10) * 0.05), 0.5, 2.0)), CLICK_CD_INTENTCAP)
+					// [/NEW-DAWN-ADD]
 				else if(istype(rmb_intent, /datum/rmb_intent/swift))
 					adf = max(round(adf * CLICK_CD_MOD_SWIFT), CLICK_CD_INTENTCAP)
 				changeNext_move(adf,used_hand)
@@ -517,7 +525,10 @@
 		to_chat(A, "<font color='#ffc400'>[target_msg]</font>")
 
 /mob/living/proc/fire_dualwield_paired(atom/A, params)
-	if(dualwield_processing || QDELETED(src) || QDELETED(A) || !stamina_add(3))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(dualwield_processing || QDELETED(src) || QDELETED(A) || !stamina_add(3)) // NEW-DAWN-EDIT - ORIGINAL
+	if(dualwield_processing || QDELETED(src) || QDELETED(A) || !stamina_add(3, skill_used = fatigue_skill_for(get_active_held_item())))
+	// [/NEW-DAWN-EDIT]
 		return
 	dualwield_processing = TRUE
 	dualwield_paired_attack(A, params)
@@ -594,7 +605,10 @@
 /mob/proc/aftermiss()
 	if(ishuman(src))
 		var/mob/living/carbon/human/H = src
-		H.stamina_add(used_intent.misscost)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// H.stamina_add(used_intent.misscost) // NEW-DAWN-EDIT - ORIGINAL
+		H.stamina_add(used_intent.misscost, skill_used = H.fatigue_skill_for(H.get_active_held_item()))
+		// [/NEW-DAWN-EDIT]
 
 //Is the atom obscured by a PREVENT_CLICK_UNDER_1 object above it
 /atom/proc/IsObscured()

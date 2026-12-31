@@ -532,7 +532,10 @@
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(item, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename the passage."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename the passage.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename the passage."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/bars/grille
 	name = "grille"
@@ -599,7 +602,10 @@
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(item, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename the grille."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename the grille.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename the grille."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/bars/pipe
 	name = "bronze pipe"
@@ -853,7 +859,10 @@
 
 /obj/structure/fluff/alch/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))
-		user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] folds [src]."), span_notice("I fold [src]."))
+		// [/NEW-DAWN-EDIT]
 		new /obj/item/folding_alchstation_stored(drop_location())
 		qdel(src)
 		return ..()
@@ -941,7 +950,10 @@
 			last_attempt = null
 			QDEL_NULL(with)
 			return
-		to_chat(user, span_warning("You sprinkle [with] over the catalyzation equipment, causing some of it to glow. Seems this setup won't do what you want..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You sprinkle [with] over the catalyzation equipment, causing some of it to glow. Seems this setup won't do what you want...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I sprinkle [with] over the catalyzation equipment, causing some of it to glow. Seems this setup won't do what I want..."))
+		// [/NEW-DAWN-EDIT]
 		QDEL_NULL(with)
 		return
 	if(seed_item)
@@ -1071,7 +1083,10 @@
 		to_chat(user, span_warning("Lacking \a [R.catalyst::name] to craft!"))
 		return FALSE
 	if (HAS_TRAIT(user, TRAIT_CURSE_MALUM))
-		to_chat(user, span_warning("Your cursed hands tremble and fail to craft... Malum forbids it."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Your cursed hands tremble and fail to craft... Malum forbids it.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("My cursed hands tremble and fail to craft... Malum forbids it."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(user.doing)
 		return
@@ -1549,7 +1564,10 @@
 		if(attacking_weapon?.max_blade_int)
 			attacking_weapon.remove_bintegrity(5)
 		living_mob.changeNext_move(CLICK_CD_MELEE)
-		living_mob.stamina_add(rand(4, 6))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// living_mob.stamina_add(rand(4, 6)) // NEW-DAWN-EDIT - ORIGINAL
+		living_mob.stamina_add(rand(4, 6), skill_used = associated_skill)
+		// [/NEW-DAWN-EDIT]
 
 		var/probby = (living_mob.STALUC / 10) * 100
 		probby = min(probby, 99)
@@ -2062,7 +2080,10 @@ GLOBAL_LIST_INIT(offering_treasure_types, list(
 	if(user.put_in_hands(newweapon))
 		to_chat(user, span_notice("[newweapon] appears in your hand."))
 	else
-		to_chat(user, span_warning("Your hands are full! [newweapon] falls to your feet."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Your hands are full! [newweapon] falls to your feet.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("My hands are full! [newweapon] falls to my feet."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/fluff/beach_umbrella
 	abstract_type = /obj/structure/fluff/beach_umbrella

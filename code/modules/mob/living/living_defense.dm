@@ -1,3 +1,6 @@
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// NEW-DAWN-EDIT - ORIGINAL
+/*
 /mob/living/carbon/proc/get_armor_class(def_zone, d_type)
 	if(!ishuman(src))
 		return ARMOR_CLASS_NONE
@@ -73,10 +76,29 @@
 				var/dullness_ratio = I.blade_int / I.max_blade_int
 				if(dullness_ratio <= SHARPNESS_TIER2_THRESHOLD && armor_tier)	//Our weapon is CHUNKED. What are we PENNING WITH.
 					blocked = block_damage * 10
-
+*/
+/mob/living/proc/run_armor_check(def_zone = null, attack_flag = "blunt", absorb_text = null, soften_text = null, armor_penetration = 0, penetrated_text, damage, blade_dulling, intdamfactor, bypass_item = null, obj/item/used_weapon, mob/living/attacker, no_debuff = FALSE)
+	var/static/list/unchunkable_flags = list("blunt", "fire")
+	if(isitem(used_weapon) && used_weapon.sharpness && used_weapon.max_blade_int && !(attack_flag in unchunkable_flags) && (used_weapon.blade_int / used_weapon.max_blade_int) <= SHARPNESS_TIER2_THRESHOLD)
+		armor_penetration = 0
+	var/armor = getarmor(def_zone, attack_flag, damage, armor_penetration, blade_dulling, intdamfactor, bypass_item, used_weapon, attacker, no_debuff)
+	if(armor > 0 && armor_penetration)
+		armor = max(0, armor - armor_penetration)
+		if(penetrated_text)
+			to_chat(src, span_danger("[penetrated_text]"))
+	else if(armor >= 100)
+		if(absorb_text)
+			to_chat(src, span_notice("[absorb_text]"))
+	else if(armor > 0)
+		if(soften_text)
+			to_chat(src, span_warning("[soften_text]"))
+// [/NEW-DAWN-EDIT]
 	if(mob_timers[MT_INVISIBILITY] > world.time)
 		mob_timers[MT_INVISIBILITY] = world.time
 		update_sneak_invis(reset = TRUE)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	return blocked
 
 
@@ -137,6 +159,12 @@
 	return pen_total
 
 /mob/living/proc/getarmor(def_zone, type, damage, armor_penetration, blade_dulling, intdamfactor, used_weapon)
+	*/
+	return armor
+
+
+/mob/living/proc/getarmor(def_zone, type, damage, armor_penetration, blade_dulling, intdamfactor, bypass_item = null, obj/item/used_weapon, mob/living/attacker, no_debuff = FALSE)
+	// [/NEW-DAWN-EDIT]
 	return 0
 
 //this returns the mob's protection against eye damage (number between -1 and 2) from bright lights
@@ -189,12 +217,18 @@
 	if(guard)
 		if(isarcyne(src))
 			if(!no_message)
-				visible_message(span_warning("[src] deflects [spell_name] with a reactive ward!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// visible_message(span_warning("[src] deflects [spell_name] with a reactive ward!")) // NEW-DAWN-EDIT - ORIGINAL
+				visible_message(span_evasion("[src] deflects [spell_name] with a reactive ward!"))
+				// [/NEW-DAWN-EDIT]
 				to_chat(src, span_notice("My ward deflects the incoming spell!"))
 			playsound(get_turf(src), pick('sound/combat/parry/shield/magicshield (1).ogg', 'sound/combat/parry/shield/magicshield (2).ogg', 'sound/combat/parry/shield/magicshield (3).ogg'), 100)
 		else
 			if(!no_message)
-				visible_message(span_warning("[src] deflects [spell_name]!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// visible_message(span_warning("[src] deflects [spell_name]!")) // NEW-DAWN-EDIT - ORIGINAL
+				visible_message(span_evasion("[src] deflects [spell_name]!"))
+				// [/NEW-DAWN-EDIT]
 				to_chat(src, span_notice("My guard deflects the incoming spell!"))
 			var/obj/item/held = get_active_held_item()
 			if(held?.parrysound)
@@ -250,11 +284,21 @@
 	var/aimed_zone = def_zone
 	var/list/roll_out = list()
 	def_zone = bullet_hit_accuracy_check(P.get_aim_from(src), def_zone, roll_out, P)
-	var/armor = run_armor_check(def_zone, P.flag, "", "",armor_penetration = P.armor_penetration, damage = P.damage, intdamfactor = P.intdamfactor, used_weapon = P)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/armor = run_armor_check(def_zone, P.flag, "", "",armor_penetration = P.armor_penetration, damage = P.damage, intdamfactor = P.intdamfactor, used_weapon = P) // NEW-DAWN-EDIT - ORIGINAL
+	var/ap = (P.flag == "blunt") ? 0 : P.armor_penetration
+	if(ishuman(P.firer))
+		var/mob/living/carbon/human/shooter = P.firer
+		ap += max((shooter.STAPER - 10) * PER_PEN_FACTOR, (shooter.STASTR - 10) * STR_PEN_FACTOR, 0)
+	var/armor = run_armor_check(def_zone, P.flag, "", "", armor_penetration = ap, damage = P.damage, intdamfactor = P.intdamfactor, used_weapon = P)
+	// [/NEW-DAWN-EDIT]
 
 	next_attack_msg.Cut()
 
 	var/on_hit_state = P.on_hit(src, armor)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/actual_damage = P.damage
 	if(istype(src, /mob/living/simple_animal))
 		var/mob/living/simple_animal/weakpoint_target = src
@@ -267,6 +311,32 @@
 		if(!apply_damage(actual_damage, P.damage_type, def_zone, armor))
 			nodmg = TRUE
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
+	*/
+	var/raw_damage = P.damage
+	if(istype(src, /mob/living/simple_animal))
+		var/mob/living/simple_animal/weakpoint_target = src
+		raw_damage *= weakpoint_target.weakpoint_damage_mod(def_zone)
+		raw_damage *= P.antibeast_factor
+		if(P.spell_damage_scaled)
+			raw_damage /= SPELL_DAMAGE_GENERAL_MODIFIER
+	var/actual_damage = ishuman(src) ? armor_actual_damage(raw_damage, armor, P.flag) : max(raw_damage - armor, 0)
+	var/nodmg = FALSE
+	if(!P.nodamage && on_hit_state != BULLET_ACT_BLOCK)
+		var/wound_class = P.woundclass
+		var/was_blunted = ishuman(src) && armor_blunts_attack(actual_damage, armor, wound_class)
+		if(was_blunted)
+			wound_class = BCLASS_BLUNT
+			actual_damage = ceil(actual_damage * 0.5)
+		last_attack_was_blunted = was_blunted
+		if(!apply_damage(actual_damage, P.damage_type, def_zone, 0, bclass = P.woundclass, wounds_handled = !!P.woundclass))
+			nodmg = TRUE
+			next_attack_msg += VISMSG_ARMOR_BLOCKED
+		else
+			if(armor > 0 && actual_damage > 0)
+				next_attack_msg += VISMSG_ARMOR_SOFTENED
+			if(was_blunted)
+				next_attack_msg += VISMSG_ARMOR_BLUNTED
+	// [/NEW-DAWN-EDIT]
 		changeNext_inCombat(IN_COMBAT_DELAY)
 		if(!P.out_of_effective_range())
 			apply_effects(stun = P.stun, knockdown = P.knockdown, unconscious = P.unconscious, slur = P.slur, stutter = P.stutter, eyeblur = P.eyeblur, drowsy = P.drowsy, blocked = armor, stamina = P.stamina, jitter = P.jitter, paralyze = P.paralyze, immobilize = P.immobilize)
@@ -274,8 +344,15 @@
 			if(!P.out_of_effective_range())
 				if(P.dismemberment || P.dismember_by_default)
 					check_projectile_dismemberment(P, def_zone,armor)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				if(P.woundclass)
 					check_projectile_wounding(P, def_zone, armor)
+				*/
+				if(wound_class)
+					check_projectile_wounding(P, def_zone, wound_class, actual_damage)
+				// [/NEW-DAWN-EDIT]
 
 				if(P.poisontype)// New proc for poisoning that respects if armor stopped damage from the projectile, by blocking or through reduction. Only called if poison type is defined.
 					if(!P.poisonamount)
@@ -284,9 +361,15 @@
 						var/mob/living/carbon/M = src
 						M.reagents.add_reagent(P.poisontype, P.poisonamount)
 						if(P.poisonfeel)
-							M.show_message(span_danger("You feel an intense [P.poisonfeel] sensation spreading swiftly from the area!"))
+							// [NEW-DAWN-EDIT] - ROGUESTYLE
+							// M.show_message(span_danger("You feel an intense [P.poisonfeel] sensation spreading swiftly from the area!")) // NEW-DAWN-EDIT - ORIGINAL
+							M.show_message(span_danger("I feel an intense [P.poisonfeel] sensation spreading swiftly from the area!"))
+							// [/NEW-DAWN-EDIT]
 
-				if(P.embedchance && !check_projectile_embed(P, def_zone, armor))
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// if(P.embedchance && !check_projectile_embed(P, def_zone, armor)) // NEW-DAWN-EDIT - ORIGINAL
+				if(P.embedchance && !check_projectile_embed(P, def_zone, was_blunted, armor))
+				// [/NEW-DAWN-EDIT]
 					P.handle_drop()
 
 				P.do_special_projectile_effect(P.firer, get_bodypart(check_zone(def_zone)), src, def_zone)
@@ -294,6 +377,10 @@
 		else
 			P.handle_drop()
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(P.flag == "acid")
+		next_attack_msg += acid_armor_message(def_zone)
+	// [/NEW-DAWN-ADD]
 	var/organ_hit_text = ""
 	var/limb_hit = hit_zone_name(def_zone)//to get the correct message info.
 	if(limb_hit)
@@ -301,8 +388,18 @@
 	if(P.hitsound && !nodmg)
 		var/volume = P.vol_by_damage()
 		playsound(loc, pick(P.hitsound), volume, TRUE, -1)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	visible_message(span_danger("[src] is hit by \a [P][organ_hit_text]![next_attack_msg.Join()]"), \
 			span_danger("I'm hit by \a [P][organ_hit_text]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
+	*/
+	var/hit_quality = P.variance_hit_quality()
+	var/bullseye = hit_quality > 0 ? "Bullseye! " : ""
+	var/hit_verb = hit_quality < 0 ? "grazed" : "hit"
+	visible_message(span_danger("[bullseye][src] is [hit_verb] by \a [P][organ_hit_text]![next_attack_msg.Join()]"), \
+			span_hit_taken("[bullseye]I'm [hit_verb] by \a [P][organ_hit_text]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
+	// [/NEW-DAWN-EDIT]
 	next_attack_msg.Cut()
 	show_ranged_accuracy_fail(P.firer, aimed_zone, def_zone, roll_out)
 
@@ -312,12 +409,24 @@
 /mob/living/proc/check_projectile_dismemberment(obj/projectile/P, def_zone)
 	return 0
 
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// NEW-DAWN-EDIT - ORIGINAL
+/*
 /mob/living/proc/check_projectile_wounding(obj/projectile/P, def_zone)
 	var/mob/living/shooter = P.firer
 	var/part_mult = (istype(shooter) && shooter.is_monster_hunting(src)) ? MONSTER_HUNTER_PART_DAMAGE_MULT : 1
 	return simple_woundcritroll(P.woundclass, P.damage * P.antibeast_factor, null, def_zone, crit_message = TRUE, penfactor = P.armor_penetration, part_mult = part_mult)
 
 /mob/living/proc/check_projectile_embed(obj/projectile/P, def_zone)
+*/
+/mob/living/proc/check_projectile_wounding(obj/projectile/P, def_zone, wound_class = null, damage = null)
+	var/mob/living/shooter = P.firer
+	var/part_mult = (istype(shooter) && shooter.is_monster_hunting(src)) ? MONSTER_HUNTER_PART_DAMAGE_MULT : 1
+	var/ap = (P.flag == "blunt") ? 0 : P.armor_penetration
+	return simple_woundcritroll(wound_class || P.woundclass, isnull(damage) ? P.damage * P.antibeast_factor : damage, null, def_zone, crit_message = TRUE, penfactor = AP_TO_PEN_TIER(ap), part_mult = part_mult)
+
+/mob/living/proc/check_projectile_embed(obj/projectile/P, def_zone, was_blunted = FALSE, blocked = 0)
+// [/NEW-DAWN-EDIT]
 	// Disable embeds on simples, allowing it to override on complex.
 	return FALSE
 
@@ -338,15 +447,36 @@
 		if(SEND_SIGNAL(src, COMSIG_LIVING_IMPACT_ZONE, I, zone) & COMPONENT_CANCEL_THROW)
 			return TRUE
 		if(!blocked)
-			var/armor = run_armor_check(zone, damage_flag, "", "", armor_penetration = I.armor_penetration, damage = I.throwforce, used_weapon = I)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// var/armor = run_armor_check(zone, damage_flag, "", "", armor_penetration = I.armor_penetration, damage = I.throwforce, used_weapon = I) // NEW-DAWN-EDIT - ORIGINAL
+			var/ap = (damage_flag == "blunt") ? 0 : I.armor_penetration
+			var/armor = run_armor_check(zone, damage_flag, "", "", armor_penetration = ap, damage = I.throwforce, used_weapon = I)
+			// [/NEW-DAWN-EDIT]
 			next_attack_msg.Cut()
 			var/nodmg = FALSE
 			var/throw_damage = I.throwforce
 			if(isanimal(src))
 				throw_damage *= I.antibeast_factor
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(!apply_damage(throw_damage, I.damtype, zone, armor))
 				nodmg = TRUE
 				next_attack_msg += VISMSG_ARMOR_BLOCKED
+			*/
+			var/actual_damage = ishuman(src) ? armor_actual_damage(throw_damage, armor, damage_flag) : max(throw_damage - armor, 0)
+			var/was_blunted = ishuman(src) && armor_blunts_attack(actual_damage, armor, I.thrown_bclass)
+			if(was_blunted)
+				actual_damage = ceil(actual_damage * 0.5)
+			if(!apply_damage(actual_damage, I.damtype, zone, 0))
+				nodmg = TRUE
+				next_attack_msg += VISMSG_ARMOR_BLOCKED
+			else
+				if(armor > 0 && actual_damage > 0)
+					next_attack_msg += VISMSG_ARMOR_SOFTENED
+				if(was_blunted)
+					next_attack_msg += VISMSG_ARMOR_BLUNTED
+			// [/NEW-DAWN-EDIT]
 			if(!nodmg)
 				changeNext_inCombat(IN_COMBAT_DELAY)
 				if(iscarbon(src))
@@ -355,16 +485,32 @@
 						var/throwee = null
 						if(throwingdatum)
 							throwee = isliving(throwingdatum.thrower) ? throwingdatum.thrower : null
+						// [NEW-DAWN-EDIT] - VRCOMBAT
+						// NEW-DAWN-EDIT - ORIGINAL
+						/*
 						affecting.bodypart_attacked_by(I.thrown_bclass, I.throwforce, throwee, affecting.body_zone, crit_message = TRUE, weapon = I)
 					I.do_special_attack_effect(I.thrownby, affecting, null, src, zone, thrown = TRUE)
 				else
 					simple_woundcritroll(I.thrown_bclass, I.throwforce, null, zone, crit_message = TRUE, penfactor = I.armor_penetration)
+						*/
+						affecting.bodypart_attacked_by(was_blunted ? BCLASS_BLUNT : I.thrown_bclass, actual_damage, throwee, affecting.body_zone, crit_message = TRUE, was_blunted = was_blunted, raw_damage = throw_damage, armor_block = armor, weapon = I)
+					I.do_special_attack_effect(I.thrownby, affecting, null, src, zone, thrown = TRUE)
+				else
+					simple_woundcritroll(was_blunted ? BCLASS_BLUNT : I.thrown_bclass, actual_damage, null, zone, crit_message = TRUE, penfactor = AP_TO_PEN_TIER(I.armor_penetration))
+						// [/NEW-DAWN-EDIT]
 					if(((throwingdatum ? throwingdatum.speed : I.throw_speed) >= EMBED_THROWSPEED_THRESHOLD) || I.embedding.embedded_ignore_throwspeed_threshold)
 						if(can_embed(I) && prob(I.embedding.embed_chance) && HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) && !HAS_TRAIT(src, TRAIT_PIERCEIMMUNE))
 							simple_add_embedded_object(I, silent = FALSE, crit_message = TRUE)
 					I.do_special_attack_effect(I.thrownby, null, null, src, null, thrown = TRUE)
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			visible_message("<span class='danger'>[src] is hit by [I]![next_attack_msg.Join()]</span>", \
 							"<span class='danger'>I'm hit by [I]![next_attack_msg.Join()]</span>")
+			*/
+			visible_message("<span class='danger'>[src] is hit by [I]![next_attack_msg.Join()]</span>", \
+							"<span class='danger hit-taken'>I'm hit by [I]![next_attack_msg.Join()]</span>")
+			// [/NEW-DAWN-EDIT]
 			next_attack_msg.Cut()
 			if(I.thrownby)
 				log_combat(I.thrownby, src, "threw and hit", I)
@@ -419,11 +565,15 @@
 	if(src != user && !isanimal(src))
 		clickcd = CLICK_CD_WRESTLING
 	user.changeNext_move(clickcd)
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	var/skill_diff = 0
 	var/combat_modifier = 1
 	skill_diff += (user.get_skill_level(/datum/skill/combat/wrestling))
 	if(!isanimal(src))
 		skill_diff -= (get_skill_level(/datum/skill/combat/wrestling))
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 	if(user == src)
 		instant = TRUE
@@ -431,6 +581,8 @@
 	if(HAS_TRAIT(user, TRAIT_NOSTRUGGLE))
 		instant = TRUE
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(surrendering)
 		combat_modifier = 2
 
@@ -447,10 +599,16 @@
 	for(var/obj/item/grabbing/G in grabbedby)
 		if(G.chokehold == TRUE)
 			combat_modifier += 0.15
+	*/
+	// [/NEW-DAWN-REMOVE]
+
 	if(!instant && !surrendering && !restrained() && !compliance)
 		if(user.badluck(10))
 			badluckmessage(user)
 			return
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/probby
 	if(!compliance)
 		probby = clamp((((4 + (((user.STASTR - STASTR)/2) + skill_diff)) * 10 + rand(-5, 5)) * combat_modifier), 5, 95)
@@ -469,6 +627,13 @@
 		user.changeNext_move(isanimal(src) ? CLICK_CD_MELEE : CLICK_CD_WRESTLING)
 		src.Immobilize(1 SECONDS)
 		src.changeNext_move(CLICK_CD_GRAB_RESIST)
+	*/
+	if(!instant && !stat && !user.win_grab_upgrade(src))
+		visible_message(span_warning("[user] struggles with [src]!"),
+						span_warning("[user] struggles to restrain me!"), span_hear("I hear aggressive shuffling!"), null, user)
+		to_chat(user, span_warning("I struggle with [src]!"))
+		playsound(src.loc, 'sound/foley/struggle.ogg', 100, FALSE, -1)
+	// [/NEW-DAWN-EDIT]
 		if(user.badluck(5))
 			badluckmessage(user)
 			user.stop_pulling(TRUE)
@@ -508,6 +673,12 @@
 	var/obj/item/grabbing/G = get_active_held_item()
 	if(!istype(G))
 		return
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(isliving(G.grabbed) && G.grab_state <= GRAB_PASSIVE)
+		G.possible_item_intents = G.weak_grab_intents()
+		update_a_intents()
+		return
+	// [/NEW-DAWN-ADD]
 	if(ismob(G.grabbed))
 		if(isitem(G.sublimb_grabbed))
 			var/obj/item/I = G.sublimb_grabbed
@@ -644,22 +815,45 @@
 
 	if(!(flags & SHOCK_VISUAL_ONLY))
 		if(!(flags & SHOCK_ILLUSION))
-			adjustFireLoss(shock_damage)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// adjustFireLoss(shock_damage) // NEW-DAWN-EDIT - ORIGINAL
+			adjustFireLoss(shock_damage, bclass = BCLASS_ELECTRICAL)
+			// [/NEW-DAWN-EDIT]
 		else
 			adjustStaminaLoss(shock_damage)
 
 	if(HAS_TRAIT(src, TRAIT_IRONMAN)) // sovl
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		visible_message(
 			span_danger("[src] was violently shocked by \the [source]!"), \
 			span_danger("Electricity tears through my metal body with ease!"), \
 			span_hear("I hear violent electrical cracking and metal popping.")
 		)
+		*/
+		visible_message(
+			span_danger("[src] was violently shocked by \the [source]!"), \
+			span_hit_taken("Electricity tears through my metal body with ease!"), \
+			span_hear("I hear violent electrical cracking and metal popping.")
+		)
+		// [/NEW-DAWN-EDIT]
 	else
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		visible_message(
 			span_danger("[src] was shocked by \the [source]!"), \
 			span_danger("I feel a powerful shock coursing through my body!"), \
 			span_hear("I hear a heavy electrical crack.")
 		)
+		*/
+		visible_message(
+			span_danger("[src] was shocked by \the [source]!"), \
+			span_hit_taken("I feel a powerful shock coursing through my body!"), \
+			span_hear("I hear a heavy electrical crack.")
+		)
+		// [/NEW-DAWN-EDIT]
 	playsound(get_turf(src), pick('sound/misc/elec (1).ogg', 'sound/misc/elec (2).ogg', 'sound/misc/elec (3).ogg'), 100, FALSE)
 	return shock_damage
 

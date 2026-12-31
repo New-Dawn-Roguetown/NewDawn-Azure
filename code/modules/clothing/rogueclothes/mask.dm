@@ -111,12 +111,18 @@
 	..()
 	if(!lensmoved)
 		playsound(user, 'sound/items/inqglassesoff.ogg', 80)
-		to_chat(user, span_info("You discreetly slide the inner lenses out of the way."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_info("You discreetly slide the inner lenses out of the way.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_info("I discreetly slide the inner lenses out of the way."))
+		// [/NEW-DAWN-EDIT]
 		REMOVE_TRAIT(user, TRAIT_NOCSHADES, "redlens")
 		lensmoved = TRUE
 		return
 	playsound(user, 'sound/items/inqglasseson.ogg', 80)
-	to_chat(user, span_info("You discreetly slide the inner lenses back into place."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You discreetly slide the inner lenses back into place.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I discreetly slide the inner lenses back into place."))
+	// [/NEW-DAWN-EDIT]
 	ADD_TRAIT(user, TRAIT_NOCSHADES, "redlens")
 	lensmoved = FALSE
 
@@ -324,13 +330,19 @@
 /obj/item/clothing/mask/rogue/facemask/steel/confessor/attackby(obj/item/I, mob/user, params)
 	. = ..()
 	if(istype(I, /obj/item/clothing/mask/rogue/spectacles/inq))
-		user.visible_message(span_warning("[user] starts to insert [I]'s lenses into [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to insert [I]'s lenses into [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to insert [I]'s lenses into [src]."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 4 SECONDS))
 			var/obj/item/clothing/mask/rogue/facemask/steel/confessor/lensed/P = new /obj/item/clothing/mask/rogue/facemask/steel/confessor/lensed(get_turf(src.loc))
 			if(user.is_holding(src))
 				user.dropItemToGround(src)
 				user.put_in_hands(P)
-			P.obj_integrity = src.obj_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// P.obj_integrity = src.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+			P.copy_integrity_from(src)
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 			qdel(I)
 		else
@@ -353,12 +365,18 @@
 /obj/item/clothing/mask/rogue/facemask/steel/confessor/lensed/attack_right(mob/user, slot)
 	if(!lensmoved)
 		playsound(user, 'sound/items/inqglassesoff.ogg', 80)
-		to_chat(user, span_info("You discreetly slide the inner lenses out of the way."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_info("You discreetly slide the inner lenses out of the way.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_info("I discreetly slide the inner lenses out of the way."))
+		// [/NEW-DAWN-EDIT]
 		REMOVE_TRAIT(user, TRAIT_NOCSHADES, "redlens")
 		lensmoved = TRUE
 		return
 	playsound(user, 'sound/items/inqglasseson.ogg', 80)
-	to_chat(user, span_info("You discreetly slide the inner lenses back into place."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You discreetly slide the inner lenses back into place.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I discreetly slide the inner lenses back into place."))
+	// [/NEW-DAWN-EDIT]
 	ADD_TRAIT(user, TRAIT_NOCSHADES, "redlens")
 	lensmoved = FALSE
 
@@ -655,7 +673,10 @@
 			to_chat(user, span_notice("This eyewear is too esoteric to fit onto the mask."))
 			return
 		if(!ontable())
-			to_chat(user, span_notice("I need to put the mask on a table first."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("I need to put the mask on a table first.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I need to put the mask on a table first."))
+			// [/NEW-DAWN-EDIT]
 		user.visible_message(span_notice("\The [user] starts fitting \the [S] into \the [src]."), span_notice("I begin to fit \the [S] into \the [src]. This is a delicate process..."))
 		if(!do_after(user, 5 SECONDS, target = src))
 			return
@@ -666,15 +687,29 @@
 		has_inlaid_spectacles = TRUE
 		// Integrity loss for having easily breakable spectacles
 		name = "bespectacled [name]"
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		max_integrity *= 0.75
 		obj_integrity = min(obj_integrity, max_integrity)
+		*/
+		set_max_integrity(max_integrity * 0.75)
+		set_integrity(min(obj_integrity, max_integrity))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/clothing/mask/rogue/lordmask/naledi/Initialize(mapload)
 	. = ..()
 	// If we have spectacles, we lose some integrity.
 	if(has_inlaid_spectacles)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		max_integrity *= 0.75
 		obj_integrity = max_integrity
+		*/
+		set_max_integrity(max_integrity * 0.75)
+		set_integrity(max_integrity)
+		// [/NEW-DAWN-EDIT]
 		name = "bespectacled [name]"
 
 /obj/item/clothing/mask/rogue/lordmask/naledi/examine(mob/user)

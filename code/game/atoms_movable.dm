@@ -191,7 +191,10 @@
 	if(pulling)
 
 		if(pulling != src)
-			pulling.pulledby = null
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// pulling.pulledby = null // NEW-DAWN-EDIT - ORIGINAL
+			pulling.pulledby = pulling.find_remaining_puller(src)
+			// [/NEW-DAWN-EDIT]
 			var/mob/living/ex_pulled = pulling
 			pulling = null
 			if(isliving(ex_pulled))

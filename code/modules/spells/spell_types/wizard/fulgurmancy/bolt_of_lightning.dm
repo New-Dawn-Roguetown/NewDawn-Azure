@@ -12,9 +12,18 @@
 	intdamfactor = SPELL_INTDAM(1)
 	spell_damage_scaled = TRUE
 	damage_type = BURN
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	nodamage = FALSE
 	speed = 0.3
 	flag = "fire"
+	*/
+	woundclass = BCLASS_ELECTRICAL
+	nodamage = FALSE
+	speed = 0.3
+	flag = "electrical"
+	// [/NEW-DAWN-EDIT]
 	light_outer_range = 7
 	var/pierces = FALSE
 	var/struck_first = FALSE

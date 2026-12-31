@@ -4,12 +4,19 @@
 	damage = 0
 	damage_type = OXY
 	nodamage = TRUE
-	armor_penetration = PEN_NONE // We shouldn't allow any projectile that forget to set to pen all
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // We shouldn't allow any projectile that forget to set to pen all // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE // We shouldn't allow any projectile that forget to set to pen all
+	// [/NEW-DAWN-EDIT]
 	pass_flags = PASSTABLE | PASSGRILLE
 	flag = "fire"
 	reflectable = REFLECT_NORMAL
 	guard_deflectable = TRUE
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = 0.5
+	*/
+	// [/NEW-DAWN-REMOVE]
 	suppress_effects_past_range = TRUE
 	max_range = MAGE_LONG_PROJ_RANGE
 	dismember_by_default = TRUE
@@ -22,7 +29,11 @@
 
 /// Energy projectiles (divine and arcane bolts) are a separate base from /magic but share the same off-screen falloff.
 /obj/projectile/energy
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	dam_falloff_factor = 0.5
+	*/
+	// [/NEW-DAWN-REMOVE]
 	suppress_effects_past_range = TRUE
 	max_range = MAGE_LONG_PROJ_RANGE
 	dismember_by_default = TRUE
@@ -161,7 +172,10 @@
 	damage = 20
 	damage_type = BURN
 	nodamage = FALSE
-	armor_penetration = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_NONE
+	// [/NEW-DAWN-EDIT]
 	flag = "fire"
 	hitsound = 'sound/blank.ogg'
 

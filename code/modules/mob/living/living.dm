@@ -262,10 +262,19 @@
 				Knockdown(30)
 			Immobilize(5)
 			var/playsound = FALSE
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(L.apply_damage(15, BRUTE, "chest", L.run_armor_check("chest", "blunt", damage = 10)))
 				playsound = TRUE
 			if(instafail)
 				if(apply_damage(15, BRUTE, "head", run_armor_check("head", "blunt", damage = 20)))
+			*/
+			if(L.apply_damage(L.armor_reduced_damage(15, L.run_armor_check("chest", "blunt", damage = 10), "blunt"), BRUTE, "chest", 0))
+				playsound = TRUE
+			if(instafail)
+				if(apply_damage(armor_reduced_damage(15, run_armor_check("head", "blunt", damage = 20), "blunt"), BRUTE, "head", 0))
+			// [/NEW-DAWN-EDIT]
 					playsound = TRUE
 			if(playsound)
 				playsound(src, "genblunt", 100, TRUE)
@@ -298,6 +307,9 @@
 
 		//stat checking block
 		if(!(world.time % 5))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			var/statchance = 50
 
 			if(STASTR > L.STASTR)
@@ -308,6 +320,10 @@
 			if(statchance < 10)
 				statchance = 10
 			if(prob(statchance))
+			*/
+			var/push_natural = rand(1, 20)
+			if(contest_won(push_natural, push_natural + STAT_MOD(STASTR), get_stat_target(L.STASTR), TRUE))
+			// [/NEW-DAWN-EDIT]
 				visible_message(span_info("[src] pushes [M]."))
 			else
 				visible_message(span_warning("[src] pushes [M]."))
@@ -364,7 +380,10 @@
 			return FALSE
 		// snowflake check for blocking mouthgrabs on biting deadites
 		if(L.zone_selected == BODY_ZONE_PRECISE_MOUTH && istype(mouth, /obj/item/grabbing/bite))
-			to_chat(L, span_warning("You can't grab [src]'s mouth while [p_theyre()] biting something!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(L, span_warning("You can't grab [src]'s mouth while [p_theyre()] biting something!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(L, span_warning("I can't grab [src]'s mouth while [p_theyre()] biting something!"))
+			// [/NEW-DAWN-EDIT]
 			return FALSE
 	return TRUE
 
@@ -438,6 +457,16 @@
 
 	AM.add_fingerprint(src)
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(isliving(AM) && AM != src)
+		var/mob/living/slippery = AM
+		if(TIMER_COOLDOWN_RUNNING(slippery, "broke_free") && slippery.stat == CONSCIOUS)
+			slippery.visible_message(span_warning("[slippery] slips from [src]'s grip."), \
+				span_warning("I slip from [src]'s grab."))
+			log_combat(src, slippery, "tried grabbing", addition="passive grab")
+			return FALSE
+	// [/NEW-DAWN-ADD]
+
 	// If we're pulling something then drop what we're currently pulling and pull this instead.
 	if(pulling && AM != pulling)
 		stop_pulling()
@@ -500,12 +529,16 @@
 				stop_pulling()
 				return
 
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		// Makes it so people who recently broke out of grabs cannot be grabbed again
 		if(TIMER_COOLDOWN_RUNNING(target, "broke_free") && target.stat == CONSCIOUS)
 			target.visible_message(span_warning("[target] slips from [src]'s grip."), \
 					span_warning("I slip from [src]'s grab."))
 			log_combat(src, target, "tried grabbing", addition="passive grab")
 			return
+		*/
+		// [/NEW-DAWN-REMOVE]
 
 		log_combat(src, target, "grabbed", addition="passive grab")
 		playsound(src.loc, 'sound/combat/shove.ogg', 50, TRUE, -1)
@@ -519,7 +552,10 @@
 			O.grabbed = C
 			O.grabbee = src
 			O.limb_grabbed = BP
-			LAZYADD(BP.grabbedby, O)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// LAZYADD(BP.grabbedby, O) // NEW-DAWN-EDIT - ORIGINAL
+			BP.add_grab(O)
+			// [/NEW-DAWN-EDIT]
 			if(item_override)
 				O.sublimb_grabbed = item_override
 			else
@@ -528,6 +564,9 @@
 			var/datum/hud/hud_used = C.hud_used
 			if(BP && hud_used?.zone_select)
 				hud_used.zone_select.update_limb(BP.body_zone)
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			O.possible_item_intents = O.weak_grab_intents()
+			// [/NEW-DAWN-ADD]
 			put_in_hands(O)
 			O.update_hands(src)
 			if(HAS_TRAIT(src, TRAIT_STRONG_GRABBER) || item_override)
@@ -848,13 +887,20 @@
 	set hidden = 1
 	if(stat)
 		return
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(pulledby)
 		to_chat(src, span_warning("I'm grabbed!"))
 		return
+	*/
+	// [/NEW-DAWN-REMOVE]
 	if(resting)
 		if(!IsKnockdown() && !IsStun() && !IsParalyzed())
 			src.visible_message(span_notice("[src] stands up."))
-			if(move_after(src, 20, target = src))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(move_after(src, 20, target = src)) // NEW-DAWN-EDIT - ORIGINAL
+			if(can_rise_on_legs() && move_after(src, 20, target = src) && rise_from_hold())
+			// [/NEW-DAWN-EDIT]
 				set_resting(FALSE, FALSE)
 				return TRUE
 		else
@@ -866,13 +912,19 @@
 	set hidden = 1
 	if(stat)
 		return
-	if(pulledby)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(pulledby) // NEW-DAWN-EDIT - ORIGINAL
+	if(pulledby && !resting)
+	// [/NEW-DAWN-EDIT]
 		to_chat(src, span_warning("I'm grabbed!"))
 		return
 	if(resting)
 		if(!IsKnockdown() && !IsStun() && !IsParalyzed())
 			src.visible_message(span_info("[src] begins to stand up."))
-			if(move_after(src, 20, target = src))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(move_after(src, 20, target = src)) // NEW-DAWN-EDIT - ORIGINAL
+			if(can_rise_on_legs() && move_after(src, 20, target = src) && rise_from_hold())
+			// [/NEW-DAWN-EDIT]
 				set_resting(FALSE, FALSE)
 		else
 			src.visible_message(span_warning("[src] struggles to stand up."))
@@ -1427,7 +1479,10 @@
 
 	var/wrestling_diff = 0
 	var/resist_chance = 55
-	var/mob/living/L = pulledby
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/mob/living/L = pulledby // NEW-DAWN-EDIT - ORIGINAL
+	var/mob/living/L = pick_resist_opponent()
+	// [/NEW-DAWN-EDIT]
 	var/combat_modifier = 1
 	var/agg_grab = FALSE
 
@@ -1449,6 +1504,11 @@
 		playsound(src.loc, 'sound/combat/grabbreak.ogg', 50, TRUE, -1)
 		L.stop_pulling()
 		return TRUE
+
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(!HAS_TRAIT(src, TRAIT_GARROTED))
+		return wrestling_resist(L, moving_resist)
+	// [/NEW-DAWN-ADD]
 
 	if(mind)
 		wrestling_diff += (get_skill_level(/datum/skill/combat/wrestling)) //NPCs don't use this
@@ -1485,6 +1545,11 @@
 	else
 		resist_chance += (STACON - (agg_grab ? L.STASTR : L.STAWIL)) * 5
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(HAS_TRAIT(src, TRAIT_DODGEEXPERT))
+		resist_chance += (STASPD - 10) * 3
+
+	// [/NEW-DAWN-ADD]
 	if(HAS_TRAIT(src, TRAIT_PACIFISM)) // pacifists can't bait nor feint anymore, so this is necessary to make them not total pushovers
 		resist_chance = max(resist_chance, 25) // 25% base chance to slip free from grapples, number can be jakked freely based on how it feels
 
@@ -1501,7 +1566,10 @@
 
 	if(moving_resist && client) //we resisted by trying to move
 		client.move_delay = world.time + 20
-	stamina_add(rand(5,15))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// stamina_add(rand(5,15)) // NEW-DAWN-EDIT - ORIGINAL
+	stamina_add(rand(5,15), skill_used = /datum/skill/combat/wrestling)
+	// [/NEW-DAWN-EDIT]
 
 	if(!prob(resist_chance))
 		var/rchance = ""
@@ -2102,10 +2170,14 @@
 			should_be_lying = buckled.buckle_lying
 
 	if(should_be_lying)
+		// [NEW-DAWN-REMOVE] - VRCOMBAT
+		/*
 		// Track when we transition from standing to prone for dismemberment grace period
 		if(mobility_flags & MOBILITY_STAND)
 			if(mob_timers)
 				mob_timers["last_standing"] = world.time
+		*/
+		// [/NEW-DAWN-REMOVE]
 		resting = TRUE
 		mobility_flags &= ~MOBILITY_STAND
 		if(buckled)
@@ -2497,7 +2569,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 					dist_text = "a few paces away"
 				else
 					dist_text = "in the distance"
-			to_chat(src, span_notice("You spot a faint trail [dist_text] to the [dir_text]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_notice("You spot a faint trail [dist_text] to the [dir_text].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_notice("I spot a faint trail [dist_text] to the [dir_text]."))
+			// [/NEW-DAWN-EDIT]
 
 		var/trackskill = get_skill_level(/datum/skill/misc/tracking)
 		var/has_tracking_perk = HAS_TRAIT(src, TRAIT_PERFECT_TRACKER)
@@ -2640,7 +2715,10 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 				if("fog")
 					to_chat(src, span_warning("Nothing can be seen, a thick fog has set in."))
 					return
-			to_chat(src, span_warning("There is nothing unusual about this weather.."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_warning("There is nothing unusual about this weather..")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("There is nothing unusual about this weather."))
+			// [/NEW-DAWN-EDIT]
 			do_time_change()
 		return
 

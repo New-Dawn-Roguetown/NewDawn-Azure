@@ -129,7 +129,10 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	if(active_special.custom_skill)
 		skill_level = get_skill_level(active_special.custom_skill)
 	if(!HAS_TRAIT(src, TRAIT_BATTLEMASTER) && skill_level < SKILL_LEVEL_JOURNEYMAN)
-		to_chat(src, span_info("I'm not knowledgeable enough in the arts of this weapon to use this."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_info("I'm not knowledgeable enough in the arts of this weapon to use this.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I'm not knowledgeable enough in the arts of this weapon to use this."))
+		// [/NEW-DAWN-EDIT]
 		return
 	var/atom/parent = W || src
 	if(active_special.check_range(src, target) && active_special.check_reqs(src, parent) && active_special.apply_cost(src))
@@ -142,7 +145,10 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 	if(L && stamcost)
 		//If <1 it's %-age based, if >=1 it's just a flat amount.
 		var/cost = (stamcost < 1) ? (L.max_stamina * stamcost) : stamcost
-		return L.stamina_add(cost)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// return L.stamina_add(cost) // NEW-DAWN-EDIT - ORIGINAL
+		return L.stamina_add(cost, skill_used = custom_skill || L.fatigue_skill_for(L.get_active_held_item()))
+		// [/NEW-DAWN-EDIT]
 	else
 		return TRUE
 
@@ -382,12 +388,26 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 		var/obj/item/bodypart/affecting = HT.get_bodypart(zone)
 		if(!affecting)
 			affecting = HT.get_bodypart(BODY_ZONE_CHEST)//fallback for if we're targeting a missing limb
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		var/armor_block = HT.run_armor_check(zone, d_type, 0, damage = dam, used_weapon = W, armor_penetration = (no_pen ? PEN_NONE : 0))
 		if(full_pen)
 			armor_block = 0		//You block NOTHING, sir!
 		if(HT.apply_damage(dam, W.damtype, affecting, armor_block))
 			affecting.bodypart_attacked_by(bclass, dam, howner, armor = armor_block, crit_message = TRUE, weapon = W)
-			msg += "<b> It pierces through to their flesh!</b>"
+		*/
+		var/armor_block = HT.run_armor_check(zone, d_type, 0, damage = dam, used_weapon = W, armor_penetration = (no_pen ? AP_NONE : 0))
+		if(full_pen)
+			armor_block = 0		//You block NOTHING, sir!
+		dam = HT.armor_reduced_damage(dam, armor_block, null)
+		if(HT.apply_damage(dam, W.damtype, affecting, 0))
+			affecting.bodypart_attacked_by(bclass, dam, howner, armor_block = armor_block, crit_message = TRUE, weapon = W)
+		// [/NEW-DAWN-EDIT]
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// msg += "<b> It pierces through to their flesh!</b>" // NEW-DAWN-EDIT - ORIGINAL
+			msg += "<b> It pierces through to their [affecting.skeletonized ? "bone" : (affecting.is_organic_limb() ? "flesh" : "frame")]!</b>"
+			// [/NEW-DAWN-EDIT]
 			playsound(HT, pick(W.hitsound), 80, TRUE)
 	else
 		target.attacked_by(W, howner)

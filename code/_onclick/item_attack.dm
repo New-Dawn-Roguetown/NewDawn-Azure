@@ -11,8 +11,18 @@
 	*/
 /obj/item/proc/melee_attack_chain(mob/user, atom/target, params)
 	if(user.check_arm_grabbed(user.active_hand_index) || (wielded && user.check_arm_grabbed(user.get_inactive_hand_index())))
-		to_chat(user, span_notice("I can't move my arm!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("I can't move my arm!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't move my arm!"))
+		// [/NEW-DAWN-EDIT]
 		return
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(isliving(user) && wlength >= WLENGTH_LONG)
+		var/mob/living/grappler = user
+		if(grappler.in_ground_grapple())
+			to_chat(user, span_warning("[src] is too long to use while grappling on the ground!"))
+			return
+	// [/NEW-DAWN-ADD]
 	if(!user.has_hand_for_held_index(user.active_hand_index, TRUE)) //we obviously have a hadn, but we need to check for fingers/prosthetics
 		to_chat(user, span_warning("I can't move the fingers."))
 		return
@@ -85,6 +95,11 @@
 	var/adf = user.used_intent.clickcd
 	if(istype(user.rmb_intent, /datum/rmb_intent/aimed))
 		adf = round(adf * CLICK_CD_MOD_AIMED)
+		// [NEW-DAWN-ADD] - VRCOMBAT
+		if(ishuman(user))
+			var/per_mult = clamp(1 - ((user.STAPER - 10) * 0.05), 0.5, 2.0)
+			adf = max(round(adf * per_mult), CLICK_CD_INTENTCAP)
+		// [/NEW-DAWN-ADD]
 	if(istype(user.rmb_intent, /datum/rmb_intent/swift))
 		adf = max(round(adf * CLICK_CD_MOD_SWIFT), CLICK_CD_INTENTCAP)
 	user.changeNext_move(adf)
@@ -111,15 +126,23 @@
 	else if(_attacker_signal & COMPONENT_ITEM_NO_DEFENSE)
 		override_status = ATTACK_OVERRIDE_NODEFENSE
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(HAS_TRAIT(M, TRAIT_TEMPO))
 		if(ishuman(M) && ishuman(user) && user.mind)
 			var/mob/living/carbon/human/H = M
 			H.process_tempo_attack(user)
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 
 	if(item_flags & NOBLUDGEON)
 		return FALSE
 
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(M == user && user.cmode)
+		return FALSE
+	// [/NEW-DAWN-ADD]
 	if(force && HAS_TRAIT(user, TRAIT_PACIFISM))
 		to_chat(user, span_warning("I don't want to harm other living beings!"))
 		return
@@ -196,6 +219,9 @@
 
 	M.on_attacked_as_pacifist(user)
 
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	var/rmb_stam_penalty = 0
 	if(istype(user.rmb_intent, /datum/rmb_intent/strong))
 		rmb_stam_penalty = EXTRA_STAMDRAIN_SWIFSTRONG
@@ -205,6 +231,11 @@
 	// Release drain on attacks besides unarmed attacks/grabs is 1, so it'll just be whatever the penalty is + 1.
 	// Unarmed attacks are the only ones right now that have differing releasedrain, see unarmed attacks for their calc.
 	user.stamina_add(user.used_intent.releasedrain + rmb_stam_penalty)
+	*/
+	user.stamina_add(get_stamina_cost(src, user), skill_used = user.fatigue_skill_for(src))
+	if(istype(user.rmb_intent, /datum/rmb_intent/strong))
+		user.energy_add(-max(23 - (user.STAWIL + user.get_skill_level(/datum/skill/misc/athletics)), 3))
+	// [/NEW-DAWN-EDIT]
 	if(user.mob_biotypes & MOB_UNDEAD)
 		if(M.has_status_effect(/datum/status_effect/buff/necras_vow))
 			if(isnull(user.mind))
@@ -246,11 +277,22 @@
 	if(M.attacked_by(src, user))
 		M.on_hit_as_pacifist(user)
 
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		var/tempsound = cached_intent?.hitsound
 		if(tempsound)
 			playsound(M.loc, tempsound, 100, FALSE, -1)
 		else
 			playsound(M.loc, "nodmg", 100, FALSE, -1)
+		*/
+		if(!M.armor_sounded_blunted_hit())
+			var/tempsound = cached_intent?.hitsound
+			if(tempsound)
+				playsound(M.loc, tempsound, 100, FALSE, -1)
+			else
+				playsound(M.loc, "nodmg", 100, FALSE, -1)
+		// [/NEW-DAWN-EDIT]
 
 		if(M.has_flaw(/datum/charflaw/addiction/thrillseeker))
 			var/datum/component/arousal/CAR = M.GetComponent(/datum/component/arousal)
@@ -346,6 +388,10 @@
 
 	if(!istype(user))
 		return newforce
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(user.used_intent && !user.used_intent.damfactor)
+		return 0
+	// [/NEW-DAWN-ADD]
 
 	var/dullness_ratio
 	if(I.max_blade_int && I.sharpness != IS_BLUNT)
@@ -356,6 +402,10 @@
 		var/mob/living/carbon/C = user
 		if(C.domhand)
 			used_str = C.get_str_arms(C.used_hand)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(istype(user.rmb_intent, /datum/rmb_intent/weak))
+		used_str--
+	// [/NEW-DAWN-ADD]
 	if(used_str >= 11)
 		var/strmod
 		if(used_str > STRENGTH_SOFTCAP && !HAS_TRAIT(user, TRAIT_STRENGTH_UNCAPPED))
@@ -376,12 +426,26 @@
 
 	if(I.minstr)
 		var/effective = I.minstr
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		if(I.wielded)
 			effective = max(I.minstr / 2, 1)
+		*/
+		if((I.item_flags & GIANT_WEAPON) && !HAS_TRAIT(user, TRAIT_GIANT_WEAPON_WIELDER))
+			effective = I.minstr * 2
+		if(I.wielded)
+			effective = max(effective / 2, 1)
+		// [/NEW-DAWN-EDIT]
 		if(effective > user.STASTR)
 			newforce = max(newforce*0.3, 1)
 			if(prob(33))
-				if(I.wielded)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// if(I.wielded) // NEW-DAWN-EDIT - ORIGINAL
+				if(I.item_flags & GIANT_WEAPON)
+					to_chat(user, span_warning(I.wielded ? "I struggle to control this massive weapon with both hands!" : "This weapon is far too heavy for me to wield properly!"))
+				else if(I.wielded)
+				// [/NEW-DAWN-EDIT]
 					to_chat(user, span_info("I am too weak to wield this weapon properly with both hands."))
 				else
 					to_chat(user, span_info("I am too weak to wield this weapon properly with one hand."))
@@ -484,7 +548,10 @@
 			newdam *= damflerp
 			newdam = round(newdam)	//floors it, making the scaling harsher
 	newforce = (newforce + newdam) * dullfactor
-	if(user.used_intent.get_chargetime() && user.client?.chargedprog < 100)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// if(user.used_intent.get_chargetime() && user.client?.chargedprog < 100) // NEW-DAWN-EDIT - ORIGINAL
+	if(user.used_intent.get_chargetime() && user.client && user.client.chargedprog < 100)
+	// [/NEW-DAWN-EDIT]
 		newforce = newforce * 0.5
 	if(!(user.mobility_flags & MOBILITY_STAND))
 		newforce *= 0.5
@@ -497,6 +564,9 @@
 				to_chat(user, span_info("The blade is dull..."))
 			newforce *= (lerpratio * 2)
 
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(istype(user.rmb_intent, /datum/rmb_intent/strong))
 		newforce += (I.force_dynamic * STRONG_STANCE_DMG_BONUS)
 
@@ -504,6 +574,20 @@
 		newforce = (newforce * WEAK_STANCE_DMG_MULT)
 
 	newforce = CLAMP(newforce, user.used_intent.min_intent_damage, user.used_intent.max_intent_damage)
+	*/
+	var/variance_center = 0
+	if(ishuman(user))
+		variance_center += (user.STALUC - 10) * 0.0125
+		if(I.associated_skill)
+			variance_center += user.get_skill_level(I.associated_skill) * 0.025
+	if(istype(user.rmb_intent, /datum/rmb_intent/strong))
+		variance_center = 1
+	if(istype(user.rmb_intent, /datum/rmb_intent/weak))
+		variance_center = -1
+	var/variance_roll = get_damage_variance(I.damage_profile_skill(), variance_center, user)
+	newforce = newforce * (1 + (variance_roll / 100))
+	newforce = max(round(newforce, 1), 1)
+	// [/NEW-DAWN-EDIT]
 
 	return newforce
 
@@ -546,9 +630,16 @@
 		return 0
 	log_combat(user, src, "attacked", I)
 	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// verbu = pick(user.used_intent.attack_verb) // NEW-DAWN-EDIT - ORIGINAL
+	if(length(user.used_intent.attack_verb))
+		verbu = pick(user.used_intent.attack_verb)
+	// [/NEW-DAWN-EDIT]
 	if(newforce > 1)
-		if(user.stamina_add(5))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(user.stamina_add(5)) // NEW-DAWN-EDIT - ORIGINAL
+		if(user.stamina_add(get_stamina_cost(I, user), skill_used = struck_object_skill(blade_dulling, I)))
+		// [/NEW-DAWN-EDIT]
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
 		else
 			user.visible_message(span_warning("[user] [verbu] [src] with [I]!"))
@@ -602,9 +693,16 @@
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	log_combat(user, src, "attacked", I)
 	var/verbu = "hits"
-	verbu = pick(user.used_intent.attack_verb)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// verbu = pick(user.used_intent.attack_verb) // NEW-DAWN-EDIT - ORIGINAL
+	if(length(user.used_intent.attack_verb))
+		verbu = pick(user.used_intent.attack_verb)
+	// [/NEW-DAWN-EDIT]
 	if(newforce > 1)
-		if(user.stamina_add(5))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(user.stamina_add(5)) // NEW-DAWN-EDIT - ORIGINAL
+		if(user.stamina_add(get_stamina_cost(I, user), skill_used = struck_object_skill(blade_dulling, I)))
+		// [/NEW-DAWN-EDIT]
 			user.visible_message(span_danger("[user] [verbu] [src] with [I]!"))
 		else
 			user.visible_message(span_warning("[user] [verbu] [src] with [I]!"))
@@ -698,10 +796,16 @@
 	I.funny_attack_effects(src, user)
 	if(I.force_dynamic)
 		var/newforce = get_complex_damage(I, user)
-		var/pen = user.used_intent.penfactor
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// var/pen = user.used_intent.penfactor // NEW-DAWN-EDIT - ORIGINAL
+		var/pen = AP_TO_PEN_TIER(melee_armor_penetration(I, user))
+		// [/NEW-DAWN-EDIT]
 		// No sweetspot penalty if they are prone
 		if(user.used_intent.out_of_effective_range(src, user))
-			pen = PEN_NONE
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// pen = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+			pen = 0
+			// [/NEW-DAWN-EDIT]
 			newforce *= EFF_RANGE_MISS_DAMFACTOR
 		apply_damage(newforce, I.damtype, def_zone = hitlim)
 		I.remove_bintegrity(1)
@@ -801,10 +905,16 @@
 	if(hit_area)
 		message_hit_area = "[hit_area]"
 	var/attack_message = span_combatsecondary("[src] is [message_verb] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
-	var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!") // NEW-DAWN-EDIT - ORIGINAL
+	var/attack_message_local = span_hit_taken("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
+	// [/NEW-DAWN-EDIT]
 	if(user in viewers(src, null))
 		attack_message = span_combatsecondary("[user] [message_verb] [src] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
-		attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!") // NEW-DAWN-EDIT - ORIGINAL
+		attack_message_local = span_hit_taken("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
+		// [/NEW-DAWN-EDIT]
 
 	//Janky, but you'll see BIG TEXT for both the hits you make and take.
 	if(src != user)

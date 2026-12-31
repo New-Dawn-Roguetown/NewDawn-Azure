@@ -45,7 +45,10 @@
 
 /datum/action/cooldown/spell/projectile/arcyne_barrage/get_spell_statistics(mob/living/user)
 	var/list/stats = ..()
-	stats += span_info("Damage: [SPELL_DMG(45)] per bolt ([bolts_per_pulse] per pulse, pierces up to 5)")
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// stats += span_info("Damage: [SPELL_DMG(45)] per bolt ([bolts_per_pulse] per pulse, pierces up to 5)") // NEW-DAWN-EDIT - ORIGINAL
+	stats += span_info("Damage: [SPELL_DMG(30)] per bolt ([bolts_per_pulse] per pulse, pierces up to 5)")
+	// [/NEW-DAWN-EDIT]
 	return stats
 
 /datum/action/cooldown/spell/projectile/arcyne_barrage/before_cast(atom/cast_on)
@@ -127,7 +130,10 @@
 	collision_element = PROJECTILE_ELEMENT_ARCYNE
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "arcyne_bolt"
-	damage = SPELL_DMG(45)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// damage = SPELL_DMG(45) // NEW-DAWN-EDIT - ORIGINAL
+	damage = SPELL_DMG(30)
+	// [/NEW-DAWN-EDIT]
 	nodamage = FALSE
 	damage_type = BRUTE
 	woundclass = BCLASS_BLUNT

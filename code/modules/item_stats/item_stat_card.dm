@@ -44,6 +44,9 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 	return TRUE
 
 /proc/stat_hint_penfactor()
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	return "Armor Penetration determines how much of this attack goes through armor.\n\
 	Each armor piece has a blocking tier (Light, Medium, Heavy, Blacksteel).\n\
 	Penetration below the armor tier: fully blocked.\n\
@@ -53,6 +56,13 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 	Piercing damage (arrows, bolts) ignores those modifiers and uses fixed amounts based on whether penetration matches or exceeds the tier.\n\
 	All attacks go through armor with no protection of that type, including attacks with no armor penetration.\n\
 	Blunt and Burn attacks bypass this system entirely and use damage reduction instead."
+	*/
+	return "Armor Penetration is subtracted from the protection rating of the armor covering the struck part.\n\
+	Hits weaker than half of the remaining rating are absorbed. Stronger hits are reduced by it as a percentage.\n\
+	Edged hits that deal less damage than the remaining rating are blunted and only bruise.\n\
+	Strength adds penetration to heavy weapons, Perception to swift ones, and both to balanced ones.\n\
+	Worn armor protects worse on the parts where it was damaged."
+	// [/NEW-DAWN-EDIT]
 
 /proc/stat_hint_absorb()
 	return "Each tier increases effective HP of the armor by 20%. Absorbed attacks never reach HP. The armor must be broken first."
@@ -63,10 +73,22 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 /proc/stat_hint_block()
 	return "Blocks attacks below this tier (Armor takes all damage). Same tier penetrates 20% (80% goes to armor). Exceeding tier penetrates fully."
 
-/proc/stat_card_row(label, value, tier, max_tier, hint)
+// [NEW-DAWN-ADD] - VRCOMBAT
+/proc/stat_hint_protection()
+	return "Weapon penetration and armor wear lower this rating. Hits weaker than half of the rating are absorbed. Stronger hits are reduced by it as a percentage."
+// [/NEW-DAWN-ADD]
+
+// [NEW-DAWN-EDIT] - ROGUESTYLE
+// /proc/stat_card_row(label, value, tier, max_tier, hint) // NEW-DAWN-EDIT - ORIGINAL
+/proc/stat_card_row(label, value, tier, max_tier, hint, color)
+// [/NEW-DAWN-EDIT]
 	var/list/row = list("label" = label)
 	if(hint)
 		row["hint"] = hint
+	// [NEW-DAWN-ADD] - ROGUESTYLE
+	if(color)
+		row["color"] = color
+	// [/NEW-DAWN-ADD]
 	if(!isnull(value))
 		row["value"] = "[value]"
 	if(!isnull(tier))
@@ -118,9 +140,16 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 					suffix = "not usable"
 			rows += list(stat_card_row("Effective Range", "[suffix] [intent.effective_range] paces"))
 		if(intent.damfactor != 1)
-			rows += list(stat_card_row("Damage", intent.damfactor))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// rows += list(stat_card_row("Damage", intent.damfactor)) // NEW-DAWN-EDIT - ORIGINAL
+			rows += list(stat_card_row("Damage", get_damfactor_string(intent.damfactor), hint = get_damfactor_hint(intent.damfactor), color = rating_color(get_damfactor_tier(intent.damfactor), DAMFACTOR_RATING_TIERS)))
+			// [/NEW-DAWN-EDIT]
 		if(intent.penfactor > PEN_NONE)
-			rows += list(stat_card_row("Armor Penetration", capitalize(intent.item_d_type), clamp(intent.penfactor, 0, 4), 4, stat_hint_penfactor()))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// rows += list(stat_card_row("Armor Penetration", capitalize(intent.item_d_type), clamp(intent.penfactor, 0, 4), 4, stat_hint_penfactor())) // NEW-DAWN-EDIT - ORIGINAL
+			var/penetration_tier = get_intent_penetration_tier(intent.penfactor)
+			rows += list(stat_card_row("Armor Penetration", "[capitalize(intent.item_d_type)], [get_penetration_string(penetration_tier)]", hint = "[get_intent_penetration_hint(intent.penfactor)].\n[stat_hint_penfactor()]", color = rating_color(penetration_tier, PENETRATION_RATING_TIERS)))
+			// [/NEW-DAWN-EDIT]
 		if(intent.get_chargetime())
 			rows += list(stat_card_row("Charge Time"))
 		if(intent.movement_interrupt)
@@ -200,9 +229,15 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 	if(minstr_req)
 		stats += list(stat_card_row("NO HALVING ON WIELD"))
 	if(force)
-		stats += list(stat_card_row("FORCE", "[get_force_string(force_dynamic)] ([force_dynamic])"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// stats += list(stat_card_row("FORCE", "[get_force_string(force_dynamic)] ([force_dynamic])")) // NEW-DAWN-EDIT - ORIGINAL
+		stats += list(stat_card_row("FORCE", get_force_string(round(force_dynamic)), hint = "Exact force: [force_dynamic]", color = rating_color(get_force_tier(force_dynamic), FORCE_RATING_TIERS)))
+		// [/NEW-DAWN-EDIT]
 	if(gripped_intents && force_wielded)
-		stats += list(stat_card_row("WIELDED FORCE", "[get_force_string(force_wielded)] ([force_wielded])"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// stats += list(stat_card_row("WIELDED FORCE", "[get_force_string(force_wielded)] ([force_wielded])")) // NEW-DAWN-EDIT - ORIGINAL
+		stats += list(stat_card_row("WIELDED FORCE", get_force_string(round(force_wielded)), hint = "Exact force: [force_wielded]", color = rating_color(get_force_tier(force_wielded), FORCE_RATING_TIERS)))
+		// [/NEW-DAWN-EDIT]
 	if(wbalance)
 		stats += list(stat_card_row("BALANCE", get_altgrip_balance(wbalance)))
 	if(wlength != WLENGTH_NORMAL)
@@ -321,11 +356,23 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 	var/datum/armor/rating = armor
 	if(istype(rating) && (rating.blunt || rating.slash || rating.stab || rating.piercing))
 		var/list/armor_rows = list()
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		armor_rows += list(stat_card_row("ABSORB", "Blunt", clamp(rating.blunt, 0, 5), 5, stat_hint_absorb()))
 		armor_rows += list(stat_card_row("REDUCE", "Burn", clamp(rating.fire, 0, 5), 5, stat_hint_reduce()))
 		armor_rows += list(stat_card_row("BLOCK", "Slash", clamp(rating.slash, 0, 4), 4, stat_hint_block()))
 		armor_rows += list(stat_card_row("", "Stab", clamp(rating.stab, 0, 4), 4))
 		armor_rows += list(stat_card_row("", "Piercing", clamp(rating.piercing, 0, 4), 4))
+		*/
+		var/list/protection = list("Blunt" = rating.blunt, "Slash" = rating.slash, "Stab" = rating.stab, "Piercing" = rating.piercing)
+		for(var/damage_type in protection)
+			armor_rows += list(stat_card_row(damage_type, protection[damage_type], hint = stat_hint_protection()))
+		var/list/resistance = list("Fire" = rating.fire, "Acid" = rating.acid, "Frost" = rating.frost, "Electrical" = rating.electrical, "Magic" = rating.magic)
+		for(var/damage_type in resistance)
+			if(resistance[damage_type])
+				armor_rows += list(stat_card_row(damage_type, resistance[damage_type], hint = stat_hint_protection()))
+		// [/NEW-DAWN-EDIT]
 		card["armor"] = armor_rows
 	else
 		card["armor"] = list(stat_card_row("NO ARMOR!"))
@@ -357,19 +404,34 @@ GLOBAL_DATUM(item_preview, /datum/item_preview)
 	if(!BB)
 		return card
 	if(BB.damage)
-		stats += list(stat_card_row("PROJECTILE DAMAGE", BB.damage))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// stats += list(stat_card_row("PROJECTILE DAMAGE", BB.damage)) // NEW-DAWN-EDIT - ORIGINAL
+		stats += list(stat_card_row("PROJECTILE DAMAGE", get_force_string(round(BB.damage)), hint = "Exact damage: [BB.damage]", color = rating_color(get_force_tier(BB.damage), FORCE_RATING_TIERS)))
+		// [/NEW-DAWN-EDIT]
 	if(BB.flag)
 		stats += list(stat_card_row("Damage Type", capitalize(BB.flag)))
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(BB.armor_penetration > PEN_NONE)
 		stats += list(stat_card_row("Armor Penetration", capitalize("[BB.flag]"), clamp(BB.armor_penetration, 0, 4), 4, stat_hint_penfactor()))
+	*/
+	if(BB.armor_penetration > AP_NONE)
+		var/penetration_tier = get_projectile_penetration_tier(BB.armor_penetration)
+		stats += list(stat_card_row("Armor Penetration", "[capitalize("[BB.flag]")], [get_penetration_string(penetration_tier)]", hint = "Lowers the armor rating by [BB.armor_penetration].\n[stat_hint_penfactor()]", color = rating_color(penetration_tier, PENETRATION_RATING_TIERS)))
+	// [/NEW-DAWN-EDIT]
 	else
 		stats += list(stat_card_row("Armor Penetration", "None"))
 	if(BB.min_range)
 		stats += list(stat_card_row("MINIMUM EFFECTIVE RANGE", "[BB.min_range] tile(s)"))
 	if(BB.max_range)
 		stats += list(stat_card_row("MAXIMUM EFFECTIVE RANGE", "[BB.max_range] tile(s)"))
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(BB.dam_falloff_factor)
 		stats += list(stat_card_row("DAMAGE FALLOFF", get_falloff_string(BB.dam_falloff_factor)))
+	*/
+	// [/NEW-DAWN-REMOVE]
 	if(BB.antibeast_factor != 1)
 		stats += list(stat_card_row("ANTI-BEAST MODIFIER", "[BB.antibeast_factor * 100]%"))
 	return card

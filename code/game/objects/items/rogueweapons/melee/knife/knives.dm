@@ -59,10 +59,19 @@
 		)
 
 /obj/item/rogueweapon/huntingknife/twirl_success(mob/living/user)
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	user.visible_message(
 		span_notice("[user] spins [src] around [user.p_their()] finger."),
 		span_notice("You spin [src] around your finger."),
 	)
+	*/
+	user.visible_message(
+		span_notice("[user] spins [src] around [user.p_their()] finger."),
+		span_notice("I spin [src] around my finger."),
+	)
+	// [/NEW-DAWN-EDIT]
 	playsound(src, twirl_sound, 20, FALSE)
 
 /obj/item/rogueweapon/huntingknife/stoneknife
@@ -379,7 +388,10 @@
 	force = 30 //The only instance of this dagger existing, outside of special admin-ran events, is when the Priest joins. They spawn with this on their person. Should be safe from Judgement-tier thefts.
 	throwforce = 33
 	throw_speed = 3
-	armor_penetration = PEN_HEAVY //Only accounted for when thrown. Plays into the idea of 'divine intervention' - a literal 'hail mary' when facing down a terrible beast.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY //Only accounted for when thrown. Plays into the idea of 'divine intervention' - a literal 'hail mary' when facing down a terrible beast. // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY //Only accounted for when thrown. Plays into the idea of 'divine intervention' - a literal 'hail mary' when facing down a terrible beast.
+	// [/NEW-DAWN-EDIT]
 	embedding = list("embedded_pain_multiplier" = 1, "embed_chance" = 99, "embedded_fall_chance" = 0) //The 'last resort' for a Bishop. Ensures penetration and embedding, at the cost of the dagger itself.
 	max_integrity = 222
 	max_blade_int = 333
@@ -749,7 +761,10 @@
 	throw_speed = 4
 	max_integrity = 50
 	flags_ai_inventory = AI_ITEM_THROWING
-	armor_penetration = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_MEDIUM
+	// [/NEW-DAWN-EDIT]
 	wdefense = 1
 	icon_state = "throw_knifei"
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 80, "embedded_fall_chance" = 10)
@@ -772,7 +787,10 @@
 	item_state = "bone_dagger"
 	throwforce = 28
 	max_integrity = 100
-	armor_penetration = PEN_MEDIUM
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_MEDIUM // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_MEDIUM
+	// [/NEW-DAWN-EDIT]
 	icon_state = "throw_knifes"
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 30, "embedded_fall_chance" = 5)
 
@@ -855,7 +873,10 @@
 	max_blade_int = 200
 	force = 16
 	throwforce = 28
-	armor_penetration = PEN_HEAVY //Inherits the throwforce of steel and the penetration of silver.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY //Inherits the throwforce of steel and the penetration of silver. // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY //Inherits the throwforce of steel and the penetration of silver.
+	// [/NEW-DAWN-EDIT]
 	icon_state = "throw_knifebs"
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 50, "embedded_fall_chance" = 0)
 	smeltresult = null

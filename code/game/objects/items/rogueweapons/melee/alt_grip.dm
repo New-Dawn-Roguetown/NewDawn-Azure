@@ -64,7 +64,10 @@
 		if(grip_skilltype)
 			var/skilltag = "\[[uppertext(initial(grip_skilltype.name))] ([grip.skill_factor(src, grip_skilltype)]x)\]"
 			parts += usable ? span_info(skilltag) : skilltag
-		parts += "<span class='info'><a href='?src=[REF(link_source)];[href_key]=[index]'>{?}</a></span>"
+		// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+		// parts += "<span class='info'><a href='?src=[REF(link_source)];[href_key]=[index]'>{?}</a></span>" // NEW-DAWN-EDIT - ORIGINAL
+		parts += "<span class='info'><a href='?src=[REF(link_source)];[href_key]=[index]'>(?)</a></span>"
+		// [/NEW-DAWN-EDIT]
 		var/hands = grip.is_two_handed(src) ? "(2H)" : "(1H)"
 		if(!usable)
 			parts += hands
@@ -122,7 +125,10 @@
 /obj/item/proc/format_altgrip_intent(intent_entry)
 	var/intent_name = "Unknown"
 	var/damfactor = 1
-	var/penfactor = PEN_NONE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/penfactor = PEN_NONE // NEW-DAWN-EDIT - ORIGINAL
+	var/penfactor = 0
+	// [/NEW-DAWN-EDIT]
 	var/reach = 1
 	var/item_d_type = "blunt"
 	var/damage_type
@@ -147,9 +153,19 @@
 	if(damage_type)
 		details += capitalize(damage_type)
 	if(damfactor != 1)
-		details += "Damage x[damfactor]"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// details += "Damage x[damfactor]" // NEW-DAWN-EDIT - ORIGINAL
+		details += "Damage: [damfactor_rating_text(damfactor)]"
+		// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(penfactor > PEN_NONE)
 		details += "AP [colorgrade_rating(capitalize(item_d_type), penfactor)]"
+	*/
+	if(penfactor > 0)
+		details += "AP: [intent_penetration_text(item_d_type, penfactor)]"
+	// [/NEW-DAWN-EDIT]
 	else
 		details += "AP <font color='#808080'>None</font>"
 	if(reach != 1)
@@ -161,7 +177,10 @@
 	var/base_force = get_altgrip_base_value("force", force)
 	var/grip_force = get_altgrip_force(grip, overrides)
 	if(grip_force != base_force)
-		stat_lines += "Force: [base_force] -> [grip_force]"
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// stat_lines += "Force: [base_force] -> [grip_force]" // NEW-DAWN-EDIT - ORIGINAL
+		stat_lines += "Force: [get_force_change_text(base_force, grip_force)]"
+		// [/NEW-DAWN-EDIT]
 	var/base_defense = get_altgrip_base_value("wdefense", wdefense)
 	var/grip_defense = get_altgrip_defense(grip, overrides)
 	if(grip_defense != base_defense)

@@ -40,7 +40,11 @@
 	// inheritance issues with adept's stoplag-based chant selection.
 
 /datum/advclass/wapprentice
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = FALSE
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /datum/advclass/wapprentice/associate
 	name = "Magician's Associate"

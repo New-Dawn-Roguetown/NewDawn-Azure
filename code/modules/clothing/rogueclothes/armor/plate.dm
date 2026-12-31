@@ -186,7 +186,10 @@
 
 /obj/item/clothing/suit/roguetown/armor/plate/paalloy/artificer/proc/toggle_mode(mob/user)
 	if(!src.ontable())
-		to_chat(user, span_notice("I need to put this on a table first!")) //prevents stats staying on a person if tinkered on self
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("I need to put this on a table first!")) //prevents stats staying on a person if tinkered on self // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I need to put this on a table first!")) //prevents stats staying on a person if tinkered on self
+		// [/NEW-DAWN-EDIT]
 	else
 		mode = (mode == 1) ? 2 : 1
 		user.visible_message(span_notice("[user] tinkers with [src], adjusting its enhancements."))
@@ -1019,26 +1022,38 @@
 /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/attackby(obj/item/W, mob/living/user, params)
 	..()
 	if(istype(W, /obj/item/clothing/suit/roguetown/armor/plate/cuirass/fluted/ornate))
-		user.visible_message(span_warning("[user] starts to fit [W] inside the [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to fit [W] inside the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to fit [W] inside the [src]."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 12 SECONDS))
 			var/obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/armored/P = new /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/armored(get_turf(src.loc))
 			if(user.is_holding(src))
 				user.dropItemToGround(src)
 			user.put_in_hands(P)
-			P.obj_integrity = src.obj_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// P.obj_integrity = src.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+			P.copy_integrity_from(src)
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 			qdel(W)
 		else
 			user.visible_message(span_warning("[user] stops fitting [W] inside the [src]."))
 		return
 	if(istype(W, /obj/item/clothing/suit/roguetown/armor/plate/full/fluted/ornate/ordinator))
-		user.visible_message(span_warning("[user] starts to fit [W] inside the [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to fit [W] inside the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to fit [W] inside the [src]."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 12 SECONDS))
 			var/obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/armored/heavy/P = new /obj/item/clothing/suit/roguetown/armor/plate/scale/inqcoat/armored/heavy(get_turf(src.loc))
 			if(user.is_holding(src))
 				user.dropItemToGround(src)
 			user.put_in_hands(P)
-			P.obj_integrity = src.obj_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// P.obj_integrity = src.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+			P.copy_integrity_from(src)
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 			qdel(W)
 		else

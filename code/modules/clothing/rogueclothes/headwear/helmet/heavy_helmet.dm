@@ -967,13 +967,19 @@
 			var/mob/living/carbon/H = user
 			H.update_inv_head()
 	if(istype(W, /obj/item/natural/inqfeather))
-		user.visible_message(span_warning("[user] starts to fashion plumage using [W] for [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to fashion plumage using [W] for [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to fashion plumage using [W] for [src]."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(user, 4 SECONDS))
 			var/obj/item/clothing/head/roguetown/helmet/heavy/ornate/ordinator/plume/P = new /obj/item/clothing/head/roguetown/helmet/heavy/ornate/ordinator/plume(get_turf(src.loc))
 			if(user.is_holding(src))
 				user.dropItemToGround(src)
 				user.put_in_hands(P)
-			P.obj_integrity = src.obj_integrity
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// P.obj_integrity = src.obj_integrity // NEW-DAWN-EDIT - ORIGINAL
+			P.copy_integrity_from(src)
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 			qdel(W)
 		else

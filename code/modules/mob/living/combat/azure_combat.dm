@@ -13,12 +13,18 @@
 		if(is_bite)	//They lunged in with their teeth -- rather than a hand or weapon, we give them an extra bonk to the head.
 			var/obj/item/bodypart/affecting = H.get_bodypart(BODY_ZONE_HEAD)
 			var/force = IM ? get_complex_damage(IM, src) : get_punch_dmg()
-			var/armor_block = H.run_armor_check(BODY_ZONE_PRECISE_MOUTH, "blunt", armor_penetration = PEN_NONE, damage = force)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// var/armor_block = H.run_armor_check(BODY_ZONE_PRECISE_MOUTH, "blunt", armor_penetration = PEN_NONE, damage = force) // NEW-DAWN-EDIT - ORIGINAL
+			var/armor_block = H.run_armor_check(BODY_ZONE_PRECISE_MOUTH, "blunt", armor_penetration = AP_NONE, damage = force)
+			// [/NEW-DAWN-EDIT]
 			if(IM)
 				visible_message(span_suicide("[src] catches [H]'s bite and bashes \the [IM] into [H.p_their()] mouth!"))
 			else
 				visible_message(span_suicide("[src] catches [H]'s bite and smashes [p_their()] fist into [H.p_their()] mouth!"))
-			if(affecting && H.apply_damage(force, BRUTE, affecting, armor_block))
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// if(affecting && H.apply_damage(force, BRUTE, affecting, armor_block)) // NEW-DAWN-EDIT - ORIGINAL
+			if(affecting && H.apply_damage(H.armor_reduced_damage(force, armor_block, null), BRUTE, affecting, 0))
+			// [/NEW-DAWN-EDIT]
 				affecting.bodypart_attacked_by(BCLASS_BLUNT, force, crit_message = TRUE, weapon = IM, zone_precise = BODY_ZONE_PRECISE_MOUTH)
 			H.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 			H.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
@@ -98,7 +104,10 @@
 		return
 	SEND_SIGNAL(L, COMSIG_LIVING_RIPOSTED, src)
 	if(!IM)
-		visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!")) // NEW-DAWN-EDIT - ORIGINAL
+		visible_message(span_evasion("[src] deflects [L]'s strike with [p_their()] bare hands!"))
+		// [/NEW-DAWN-EDIT]
 		playsound(src, 'sound/combat/clash_struck.ogg', 100)
 		L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
 		L.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
@@ -382,6 +391,8 @@
 			cached_hands_ac = C.armor_class
 	worn_ac_dirty = FALSE
 
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /mob/living/carbon/human/proc/process_tempo_attack(mob/living/carbon/attacker)
 	if(iscarbon(attacker) && attacker != src && attacker.mind)
 		if(tempo_faction_flag && (tempo_faction_flag & attacker.tempo_faction_flag))
@@ -557,7 +568,8 @@
 				return FALSE
 			else
 				return TRUE
-
+*/
+// [/NEW-DAWN-REMOVE]
 
 /// A defensive boon from matching subzones.
 /mob/living/carbon/human/proc/try_bind(obj/item/used_weapon, mob/living/user, vuln_exception = FALSE)	//user is the attacker in this context
@@ -581,8 +593,14 @@
 			//user.apply_status_effect(/datum/status_effect/debuff/bindcd)
 
 			var/cd = BIND_CD
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			var/cd_mod = get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS)
 			cd = max((cd - cd_mod), 10.1 SECONDS)	// This is the duration of the bind itself + 1 tick, to prevent any screwiness.
+			*/
+			cd = max(cd, 10.1 SECONDS)	// This is the duration of the bind itself + 1 tick, to prevent any screwiness.
+			// [/NEW-DAWN-EDIT]
 			apply_status_effect(/datum/status_effect/debuff/bindcd, cd)
 
 			// Immob. Mostly for dramatic flair. ClickCD is to prevent instant follow-up attacks.
@@ -590,9 +608,16 @@
 			user.changeNext_move(CLICK_CD_CHARGED)
 			user.changeNext_def(user.parrydelay)
 
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			if(get_tempo_bonus(TEMPO_TAG_BINDABLE))
 				Immobilize(0.3 SECONDS)
 				changeNext_move(CLICK_CD_FAST)
+			*/
+			Immobilize(0.3 SECONDS)
+			changeNext_move(CLICK_CD_FAST)
+			// [/NEW-DAWN-EDIT]
 
 			var/obj/item/rogueweapon/RW = user.get_active_held_item()
 			if(RW)

@@ -185,7 +185,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(item, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename doors."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename doors.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename doors."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/lever/onkick(mob/user)
 	if(isliving(user))
@@ -193,7 +196,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		L.changeNext_move(CLICK_CD_MELEE)
 		user.visible_message("<span class='warning'>[user] kicks the lever!</span>")
 		playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
-		if(prob(L.STASTR * 4))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(prob(L.STASTR * 4)) // NEW-DAWN-EDIT - ORIGINAL
+		if(get_stat_roll(L.STASTR) >= 13)
+		// [/NEW-DAWN-EDIT]
 			for(var/obj/structure/O in redstone_attached)
 				spawn(0) O.redstone_triggered()
 			toggled = !toggled
@@ -356,7 +362,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(item, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename plates."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename plates.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename plates."))
+		// [/NEW-DAWN-EDIT]
 
 /*
 /obj/structure/pressure_plate/attack_hand(mob/user) //commented out for now, they're stuposed to be anchored structures for dungeons. End of vanderlin traps port. Maybe an artificer subtype craft in the future.
@@ -477,7 +486,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(item, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename the launcher."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename the launcher.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename the launcher."))
+		// [/NEW-DAWN-EDIT]
 	playsound(loc, 'sound/misc/keyboard_enter.ogg', 100, FALSE, -1)
 	sleep(7)
 	if(containment)
@@ -926,7 +938,10 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 			playsound(user, 'sound/misc/wood_saw.ogg', 100, TRUE)
 		return
 	else if(istype(held, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to rename the plate."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to rename the plate.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to rename the plate."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/kybraxor
 	name = "Kybraxor the Devourer"

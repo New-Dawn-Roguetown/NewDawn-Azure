@@ -117,7 +117,10 @@
 			user.visible_message("<span class='warning'>[user] kicks [src]!</span>", \
 				"<span class='warning'>I kick [src]!</span>")
 			return
-		if(prob(L.STASTR * 8))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(prob(L.STASTR * 8)) // NEW-DAWN-EDIT - ORIGINAL
+		if(get_stat_roll(L.STASTR) >= 5)
+		// [/NEW-DAWN-EDIT]
 			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
 			user.visible_message("<span class='warning'>[user] kicks over [src]!</span>", \
 				"<span class='warning'>I kick over [src]!</span>")

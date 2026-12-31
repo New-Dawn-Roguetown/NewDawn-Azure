@@ -259,7 +259,10 @@
 	if(!_intent_armor_blocked(old_intent, target, zone) || _intent_armor_blocked(pawn.a_intent, target, zone))
 		return null
 	var/mob/living/carbon/human/human_target = target
-	return human_target.get_best_worn_armor(zone, old_intent.item_d_type)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// return human_target.get_best_worn_armor(zone, old_intent.item_d_type) // NEW-DAWN-EDIT - ORIGINAL
+	return human_target.get_best_armor(zone, old_intent.item_d_type)
+	// [/NEW-DAWN-EDIT]
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_pick_attack_intent(mob/living/carbon/human/pawn, atom/target, list/possible_intents)
 	var/reads_armor = ishuman(target) && pawn.npc_uses_tactics() && pawn.get_wskill(pawn.get_active_held_item()) >= SKILL_LEVEL_NOVICE
@@ -275,15 +278,24 @@
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_intent_armor_blocked(datum/intent/intent, mob/living/carbon/human/target, zone)
 	var/d_type = intent.item_d_type
-	var/obj/item/clothing/worn = target.get_best_worn_armor(zone, d_type)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/obj/item/clothing/worn = target.get_best_worn_armor(zone, d_type) // NEW-DAWN-EDIT - ORIGINAL
+	var/obj/item/clothing/worn = target.get_best_armor(zone, d_type)
+	// [/NEW-DAWN-EDIT]
 	if(!worn)
 		return FALSE
 	var/tier = worn.armor.getRating(d_type)
 	if(tier <= 0)
 		return FALSE
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(d_type in ARMOR_DR_TYPES)
 		return TRUE
 	return intent.penfactor < tier
+	*/
+	return tier - intent.penfactor * INTENT_BASE_AP >= NPC_INTENT_ARMOR_BLOCKED_RATING
+	// [/NEW-DAWN-EDIT]
 
 /datum/ai_behavior/basic_melee_attack/human_npc/proc/_update_combat_intent(datum/ai_controller/controller, mob/living/carbon/human/pawn, mob/living/target)
 	var/attacks_left = controller.blackboard[BB_HUMAN_NPC_CURRENT_INTENT_ATTACKS_LEFT]
@@ -561,7 +573,10 @@ GLOBAL_LIST_INIT(npc_weakpoint_zone_weights, list(
 			if(wound_visible)
 				wounded += zone
 
-			var/obj/item/clothing/worn = htarget.get_best_worn_armor(zone, armor_rating)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// var/obj/item/clothing/worn = htarget.get_best_worn_armor(zone, armor_rating) // NEW-DAWN-EDIT - ORIGINAL
+			var/obj/item/clothing/worn = htarget.get_best_armor(zone, armor_rating)
+			// [/NEW-DAWN-EDIT]
 			if(!worn)
 				exposed += zone
 				continue
@@ -586,7 +601,10 @@ GLOBAL_LIST_INIT(npc_weakpoint_zone_weights, list(
 			if(!part)
 				continue
 			for(var/zone in (GLOB.npc_weakpoint_subzones[part.body_zone] || list(part.body_zone)))
-				var/obj/item/clothing/fallback_armor = htarget.get_best_worn_armor(zone, armor_rating)
+				// [NEW-DAWN-EDIT] - VRCOMBAT
+				// var/obj/item/clothing/fallback_armor = htarget.get_best_worn_armor(zone, armor_rating) // NEW-DAWN-EDIT - ORIGINAL
+				var/obj/item/clothing/fallback_armor = htarget.get_best_armor(zone, armor_rating)
+				// [/NEW-DAWN-EDIT]
 				if(!fallback_armor)
 					continue
 				var/rating = fallback_armor.armor.getRating(armor_rating)

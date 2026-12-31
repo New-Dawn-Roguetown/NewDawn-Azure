@@ -234,7 +234,10 @@
 	max_blade_int = 550
 	smeltresult = /obj/item/ingot/bronze
 	wdefense = 2
-	armor_penetration = PEN_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce. // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce.
+	// [/NEW-DAWN-EDIT]
 	throwforce = 32
 	throw_speed = 6
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 33, "embedded_fall_chance" = 2)
@@ -262,7 +265,10 @@
 	grid_height = 96 //Can be stowed in the belt as a larger - if slightly more intimidating - counterpart to the Hunting Knife.
 	grid_width = 32
 	throw_speed = 3
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 	is_tool = TRUE
 	anvilrepair = /datum/skill/craft/weaponsmithing
 	special = /datum/special_intent/hatchet_twirl
@@ -276,7 +282,10 @@
 	smeltresult = /obj/item/ingot/copper
 	throwforce = 20 //You ever had an axe thrown at you?
 	throw_speed = 3
-	armor_penetration = PEN_LIGHT
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/stoneaxe/handaxe/silver
 	name = "silver tomahawk"
@@ -337,7 +346,10 @@
 	throwforce = 32 //You ever had an axe thrown at you?
 	throw_speed = 6 //Batarangs, baby.
 	max_integrity = 50 //Brittle design, hits hard, breaks quickly.
-	armor_penetration = PEN_MEDIUM //On-par with steel tossblades.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_MEDIUM //On-par with steel tossblades. // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_MEDIUM //On-par with steel tossblades.
+	// [/NEW-DAWN-EDIT]
 	wdefense = 1
 	icon_state = "hurlbat"
 	embedding = list("embedded_pain_multiplier" = 6, "embed_chance" = 50, "embedded_fall_chance" = 30) //high chance at embed, high chance to fall out on its own.
@@ -361,7 +373,10 @@
 	desc = "A magnificent throwing axe of blacksteel, weighted to penetrate most cuirasses with a single well-aimed toss."
 	smeltresult = /obj/item/ingot/blacksteel
 	icon_state = "bs_hurlbat"
-	armor_penetration = PEN_HEAVY //+I PEN,
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_HEAVY //+I PEN, // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_HEAVY //+I PEN,
+	// [/NEW-DAWN-EDIT]
 	possible_item_intents = list(/datum/intent/axe/chop)
 	force = 24
 	throwforce = 40
@@ -409,7 +424,10 @@
 	smeltresult = /obj/item/ingot/bronze
 	minstr = 8
 	wdefense = 4
-	armor_penetration = PEN_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce.
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce. // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_LIGHT //In-between a hurblat and hatchet. Far harder to reproduce.
+	// [/NEW-DAWN-EDIT]
 	throwforce = 32
 	throw_speed = 6
 	embedding = list("embedded_pain_multiplier" = 4, "embed_chance" = 33, "embedded_fall_chance" = 2)

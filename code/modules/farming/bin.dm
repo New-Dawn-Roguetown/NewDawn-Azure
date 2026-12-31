@@ -64,7 +64,10 @@
 			user.visible_message(span_warning("[user] kicks [src]!"), \
 				span_warning("I kick [src]!"))
 			return
-		if(prob(L.STASTR * 8))
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// if(prob(L.STASTR * 8)) // NEW-DAWN-EDIT - ORIGINAL
+		if(get_stat_roll(L.STASTR) >= 5)
+		// [/NEW-DAWN-EDIT]
 			playsound(src, 'sound/combat/hits/onwood/woodimpact (1).ogg', 100)
 			user.visible_message(span_warning("[user] kicks over [src]!"), \
 				span_warning("I kick over [src]!"))
@@ -200,8 +203,15 @@
 					editme.was_crafted = TRUE
 					editme.add_seals(R.input_seals & ITEM_SEALS_SURVIVE_CRAFTING)
 					R.apply_result_quality(editme)
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// NEW-DAWN-EDIT - ORIGINAL
+					/*
 					editme.max_integrity = newmaxinteg
 					editme.obj_integrity = newinteg
+					*/
+					editme.set_max_integrity(newmaxinteg)
+					editme.set_integrity(newinteg)
+					// [/NEW-DAWN-EDIT]
 					if(istype(editme, /obj/item/rogueweapon))
 						editme.force = newforce
 						editme.throwforce = newthrow

@@ -176,7 +176,10 @@
 	max_integrity = 900
 	force = 11
 	wdefense = 9
-	armor_penetration = PEN_BSTEEL
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// armor_penetration = PEN_BSTEEL // NEW-DAWN-EDIT - ORIGINAL
+	armor_penetration = AP_BSTEEL
+	// [/NEW-DAWN-EDIT]
 	block_chance = 20
 	associated_skill = /datum/skill/magic/blood
 	wlength = WLENGTH_NORMAL

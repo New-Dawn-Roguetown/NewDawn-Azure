@@ -77,9 +77,14 @@
 
 	var/datum/class_age_mod/age_mod = null
 
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	var/class_tempo_faction = null
 
 	var/tempo_capable = TRUE
+	*/
+
+	// [/NEW-DAWN-REMOVE]
 
 /datum/advclass/New()
 	if(ispath(age_mod) && !istype(age_mod))
@@ -328,8 +333,12 @@
 		SScrediticons.processing[H.ckey] = TRUE
 	if(cmode_music)
 		H.cmode_music = cmode_music
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	if(class_tempo_faction)
 		H.tempo_faction_flag = class_tempo_faction
+	*/
+	// [/NEW-DAWN-REMOVE]
 
 /*
 	Whoa! we are checking requirements here!

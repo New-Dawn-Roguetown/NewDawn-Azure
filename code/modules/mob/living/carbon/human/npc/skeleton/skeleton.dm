@@ -156,9 +156,17 @@
 	ADD_TRAIT(src, TRAIT_ZOMBIE_IMMUNE, TRAIT_GENERIC)
 	if(skel_untamable) //For Re-Factionised Groups
 		ADD_TRAIT(src, TRAIT_NOZIZORECRUIT, TRAIT_GENERIC)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	if(skel_fragile)
 		ADD_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC) //this surely can't end badly (Changing it to TRAIT_SHATTER_KILL did in fact end badly, FUUUUUUUUUUUUUUUUCK)
 	else
+	*/
+	if(skel_fragile)
+		ADD_TRAIT(src, TRAIT_BRITTLE, TRAIT_GENERIC)
+	else
+	// [/NEW-DAWN-EDIT]
 		ADD_TRAIT(src, TRAIT_SELF_SUSTENANCE, TRAIT_GENERIC) // If not fragile, then you're summoned by a real antag
 		// Therefore you get the trait to grind up to Jman.
 

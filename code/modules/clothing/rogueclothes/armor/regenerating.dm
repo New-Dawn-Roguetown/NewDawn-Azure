@@ -120,7 +120,10 @@
 			repair_amount = 5
 		next_tick_time = repair_time
 
-	obj_integrity = min(obj_integrity + repair_amount, max_integrity)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// obj_integrity = min(obj_integrity + repair_amount, max_integrity) // NEW-DAWN-EDIT - ORIGINAL
+	adjust_integrity(repair_amount)
+	// [/NEW-DAWN-EDIT]
 
 	if(ishuman(loc))
 		var/mob/living/L = loc

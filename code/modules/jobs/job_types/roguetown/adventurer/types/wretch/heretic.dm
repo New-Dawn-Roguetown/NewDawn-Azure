@@ -36,7 +36,11 @@
 	)
 
 	extra_context = "This subclass gains the Wound Heal miracle."
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = FALSE
+	*/
+	// [/NEW-DAWN-REMOVE]
 	subclass_choices = list(
 		/datum/class_choice/heretic_weapon,
 		/datum/class_choice/heretic_helm,
@@ -246,7 +250,11 @@
 		"Stashed Funds" = /obj/item/roguecoin/silver/pile/wretchpile,
 	)
 	extra_context = "This subclass gain the Wound Heal miracle and the Convert Heretic spell."
+	// [NEW-DAWN-REMOVE] - VRCOMBAT
+	/*
 	tempo_capable = FALSE
+	*/
+	// [/NEW-DAWN-REMOVE]
 	subclass_choices = list(
 		/datum/class_choice/heretic_spy_primary,
 		/datum/class_choice/heretic_spy_secondary,

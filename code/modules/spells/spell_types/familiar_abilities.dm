@@ -610,7 +610,10 @@
 	var/obj/R = new item_path(H.drop_location())
 	var/obj/item/I = R
 
-	R.obj_integrity = R.max_integrity
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// R.obj_integrity = R.max_integrity // NEW-DAWN-EDIT - ORIGINAL
+	R.set_integrity(R.max_integrity)
+	// [/NEW-DAWN-EDIT]
 	owner.status_flags |= GODMODE
 	ADD_TRAIT(owner, TRAIT_NOSLEEP, "orbed")
 	if(isitem(R))

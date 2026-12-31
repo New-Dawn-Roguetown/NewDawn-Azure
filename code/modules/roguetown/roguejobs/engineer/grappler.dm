@@ -240,7 +240,10 @@ Reel teleports the attached atom to the grabbed turf.
 			if(istype(O,/obj/structure/roguewindow))
 				var/obj/structure/roguewindow/W = O
 				if(!W.climbable)
-					O.obj_integrity = 1	//Keeps it from being destroyed
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// O.obj_integrity = 1	//Keeps it from being destroyed // NEW-DAWN-EDIT - ORIGINAL
+					O.set_integrity(1)	//Keeps it from being destroyed
+					// [/NEW-DAWN-EDIT]
 					O.obj_break()
 		LAZYCLEARLIST(obj_to_destroy)
 
@@ -304,7 +307,10 @@ Reel teleports the attached atom to the grabbed turf.
 			else
 				to_chat(user, span_warning("[target] is too large or unwieldy to attach!"))
 		else
-			to_chat(user, span_info("I need to have it hooked onto a tile first."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_info("I need to have it hooked onto a tile first.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I need to have it hooked onto a tile first."))
+			// [/NEW-DAWN-EDIT]
 	if(istype(user.used_intent, /datum/intent/reel))	//Last step, we reel in the attached entity to the grappled turf.
 		if(attached && in_use)
 			if(get_dist(attached, grappled_turf) <= (user.z != grappled_turf.z ? max_range_z : max_range_noz))
@@ -314,7 +320,10 @@ Reel teleports the attached atom to the grabbed turf.
 			else
 				to_chat(user, span_info("[target] is too far!"))
 		else
-			to_chat(user, span_info("I need to have something attached."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_info("I need to have something attached.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I need to have something attached."))
+			// [/NEW-DAWN-EDIT]
 	. = ..()
 
 //Attaches a hook to an atom. Used with the "ATTACH" intent.

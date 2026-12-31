@@ -131,7 +131,10 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 			return
 		if(user.m_intent != MOVE_INTENT_SNEAK)
 			playsound(user, 'sound/foley/climb.ogg', 100, TRUE)
-		user.visible_message(span_warning("[user] starts to climb down."), span_warning("I start to climb down."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to climb down."), span_warning("I start to climb down.")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to climb down."), span_notice("I start to climb down."))
+		// [/NEW-DAWN-EDIT]
 		var/climber2wall_dir = get_dir(src, L)
 		var/climbed = do_after(L, (HAS_TRAIT(L, TRAIT_WOODWALKER) ? 15 : 30), target = src, extra_checks = L.climb_check_callback())
 		L.end_climb()
@@ -149,7 +152,10 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 			var/hadflying = (user.movement_type & FLYING)
 			if((climber_armor_class <= ARMOR_CLASS_LIGHT) && !(ismob(pulling))) // if our armour is not light or none OR we are pulling someone OR we're a literal zombie we eat shit and die and can't climb vertically at all, except for 'vaulting' aka we got a sold turf we can walk on in front of us
 				user.movement_type |= FLYING
-			L.stamina_add(stamina_cost_final)
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// L.stamina_add(stamina_cost_final) // NEW-DAWN-EDIT - ORIGINAL
+			L.stamina_add(stamina_cost_final, skill_used = /datum/skill/misc/climbing)
+			// [/NEW-DAWN-EDIT]
 			user.forceMove(target)
 			if(!hadflying)
 				user.movement_type &= ~FLYING
@@ -256,13 +262,19 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 		if(!(climber.movement_type == FLYING)) // if you fly then fuck off
 			var/pulling = climber.pulling
 			if(ismob(pulling)) // if you are grabbing someone then fuck off, could forceMove() both grabber and the grabee for fun doe
-				to_chat(climber, span_info("I can't get a good grip while dragging someone."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(climber, span_info("I can't get a good grip while dragging someone.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(climber, span_warning("I can't get a good grip while dragging someone."))
+				// [/NEW-DAWN-EDIT]
 				return
 			if(HAS_TRAIT(climber, TRAIT_DEADITE)) //Zombies CANNOT use advanced climbing
 				to_chat(user, span_warning("...What?"))
 				return
 			if(!(climber.mobility_flags & MOBILITY_STAND))
-				to_chat(climber, span_info("I can't get a good grip while prone."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(climber, span_info("I can't get a good grip while prone.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(climber, span_warning("I can't get a good grip while prone."))
+				// [/NEW-DAWN-EDIT]
 				return
 			var/wall2wall_dir
 			var/list/adjacent_wall_list = get_adjacent_turfs(climb_target) // get and add to the list turfs centered around climb_target (turf we drag mob to) in CARDINAL (NORTH, SOUTH, WEST, EAST) directions
@@ -306,7 +318,10 @@ GLOBAL_DATUM_INIT(openspace_backdrop_one_for_all, /atom/movable/openspace_backdr
 					else
 						climber.movement_type = FLYING // the way this works is that we only really ever fall if we enter the open space turf with GROUND move type, otherwise we can just hover over indefinetely
 					var/stamina_cost_final = round((baseline_stamina_cost / climbing_skill), 1)
-					climber.stamina_add(stamina_cost_final) // eat some of climber's stamina when we move onto the next tile
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// climber.stamina_add(stamina_cost_final) // eat some of climber's stamina when we move onto the next tile // NEW-DAWN-EDIT - ORIGINAL
+					climber.stamina_add(stamina_cost_final, skill_used = /datum/skill/misc/climbing) // eat some of climber's stamina when we move onto the next tile
+					// [/NEW-DAWN-EDIT]
 					climber.apply_status_effect(/datum/status_effect/debuff/climbing_lfwb) // continious drain of STAMINA and checks to remove the status effect if we are on solid stuff or branches
 					climber.forceMove(climb_target) // while our MOVEMENT TYPE is FLYING, we move onto next tile and can't fall cos of the flying
 					if(!hadflying) // why are you wall-climbing with flight...? idk! but people do, and it breaks stuff

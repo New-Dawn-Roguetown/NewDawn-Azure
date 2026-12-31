@@ -374,7 +374,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 					if(is_normal || is_smart)
 						if(length(coverage_exposed))
 							for(var/exposed in coverage_exposed)
-								str += "<tr><td><b>[exposed]</b></td><td colspan='5'> <font color = '#770404'><b>EXPOSED!</B></font><td></tr>"
+								// [NEW-DAWN-EDIT] - ROGUESTYLE
+								// str += "<tr><td><b>[exposed]</b></td><td colspan='5'> <font color = '#770404'><b>EXPOSED!</B></font><td></tr>" // NEW-DAWN-EDIT - ORIGINAL
+								str += "<tr><td><b>[exposed]</b></td><td colspan='5'> <font color = '#d95c4f'><b>EXPOSED!</B></font><td></tr>"
+								// [/NEW-DAWN-EDIT]
 					for(var/thing in coverage)
 						str += "<tr><td><b>[thing]</b></td><td><b>[coverage[thing]]</b></td><td>[colorgrade_rating("", blunt_max[thing], TRUE)]</td><td>[colorgrade_rating("", slash_max[thing], TRUE)]</td><td>[colorgrade_rating("", stab_max[thing], TRUE)]</td><td>[colorgrade_rating("", piercing_max[thing], TRUE)]</td></tr>"
 					dat += str
@@ -462,7 +465,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 			return
 		var/secret = get_secret_for(usr, secret_type)
 		if(!secret)
-			to_chat(usr, span_info("You recall nothing secret about this one."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_info("You recall nothing secret about this one.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_info("I recall nothing secret about this one."))
+			// [/NEW-DAWN-EDIT]
 			return
 		var/secret_intro
 		switch(secret_type)
@@ -479,7 +485,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 			return
 		var/list/known_secrets = get_examine_secrets_for(usr)
 		if(!length(known_secrets))
-			to_chat(usr, span_info("You recall nothing secret about this one."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_info("You recall nothing secret about this one.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_info("I recall nothing secret about this one."))
+			// [/NEW-DAWN-EDIT]
 			return
 		var/static/list/secret_labels = list(
 			"assassin" = "Assassin (Targeted)",
@@ -535,7 +544,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 					secret_recall_msg += "[parsed_secret]"
 			has_secret = TRUE
 		if(!has_secret)
-			to_chat(usr, span_info("You recall nothing secret about this one."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_info("You recall nothing secret about this one.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_info("I recall nothing secret about this one."))
+			// [/NEW-DAWN-EDIT]
 			return
 		to_chat(usr, "<span class='info'>[secret_recall_msg]</span>")
 		return
@@ -551,64 +563,98 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 
 	return ..() //end of this massive fucking chain. TODO: make the hud chain not spooky. - Yeah, great job doing that. - I made it worse sorry guys.
 
-/// Renders an armor tier as colored dots.
-/// label: display name (e.g. "SLASH", "BLUNT")
-/// tier: the DBLOCK or DR tier value (0-5)
-/// max_tier: maximum dots to show (4 for DBLOCK, 5 for DR)
-/proc/colorgrade_rating(label, tier, elaborate = FALSE, max_tier = 4)
-	if(isnull(tier))
-		tier = 0
-	var/color
-	switch(tier)
-		if(0)
-			color = "#808080"
-		if(1)
-			color = "#c0a739"
-		if(2)
-			color = "#e3e63c"
-		if(3)
-			color = "#1a9c00"
-		if(4)
-			color = "#339dff"
-		if(5)
-			color = "#c757af"
-		else
-			return "[label] (Invalid tier [tier]! Contact coders.)"
-	// Build dot display
-	var/dots = ""
-	for(var/i in 1 to max_tier)
-		if(i <= tier)
-			dots += "<font color='[color]'>&#9679;</font>"
-		else
-			dots += "<font color='#404040'>&#9675;</font>"
-	return "<font color='[color]'>[label]</font> [dots]"
+// [NEW-DAWN-EDIT] - VRCOMBAT
+/proc/colorgrade_rating(label, rating, elaborate = FALSE)
+	if(isnull(rating))
+		rating = 0
+	switch(rating)
+		if(0 to 9)
+			return "<font color = '#d95c4f'>[label] (F)</font>"
+		if(10 to 19)
+			return "<font color = '#c9683f'>[label] (D)</font>"
+		if(20 to 39)
+			return "<font color = '#cf8a4a'>[label] (D+)</font>"
+		if(40 to 49)
+			return "<font color = '#c7a94f'>[label] [elaborate ? "(C)" : "(C to C+)"]</font>"
+		if(50 to 59)
+			return "<font color = '#e3cd74'>[label] [elaborate ? "(C+)" : "(C to C+)"]</font>"
+		if(60 to 69)
+			return "<font color = '#8fa66b'>[label] [elaborate ? "(B)" : "(B to B+)"]</font>"
+		if(70 to 79)
+			return "<font color = '#86b56c'>[label] [elaborate ? "(B+)" : "(B to B+)"]</font>"
+		if(80 to 89)
+			return "<font color = '#9fcf86'>[label] [elaborate ? "(A)" : "(A to A+)"]</font>"
+		if(90 to 99)
+			return "<font color = '#e6e0d0'>[label] [elaborate ? "(A+)" : "(A to A+)"]</font>"
+		if(100)
+			return "<font color = '#8fb8cf'>[label] (S)</font>"
+		if(101 to 200)
+			return "<font color = '#c893b4'>[label] (S+)</font>"
+	return "[label] (Under 0 or above 200! Contact coders.)"
+// [/NEW-DAWN-EDIT]
 
 /proc/skilldiff_report(input)
 	input = clamp(round(input, 1), -SKILL_LEVEL_LEGENDARY, SKILL_LEVEL_LEGENDARY)
 	switch (input)
 		if(-6)
-			return "<font color = '#ff4ad2'>I know nothing. They -- everything</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#ff4ad2'>I know nothing. They -- everything</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#c893b4'>I know nothing. They -- everything</font>"
+			// [/NEW-DAWN-EDIT]
 		if(-5)
-			return "<font color = '#eb0000'><i>I stand no chance against them</i></font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#eb0000'><i>I stand no chance against them</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#e2604f'><i>I stand no chance against them</i></font>"
+			// [/NEW-DAWN-EDIT]
 		if(-4)
-			return "<font color = '#c53c3c'><i>I am inferior</i></font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#c53c3c'><i>I am inferior</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#d9695c'><i>I am inferior</i></font>"
+			// [/NEW-DAWN-EDIT]
 		if(-3)
-			return "<font color = '#db8484'><i>I am notably worse</i></font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#db8484'><i>I am notably worse</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#d68a7e'><i>I am notably worse</i></font>"
+			// [/NEW-DAWN-EDIT]
 		if(-2)
-			return "<font color = '#e4a1a1'><i>I am worse</i></font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#e4a1a1'><i>I am worse</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#d8a59b'><i>I am worse</i></font>"
+			// [/NEW-DAWN-EDIT]
 		if(-1)
-			return "<font color = '#f8d3d3'><i>I am slightly worse</i></font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#f8d3d3'><i>I am slightly worse</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#dcc3bb'><i>I am slightly worse</i></font>"
+			// [/NEW-DAWN-EDIT]
 		if(0)
 			return "We are equal"
 		if(1)
-			return "<font color = '#3f6343'>I am slightly better</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#3f6343'>I am slightly better</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#8fa66b'>I am slightly better</font>"
+			// [/NEW-DAWN-EDIT]
 		if(2)
-			return "<font color = '#49944f'>I am better</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#49944f'>I am better</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#86b56c'>I am better</font>"
+			// [/NEW-DAWN-EDIT]
 		if(3)
-			return "<font color = '#44db51'>I am notably better</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#44db51'>I am notably better</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#9fcf86'>I am notably better</font>"
+			// [/NEW-DAWN-EDIT]
 		if(4)
-			return"<font color = '#62b4be'>I am superior</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return"<font color = '#62b4be'>I am superior</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return"<font color = '#8fb8cf'>I am superior</font>"
+			// [/NEW-DAWN-EDIT]
 		if(5)
-			return "<font color = '#2bdcfc'>They have no chance in this field</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#2bdcfc'>They have no chance in this field</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#a6d0e0'>They have no chance in this field</font>"
+			// [/NEW-DAWN-EDIT]
 		if(6)
-			return "<font color = '#ff4ad2'>They know nothing. A whelp</font>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "<font color = '#ff4ad2'>They know nothing. A whelp</font>" // NEW-DAWN-EDIT - ORIGINAL
+			return "<font color = '#c893b4'>They know nothing. A whelp</font>"
+			// [/NEW-DAWN-EDIT]

@@ -163,7 +163,10 @@
 	attack_verb = list("tramples", "slashes", "eviscerates")
 	animname = "chop"
 	hitsound = 'sound/combat/rend_hit.ogg'
-	penfactor = PEN_HEAVY
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// penfactor = PEN_HEAVY // NEW-DAWN-EDIT - ORIGINAL
+	penfactor = 3
+	// [/NEW-DAWN-EDIT]
 	item_d_type = "slash"
 	candodge = TRUE
 	canparry = TRUE
