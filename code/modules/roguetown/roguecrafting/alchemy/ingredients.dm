@@ -324,11 +324,18 @@
 	if(!do_after(user, 5 SECONDS))
 		return
 
+	// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+	/*
 	var/p_input = tgui_input_list(user, "Choose your character's pronouns", "Pronouns", null|GLOB.pronouns_list)
 	if(p_input)
 		user.pronouns = p_input
+	*/
+	// [/NEW-DAWN-REMOVE]
 	if(alert(user, "Do you wish to change your frame?", "Body Type", "Yes", "No") == "Yes")
 		user.gender = (user.gender == MALE) ? FEMALE : MALE
+		// [NEW-DAWN-ADD] - GENDER IDENTITY
+		user.sync_identity_to_gender()
+		// [/NEW-DAWN-ADD]
 
 	if(!do_after(user, 5 SECONDS))
 		return

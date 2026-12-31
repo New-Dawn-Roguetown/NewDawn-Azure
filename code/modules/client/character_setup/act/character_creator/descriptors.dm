@@ -483,6 +483,9 @@
 
 	// someone please fix this horror one day
 	var/mob/living/temp = new /mob/living(null)
+	// [NEW-DAWN-ADD] - GENDER IDENTITY
+	temp.gender = gender
+	// [/NEW-DAWN-ADD]
 	temp.pronouns = pronouns
 	apply_descriptors(temp)
 

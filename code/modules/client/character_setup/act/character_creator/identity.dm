@@ -101,6 +101,8 @@
 				voice_color = new_voice
 			return CHARACTER_ACT_DATA_UPDATE
 
+		// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+		/*
 		if("pronouns")
 			var/pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
 			if(pronouns_input)
@@ -111,6 +113,8 @@
 		if("titles")
 			handle_title_pref_selection(user)
 			return CHARACTER_ACT_DATA_UPDATE
+		*/
+		// [/NEW-DAWN-REMOVE]
 
 		if("clothespref")
 			var/old = clothes_pref
@@ -389,6 +393,8 @@
 		dat += "<font color = '#ffeea3'>This virtue can be picked twice using Virtuous.</font><br>"
 	return dat
 
+// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+/*
 /datum/preferences/proc/handle_title_pref_selection(mob/user)
 	var/old = titles_pref
 	if(titles_pref == TITLES_M)
@@ -396,6 +402,8 @@
 	else
 		titles_pref = TITLES_M
 	verbose_pref_log_change(user, "notice", "Titles", old, titles_pref)
+*/
+// [/NEW-DAWN-REMOVE]
 
 // INSTRUCTIONS FOR DOWNSTREAM: put this in your modular folder
 // /datum/preferences/handle_title_pref_selection(mob/user)

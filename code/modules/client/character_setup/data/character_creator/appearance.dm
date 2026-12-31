@@ -57,13 +57,19 @@
 	if(AGENDER in pref_species.species_traits)
 		return list()
 	if(!length(pref_species.allowed_body_builds))
-		return list("masculine" = "Masculine", "feminine" = "Feminine")
+		// [NEW-DAWN-EDIT] - GENDER IDENTITY
+		// return list("masculine" = "Masculine", "feminine" = "Feminine") // NEW-DAWN-EDIT - ORIGINAL
+		return list("masculine" = "Male", "feminine" = "Female")
+		// [/NEW-DAWN-EDIT]
 	. = list()
 	for(var/gender_key in list("masculine", "feminine"))
 		var/option_gender = (gender_key == "masculine") ? MALE : FEMALE
 		for(var/build in ALL_BODY_BUILDS)
 			if(pref_species.is_body_build_valid(build, option_gender))
-				.["[gender_key]_[build]"] = "[capitalize(gender_key)] ([capitalize(build)])"
+				// [NEW-DAWN-EDIT] - GENDER IDENTITY
+				// .["[gender_key]_[build]"] = "[capitalize(gender_key)] ([capitalize(build)])" // NEW-DAWN-EDIT - ORIGINAL
+				.["[gender_key]_[build]"] = "[option_gender == MALE ? "Male" : "Female"] ([capitalize(build)])"
+				// [/NEW-DAWN-EDIT]
 
 /// Gets all valid skintones as an assoc list Name -> Hex
 /datum/preferences/proc/get_valid_skin_tones()

@@ -10,11 +10,18 @@
 	else
 		gender = pick(MALE, FEMALE)
 		// make em cis by default
+		// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+		/*
 		pronouns = gender == MALE ? HE_HIM : SHE_HER
 		titles_pref = gender == MALE ? TITLES_M : TITLES_F
+		*/
+		// [/NEW-DAWN-REMOVE]
 		clothes_pref = gender == MALE ? CLOTHES_M : CLOTHES_F
 		voice_type = gender == MALE ? VOICE_TYPE_MASC : VOICE_TYPE_FEM
 		voice_pack = pick(GLOB.voice_packs_list)
+	// [NEW-DAWN-ADD] - GENDER IDENTITY
+	sync_identity_to_gender()
+	// [/NEW-DAWN-ADD]
 
 	// each randomize setting adds more passes
 	// the previous pass is always active

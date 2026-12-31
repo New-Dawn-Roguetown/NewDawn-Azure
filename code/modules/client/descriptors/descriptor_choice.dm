@@ -113,6 +113,9 @@
 	name = "Stature"
 	default_descriptor = /datum/mob_descriptor/stature/man
 	descriptors = list(
+		// [NEW-DAWN-EDIT] - GENDER IDENTITY
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		/datum/mob_descriptor/stature/man,
 		/datum/mob_descriptor/stature/woman,
 		/datum/mob_descriptor/stature/person,
@@ -129,6 +132,13 @@
 		/datum/mob_descriptor/stature/villain,
 		/datum/mob_descriptor/stature/villainess,
 		/datum/mob_descriptor/stature/antagonist,
+		*/
+		/datum/mob_descriptor/stature/man,
+		/datum/mob_descriptor/stature/gentleman,
+		/datum/mob_descriptor/stature/patriarch,
+		/datum/mob_descriptor/stature/hag,
+		/datum/mob_descriptor/stature/villain,
+		// [/NEW-DAWN-EDIT]
 		/datum/mob_descriptor/stature/thug,
 		/datum/mob_descriptor/stature/knave,
 		/datum/mob_descriptor/stature/wench,

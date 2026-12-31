@@ -24,6 +24,11 @@
 		var/datum/descriptor_choice/choice = DESCRIPTOR_CHOICE(entry.descriptor_choice_type)
 		if(!choice)
 			continue
+		// [NEW-DAWN-ADD] - GENDER IDENTITY
+		var/datum/mob_descriptor/stature/stature = entry.descriptor_type ? MOB_DESCRIPTOR(entry.descriptor_type) : null
+		if(istype(stature) && stature.replaced_by)
+			entry.descriptor_type = stature.replaced_by
+		// [/NEW-DAWN-ADD]
 		if(entry.descriptor_type == null || !(entry.descriptor_type in choice.descriptors))
 			if(choice.default_descriptor)
 				entry.descriptor_type = choice.default_descriptor

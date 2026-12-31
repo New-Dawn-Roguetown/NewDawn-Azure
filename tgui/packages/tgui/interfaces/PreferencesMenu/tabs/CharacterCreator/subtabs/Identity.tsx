@@ -14,8 +14,12 @@ import {
 } from 'pm/constant_data';
 import {
   CLOTHESPREF_TO_ICON,
-  PRONOUN_TO_ICON,
-  TITLEPREF_TO_ICON,
+  // [NEW-DAWN-REMOVE] - GENDER IDENTITY
+  // PRONOUN_TO_ICON,
+  // [/NEW-DAWN-REMOVE]
+  // [NEW-DAWN-REMOVE] - GENDER IDENTITY
+  // TITLEPREF_TO_ICON,
+  // [/NEW-DAWN-REMOVE]
   VOICETYPE_TO_ICON,
 } from 'pm/constants';
 import {
@@ -91,14 +95,18 @@ export const SubtabIdentityCardInfo = () => {
     highlight_color,
     nickname,
     pen_name,
-    pronouns,
+    // [NEW-DAWN-REMOVE] - GENDER IDENTITY
+    // pronouns,
+    // [/NEW-DAWN-REMOVE]
     race_bonus,
     race_title,
     real_name,
     species_base_name,
     species_check,
     species_sub_name,
-    titles_pref,
+    // [NEW-DAWN-REMOVE] - GENDER IDENTITY
+    // titles_pref,
+    // [/NEW-DAWN-REMOVE]
   } = data;
   const [, setPopupId] = usePopupId();
 
@@ -209,6 +217,8 @@ export const SubtabIdentityCardInfo = () => {
             </Stack.Item>
           </Stack>
         </LabeledGridList.Item>
+        {/* [NEW-DAWN-REMOVE] - GENDER IDENTITY */}
+        {/*
         <LabeledGridList.Item label="Pronouns">
           <Button
             fluid
@@ -230,6 +240,8 @@ export const SubtabIdentityCardInfo = () => {
             {titles_pref}
           </Button>
         </LabeledGridList.Item>
+        */}
+        {/* [/NEW-DAWN-REMOVE] */}
         <LabeledGridList.Item label="Clothing">
           <Button
             fluid

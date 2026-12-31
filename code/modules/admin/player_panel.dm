@@ -266,7 +266,10 @@
 							var/datum/custom_descriptor_entry/entry = L.custom_descriptors[SD.custom_index]
 							M_stature = html_encode(entry.content_text)
 					if(M_stature == "")
-						M_stature = html_encode(stature_descriptor.name)
+						// [NEW-DAWN-EDIT] - GENDER IDENTITY
+						// M_stature = html_encode(stature_descriptor.name) // NEW-DAWN-EDIT - ORIGINAL
+						M_stature = html_encode(stature_descriptor.get_description(L))
+						// [/NEW-DAWN-EDIT]
 				var/datum/mob_descriptor/trait/trait_descriptor = L.get_descriptor_type(/datum/mob_descriptor/trait)
 				if(trait_descriptor)
 					if(istype(trait_descriptor, /datum/mob_descriptor/trait/custom))

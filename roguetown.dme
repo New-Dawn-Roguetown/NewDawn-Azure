@@ -4089,6 +4089,7 @@
 #include "modular_new_dawn\code\modules\client\character_preview_window.dm"
 #include "modular_new_dawn\code\modules\client\emote_favourites.dm"
 #include "modular_new_dawn\code\modules\client\fixed_preferences.dm"
+#include "modular_new_dawn\code\modules\client\gendered_identity.dm"
 #include "modular_new_dawn\code\modules\client\humanoid_genitals.dm"
 #include "modular_new_dawn\code\modules\examine\examine_divider.dm"
 #include "modular_new_dawn\code\modules\examine\examine_icons.dm"

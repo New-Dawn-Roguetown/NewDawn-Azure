@@ -20,6 +20,9 @@
 			if(AGENDER in pref_species.species_traits)
 				var/pickedGender = gender == MALE ? FEMALE : MALE
 				gender = pickedGender
+				// [NEW-DAWN-ADD] - GENDER IDENTITY
+				sync_identity_to_gender()
+				// [/NEW-DAWN-ADD]
 				genderize_customizer_entries()
 				return CHARACTER_ACT_PREVIEW_UPDATE
 
@@ -37,6 +40,9 @@
 			var/split = findtext(chosen, "_")
 			gender = (copytext(chosen, 1, split || 0) == "masculine") ? MALE : FEMALE
 			features["body_build"] = split ? copytext(chosen, split + 1) : null
+			// [NEW-DAWN-ADD] - GENDER IDENTITY
+			sync_identity_to_gender()
+			// [/NEW-DAWN-ADD]
 
 			verbose_pref_log_change(user, "notice", "Body Type", valid_options[old_bodytype], valid_options[chosen])
 			genderize_customizer_entries()

@@ -73,7 +73,10 @@ const SubtabAppearanceCardBody = () => {
   return (
     <Section>
       <LabeledGridList>
-        <LabeledGridList.Item label="Body Type">
+        {/* [NEW-DAWN-EDIT] - GENDER IDENTITY */}
+        {/* <LabeledGridList.Item label="Body Type"> // NEW-DAWN-EDIT - ORIGINAL */}
+        <LabeledGridList.Item label="Sex">
+          {/* [/NEW-DAWN-EDIT] */}
           {Object.keys(body_type_options).length ? (
             <BodyTypeSelection
               options={body_type_options}

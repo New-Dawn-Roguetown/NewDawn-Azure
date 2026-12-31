@@ -828,8 +828,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	// lists
 	age				= sanitize_inlist(age, pref_species.possible_ages, AGE_ADULT)
 	extra_language	= sanitize_inlist(extra_language, GLOB.languages_character_selection, "None") // None just becomes None so it's fine
+	// [NEW-DAWN-EDIT] - GENDER IDENTITY
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	pronouns		= sanitize_inlist(pronouns, GLOB.pronouns_list, THEY_THEM)
 	titles_pref		= sanitize_inlist(titles_pref, GLOB.titles_list, TITLES_M)
+	*/
+	sync_identity_to_gender()
+	// [/NEW-DAWN-EDIT]
 	clothes_pref	= sanitize_inlist(clothes_pref, GLOB.clothespref_list, CLOTHES_M)
 	voice_type		= sanitize_inlist(voice_type, GLOB.voice_types_list, VOICE_TYPE_MASC)
 	voice_pack		= sanitize_inlist(voice_pack, GLOB.voice_packs_list, VOICE_PACK_DEFAULT)

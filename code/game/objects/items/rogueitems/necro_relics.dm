@@ -128,11 +128,18 @@
 	return TRUE
 
 /mob/living/carbon/human/proc/choose_pronouns_and_body()
+	// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+	/*
 	var/p_input = tgui_input_list(src, "Choose your character's pronouns", "Pronouns", GLOB.pronouns_list)
 	if(p_input)
 		src.pronouns = p_input
+	*/
+	// [/NEW-DAWN-REMOVE]
 	if(alert(src, "Do you wish to change your frame?", "Body Type", "Yes", "No") == "Yes")
 		src.gender = (src.gender == MALE) ? FEMALE : MALE
+		// [NEW-DAWN-ADD] - GENDER IDENTITY
+		sync_identity_to_gender()
+		// [/NEW-DAWN-ADD]
 	src.regenerate_icons()
 
 

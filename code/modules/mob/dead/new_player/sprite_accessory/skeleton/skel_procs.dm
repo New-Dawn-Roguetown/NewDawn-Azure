@@ -35,7 +35,9 @@
 		valid_tails[T.name] = tail_path
 
 	current = list(
-		"Pronouns" = H.pronouns,
+		// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+		// "Pronouns" = H.pronouns,
+		// [/NEW-DAWN-REMOVE]
 		"Body Type" = (H.gender == FEMALE) ? "Feminine" : "Masculine",
 		"Skull" = "Human",
 		"Tail" = "none",
@@ -58,7 +60,9 @@
 		defaults["Name"] = current_name
 		validators["Name"] = CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(chosen_name_change_error), current_name)
 	if(with_body)
-		questions["Pronouns"] = GLOB.pronouns_list
+		// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+		// questions["Pronouns"] = GLOB.pronouns_list
+		// [/NEW-DAWN-REMOVE]
 		questions["Body Type"] = body_types
 	if(has_head)
 		questions["Skull"] = valid_skulls
@@ -78,8 +82,13 @@
 	if(ask_flavor && answers["Flavor Text"] == "Clear Both")
 		H.clear_flavor_text()
 	if(with_body && ("Body Type" in answers))
-		H.pronouns = answers["Pronouns"]
+		// [NEW-DAWN-REMOVE] - GENDER IDENTITY
+		// H.pronouns = answers["Pronouns"]
+		// [/NEW-DAWN-REMOVE]
 		H.gender = body_types[answers["Body Type"]]
+		// [NEW-DAWN-ADD] - GENDER IDENTITY
+		H.sync_identity_to_gender()
+		// [/NEW-DAWN-ADD]
 
 	var/obj/item/bodypart/head/head = H.get_bodypart(BODY_ZONE_HEAD)
 	if(head && answers["Skull"] && answers["Skull"] != current["Skull"])
