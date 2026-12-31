@@ -1,7 +1,10 @@
 // Tool types
 #define TOOL_NONE			"none" //exclusively used for surgery validation
 #define TOOL_HAND			"hand" //exclusively used for surgery validation
-#define TOOL_SHARP			"sharp"	//exclusively used for surgery validation
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// #define TOOL_SHARP			"sharp"	//exclusively used for surgery validation // NEW-DAWN-EDIT - ORIGINAL
+#define TOOL_KNIFE			"knife"	//exclusively used for surgery validation
+// [/NEW-DAWN-EDIT]
 #define TOOL_HOT			"hot" //exclusively used for surgery validation
 #define TOOL_CROWBAR		"crowbar"
 #define TOOL_MULTITOOL		"multitool"

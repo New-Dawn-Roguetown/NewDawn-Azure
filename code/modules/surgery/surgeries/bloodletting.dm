@@ -18,8 +18,15 @@
 /datum/surgery_step/cutvein
 	name = "Cut vein"
 	implements = list(
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		TOOL_SCALPEL = 75,
 		TOOL_SHARP = 30,
+		*/
+		/obj/item/rogueweapon/surgery/scalpel = 75,
+		TOOL_KNIFE = 30,
+		// [/NEW-DAWN-EDIT]
 	)
 	possible_locs = list(
 		BODY_ZONE_R_ARM,

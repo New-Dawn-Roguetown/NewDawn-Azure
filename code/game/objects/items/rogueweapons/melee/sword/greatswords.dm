@@ -31,6 +31,9 @@
 	wdefense = 5
 	smelt_bar_num = 3
 	special = /datum/special_intent/wave_swing/greatsword
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	wbalance = WBALANCE_HEAVY
+	// [/NEW-DAWN-ADD]
 
 /obj/item/rogueweapon/greatsword/getonmobprop(tag)
 	. = ..()

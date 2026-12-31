@@ -24,6 +24,9 @@
 				to_chat(user, span_warning("Marked goods will not bundle with unmarked ones."))
 				return
 			if(B.amount < B.maxamount)
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				B.store_unit_state(src)
+				// [/NEW-DAWN-ADD]
 				B.amount++
 				B.update_bundle()
 				user.visible_message(span_info("[user] adds [src] to [W]."))
@@ -39,6 +42,11 @@
 				return
 			var/obj/item/natural/bundle/N = new bundletype(src.loc)
 			N.copy_seals(src)
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			N.store_unit_state(B)
+			N.store_unit_state(src)
+			N.update_bundle()
+			// [/NEW-DAWN-ADD]
 			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// to_chat(user, span_info("You [N.bundle_verb] the [N.stackname] into a [N.bundle_noun].")) // NEW-DAWN-EDIT - ORIGINAL
 			to_chat(user, span_info("I [N.bundle_verb] the [N.stackname] into a [N.bundle_noun]."))
@@ -66,6 +74,9 @@
 		for(var/obj/item/natural/N in get_turf(src))
 			if(istype(N, bundletype) && seals_match(N))
 				bundle_jutsu += N
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		// bundlecount is now = bundle_jutsu.len for easy counting purposes.
 		var/bundlecount = bundle_jutsu.len
 		while(bundlecount > 0)
@@ -81,8 +92,26 @@
 				B.update_bundle()
 				bundlecount -= add_amount_clamped
 				user.put_in_hands(B)
+		*/
+		var/list/bundled = list()
+		while(length(bundle_jutsu) >= 2)
+			var/obj/item/natural/bundle/B = new src.bundletype(get_turf(user))
+			B.copy_seals(src)
+			var/add_amount_clamped = min(length(bundle_jutsu), B.maxamount)
+			B.amount = add_amount_clamped
+			for(var/i in 1 to add_amount_clamped)
+				var/obj/item/natural/N = bundle_jutsu[1]
+				bundle_jutsu.Cut(1, 2)
+				B.store_unit_state(N)
+				bundled += N
+			B.update_bundle()
+			user.put_in_hands(B)
+		// [/NEW-DAWN-EDIT]
 		playsound(user, drop_sound, 70, FALSE, -4)
-		for(var/obj/O in bundle_jutsu)
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// for(var/obj/O in bundle_jutsu) // NEW-DAWN-EDIT - ORIGINAL
+		for(var/obj/O in bundled)
+		// [/NEW-DAWN-EDIT]
 			qdel(O)
 
 /obj/item/natural/bundle
@@ -107,14 +136,41 @@
 	var/bundle_noun = "bundle"
 	var/base_width = 32
 	var/base_height = 32
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/list/unit_states
+
+/obj/item/natural/proc/get_bundle_state()
+	return null
+
+/obj/item/natural/proc/apply_bundle_state(list/state)
+	return
+
+/obj/item/natural/bundle/proc/store_unit_state(obj/item/natural/unit)
+	if(!istype(unit))
+		return
+	var/list/state = unit.get_bundle_state()
+	if(!state)
+		return
+	LAZYINITLIST(unit_states)
+	unit_states += list(state)
+	// [/NEW-DAWN-ADD]
 
 /obj/item/natural/bundle/Initialize(mapload)
 	. = ..()
 	update_bundle()
 
 /obj/item/natural/bundle/proc/spawn_single(atom/where)
-	var/obj/item/single = new stacktype(where)
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// var/obj/item/single = new stacktype(where) // NEW-DAWN-EDIT - ORIGINAL
+	var/obj/item/natural/single = new stacktype(where)
+	// [/NEW-DAWN-EDIT]
 	single.copy_seals(src)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(length(unit_states) && length(unit_states) >= amount)
+		var/list/state = unit_states[length(unit_states)]
+		unit_states.len--
+		single.apply_bundle_state(state)
+	// [/NEW-DAWN-ADD]
 	return single
 
 /obj/item/natural/bundle/burn()
@@ -137,17 +193,37 @@
 				to_chat(user, span_warning("Marked goods will not bundle with unmarked ones."))
 				return
 			if(src.amount + B.amount > maxamount)
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				var/list/all_states = list()
+				if(unit_states)
+					all_states += unit_states
+				if(B.unit_states)
+					all_states += B.unit_states
+				// [/NEW-DAWN-ADD]
 				B.amount = (src.amount + B.amount) - maxamount
 				src.amount = maxamount
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				var/kept = min(length(all_states), maxamount)
+				unit_states = kept ? all_states.Copy(1, kept + 1) : null
+				B.unit_states = length(all_states) > kept ? all_states.Copy(kept + 1) : null
+				// [/NEW-DAWN-ADD]
 				src.update_bundle()
 				B.update_bundle()
 				to_chat(user, span_warning("There's not enough space in [src]."))
 				if(B.amount == 1)
-					var/obj/H = spawn_single(src.loc)
+					// [NEW-DAWN-EDIT] - VRCOMBAT
+					// var/obj/H = spawn_single(src.loc) // NEW-DAWN-EDIT - ORIGINAL
+					var/obj/H = B.spawn_single(src.loc)
+					// [/NEW-DAWN-EDIT]
 					user.put_in_hands(H)
 					qdel(B)
 			else
 				to_chat(user, span_info("I add the [W.name] to the [src.name]."))
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				if(B.unit_states)
+					LAZYINITLIST(unit_states)
+					unit_states += B.unit_states
+				// [/NEW-DAWN-ADD]
 				src.amount += B.amount
 				update_bundle()
 				qdel(B)
@@ -159,6 +235,9 @@
 			return
 		if(src.amount < src.maxamount)
 			to_chat(user, span_info("I add the [W.name] to the [src.name]."))
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			store_unit_state(W)
+			// [/NEW-DAWN-ADD]
 			src.amount++
 			update_bundle()
 			qdel(W)
@@ -192,6 +271,9 @@
 	switch(amount)
 		if(2)
 			var/obj/F = spawn_single(src.loc)
+			// [NEW-DAWN-ADD] - VRCOMBAT
+			amount--
+			// [/NEW-DAWN-ADD]
 			var/obj/I = spawn_single(src.loc)
 			H.put_in_hands(F)
 			H.put_in_hands(I)
@@ -206,8 +288,15 @@
 				H.put_in_hands(I)
 				qdel(src)
 				return
+			// [NEW-DAWN-EDIT] - VRCOMBAT
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			amount -= 1
 			var/obj/F = spawn_single(src.loc)
+			*/
+			var/obj/F = spawn_single(src.loc)
+			amount -= 1
+			// [/NEW-DAWN-EDIT]
 			H.put_in_hands(F)
 			user.visible_message(span_info("[user] removes [F] from [src]."), span_info("I remove [F] from [src]."))
 	update_bundle()
@@ -230,6 +319,9 @@
 					break
 				if(!(I in T.contents))
 					continue
+				// [NEW-DAWN-ADD] - VRCOMBAT
+				store_unit_state(I)
+				// [/NEW-DAWN-ADD]
 				qdel(I)
 				src.amount++
 				update_bundle()
@@ -251,6 +343,10 @@
 		// [/NEW-DAWN-EDIT]
 
 /obj/item/natural/bundle/proc/update_bundle()
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(length(unit_states) > max(amount, 0))
+		unit_states.len = max(amount, 0)
+	// [/NEW-DAWN-ADD]
 	if(firefuel != 0)
 		firefuel = firemod * amount
 	if((amount <= icon1step) && (icon1 != null))

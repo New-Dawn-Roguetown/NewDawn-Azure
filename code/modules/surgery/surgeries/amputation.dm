@@ -19,10 +19,16 @@
 /datum/surgery_step/amputate
 	name = "Amputate"
 	implements = list(
-		TOOL_SCALPEL = 80,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// TOOL_SCALPEL = 80, // NEW-DAWN-EDIT - ORIGINAL
+		/obj/item/rogueweapon/surgery/scalpel = 80,
+		// [/NEW-DAWN-EDIT]
 		TOOL_SAW = 60,
 		TOOL_IMPROVISED_SAW = 50,
-		TOOL_SHARP = 40,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// TOOL_SHARP = 40, // NEW-DAWN-EDIT - ORIGINAL
+		TOOL_KNIFE = 40,
+		// [/NEW-DAWN-EDIT]
 	)
 	possible_locs = list(
 		BODY_ZONE_HEAD,

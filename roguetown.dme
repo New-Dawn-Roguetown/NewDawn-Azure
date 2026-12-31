@@ -4095,6 +4095,7 @@
 #include "modular_new_dawn\code\modules\examine\item_details.dm"
 #include "modular_new_dawn\code\modules\examine\skill_details.dm"
 #include "modular_new_dawn\code\modules\examine\weapon_ratings.dm"
+#include "modular_new_dawn\code\modules\examine\wound_tooltips.dm"
 #include "modular_new_dawn\code\modules\hud\intent_selection.dm"
 #include "modular_new_dawn\code\modules\hud\ring_slots.dm"
 #include "modular_new_dawn\code\modules\jobs\job_types\roguetown\tat_build\tat_class.dm"

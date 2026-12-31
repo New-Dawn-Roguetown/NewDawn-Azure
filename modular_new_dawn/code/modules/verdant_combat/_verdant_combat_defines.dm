@@ -25,6 +25,9 @@
 #define ARMOR_DEGR_PIERCE_MEDIUM 1.0
 #define ARMOR_DEGR_PIERCE_HEAVY 0.75
 
+#define ARMOR_BLOCK_THRESHOLD_RATIO 0.5
+#define SKIN_ARMOR_BLOCK_THRESHOLD_RATIO 0.25
+
 #define ACC_RANGED_FARSIGHT_SKILL_REDUCTION 1.5
 #define ACC_RANGED_FARSIGHT_MIN 1
 
@@ -165,6 +168,13 @@
 #define INFECTION_STAGE_FESTERING 2
 #define INFECTION_STAGE_NECROTIC 3
 #define INFECTION_STAGE_SKELETAL 4
+#define TRAIT_BONE_CURSED "bone_cursed"
+#define INFECTION_FIRST_STAGE_TIME_MULT 1.5
+#define INFECTION_LATER_STAGE_TIME_MULT 2
+#define INFECTION_CLEAN_BASE_CHANCE 70
+#define INFECTION_CLEAN_PER_SKILL 10
+#define FESTERING_ALCOHOL_BASE_CHANCE 20
+#define FESTERING_ALCOHOL_PER_SKILL 15
 /// A gap between living infection ticks longer than this pauses the infection's clock for the gap.
 #define INFECTION_CLOCK_PAUSE_GAP (10 SECONDS)
 /// Shortest time, before the CON modifier, for a fresh infection to fester, and for a corpse's flesh to become infected.
@@ -460,3 +470,13 @@
 #define DISLOCATE_LOCKED_TIME (4 SECONDS)
 #define DISLOCATE_TOUGH_PENALTY 4
 #define DISLOCATE_DAMAGE 8
+
+#define STATUS_TIP_BLEEDING "Blood leaks freely from my open wound! I need a bandage, a hot iron or a needle and thread to stop it. I can slow it with a firm grip."
+#define STATUS_TIP_CURSED "Something foul from a beast's bite has taken root in my blood. I fear what I am becoming."
+#define STATUS_TIP_NECROSIS "The flesh here is dead and black. A surgeon could excise the rot. If I'm lucky, a priest of Pestra or an Intervention can cure it."
+#define STATUS_TIP_NECROSIS_VITAL "The flesh here is dead and black. The rot poisons my blood. Only a priest of Pestra or an Intervention can cure it."
+#define STATUS_TIP_NECROSIS_UNDEAD "Dead flesh on a dead body. The rot is no threat to one such as me."
+#define STATUS_TIP_SKELETON "Nothing is left but bone. Perhaps a skilled surgeon or a miracle can restore it."
+#define STATUS_TIP_SKELETON_UNDEAD "Bare bone, as befits a thing like me. It serves me as well as flesh ever did."
+#define STATUS_TIP_CRIPPLED "This limb will not obey me. Whatever ails it must be treated before it will work again."
+#define STATUS_TIP_STEMMED "Pressure on the wound is slowing the bleeding."

@@ -140,7 +140,7 @@
 		return FALSE
 
 	// [NEW-DAWN-ADD] - VRCOMBAT
-	if(M == user && user.cmode)
+	if(M == user && user.cmode && (user.client?.prefs?.combat_toggles & CMODE_SELF_ATTACK_BLOCK))
 		return FALSE
 	// [/NEW-DAWN-ADD]
 	if(force && HAS_TRAIT(user, TRAIT_PACIFISM))

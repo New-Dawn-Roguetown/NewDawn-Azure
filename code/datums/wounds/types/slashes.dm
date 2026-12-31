@@ -223,7 +223,10 @@
 
 /datum/wound/slash/vein
 	name= "vein"
-	check_name = span_bloody("<B>VEIN</B")
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// check_name = span_bloody("<B>VEIN</B") // NEW-DAWN-EDIT - ORIGINAL
+	check_name = span_bloody("<B>VEIN</B>")
+	// [/NEW-DAWN-EDIT]
 	severity = WOUND_SEVERITY_LIGHT
 	whp = 40
 	sewn_whp = 12
@@ -429,7 +432,8 @@
 	woundpain = 22
 	sewn_woundpain = 14
 	sew_threshold = 95
-
+// [NEW-DAWN-REMOVE] - VRCOMBAT
+/*
 /datum/wound/slash/boar_gore
 	name = "tusk shaped wound"
 	check_name = span_userdanger("<B>GORED</B>")
@@ -448,3 +452,5 @@
 	sewn_clotting_threshold = 0.5
 	sew_threshold = 150
 	critical = TRUE
+*/
+// [/NEW-DAWN-REMOVE]

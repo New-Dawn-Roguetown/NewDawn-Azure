@@ -137,6 +137,9 @@
 	var/obj/item/bodypart/torso = user.get_bodypart(BODY_ZONE_CHEST)
 	playsound(user.loc, 'sound/misc/lava_death.ogg', 100, FALSE)
 	torso?.skeletonize(FALSE)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	ADD_TRAIT(user, TRAIT_BONE_CURSED, TRAIT_GENERIC)
+	// [/NEW-DAWN-ADD]
 
 	var/obj/item/organ/eyes/eyes = user.getorganslot(ORGAN_SLOT_EYES)
 	if(eyes)

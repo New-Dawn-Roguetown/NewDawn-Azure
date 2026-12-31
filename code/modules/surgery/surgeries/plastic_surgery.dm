@@ -13,9 +13,15 @@
 /datum/surgery_step/reshape_face
 	name = "Reshape face"
 	implements = list(
-		TOOL_SCALPEL = 70,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// TOOL_SCALPEL = 70, // NEW-DAWN-EDIT - ORIGINAL
+		/obj/item/rogueweapon/surgery/scalpel = 70,
+		// [/NEW-DAWN-EDIT]
 		TOOL_WIRECUTTER = 50,
-		TOOL_SHARP = 35,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// TOOL_SHARP = 35, // NEW-DAWN-EDIT - ORIGINAL
+		TOOL_KNIFE = 35,
+		// [/NEW-DAWN-EDIT]
 	)
 	possible_locs = list(BODY_ZONE_HEAD)
 	time = 6.4 SECONDS

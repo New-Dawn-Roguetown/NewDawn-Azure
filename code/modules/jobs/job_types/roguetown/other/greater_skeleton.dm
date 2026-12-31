@@ -57,6 +57,9 @@
 	H.become_blind("advsetup")
 	for (var/obj/item/bodypart/B in H.bodyparts)
 		B.skeletonize(FALSE)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	ADD_TRAIT(H, TRAIT_BONE_CURSED, TRAIT_GENERIC)
+	// [/NEW-DAWN-ADD]
 
 /*
 NECRO SKELETONS

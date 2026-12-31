@@ -37,7 +37,16 @@
 			for(var/atom/movable/AM as anything in T)
 				if(AM != target && AM != user)
 					reagents.reaction(AM, TOUCH, 1/9)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/mob/living/splashed = target
+	if(istype(splashed))
+		splashed.reagent_toucher = user
+	// [/NEW-DAWN-ADD]
 	reagents.reaction(target, TOUCH)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	if(istype(splashed))
+		splashed.reagent_toucher = null
+	// [/NEW-DAWN-ADD]
 	reagents.clear_reagents()
 
 /obj/item/reagent_containers/glass/proc/reset_infinite()

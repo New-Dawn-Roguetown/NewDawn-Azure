@@ -4,9 +4,19 @@
 /datum/surgery_step/incise
 	name = "Incise"
 	implements = list(
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		TOOL_SCALPEL = 80,
 		TOOL_SHARP = 60,
-	) // 60% success with any sharp item.
+		*/
+		/obj/item/rogueweapon/surgery/scalpel = 80,
+		TOOL_KNIFE = 60,
+		// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// ) // 60% success with any sharp item. // NEW-DAWN-EDIT - ORIGINAL
+	)
+	// [/NEW-DAWN-EDIT]
 	target_mobtypes = list(/mob/living/carbon/human)
 	time = 1.6 SECONDS
 	surgery_flags = SURGERY_BLOODY
@@ -166,7 +176,10 @@
 	implements = list(
 		TOOL_SAW = 80,
 		/obj/item/rogueweapon/shovel = 50,
-		TOOL_SHARP = 25,
+		// [NEW-DAWN-EDIT] - VRCOMBAT
+		// TOOL_SHARP = 25, // NEW-DAWN-EDIT - ORIGINAL
+		TOOL_KNIFE = 25,
+		// [/NEW-DAWN-EDIT]
 	)
 	possible_locs = list(
 		BODY_ZONE_PRECISE_SKULL,

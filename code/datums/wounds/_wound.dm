@@ -131,7 +131,10 @@ GLOBAL_LIST_INIT(primordial_wounds, init_primordial_wounds())
 
 /// Description of this wound returned to the player when the bodypart is checked with check_for_injuries()
 /datum/wound/proc/get_check_name(mob/user)
-	return check_name
+	// [NEW-DAWN-EDIT] - VRCOMBAT
+	// return check_name // NEW-DAWN-EDIT - ORIGINAL
+	return wound_tooltip(check_tip, check_name)
+	// [/NEW-DAWN-EDIT]
 
 /// 1:1 transfer from src to arg datum.
 /datum/wound/proc/copy_to(datum/wound/newwound, ratio = 1)

@@ -165,6 +165,7 @@
 	*/
 	if(skel_fragile)
 		ADD_TRAIT(src, TRAIT_BRITTLE, TRAIT_GENERIC)
+		ADD_TRAIT(src, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
 	else
 	// [/NEW-DAWN-EDIT]
 		ADD_TRAIT(src, TRAIT_SELF_SUSTENANCE, TRAIT_GENERIC) // If not fragile, then you're summoned by a real antag
@@ -194,6 +195,9 @@
 	eyes.Insert(src)
 	for(var/obj/item/bodypart/B in bodyparts)
 		B.skeletonize(FALSE)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	ADD_TRAIT(src, TRAIT_BONE_CURSED, TRAIT_GENERIC)
+	// [/NEW-DAWN-ADD]
 	update_body()
 
 /mob/living/carbon/human/species/skeleton/npc/no_equipment

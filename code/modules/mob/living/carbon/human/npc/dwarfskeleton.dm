@@ -34,6 +34,9 @@
 	eyes.Insert(src)
 	for(var/obj/item/bodypart/B in src.bodyparts)
 		B.skeletonize(FALSE)
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	ADD_TRAIT(src, TRAIT_BONE_CURSED, TRAIT_GENERIC)
+	// [/NEW-DAWN-ADD]
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/dwarf_skeleton)
@@ -60,6 +63,7 @@
 	// [NEW-DAWN-EDIT] - VRCOMBAT
 	// ADD_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
 	ADD_TRAIT(src, TRAIT_BRITTLE, TRAIT_GENERIC)
+	ADD_TRAIT(src, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
 	// [/NEW-DAWN-EDIT]
 	ADD_TRAIT(src, TRAIT_SILVER_WEAK, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

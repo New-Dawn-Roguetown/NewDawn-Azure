@@ -260,6 +260,14 @@
 			bodypart.process_bloody_bandage()
 		// [/NEW-DAWN-ADD]
 	bleed_rate = get_bleed_rate() // expensive proc, but we zero it on bled-out mobs
+	// [NEW-DAWN-ADD] - VRCOMBAT
+	var/losing_blood = bleed_rate > 0
+	if(losing_blood != hud_losing_blood)
+		hud_losing_blood = losing_blood
+		if(hud_used?.zone_select)
+			for(var/obj/item/bodypart/bodypart as anything in bodyparts)
+				hud_used.zone_select.update_limb(bodypart.body_zone)
+	// [/NEW-DAWN-ADD]
 	if(HAS_TRAIT(src, TRAIT_ADRENALINE_RUSH))
 		bleed_rate = FALSE
 	// [NEW-DAWN-EDIT] - VRCOMBAT
