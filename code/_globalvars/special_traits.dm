@@ -59,7 +59,7 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 	//	else // NEW-DAWN-EDIT - ORIGINAL
 	//		character.mind.special_items[LI.name] = LI.path // NEW-DAWN-EDIT - ORIGINAL
 	//	character.mind.special_items_metadata[LI.name] = player.prefs.gear_list[item_name] // NEW-DAWN-EDIT - ORIGINAL
-	character.mind.stash_loadout(player.prefs)
+	character.mind.stash_loadout(player.prefs, character)
 	// [/NEW-DAWN-EDIT]
 	var/datum/job/assigned_job = SSjob.GetJob(character.mind?.assigned_role)
 	if(assigned_job)

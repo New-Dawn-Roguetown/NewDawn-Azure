@@ -248,7 +248,10 @@
 	/obj/item/explosive/fused/bottle,
 	/obj/item/explosive/fused/bottle,
 	)
-	for(var/i in 1 to max_storage)
+	// [NEW-DAWN-EDIT] - TAT
+	// for(var/i in 1 to max_storage) // NEW-DAWN-EDIT - ORIGINAL
+	for(var/i in 1 to length(fill_list))
+	// [/NEW-DAWN-EDIT]
 		var/pickitem = pick(fill_list)
 		fill_list -= pickitem
 
