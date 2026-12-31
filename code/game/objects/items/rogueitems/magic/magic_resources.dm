@@ -230,9 +230,15 @@
 		return FALSE
 	var/mob/living/carbon/human/H = user
 	if(!form)
-		to_chat(user, span_warning("You need to identify the relic before you can awaken it!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You need to identify the relic before you can awaken it!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I need to identify the relic before I can awaken it!"))
+		// [/NEW-DAWN-EDIT]
 		return ..()
-	to_chat(user, span_notice("You attempt to awaken the relic's power..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You attempt to awaken the relic's power...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I attempt to awaken the relic's power..."))
+	// [/NEW-DAWN-EDIT]
 	var/mob/living/carbon/human/species/familiar/infernal/inhabitant = awaken_familiar(user, FAMILIAR_PLANE_INFERNAL, "cursed [form::name]", null) // we put the familiar in nullspace TEMPORARILY because they should not be visible to the user for a moment lmao; they get moved inside the relic during the component init
 	if(!inhabitant)
 		to_chat(user, span_warning("...but it remains silent. Perhaps an attempt later would bear more fruit?"))

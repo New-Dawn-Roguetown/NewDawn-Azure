@@ -44,14 +44,20 @@
 
 /obj/structure/underworld/carriageman/attack_hand(mob/living/user)
 	if(HAS_TRAIT(user, TRAIT_SOUL_EXAMINE)&& toll)
-		to_chat(user, "<br><font color=purple><span class='bold'>HANDS EXCHANGE PAY AND OATHS GIVE WAY, BE ON YOUR WAY</span></font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<br><font color=purple><span class='bold'>HANDS EXCHANGE PAY AND OATHS GIVE WAY, BE ON YOUR WAY</span></font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<br><span class='purple'><span class='bold'>HANDS EXCHANGE PAY AND OATHS GIVE WAY, BE ON YOUR WAY</span></span>")
+		// [/NEW-DAWN-EDIT]
 		user << sound(pick('sound/misc/carriage1.ogg', 'sound/misc/carriage2.ogg', 'sound/misc/carriage3.ogg', 'sound/misc/carriage4.ogg'), 0, 0 ,0, 50)
 		toll = FALSE
 		if(user.has_status_effect(/datum/status_effect/debuff/ritesexpended))
 			user.remove_status_effect(/datum/status_effect/debuff/ritesexpended)
 		return
 	if(HAS_TRAIT(user, TRAIT_SOUL_EXAMINE)&& !toll)
-		to_chat(user, "<br><font color=purple><span class='bold'>RITES ARE A FICKLE THING, SWORN ONCE A DAY- <br> PAY THE TOLL, AND OATHS GIVE WAY</span></font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<br><font color=purple><span class='bold'>RITES ARE A FICKLE THING, SWORN ONCE A DAY- <br> PAY THE TOLL, AND OATHS GIVE WAY</span></font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<br><span class='purple'><span class='bold'>RITES ARE A FICKLE THING, SWORN ONCE A DAY- <br> PAY THE TOLL, AND OATHS GIVE WAY</span></span>")
+		// [/NEW-DAWN-EDIT]
 		user << sound(pick('sound/misc/carriage1.ogg', 'sound/misc/carriage2.ogg', 'sound/misc/carriage3.ogg', 'sound/misc/carriage4.ogg'), 0, 0 ,0, 50)
 		return
 	to_chat(user, span_warning("The ferryman does not acknowledge the living."))
@@ -60,13 +66,19 @@
 	if(!toll && HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))
 		if(istype(W, /obj/item/thetoll))
 			qdel(W)
-			to_chat(user, "<br><font color=purple><span class='bold'>THE TOLL IS PAID, A TRANSACTION MADE.</span></font>")
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, "<br><font color=purple><span class='bold'>THE TOLL IS PAID, A TRANSACTION MADE.</span></font>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, "<br><span class='purple'><span class='bold'>THE TOLL IS PAID, A TRANSACTION MADE.</span></span>")
+			// [/NEW-DAWN-EDIT]
 			user << sound(pick('sound/misc/carriage1.ogg', 'sound/misc/carriage2.ogg', 'sound/misc/carriage3.ogg', 'sound/misc/carriage4.ogg'), 0, 0 ,0, 50)
 			toll = TRUE
 			return
 	if(toll && HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))
 		if(istype(W, /obj/item/thetoll))
-			to_chat(user, "<br><font color=purple><span class='bold'>ONE TRANSACTION AT A TIME.</span></font>")
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, "<br><font color=purple><span class='bold'>ONE TRANSACTION AT A TIME.</span></font>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, "<br><span class='purple'><span class='bold'>ONE TRANSACTION AT A TIME.</span></span>")
+			// [/NEW-DAWN-EDIT]
 			user << sound(pick('sound/misc/carriage1.ogg', 'sound/misc/carriage2.ogg', 'sound/misc/carriage3.ogg', 'sound/misc/carriage4.ogg'), 0, 0 ,0, 50)
 			return
 	if(!HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))

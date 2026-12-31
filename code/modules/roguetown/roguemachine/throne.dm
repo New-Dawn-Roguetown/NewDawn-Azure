@@ -74,7 +74,10 @@ GLOBAL_VAR(king_throne)
 		INVOKE_ASYNC(active_rite, TYPE_PROC_REF(/datum/usurpation_rite, try_abdication), H)
 	else if(active_rite.stage == RITE_STAGE_CONTESTING && findtext(raw_message, "stop ascent"))
 		if(!(H in buckled_mobs))
-			to_chat(H, span_warning("You must be seated on the throne to halt the succession."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_warning("You must be seated on the throne to halt the succession.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_warning("I must be seated on the throne to halt the succession."))
+			// [/NEW-DAWN-EDIT]
 			return
 		active_rite.start_counter_claim(H)
 

@@ -17,7 +17,10 @@
 
 /obj/effect/decal/remains/human/attack_hand(mob/living/user)
 	. = ..()
-	user.visible_message(span_warning("[user] begins sorting through [src]."), span_warning("You begin sorting through [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_warning("[user] begins sorting through [src]."), span_warning("You begin sorting through [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] begins sorting through [src]."), span_notice("I begin sorting through [src]."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(user, 3 SECONDS, needhand = TRUE, target = src))
 		if(HAS_TRAIT(user, TRAIT_SOUL_EXAMINE))
 			playsound(src, 'sound/foley/equip/rummaging-02.ogg', 100, FALSE)
@@ -33,7 +36,10 @@
 			for(var/item in harvestable_bones)
 				for(var/num in 1 to harvestable_bones[item])
 					new item(L)
-		user.visible_message(span_warning("[user] sorts through [src]."), span_warning("You sort through [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] sorts through [src]."), span_warning("You sort through [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] sorts through [src]."), span_notice("I sort through [src]."))
+		// [/NEW-DAWN-EDIT]
 		qdel(src)
 /obj/effect/decal/remains/plasma
 	icon_state = "remainsplasma"

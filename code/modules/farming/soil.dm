@@ -200,7 +200,10 @@ GLOBAL_LIST_EMPTY(soil_list)
 	else if (istype(attacking_item, /obj/item/compost))
 		fertilize_amount = 150
 	else if (istype(attacking_item, /obj/item/fertilizer))
-		to_chat(user, span_notice("You mix the fertilizer into the soil..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You mix the fertilizer into the soil...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I mix the fertilizer into the soil..."))
+		// [/NEW-DAWN-EDIT]
 		fertilize_soil()
 		qdel(attacking_item)
 		return TRUE

@@ -1,6 +1,9 @@
 /obj/item/roguemachine/zadcote/proc/begin_voyeur(datum/zadlink/link, mob/living/carbon/human/operator)
 	if(!allows_voyeur)
-		to_chat(operator, span_warning("You can't scry from this zadcote."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(operator, span_warning("You can't scry from this zadcote.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(operator, span_warning("I can't scry from this zadcote."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(!link || link.severed)
 		to_chat(operator, span_warning("That zadlink is severed."))
@@ -13,7 +16,10 @@
 		to_chat(operator, span_warning("The scrying fund is empty. Feed at least [ZAD_VOYEUR_COST_MAMMON]m in mammon coins into the zadcote."))
 		return FALSE
 	voyeur_fund -= ZAD_VOYEUR_COST_MAMMON
-	to_chat(operator, span_notice("You whisper into the zadcote. The bonded zad stirs from afar... ([voyeur_fund]m left for scrying.)"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(operator, span_notice("You whisper into the zadcote. The bonded zad stirs from afar... ([voyeur_fund]m left for scrying.)")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(operator, span_notice("I whisper into the zadcote. The bonded zad stirs from afar... ([voyeur_fund]m left for scrying.)"))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(operator, ZAD_VOYEUR_DOAFTER, target = src))
 		voyeur_fund += ZAD_VOYEUR_COST_MAMMON
 		return FALSE
@@ -49,7 +55,10 @@
 		voyeur_holder = WEAKREF(holder)
 	S.ManualFollow(target)
 	operator.visible_message(span_danger("[operator] stares into the zadcote as [operator.p_their()] eyes roll back into [operator.p_their()] head."))
-	to_chat(S, span_notice("You see through the zad's eyes. Click <b>Stop Scrying</b> in the IC tab to return early. The bond breaks on its own after [ZAD_VOYEUR_DURATION / (1 MINUTES)] minute\s."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(S, span_notice("You see through the zad's eyes. Click <b>Stop Scrying</b> in the IC tab to return early. The bond breaks on its own after [ZAD_VOYEUR_DURATION / (1 MINUTES)] minute\s.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(S, span_notice("I see through the zad's eyes. Click <b>Stop Scrying</b> in the IC tab to return early. The bond breaks on its own after [ZAD_VOYEUR_DURATION / (1 MINUTES)] minute\s."))
+	// [/NEW-DAWN-EDIT]
 	if(holder && holder.stat != DEAD && holder.stat != UNCONSCIOUS)
 		holder.throw_alert("scryingeye", /atom/movable/screen/alert/scryingeye, override = TRUE)
 		to_chat(holder, span_warning("The zad in your zadcage stirs. You feel a pair of eyes peering through it."))

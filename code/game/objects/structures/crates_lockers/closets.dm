@@ -279,7 +279,10 @@
 		var/obj/item/lockpickring/pickring = W
 		if(pickring.picks.len)
 			pickring.removefromring(user)
-			to_chat(user, span_warning("You clumsily drop a lockpick off the ring as you try to pick the lock with it."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You clumsily drop a lockpick off the ring as you try to pick the lock with it.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I clumsily drop a lockpick off the ring as I try to pick the lock with it."))
+			// [/NEW-DAWN-EDIT]
 		return
 	if(src.tool_interact(W,user))
 		return 1 // No afterattack

@@ -594,7 +594,10 @@
 		var/atom/movable/AM = X
 		user.put_in_hands(AM)
 	playsound(src.loc, 'sound/blank.ogg', 50, TRUE)
-	user.visible_message(span_warning("[user] opens [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_warning("[user] opens [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] opens [src]."))
+	// [/NEW-DAWN-EDIT]
 	if(note)
 		note.forceMove(user.loc)
 	qdel(src)

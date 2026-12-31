@@ -265,7 +265,10 @@
 			item_state = "blackpsydontabardalt"
 			open_wear = TRUE
 			flags_inv = HIDECROTCH // BARE YOUR CHEST, NOT YOUR WEEN!
-			to_chat(usr, span_warning("You pull back the threaded burlap, baring your heart to Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull back the threaded burlap, baring your heart to Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull back the threaded burlap, baring my heart to Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 		if(TRUE)
 			name = "blessed tabard"
 			desc = "A tabard worn by the worshippers of Psydon. A funeral shroud for the paradise that could've been, and a solemn vow to continue the struggle towards salvation."
@@ -274,7 +277,10 @@
 			item_state = "blackpsydontabard"
 			flags_inv = HIDECROTCH|HIDEBOOB
 			open_wear = FALSE
-			to_chat(usr, span_warning("You cloak yourself in the threaded burlap, veiling your heart from Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You cloak yourself in the threaded burlap, veiling your heart from Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I cloak myself in the threaded burlap, veiling my heart from Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 	update_icon()
 	if(user)
 		if(ishuman(user))
@@ -318,7 +324,10 @@
 			item_state = "whitepsydontabardalt"
 			open_wear = TRUE
 			flags_inv = HIDECROTCH // BARE YOUR CHEST, NOT YOUR WEEN!
-			to_chat(usr, span_warning("You pull back the threaded cloth, baring your heart to Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull back the threaded cloth, baring your heart to Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull back the threaded cloth, baring my heart to Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 		if(TRUE)
 			name = "traditional tabard"
 			desc = "A traditional tabard worn by the worshippers of Psydon, fashioned into a sleeveless garment that harks back to the ancient yils of the Holy Inquisition."
@@ -327,7 +336,10 @@
 			item_state = "whitepsydontabard"
 			flags_inv = HIDECROTCH|HIDEBOOB
 			open_wear = FALSE
-			to_chat(usr, span_warning("You cloak yourself in the threaded cloth, veiling your heart from Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You cloak yourself in the threaded cloth, veiling your heart from Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I cloak myself in the threaded cloth, veiling my heart from Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 	update_icon()
 	if(user)
 		if(ishuman(user))
@@ -772,7 +784,10 @@
 			item_state = "togaalt"
 			open_wear = TRUE
 			flags_inv = HIDECROTCH
-			to_chat(usr, span_warning("You pull back a sleeve, baring what lies beneath to Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull back a sleeve, baring what lies beneath to Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull back a sleeve, baring what lies beneath to Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 		if(TRUE)
 			name = "toga"
 			desc = "The ancestral predecessor to Psydonia's many tabards, worn by the townsfolk, heroes, and villains of antiquity."
@@ -781,7 +796,10 @@
 			item_state = "toga"
 			flags_inv = HIDECROTCH|HIDEBOOB
 			open_wear = FALSE
-			to_chat(usr, span_warning("You pull up your sleeve, veiling what lies beneath from Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull up your sleeve, veiling what lies beneath from Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull up my sleeve, veiling what lies beneath from Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 	update_icon()
 	if(user)
 		if(ishuman(user))
@@ -816,7 +834,10 @@
 			item_state = "togadressalt"
 			open_wear = TRUE
 			flags_inv = HIDECROTCH
-			to_chat(usr, span_warning("You pull back a strap, baring what lies beneath to Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull back a strap, baring what lies beneath to Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull back a strap, baring what lies beneath to Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 		if(TRUE)
 			name = "toga"
 			desc = "The ancestral predecessor to Psydonia's many tabards, worn by the townsfolk, heroes, and villains of antiquity."
@@ -825,7 +846,10 @@
 			item_state = "togadress"
 			flags_inv = HIDECROTCH|HIDEBOOB
 			open_wear = FALSE
-			to_chat(usr, span_warning("You pull up your strap, veiling what lies beneath from Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull up your strap, veiling what lies beneath from Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull up my strap, veiling what lies beneath from Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 	update_icon()
 	if(user)
 		if(ishuman(user))

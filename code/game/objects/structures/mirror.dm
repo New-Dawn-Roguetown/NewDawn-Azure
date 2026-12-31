@@ -31,10 +31,19 @@
 			if(!new_style)
 				return
 
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_notice("[user] begins styling [H]'s hair..."),
 				span_notice("You begin styling [H == user ? "your" : "[H]'s"] hair...")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] begins styling [H]'s hair..."),
+				span_notice("I begin styling [H == user ? "my" : "[H]'s"] hair...")
+			)
+			// [/NEW-DAWN-EDIT]
 
 			if(!do_after(user, 30 SECONDS, target = H))
 				to_chat(user, span_warning("The styling was interrupted!"))
@@ -72,10 +81,19 @@
 			H.rebuild_obscured_flags()
 
 			playsound(source, 'sound/items/flint.ogg', 50, TRUE)
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_notice("[user] finishes styling [H]'s hair."),
 				span_notice("You finish styling [H == user ? "your" : "[H]'s"] hair.")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] finishes styling [H]'s hair."),
+				span_notice("I finish styling [H == user ? "my" : "[H]'s"] hair.")
+			)
+			// [/NEW-DAWN-EDIT]
 
 		if("facial hairstyle")
 			if(H.gender != MALE)
@@ -92,10 +110,19 @@
 			if(!new_style)
 				return
 
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_notice("[user] begins styling [H]'s facial hair..."),
 				span_notice("You begin styling [H == user ? "your" : "[H]'s"] facial hair...")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] begins styling [H]'s facial hair..."),
+				span_notice("I begin styling [H == user ? "my" : "[H]'s"] facial hair...")
+			)
+			// [/NEW-DAWN-EDIT]
 			if(!do_after(user, 60 SECONDS, target = H))
 				to_chat(user, span_warning("The styling was interrupted!"))
 				return
@@ -124,10 +151,19 @@
 			H.rebuild_obscured_flags()
 
 			playsound(source, 'sound/items/flint.ogg', 50, TRUE)
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_notice("[user] finishes styling [H]'s facial hair."),
 				span_notice("You finish styling [H == user ? "your" : "[H]'s"] facial hair.")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] finishes styling [H]'s facial hair."),
+				span_notice("I finish styling [H == user ? "my" : "[H]'s"] facial hair.")
+			)
+			// [/NEW-DAWN-EDIT]
 	return TRUE
 
 /obj/structure/mirror
@@ -165,7 +201,10 @@
 		return
 
 	if(!HAS_TRAIT(H, TRAIT_MIRROR_MAGIC) && !HAS_TRAIT(H, TRAIT_EDIT_DESCRIPTORS))
-		to_chat(H, span_warning("You look into the mirror but see only your normal reflection."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You look into the mirror but see only your normal reflection.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I look into the mirror but see only my normal reflection."))
+		// [/NEW-DAWN-EDIT]
 		if(HAS_TRAIT(user, TRAIT_BEAUTIFUL))
 			H.add_stress(/datum/stressevent/beautiful)
 			to_chat(H, span_smallgreen("I look great!"))
@@ -445,7 +484,10 @@
 	var/mob/living/carbon/human/H = user
 
 	if(HAS_TRAIT(H, TRAIT_MIRROR_MAGIC) || HAS_TRAIT(H, TRAIT_EDIT_DESCRIPTORS))
-		to_chat(H, span_info("You tilt your jaw from side to side, concentrating on the glamoring magicks limning your form..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_info("You tilt your jaw from side to side, concentrating on the glamoring magicks limning your form...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_info("I tilt my jaw from side to side, concentrating on the glamoring magicks limning my form..."))
+		// [/NEW-DAWN-EDIT]
 		if(do_after(H, 3 SECONDS))
 			perform_mirror_transform(H)
 		return

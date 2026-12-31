@@ -37,7 +37,10 @@
 	var/mob/living/carbon/C = user
 	var/obj/item/bodypart/chest = C.get_bodypart(BODY_ZONE_CHEST)
 	if(!chest || chest.skeletonized || !C.getorganslot(ORGAN_SLOT_LUNGS)) // can't breathe w no lungs
-		to_chat(user, span_notice("I can't give them mouth-to-mouth, I don't breathe!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("I can't give them mouth-to-mouth, I don't breathe!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't give them mouth-to-mouth, I don't breathe!"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 
@@ -48,9 +51,17 @@
 	return TRUE
 
 /datum/surgery_step/mouth_to_mouth/success(mob/user, mob/living/target, target_zone, obj/item/tool, datum/intent/intent)
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	display_results(user, target, span_notice("You successfully filled [target]'s lungs with a breath of air."),
 		"[user] gave [target] a breath of air.",
 		"[user] gave [target] a breath of air.")
+	*/
+	display_results(user, target, span_notice("I successfully filled [target]'s lungs with a breath of air."),
+		"[user] gave [target] a breath of air.",
+		"[user] gave [target] a breath of air.")
+	// [/NEW-DAWN-EDIT]
 	target.adjustOxyLoss(-oxyhealing)
 	return TRUE
 

@@ -78,7 +78,10 @@
 
 /obj/item/clothing/gloves/roguetown/knuckles/bronze/zizoconstruct/pickup(mob/living/user)
 	if(!HAS_TRAIT(user, TRAIT_BLOODLOSS_IMMUNE))
-		to_chat(user, "<font color='purple'> You attempt to wield the knuckles. The spike sinks deeply into your hand, piercing it and drinking deep of your vital energies!</font>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<font color='purple'> You attempt to wield the knuckles. The spike sinks deeply into your hand, piercing it and drinking deep of your vital energies!</font>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='purple'> You attempt to wield the knuckles. The spike sinks deeply into your hand, piercing it and drinking deep of your vital energies!</span>")
+		// [/NEW-DAWN-EDIT]
 		user.adjustBruteLoss(15)
 		user.Stun(40)
 		playsound(get_turf(user), 'sound/misc/drink_blood.ogg', 100)

@@ -57,7 +57,10 @@
 		var/mob/user = usr
 		var/content = params["content"]
 		if(length(content) > 2000)
-			to_chat(user, span_warning("Your letter is too long."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("Your letter is too long.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("My letter is too long."))
+			// [/NEW-DAWN-EDIT]
 			return TRUE
 		var/obj/item/paper/P = build_sanitized_letter(user, "Clandestine Tube", content)
 		if(!send_through_tube(P, user))

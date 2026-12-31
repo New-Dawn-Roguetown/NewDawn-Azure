@@ -156,7 +156,10 @@
 /obj/structure/roguemachine/scomm/attackby(obj/item/W, mob/user, params)
 	. = ..()
 	if(istype(W, /obj/item/reagent_containers/food/snacks/rogue/cheddarslice))
-		to_chat(user, span_smallnotice("You stuff a piece of cheese into the SCOM discreetly, quietening the rats for a while..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_smallnotice("You stuff a piece of cheese into the SCOM discreetly, quietening the rats for a while...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_smallnotice("I stuff a piece of cheese into the SCOM discreetly, quietening the rats for a while..."))
+		// [/NEW-DAWN-EDIT]
 		last_cheese = world.time
 		qdel(W)
 
@@ -243,7 +246,10 @@
 		can_church = TRUE
 	// [/NEW-DAWN-ADD]
 	if(!can_garrison && !can_church)
-		to_chat(user, span_warning("You are not authorized to use any private SCOMlines. Press the RIGHT button to open a jabberline."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You are not authorized to use any private SCOMlines. Press the RIGHT button to open a jabberline.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I am not authorized to use any private SCOMlines. Press the RIGHT button to open a jabberline."))
+		// [/NEW-DAWN-EDIT]
 		return
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	if(garrisonline && can_church)

@@ -172,7 +172,10 @@
 	var/mob/living/carbon/human/H = user
 	var/faction = get_bounty_faction_for_user(user)
 	if(!faction)
-		to_chat(user, span_warning("You are not authorized to manage bounties."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You are not authorized to manage bounties.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I am not authorized to manage bounties."))
+		// [/NEW-DAWN-EDIT]
 		return TRUE
 	var/faction_name
 	switch(faction)
@@ -187,7 +190,10 @@
 		if("set_bounty")
 			var/target_name = params["target"]
 			if(!H.mind || !(target_name in H.mind.known_people))
-				to_chat(user, span_warning("You may only set bounties on people you know."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You may only set bounties on people you know.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I may only set bounties on people I know."))
+				// [/NEW-DAWN-EDIT]
 				return TRUE
 			var/mob/living/carbon/human/target
 			for(var/mob/living/carbon/human/known_person in GLOB.human_list)
@@ -208,7 +214,10 @@
 				to_chat(user, span_warning("The combined bounty cannot exceed 1000 mammon."))
 				return TRUE
 			if(!SStreasury.has_account(user))
-				to_chat(user, span_warning("You have no bank account."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You have no bank account.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I have no bank account."))
+				// [/NEW-DAWN-EDIT]
 				return TRUE
 			if(SStreasury.get_balance(user) < amount)
 				to_chat(user, span_warning("Insufficient funds."))
@@ -246,7 +255,10 @@
 				return TRUE
 			var/bounty_faction = removing_bounty.faction || get_bounty_faction_for_employer(removing_bounty.employer)
 			if(bounty_faction != faction)
-				to_chat(user, span_warning("You may only remove bounties from your faction."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You may only remove bounties from your faction.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I may only remove bounties from my faction."))
+				// [/NEW-DAWN-EDIT]
 				return TRUE
 
 			var/target_name = removing_bounty.target
@@ -333,7 +345,10 @@
 /obj/structure/roguemachine/bounty/proc/print_castifico_key(mob/living/carbon/human/user)
 	var/faction = get_bounty_faction_for_user(user)
 	if(!faction)
-		to_chat(user, span_warning("You are not authorized to issue keys of absolution."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You are not authorized to issue keys of absolution.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I am not authorized to issue keys of absolution."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	var/cost = 50
@@ -342,7 +357,10 @@
 		return
 
 	if(!SStreasury.has_account(user))
-		to_chat(user, span_warning("You have no bank account."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You have no bank account.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I have no bank account."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	var/datum/fund/user_account = SStreasury.get_account(user)

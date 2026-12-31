@@ -1,6 +1,8 @@
 #define SIMPLE_SHADOW_PLANE 10
 #define SIMPLE_SHADOW_WALL_RENDER_TARGET "*simple_shadow_walls"
-#define SIMPLE_SHADOW_BLUR 3
+#define SIMPLE_SHADOW_BLUR 5
+#define SIMPLE_SHADOW_EDGE_STRENGTH 3
+#define SIMPLE_SHADOW_WALL_DIMMING 0.2
 #define SIMPLE_SHADOW_RANGE 8
 
 GLOBAL_LIST_EMPTY(simple_shadow_viewers)
@@ -29,9 +31,23 @@ GLOBAL_LIST_EMPTY(simple_shadow_viewers)
 	filters = list()
 	if(mymob?.client?.prefs?.simple_shadows)
 		filters += GAUSSIAN_BLUR(SIMPLE_SHADOW_BLUR)
+		filters += filter(type = "color", color = list( \
+			0, 0, 0, 0, \
+			0, 0, 0, 0, \
+			0, 0, 0, 0, \
+			0, 0, 0, SIMPLE_SHADOW_EDGE_STRENGTH, \
+			0, 0, 0, 0))
 		filters += filter(type = "alpha", \
 			render_source = SIMPLE_SHADOW_WALL_RENDER_TARGET, \
 			flags = MASK_INVERSE)
+		filters += filter(type = "layer", \
+			render_source = SIMPLE_SHADOW_WALL_RENDER_TARGET, \
+			color = list( \
+				0, 0, 0, 0, \
+				0, 0, 0, 0, \
+				0, 0, 0, 0, \
+				0, 0, 0, SIMPLE_SHADOW_WALL_DIMMING, \
+				0, 0, 0, 0))
 
 /atom/movable/screen/plane_master/simple_shadow_walls
 	name = "simple shadow walls plane master"
@@ -120,4 +136,6 @@ GLOBAL_LIST_EMPTY(simple_shadow_viewers)
 #undef SIMPLE_SHADOW_WALL_PLANE
 #undef SIMPLE_SHADOW_WALL_RENDER_TARGET
 #undef SIMPLE_SHADOW_BLUR
+#undef SIMPLE_SHADOW_EDGE_STRENGTH
+#undef SIMPLE_SHADOW_WALL_DIMMING
 #undef SIMPLE_SHADOW_RANGE

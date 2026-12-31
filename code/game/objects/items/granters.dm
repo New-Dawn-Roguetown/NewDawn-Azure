@@ -80,7 +80,10 @@
 	if(!spell)
 		return TRUE
 	if(user.mind.has_spell(spell, specific = TRUE))
-		to_chat(user, span_warning("You've already read this one!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You've already read this one!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I've already read this one!"))
+		// [/NEW-DAWN-EDIT]
 		return TRUE
 	return FALSE
 

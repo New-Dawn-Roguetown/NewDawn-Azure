@@ -241,11 +241,17 @@
 	var/mob/living/living_user = usr
 	if(!Adjacent(living_user))
 		return
-	living_user.visible_message(span_notice("[living_user] begins removing the rope ladder from the wall..."), span_notice("You begin removing the rope ladder from the wall..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// living_user.visible_message(span_notice("[living_user] begins removing the rope ladder from the wall..."), span_notice("You begin removing the rope ladder from the wall...")) // NEW-DAWN-EDIT - ORIGINAL
+	living_user.visible_message(span_notice("[living_user] begins removing the rope ladder from the wall..."), span_notice("I begin removing the rope ladder from the wall..."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(living_user, 5 SECONDS, TRUE, src))
 		var/obj/item/rope/rope = new(src.loc)
 		living_user.put_in_hands(rope)
-		living_user.visible_message(span_notice("[living_user] removes the rope ladder from the wall."), span_notice("You remove the rope ladder from the wall."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// living_user.visible_message(span_notice("[living_user] removes the rope ladder from the wall."), span_notice("You remove the rope ladder from the wall.")) // NEW-DAWN-EDIT - ORIGINAL
+		living_user.visible_message(span_notice("[living_user] removes the rope ladder from the wall."), span_notice("I remove the rope ladder from the wall."))
+		// [/NEW-DAWN-EDIT]
 		qdel(src)
 
 // Entirely decorative ladder structure. Does nothing functionally.

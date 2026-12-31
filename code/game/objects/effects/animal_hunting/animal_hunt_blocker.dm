@@ -11,7 +11,10 @@
 /datum/component/hunting_blocker/proc/can_start_hunt()
 	if(world.time < last_hunt_start + hunt_cooldown)
 		var/time_left = DisplayTimeText(last_hunt_start + hunt_cooldown - world.time)
-		to_chat(parent, span_warning("You've recently disturbed a fresh trail. You need to wait [time_left] before you can scout another new one."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(parent, span_warning("You've recently disturbed a fresh trail. You need to wait [time_left] before you can scout another new one.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(parent, span_warning("I've recently disturbed a fresh trail. I need to wait [time_left] before I can scout another new one."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	return TRUE
 

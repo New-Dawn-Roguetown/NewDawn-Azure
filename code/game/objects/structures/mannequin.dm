@@ -279,7 +279,10 @@
 			var/obj/item/I = clothing[item_slot]
 			MannequinUnequip(I, MannequinEquipHelper(item_slot))
 			add_fingerprint(user)
-			to_chat(user, "<span class='info'>You pick up \the [I] from \the [src].</span>")
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, "<span class='info'>You pick up \the [I] from \the [src].</span>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, "<span class='info'>I pick up \the [I] from \the [src].</span>")
+			// [/NEW-DAWN-EDIT]
 	else
 		FinalEquipCheck(user, item_in_hand, item_slot)
 
@@ -293,16 +296,25 @@
 	if(canEquip(user ,item_thing, EquipHelper(slot_placement)))
 		if(user.dropItemToGround(item_thing))
 			if(clothing[slot_placement])
-				to_chat(user, "<span class='info'>You switch \the [item_thing] and \the [clothing[slot_placement]] on the [src].</span>")
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, "<span class='info'>You switch \the [item_thing] and \the [clothing[slot_placement]] on the [src].</span>") // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, "<span class='info'>I switch \the [item_thing] and \the [clothing[slot_placement]] on the [src].</span>")
+				// [/NEW-DAWN-EDIT]
 				MannequinEquip(item_thing, MannequinEquipHelper(slot_placement))
 				add_fingerprint(user)
 			else
 				MannequinEquip(item_thing, MannequinEquipHelper(slot_placement))
 				add_fingerprint(user)
-				to_chat(user, "<span class='info'>You place \the [item_thing] on \the [src].</span>")
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, "<span class='info'>You place \the [item_thing] on \the [src].</span>") // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, "<span class='info'>I place \the [item_thing] on \the [src].</span>")
+				// [/NEW-DAWN-EDIT]
 		//If drop to ground proc fails
 		else
-			to_chat(user, "<span class='warning'>You can't drop that!</span>")
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, "<span class='warning'>You can't drop that!</span>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, "<span class='warning'>I can't drop that!</span>")
+			// [/NEW-DAWN-EDIT]
 
 /*
 * Checks if the item can be equipped by the manniquin.

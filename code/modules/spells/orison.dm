@@ -159,7 +159,10 @@
 	var/cast_time = 35 - (holy_skill * 3)
 	var/mob/living/carbon/human/H = caster
 	if (!victim.Adjacent(caster))
-		to_chat(caster, span_info("I need to be next to [victim] to channel a blessing of light!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(caster, span_info("I need to be next to [victim] to channel a blessing of light!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(caster, span_warning("I need to be next to [victim] to channel a blessing of light!"))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(!isliving(victim))
@@ -397,7 +400,10 @@
 /datum/action/cooldown/spell/touch/orison/proc/create_water(obj/item/melee/new_touch_attack/hand, atom/victim, mob/living/carbon/caster, list/modifiers)
 	// normally we wouldn't use fatigue here to keep in line w/ other holy magic, but we have to since water is a persistent resource
 	if (!victim.Adjacent(caster))
-		to_chat(caster, span_info("I need to be closer to [victim] in order to try filling it with water."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(caster, span_info("I need to be closer to [victim] in order to try filling it with water.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(caster, span_warning("I need to be closer to [victim] in order to try filling it with water."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if (victim.is_refillable())
@@ -518,7 +524,10 @@ GLOBAL_LIST_INIT(convert_incantations, list(
 		return FALSE
 
 	if (!victim.Adjacent(caster))
-		to_chat(caster, span_info("I need to be closer to [victim] to grant them [get_god_name(caster.patron)]'s grace."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(caster, span_info("I need to be closer to [victim] to grant them [get_god_name(caster.patron)]'s grace.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(caster, span_warning("I need to be closer to [victim] to grant them [get_god_name(caster.patron)]'s grace."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	// no converting NPCs. if they're SSD this may also trigger, but why are you trying to convert ssd players. also, no ping-ponging back and forth in a single round or converting patron-locked roles

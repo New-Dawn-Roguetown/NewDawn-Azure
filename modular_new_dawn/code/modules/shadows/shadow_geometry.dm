@@ -4,7 +4,7 @@
 #define SHADOW_BOX_RADIUS 24
 #define SHADOW_EDGE_OVERLAP 0.02
 #define SHADOW_ICON_SIZE 128
-#define SHADOW_WALL_CLEARING 165
+#define SHADOW_MIN_VISIBLE_SLOPE 0.001
 #define SHADOW_CROSS(ax, ay, bx, by) ((ax) * (by) - (ay) * (bx))
 #define SHADOW_GRID_WIDTH(radius) ((radius) * 2 + 1)
 #define SHADOW_GRID_INDEX(x, y, radius) \
@@ -27,12 +27,82 @@
 	for(var/list/edge as anything in get_shadow_edges(rows, columns, radius))
 		shapes += edge[SHADOW_EDGE_SHAPES]
 	if(length(shapes))
-		shapes += get_wall_shapes(rows, radius)
+		var/list/visible_walls = get_visible_walls(rows, radius)
+		shapes += get_wall_shapes(visible_walls, radius)
+		for(var/index in 1 to grid_size)
+			if(visible_walls[index])
+				rows[index] = null
+		shapes += get_wall_shapes(rows, radius, TRUE)
 	return shapes
 
-/proc/get_wall_shapes(list/grid, radius)
-	var/static/list/wall_cache = new /list( \
+/proc/get_visible_walls(list/grid, radius)
+	var/list/visible = new /list(length(grid))
+	for(var/direction in GLOB.cardinals)
+		var/list/open_slopes = list(-1, 1)
+		for(var/depth in 1 to radius)
+			reveal_wall_row(grid, visible, radius, direction, depth, open_slopes)
+			if(!length(open_slopes))
+				break
+	return visible
+
+/proc/reveal_wall_row(list/grid, list/visible, radius, direction, depth, \
+	list/open_slopes)
+	var/first_index
+	var/side_step
+	switch(direction)
+		if(NORTH)
+			first_index = SHADOW_GRID_INDEX(0, depth, radius)
+			side_step = 1
+		if(SOUTH)
+			first_index = SHADOW_GRID_INDEX(0, -depth, radius)
+			side_step = 1
+		if(EAST)
+			first_index = SHADOW_GRID_INDEX(depth, 0, radius)
+			side_step = SHADOW_GRID_WIDTH(radius)
+		if(WEST)
+			first_index = SHADOW_GRID_INDEX(-depth, 0, radius)
+			side_step = SHADOW_GRID_WIDTH(radius)
+
+	var/near = depth - 0.5
+	var/far = depth + 0.5
+	if(grid[first_index] && cover_slopes(open_slopes, -0.5 / near, 0.5 / near))
+		visible[first_index] = TRUE
+
+	for(var/side in 1 to depth)
+		var/low = (side - 0.5) / far
+		var/high = (side + 0.5) / near
+		var/index = first_index + side * side_step
+		if(grid[index] && cover_slopes(open_slopes, low, high))
+			visible[index] = TRUE
+		index = first_index - side * side_step
+		if(grid[index] && cover_slopes(open_slopes, -high, -low))
+			visible[index] = TRUE
+
+/proc/cover_slopes(list/open_slopes, low, high)
+	. = FALSE
+	var/index = 1
+	while(index < length(open_slopes))
+		var/open_low = open_slopes[index]
+		var/open_high = open_slopes[index + 1]
+		if(min(high, open_high) - max(low, open_low) < SHADOW_MIN_VISIBLE_SLOPE)
+			index += 2
+			continue
+
+		. = TRUE
+		open_slopes.Cut(index, index + 2)
+		if(open_high - high > SHADOW_MIN_VISIBLE_SLOPE)
+			open_slopes.Insert(index, high, open_high)
+			index += 2
+		if(low - open_low > SHADOW_MIN_VISIBLE_SLOPE)
+			open_slopes.Insert(index, open_low, low)
+			index += 2
+
+/proc/get_wall_shapes(list/grid, radius, hidden = FALSE)
+	var/static/list/visible_cache = new /list( \
 		SHADOW_CACHE_WIDTH * SHADOW_CACHE_WIDTH * SHADOW_CACHE_WIDTH)
+	var/static/list/hidden_cache = new /list( \
+		SHADOW_CACHE_WIDTH * SHADOW_CACHE_WIDTH * SHADOW_CACHE_WIDTH)
+	var/list/wall_cache = hidden ? hidden_cache : visible_cache
 	var/list/shapes = list()
 	var/grid_width = SHADOW_GRID_WIDTH(radius)
 	var/index = grid.Find(TRUE)
@@ -52,21 +122,23 @@
 
 		var/wall = wall_cache[key]
 		if(!wall)
-			wall = make_wall_shape(offset_x, offset_y, length)
+			wall = make_wall_shape(offset_x, offset_y, length, hidden)
 			wall_cache[key] = wall
 		shapes += wall
 		index = grid.Find(TRUE, index)
 	return shapes
 
-/proc/make_wall_shape(offset_x, offset_y, length)
-	var/static/image/wall
-	if(!wall)
-		wall = image('modular_new_dawn/icons/shadow_triangle.dmi', "wall")
+/proc/make_wall_shape(offset_x, offset_y, length, hidden)
+	var/image/wall = image('modular_new_dawn/icons/shadow_triangle.dmi', "wall")
+	wall.layer = FLOAT_LAYER
+	wall.appearance_flags = PIXEL_SCALE
+	wall.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+	if(hidden)
+		wall.plane = FLOAT_PLANE
+		wall.color = "#000000"
+	else
 		wall.plane = SIMPLE_SHADOW_WALL_PLANE
-		wall.layer = FLOAT_LAYER
-		wall.alpha = SHADOW_WALL_CLEARING
-		wall.appearance_flags = PIXEL_SCALE
-		wall.mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
 	var/pixel_scale = world.icon_size / SHADOW_ICON_SIZE
 	var/icon_offset = (world.icon_size - SHADOW_ICON_SIZE) / 2
 	wall.transform = matrix(length * pixel_scale, 0, \
@@ -239,7 +311,7 @@
 #undef SHADOW_BOX_RADIUS
 #undef SHADOW_EDGE_OVERLAP
 #undef SHADOW_ICON_SIZE
-#undef SHADOW_WALL_CLEARING
+#undef SHADOW_MIN_VISIBLE_SLOPE
 #undef SHADOW_CROSS
 #undef SHADOW_GRID_INDEX
 #undef SHADOW_EDGE_START_X

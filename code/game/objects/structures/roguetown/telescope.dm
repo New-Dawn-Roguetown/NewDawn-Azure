@@ -114,12 +114,23 @@
 							H.playsound_local(H, 'sound/magic/decoylaugh.ogg', 30, TRUE)
 				if(1) // and the wonders of the stars...
 					// for some reason beyond my comprehension these HAVE to be in a /list var. so stupid.
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// NEW-DAWN-EDIT - ORIGINAL
+					/*
 					var/list/wonders_of_the_stars = list(
 						span_info("You see a star!"),
 						span_info("The stars smile upon you!"),
 						span_info("Bands of starlight bedazzle the sky!"),
 						span_info("Psydonia's worldly horizon stretches out as far as the telescope can see...")
 					)
+					*/
+					var/list/wonders_of_the_stars = list(
+						span_info("I see a star!"),
+						span_info("The stars smile upon you!"),
+						span_info("Bands of starlight bedazzle the sky!"),
+						span_info("Psydonia's worldly horizon stretches out as far as the telescope can see...")
+					)
+					// [/NEW-DAWN-EDIT]
 					var/star_audio = pick(star_sounds)
 					picked_message = pick(wonders_of_the_stars)
 					H.playsound_local(H, star_audio, 40, TRUE)

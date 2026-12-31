@@ -84,7 +84,10 @@
 					delay -= (user.STASTR - 10)
 					delay = max(0.2 SECONDS, delay)
 					if(do_after(user, delay, TRUE, src))
-						user.visible_message(span_info("[user] retrieves \the [I] from \the [src]."), span_info("You retrieve \the [I] from \the [src]."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_info("[user] retrieves \the [I] from \the [src]."), span_info("You retrieve \the [I] from \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_info("[user] retrieves \the [I] from \the [src]."), span_info("I retrieve \the [I] from \the [src]."))
+						// [/NEW-DAWN-EDIT]
 						LAZYREMOVE(contained_items, I)
 						I.forceMove(get_turf(user))
 						playsound(user, pick('sound/items/ingot_collect1.ogg', 'sound/items/ingot_collect2.ogg'), 100, TRUE)
@@ -102,7 +105,10 @@
 					if(!istype(tongs.hingot, /obj/item/rogueore) && tongs.hingot?.smelted) // Burning items to ash won't level smelting.
 						var/mob/living/L = user
 						user.mind.add_sleep_experience(/datum/skill/craft/smelting, L.STAINT * 2, FALSE)// Smelting is already a timesink, this is justified to accelerate levelling
-				user.visible_message(span_info("[user] retrieves \the [item_to_remove] from \the [src]."), span_info("You retrieve \the [item_to_remove] from \the [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// user.visible_message(span_info("[user] retrieves \the [item_to_remove] from \the [src]."), span_info("You retrieve \the [item_to_remove] from \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				user.visible_message(span_info("[user] retrieves \the [item_to_remove] from \the [src]."), span_info("I retrieve \the [item_to_remove] from \the [src]."))
+				// [/NEW-DAWN-EDIT]
 				if(on)
 					var/tyme = world.time
 					tongs.hott = tyme

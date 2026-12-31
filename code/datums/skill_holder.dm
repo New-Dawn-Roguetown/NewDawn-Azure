@@ -329,14 +329,29 @@
 /datum/skill_holder/proc/get_progress_color(percent)
 	switch(percent)
 		if(0 to 24)
-			return "#cc3333" // Red
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "#cc3333" // Red // NEW-DAWN-EDIT - ORIGINAL
+			return "#8f8979"
+			// [/NEW-DAWN-EDIT]
 		if(25 to 49)
-			return "#cc9933" // Orange/Yellow
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "#cc9933" // Orange/Yellow // NEW-DAWN-EDIT - ORIGINAL
+			return "#aba491"
+			// [/NEW-DAWN-EDIT]
 		if(50 to 74)
-			return "#3399cc" // Blue
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "#3399cc" // Blue // NEW-DAWN-EDIT - ORIGINAL
+			return "#c9c1ab"
+			// [/NEW-DAWN-EDIT]
 		if(75 to 100)
-			return "#33cc66" // Green
-	return "#cc3333"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// return "#33cc66" // Green // NEW-DAWN-EDIT - ORIGINAL
+			return "#9bbf7d"
+			// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// return "#cc3333" // NEW-DAWN-EDIT - ORIGINAL
+	return "#8f8979"
+	// [/NEW-DAWN-EDIT]
 
 /datum/skill_holder/proc/print_levels(user)
 	var/list/shown_skills = list()
@@ -362,19 +377,18 @@
 	var/cell_style = "padding: 1px 1em 1px 0; white-space: nowrap;"
 	var/header_style = "[cell_style] border-bottom: 1px solid #333333; color: #949494;"
 	var/static/list/level_styles = alist(
-		SKILL_LEVEL_NOVICE = "color: #777777;",
-		SKILL_LEVEL_APPRENTICE = "color: #a0a0a0;",
-		SKILL_LEVEL_JOURNEYMAN = "color: #c8c8c8;",
-		SKILL_LEVEL_EXPERT = "color: #ffffff;",
-		SKILL_LEVEL_MASTER = "color: #ffffff; font-weight: bold;",
-		SKILL_LEVEL_LEGENDARY = "color: #00ff00; font-weight: bold;",
+		SKILL_LEVEL_NOVICE = "color: #8f8979;",
+		SKILL_LEVEL_APPRENTICE = "color: #aba491;",
+		SKILL_LEVEL_JOURNEYMAN = "color: #c9c1ab;",
+		SKILL_LEVEL_EXPERT = "color: #e6e0d0;",
+		SKILL_LEVEL_MASTER = "color: #e6e0d0; font-weight: bold;",
+		SKILL_LEVEL_LEGENDARY = "color: #e3cd74; font-weight: bold;",
 	)
 	var/msg = "<table style='border-collapse: collapse; width: 100%;'>"
 	msg += "<tr>"
 	msg += "<td style='[header_style]'><b>Skill</b></td>"
 	msg += "<td style='[header_style]'><b>Level</b></td>"
-	msg += "<td style='[header_style]'><b>XP</b></td>"
-	msg += "<td style='[header_style] width: 100%;'></td>"
+	msg += "<td style='[header_style] width: 100%;'><b>XP</b></td>"
 	// [/NEW-DAWN-EDIT]
 	msg += "</tr>"
 	// [NEW-DAWN-ADD] - CHAT BOXES
@@ -393,9 +407,15 @@
 		// Progress column
 		var/progress_col
 		if(is_capped || (HAS_TRAIT(current, TRAIT_COMBAT_JMAN) && skill_level == SKILL_LEVEL_JOURNEYMAN))
-			progress_col = "<b style='color: #cc3333;'>CAPPED</b>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// progress_col = "<b style='color: #cc3333;'>CAPPED</b>" // NEW-DAWN-EDIT - ORIGINAL
+			progress_col = "<b style='color: #cf8a4a;'>CAPPED</b>"
+			// [/NEW-DAWN-EDIT]
 		else if(is_legendary || (HAS_TRAIT(current, TRAIT_NOSHIELDS) && istype(i, /datum/skill/combat/shields)))
-			progress_col = "<span style='color: #555555;'>---</span>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// progress_col = "<span style='color: #555555;'>---</span>" // NEW-DAWN-EDIT - ORIGINAL
+			progress_col = "<span style='color: #8f8979;'>---</span>"
+			// [/NEW-DAWN-EDIT]
 		else
 			var/percent = 0
 			if(skill_level >= SKILL_LEVEL_APPRENTICE)
@@ -429,10 +449,9 @@
 			row_border = "#6b6b6b"
 		last_category = i.abstract_type
 		msg += "<tr style='border-top: 1px solid [row_border];'>"
-		msg += "<td style='[cell_style]'><span style='color: [i.color]'>[i]</span></td>"
+		msg += "<td style='[cell_style]'><span style='color: [i.color]'>[i.get_name_with_details()]</span></td>"
 		msg += "<td style='[cell_style]'><span style='[level_styles[skill_level]]'>[SSskills.level_names_plain[skill_level]]</span>[rankup_postfix]</td>"
 		msg += "<td style='[cell_style]'>[progress_col]</td>"
-		msg += "<td style='[cell_style]'><a href='?src=[REF(i)];skill_detail=1' style='color: #777777; text-decoration: none;'>(?)</a></td>"
 		// [/NEW-DAWN-EDIT]
 		msg += "</tr>"
 

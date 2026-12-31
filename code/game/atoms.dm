@@ -458,7 +458,10 @@
 				. += "Nothing."
 		else if(reagents.flags & AMOUNT_VISIBLE)
 			if(reagents.total_volume)
-				. += span_notice("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.")
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// . += span_notice("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_remains("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.")
+				// [/NEW-DAWN-EDIT]
 			else
 				. += span_danger("It's empty.")
 

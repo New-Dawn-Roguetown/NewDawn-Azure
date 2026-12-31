@@ -679,7 +679,10 @@
 			to_chat(user, span_warning("Wrong key."))
 			return
 	locked = !locked
-	to_chat(user, span_notice("You [locked ? "lock" : "unlock"] the peddler."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You [locked ? "lock" : "unlock"] the peddler.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I [locked ? "lock" : "unlock"] the peddler."))
+	// [/NEW-DAWN-EDIT]
 	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
 	update_icon()
 	return
@@ -692,7 +695,10 @@
 			to_chat(user, span_warning("Wrong key."))
 			return
 		anchored = !anchored
-		to_chat(user, span_notice("You [anchored ? "secure" : "unsecure"] the wheels."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You [anchored ? "secure" : "unsecure"] the wheels.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I [anchored ? "secure" : "unsecure"] the wheels."))
+		// [/NEW-DAWN-EDIT]
 		playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
 		update_icon()
 		return

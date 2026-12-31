@@ -19,7 +19,10 @@
 	if(src.bloodpool > 80)
 		src.adjust_bloodpool(-80)
 	else
-		to_chat(src, span_danger("I don't have enough blood to send a telepathy message!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_danger("I don't have enough blood to send a telepathy message!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I don't have enough blood to send a telepathy message!"))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	// set cooldown

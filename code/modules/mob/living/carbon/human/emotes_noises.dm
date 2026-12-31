@@ -34,7 +34,10 @@
 		set category = "Emotes.Wildtongue" //Wildtongue
 		emote("meow", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/mreow
@@ -56,7 +59,10 @@
 		emote("mreow", intentional = TRUE, animal = TRUE)
 		// [/NEW-DAWN-EDIT]
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/mrrp
@@ -75,7 +81,10 @@
 	if(iscarbon(src))
 		var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 		if(!istype(tongue, /obj/item/organ/tongue/wild_tongue))
-			to_chat(src, span_warning("Your tongue doesn't do that"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("My tongue doesn't do that."))
+			// [/NEW-DAWN-EDIT]
 			return
 	emote("mrrp", intentional = TRUE, animal = TRUE)
 
@@ -95,7 +104,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("caw", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/peep
@@ -114,7 +126,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("peep", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/hoot
@@ -133,7 +148,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("hoot", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/squeak
@@ -152,7 +170,10 @@
 	if(iscarbon(src))
 		var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 		if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard) && !istype(tongue, /obj/item/organ/tongue/moth))
-			to_chat(src, span_warning("Your tongue doesn't do that"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("My tongue doesn't do that."))
+			// [/NEW-DAWN-EDIT]
 			return
 	emote("squeak", intentional = TRUE, animal = TRUE)
 
@@ -172,7 +193,10 @@
 	if(iscarbon(src))
 		var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 		if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-			to_chat(src, span_warning("Your tongue doesn't do that"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("My tongue doesn't do that."))
+			// [/NEW-DAWN-EDIT]
 			return
 	emote("hiss", intentional = TRUE, animal = TRUE)
 
@@ -191,7 +215,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("phiss", intentional = TRUE, animal = TRUE)
 
@@ -210,7 +237,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("roar", intentional = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/howl
@@ -229,7 +259,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("howl", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/cackle
@@ -261,7 +294,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("cackle", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/whine
@@ -280,7 +316,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("whine", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/fwhine
@@ -299,7 +338,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("fwhine", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/psnort
@@ -318,7 +360,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("psnort", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/oink
@@ -337,7 +382,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("oink", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/trill
@@ -356,7 +404,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("trill", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/purr
@@ -374,7 +425,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("purr", intentional = TRUE, animal = TRUE)
 
@@ -394,7 +448,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("moo", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/bark
@@ -413,7 +470,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("bark", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/growl
@@ -431,7 +491,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("growl", intentional = TRUE, animal = TRUE)
 
@@ -451,7 +514,10 @@
 	if(iscarbon(src))
 		var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 		if(!istype(tongue, /obj/item/organ/tongue/wild_tongue))
-			to_chat(src, span_warning("Your tongue doesn't do that"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("My tongue doesn't do that."))
+			// [/NEW-DAWN-EDIT]
 			return
 	emote("prbt", intentional = TRUE, animal = TRUE)
 
@@ -471,7 +537,10 @@
 		set category = "Emotes.Wildtongue"
 		emote("bleat", intentional = TRUE, animal = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/chitter
@@ -489,7 +558,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/moth))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("chitter", intentional = TRUE, animal = TRUE)
 
@@ -505,7 +577,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/moth))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("flutter", intentional = TRUE)
 
@@ -523,7 +598,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("yip", intentional = TRUE)
 
@@ -541,7 +619,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("bellow", intentional = TRUE)
 
@@ -559,7 +640,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("hiss", intentional = TRUE)
 
@@ -577,7 +661,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("squeal", intentional = TRUE)
 
@@ -594,7 +681,10 @@
 	set category = "Emotes.Wildtongue"
 	var/obj/item/organ/tongue/tongue = getorganslot(ORGAN_SLOT_TONGUE)
 	if(!istype(tongue, /obj/item/organ/tongue/wild_tongue) && !istype(tongue, /obj/item/organ/tongue/lizard))
-		to_chat(src, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 	emote("thump", intentional = TRUE)
 
@@ -613,7 +703,10 @@
 		set category = "Emotes.Noises"
 		emote("tick", intentional = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/emote_construct_creak
@@ -631,7 +724,10 @@
 		set category = "Emotes.Noises"
 		emote("creak", intentional = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /datum/emote/living/emote_construct_spark
@@ -650,5 +746,8 @@
 		set category = "Emotes.Noises"
 		emote("spark", intentional = TRUE)
 	else
-		to_chat(usr, span_warning("Your tongue doesn't do that"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(usr, span_warning("Your tongue doesn't do that")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, span_warning("My tongue doesn't do that."))
+		// [/NEW-DAWN-EDIT]
 		return

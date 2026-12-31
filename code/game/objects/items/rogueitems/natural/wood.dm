@@ -375,7 +375,10 @@
 		return
 	if(istype(I, /obj/item/grown/log/tree/stick))
 		if(I.type != type)
-			to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_info("You cannot bundle dowels with sticks! Unthinkable!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I cannot bundle dowels with sticks! Unthinkable!"))
+			// [/NEW-DAWN-EDIT]
 			return
 		var/obj/item/natural/bundle/N = new bundletype(loc)
 		to_chat(user, span_info("I tie the [N.stackname] into a bundle."))
@@ -391,7 +394,10 @@
 				user.visible_message(span_info("[user] adds [src] to [I]."), span_info("I add [src] to [I]."))
 				qdel(src)
 			else
-				to_chat(user, span_info("I can't add any more [B.stackname] to the bundle without it falling apart."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_info("I can't add any more [B.stackname] to the bundle without it falling apart.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_warning("I can't add any more [B.stackname] to the bundle without it falling apart."))
+				// [/NEW-DAWN-EDIT]
 			return
 
 // FOR SOME GODDAMN REASON STICKS ARENT A NATURAL AND ARE THEIR OWN THING. UGH.

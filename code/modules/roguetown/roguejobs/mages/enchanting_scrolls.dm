@@ -24,7 +24,10 @@ T1 Enchantments below here*/
 
 /obj/item/enchantmentscroll/attack_obj(obj/item/O, mob/living/user)
 	if(O.unenchantable)
-		to_chat(user, span_warning("You cannot enchant this item."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You cannot enchant this item.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot enchant this item."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	var/datum/component/magic_item/M = O.GetComponent(/datum/component/magic_item, component)
 	if(M)
@@ -50,13 +53,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon/stoneaxe) || istype(O,/obj/item/rogueweapon/halberd) || istype(O,/obj/item/rogueweapon/greataxe) || istype(O,/obj/item/rogueweapon/pick/bronze))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of woodcutting"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/mining
 	name = "runic tincture of mining"
@@ -69,13 +78,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon/pick))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of mining"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/xylix
 	name = "runic tincture of xylix's grace"
@@ -88,13 +103,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of xylixs grace"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/revealinglight
 	name = "runic tincture of revealing light"
@@ -120,13 +141,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing)|| istype(O,/obj/item/rogueweapon))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of revealing light"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/holding
 	name = "runic tincture of storage"
@@ -140,13 +167,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/storage))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of storage"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/magnifiedlight
 	name = "runic tincture of magnified light"
@@ -159,13 +192,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/flashlight/flare/torch))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of magnified light"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/basic/fairseeming
 	name = "runic tincture of fair seeming"
@@ -178,13 +217,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing)|| istype(O,/obj/item/handmirror))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of fair seeming"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 //T2 Enchantments below
 
@@ -199,13 +244,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of darkvision"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/superior/featherstep
 	name = "runic tincture of featherstep"
@@ -218,13 +269,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing/shoes)||istype(O,/obj/item/clothing/ring))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of featherstep"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/superior/climbing
 	name = "runic tincture of spider-climbing"
@@ -237,13 +294,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of spider-climbing"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/superior/lockpicking
 	name = "runic tincture of lockpicking"
@@ -256,13 +319,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing/gloves)||istype(O,/obj/item/clothing/ring))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of lockpicking"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/superior/smithing
 	name = "runic tincture of smithing"
@@ -275,13 +344,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon/hammer))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of smithing"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 //T3 Enchantments below
 
 /obj/item/enchantmentscroll/greater/lifesteal
@@ -295,13 +370,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon) || istype(O,/obj/item/clothing/gloves/roguetown/knuckles) || istype(O,/obj/item/clothing/gloves/roguetown/bandages))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of lyfestealing"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/lightning
 	name = "runic tincture of lightning"
@@ -314,13 +395,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon) || istype(O,/obj/item/clothing/gloves/roguetown/knuckles) || istype(O,/obj/item/clothing/gloves/roguetown/bandages))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of lightning"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/frostveil
 	name = "runic tincture of lesser freezing"
@@ -333,13 +420,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing)|| istype(O,/obj/item/rogueweapon))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of lesser freezing"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/phoenixguard
 	name = "runic tincture of phoenix guard"
@@ -352,13 +445,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of phoenix guard"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/woundclosing
 	name = "runic tincture of wound closure"
@@ -371,13 +470,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing/ring))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of wound closure"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/returningweapon
 	name = "runic tincture of returning weapon"
@@ -390,13 +495,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing/ring)||istype(O,/obj/item/clothing/gloves))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of returning weapon"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/greater/archery
 	name = "runic tincture of archery"
@@ -409,13 +520,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing/ring)||istype(O,/obj/item/clothing/gloves)|| istype(O, /obj/item/clothing/wrists/roguetown/bracers))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of archery"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 //T4 below here
 
@@ -430,13 +547,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/gun/ballistic/revolver/grenadelauncher)|| istype(O,/obj/item/rogueweapon)|| istype(O,/obj/item/clothing))	//bow and crossbows included
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of infernal flame"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/mythic/freeze
 	name = "runic tincture of greater freezing"
@@ -449,13 +572,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/gun/ballistic/revolver/grenadelauncher)||istype(O,/obj/item/clothing)|| istype(O,/obj/item/rogueweapon))//bow and crossbows included
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of greater freezing"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/mythic/rewind
 	name = "runic tincture of temporal rewind"
@@ -468,13 +597,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/clothing)|| istype(O,/obj/item/rogueweapon))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of temporal rewind"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/mythic/briars
 	name = "runic tincture of briar's curse"
@@ -487,13 +622,19 @@ T1 Enchantments below here*/
 	if(!..())
 		return
 	if(istype(O,/obj/item/rogueweapon) || istype(O,/obj/item/clothing/gloves/roguetown/knuckles) || istype(O,/obj/item/clothing/gloves/roguetown/bandages))
-		to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You scribe intricate runes onto [O] with [src], imbuing it with an enchantment!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I scribe intricate runes onto [O] with [src], imbuing it with an enchantment!"))
+		// [/NEW-DAWN-EDIT]
 		var/magiceffect= new component
 		O.AddComponent(/datum/component/magic_item, magiceffect)
 		O.name += " of briar's curse"
 		qdel(src)
 	else
-		to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the enchantment. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the enchantment. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/enchantmentscroll/implement
 	name = "runic tincture of focus"
@@ -503,11 +644,17 @@ T1 Enchantments below here*/
 
 /obj/item/enchantmentscroll/implement/attack_obj(obj/item/O, mob/living/user)
 	if(!isarcyne(user))
-		to_chat(user, span_warning("You've no idea how to draw the runes needed to use this."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You've no idea how to draw the runes needed to use this.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I've no idea how to draw the runes needed to use this."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	var/obj/item/rogueweapon/implement = O
 	if(!istype(implement) || !implement.implement_upgradable)
-		to_chat(user, span_notice("You don't think [O] will take to the tincture. Best not to waste the ink."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You don't think [O] will take to the tincture. Best not to waste the ink.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I don't think [O] will take to the tincture. Best not to waste the ink."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(implement.implement_tier >= upgrade_tier)
 		to_chat(user, span_warning("[O] is already at least this potent."))
@@ -516,7 +663,10 @@ T1 Enchantments below here*/
 		to_chat(user, span_warning("[O] is too crude to hold this much focus. It must be refined a step at a time."))
 		return FALSE
 	implement.apply_implement_tier(upgrade_tier)
-	to_chat(user, span_notice("You scribe intricate runes along [O] with [src], and its focus improves."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You scribe intricate runes along [O] with [src], and its focus improves.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I scribe intricate runes along [O] with [src], and its focus improves."))
+	// [/NEW-DAWN-EDIT]
 	qdel(src)
 	return TRUE
 

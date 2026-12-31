@@ -148,7 +148,10 @@
 			return
 		has_log = TRUE
 		qdel(W)
-		to_chat(user, span_notice("You place a log inside [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You place a log inside [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I place a log inside [src]."))
+		// [/NEW-DAWN-EDIT]
 		need_underlay_update = TRUE
 		update_icon()
 		return

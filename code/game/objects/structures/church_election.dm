@@ -30,7 +30,10 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 /datum/church_election/proc/start(mob/living/carbon/human/user)
 	update_state()
 	if(!eligible(user) || living_bishop() || vicar || (user.mind in candidates))
-		to_chat(user, span_warning("You cannot become Vicar now."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You cannot become Vicar now.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot become Vicar now."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	var/starting_election = !length(candidates)
 	candidates += user.mind
@@ -58,11 +61,17 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 /datum/church_election/proc/cast_vote(mob/user, datum/mind/choice)
 	update_state()
 	if(!length(candidates) || !eligible(user) || !(choice in candidates))
-		to_chat(user, span_warning("You cannot vote in this election."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You cannot vote in this election.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot vote in this election."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	votes[user.mind] = choice
 	update_recorded_votes()
-	to_chat(user, span_notice("Your vote has been recorded."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("Your vote has been recorded.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("My vote has been recorded."))
+	// [/NEW-DAWN-EDIT]
 	return TRUE
 
 /datum/church_election/proc/update_recorded_votes()
@@ -204,7 +213,10 @@ GLOBAL_DATUM_INIT(church_election, /datum/church_election, new)
 
 /proc/check_church_verb_authority(mob/user, verb_path)
 	if(!(verb_path in user.verbs) || (GLOB.church_election.vicar_body == user && !GLOB.church_election.is_vicar(user)))
-		to_chat(user, span_warning("You no longer have authority to do this."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You no longer have authority to do this.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I no longer have authority to do this."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	return TRUE
 

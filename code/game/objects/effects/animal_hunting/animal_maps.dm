@@ -37,8 +37,15 @@
 		to_chat(user, span_warning("This trail has been cross-examined with a map for the best routes."))
 		return
 
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	user.visible_message(span_notice("[user] consults [src] while examining the earth."), \
 		span_notice("You cross-reference the signs in the dirt with the markings on [src]..."))
+	*/
+	user.visible_message(span_notice("[user] consults [src] while examining the earth."), \
+		span_notice("I cross-reference the signs in the dirt with the markings on [src]..."))
+	// [/NEW-DAWN-EDIT]
 
 	if(!do_after(user, 3 SECONDS, target = target))
 		return
@@ -50,7 +57,10 @@
 	if(prob(final_chance))
 		target.secret_map_influence = target_category
 	target.influence_attempted = TRUE
-	to_chat(user, span_info("You feel a bit more confident about the direction of this trail."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You feel a bit more confident about the direction of this trail.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I feel a bit more confident about the direction of this trail."))
+	// [/NEW-DAWN-EDIT]
 
 	// Handle Degradation
 	if(degradation_rate > 0)

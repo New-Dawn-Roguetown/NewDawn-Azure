@@ -576,7 +576,10 @@
 			item_state = "lpbathrobe_open"
 			open_wear = TRUE
 			flags_inv = HIDECROTCH
-			to_chat(usr, span_warning("You pull back the threaded cloth, baring your heart to Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You pull back the threaded cloth, baring your heart to Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I pull back the threaded cloth, baring my heart to Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 		if(TRUE)
 			name = "leopard robe"
 			desc = "An exquisite silky robe with a leopard pattern."
@@ -585,7 +588,10 @@
 			item_state = "lpbathrobe"
 			flags_inv = HIDECROTCH|HIDEBOOB
 			open_wear = FALSE
-			to_chat(usr, span_warning("You cloak yourself in the threaded cloth, veiling your heart from Psydonia's eyes."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(usr, span_warning("You cloak yourself in the threaded cloth, veiling your heart from Psydonia's eyes.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(usr, span_warning("I cloak myself in the threaded cloth, veiling my heart from Psydonia's eyes."))
+			// [/NEW-DAWN-EDIT]
 	update_icon()
 	if(user)
 		if(ishuman(user))

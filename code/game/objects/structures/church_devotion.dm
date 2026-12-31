@@ -842,10 +842,16 @@ GLOBAL_LIST_INIT(church_relic_colors, list(
 /datum/church_devotion/proc/can_use_shepherd(mob/living/carbon/human/user)
 	if(!user || user.stat != CONSCIOUS || !user.mind || !has_undivided_upgrade("voice_shepherd") || !has_church_head_authority(user) || !(/mob/living/carbon/human/proc/voice_of_the_shepherd in user.verbs))
 		if(user)
-			to_chat(user, span_warning("You no longer have authority to do this."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You no longer have authority to do this.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I no longer have authority to do this."))
+			// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(!COOLDOWN_FINISHED(user, church_shepherd))
-		to_chat(user, span_warning("You must wait before using the Voice of the Shepherd again."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must wait before using the Voice of the Shepherd again.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must wait before using the Voice of the Shepherd again."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	return TRUE
 

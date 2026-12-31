@@ -589,7 +589,10 @@
 		return
 
 	if(target.reagents.has_reagent(/datum/reagent/water))
-		to_chat(user, span_notice("You start to wash [src] in [target]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start to wash [src] in [target].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start to wash [src] in [target]."))
+		// [/NEW-DAWN-EDIT]
 		if(!do_after(user, 1 SECONDS, target = target))
 			return
 		current_color = null

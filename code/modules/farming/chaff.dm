@@ -19,7 +19,10 @@
 	if(!isliving(user))
 		return ..()
 	var/mob/living/L = user
-	to_chat(L, span_notice("You begin shucking [src]..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(L, span_notice("You begin shucking [src]...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(L, span_notice("I begin shucking [src]..."))
+	// [/NEW-DAWN-EDIT]
 	INVOKE_ASYNC(src, PROC_REF(shuck_loop), L)
 	return TRUE
 
@@ -38,7 +41,10 @@
 		user.transferItemToLoc(src, drop_location)
 	var/obj/item/natural/chaff/next_target = find_adjacent_chaff(user)
 	if(next_target)
-		to_chat(user, span_notice("You move on to shucking the next piece of [next_target.name]..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You move on to shucking the next piece of [next_target.name]...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I move on to shucking the next piece of [next_target.name]..."))
+		// [/NEW-DAWN-EDIT]
 		INVOKE_ASYNC(next_target, PROC_REF(shuck_loop), user)
 	qdel(src)
 

@@ -57,10 +57,19 @@
 			H.update_body()
 		else
 			if(H.lip_style) // if they already have lipstick on
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				user.visible_message(
 					span_warning("[user] begins to wipe [H]'s lipstick off with \the [src]."), \
 					span_notice("I begin to wipe off [H]'s lipstick...")
 				)
+				*/
+				user.visible_message(
+					span_notice("[user] begins to wipe [H]'s lipstick off with \the [src]."), \
+					span_notice("I begin to wipe off [H]'s lipstick...")
+				)
+				// [/NEW-DAWN-EDIT]
 				if(do_after(user, 10, target = H))
 					user.visible_message(
 						span_notice("[user] wipes [H]'s lipstick off with \the [src]."), \
@@ -70,10 +79,19 @@
 					H.update_body()
 				return
 
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// NEW-DAWN-EDIT - ORIGINAL
+			/*
 			user.visible_message(
 				span_warning("[user] begins to do [H]'s lips with \the [src]."), \
 				span_notice("I begin to apply \the [src] on [H]'s lips...")
 			)
+			*/
+			user.visible_message(
+				span_notice("[user] begins to do [H]'s lips with \the [src]."), \
+				span_notice("I begin to apply \the [src] on [H]'s lips...")
+			)
+			// [/NEW-DAWN-EDIT]
 			if(do_after(user, 20, target = H))
 				user.visible_message(
 					span_notice("[user] does [H]'s lips with \the [src]."), \

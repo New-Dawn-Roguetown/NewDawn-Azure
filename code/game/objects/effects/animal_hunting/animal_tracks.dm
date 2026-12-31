@@ -56,15 +56,30 @@
 		B = user.AddComponent(/datum/component/hunting_blocker)
 
 	if(!B.can_start_hunt())
-		to_chat(user, span_notice("You've recently disturbed a trail, it wouldn't be wise to demolish another so soon."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You've recently disturbed a trail, it wouldn't be wise to demolish another so soon.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I've recently disturbed a trail, it wouldn't be wise to demolish another so soon."))
+		// [/NEW-DAWN-EDIT]
 		return TRUE
 
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	user.visible_message(
 		span_notice("[user] begins digging up [src]..."),
 		span_notice("You begin digging up [src]...")
 	)
+	*/
+	user.visible_message(
+		span_notice("[user] begins digging up [src]..."),
+		span_notice("I begin digging up [src]...")
+	)
+	// [/NEW-DAWN-EDIT]
 	if(I.use_tool(src, user, 2 SECONDS, volume = 50))
-		to_chat(user, span_notice("You flatten and dig away the disturbed mound of earth."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You flatten and dig away the disturbed mound of earth.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I flatten and dig away the disturbed mound of earth."))
+		// [/NEW-DAWN-EDIT]
 		// Trigger the cooldown so tracks cannot be spammed/cleared repeatedly
 		B.register_hunt()
 		qdel(src)
@@ -103,7 +118,10 @@
 
 	var/skill = user.get_skill_level(/datum/skill/misc/hunting)
 	if(skill < 4)
-		to_chat(user, span_warning("You aren't skilled enough to influence the trail."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You aren't skilled enough to influence the trail.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I'm not skilled enough to influence the trail."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	var/area/A = get_area(src)
@@ -124,7 +142,10 @@
 		return
 
 	preferred_hunt = valid_cats[selection]
-	to_chat(user, span_nicegreen("You focus your senses on tracking [selection]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_nicegreen("You focus your senses on tracking [selection].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_nicegreen("I focus my senses on tracking [selection]."))
+	// [/NEW-DAWN-EDIT]
 
 /obj/effect/hunting_track/Initialize(mapload)
 	. = ..()
@@ -176,11 +197,17 @@
 	//	return
 
 	if(get_dist(user, src) < 1)
-		to_chat(user, span_warning("You are standing too close to see where the trail leads. Step back."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You are standing too close to see where the trail leads. Step back.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I am standing too close to see where the trail leads. Step back."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	user.changeNext_move(CLICK_CD_MELEE)
-	to_chat(user, span_info("You begin analyzing the signs..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You begin analyzing the signs...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I begin analyzing the signs..."))
+	// [/NEW-DAWN-EDIT]
 
 	// Interaction time
 	if(!do_after(user, get_hunting_do_time(user, 4 SECONDS), target = src))
@@ -256,7 +283,10 @@
 
 			// Spawn Animal if depth reached
 			if(trail_depth >= max_trail_depth)
-				to_chat(user, span_boldwarning("You see your quarry in the distance faintly!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_boldwarning("You see your quarry in the distance faintly!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_boldwarning("I see my quarry in the distance faintly!"))
+				// [/NEW-DAWN-EDIT]
 				var/mob/living/L = target_animal_type
 				var/chosen_rot = initial(L.rot_type) ? /datum/component/rot/simple/hunt : null
 				new /obj/effect/temp_visual/hunting_phantom(T, target_animal_type, chosen_rot)

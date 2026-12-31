@@ -56,7 +56,10 @@
 	var/mob/living/carbon/human/H = user
 	var/pestle = H.get_active_held_item()
 	if(!istype(pestle, /obj/item/pestle))
-		to_chat(user, "<span class='warning'>You need a pestle to grind!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<span class='warning'>You need a pestle to grind!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='warning'>I need a pestle to grind!</span>")
+		// [/NEW-DAWN-EDIT]
 		return
 	if(!length(to_grind))
 		to_chat(user, "<span class='warning'>There's nothing to grind.</span>")
@@ -86,7 +89,10 @@
 	if(too_full)
 		to_chat(user, span_warning("[src] is too full!"))
 	else if(!length(juiced) && !length(ground))
-		to_chat(user, "<span class='warning'>You don't think that will work!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<span class='warning'>You don't think that will work!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='warning'>I don't think that will work!</span>")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/reagent_containers/glass/mortar/attackby(obj/item/I, mob/living/carbon/human/user)
 	if(istype(I,/obj/item/pestle))
@@ -123,7 +129,10 @@
 			if(user.mind)
 				add_sleep_experience(user, /datum/skill/craft/alchemy, user.STAINT)
 		if(!found_recipe)
-			to_chat(user, "<span class='warning'>You don't think that will work!</span>")
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, "<span class='warning'>You don't think that will work!</span>") // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, "<span class='warning'>I don't think that will work!</span>")
+			// [/NEW-DAWN-EDIT]
 		return
 	if(istype(I ,/obj/item/reagent_containers/glass))
 		if(user.used_intent.type == INTENT_POUR) //Something like a glass. Player probably wants to transfer TO it.
@@ -186,7 +195,10 @@
 		to_chat(user, "<span class='warning'>[src] is full!</span>")
 		return
 	if(!can_grind(I))
-		to_chat(user, "<span class='warning'>[I] can't be ground!!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<span class='warning'>[I] can't be ground!!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='warning'>[I] can't be ground.</span>")
+		// [/NEW-DAWN-EDIT]
 		return
 	if(!user.transferItemToLoc(I,src))
 		to_chat(user, "<span class='warning'>[I] is stuck to my hand!</span>")

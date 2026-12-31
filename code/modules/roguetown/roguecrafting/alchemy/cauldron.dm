@@ -216,7 +216,10 @@
 
 /obj/machinery/light/rogue/cauldron/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))
-		user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] folds [src]."), span_notice("I fold [src]."))
+		// [/NEW-DAWN-EDIT]
 		new /obj/item/folding_alchcauldron_stored(drop_location())
 		qdel(src)
 		return ..()

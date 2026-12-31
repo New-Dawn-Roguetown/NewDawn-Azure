@@ -580,7 +580,10 @@
 		return ..()
 
 	wrist_display = !wrist_display
-	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I adjust \the [src] to [wrist_display ? "display on my wrists" : "display around my neck"]."))
+	// [/NEW-DAWN-EDIT]
 	if(wrist_display)
 		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
 		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'
@@ -1665,7 +1668,10 @@
 		return ..()
 
 	wrist_display = !wrist_display
-	to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You adjust \the [src] to [wrist_display ? "display on your wrists" : "display around your neck"].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I adjust \the [src] to [wrist_display ? "display on my wrists" : "display around my neck"]."))
+	// [/NEW-DAWN-EDIT]
 	if(wrist_display)
 		mob_overlay_icon = 'icons/roguetown/clothing/onmob/wrists.dmi'
 		sleeved = 'icons/roguetown/clothing/onmob/wrists.dmi'

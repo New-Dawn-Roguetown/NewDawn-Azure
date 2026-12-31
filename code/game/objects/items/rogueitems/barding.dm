@@ -41,7 +41,10 @@
 		to_chat(user, span_warning("[animal] needs to be saddled before you can fit a bard onto it!"))
 		return
 	if(user.buckled)
-		to_chat(user, span_warning("You need to hop off [user.buckled] before you can drape [src] on [animal]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You need to hop off [user.buckled] before you can drape [src] on [animal].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I need to hop off [user.buckled] before I can drape [src] on [animal]."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	user.visible_message(span_notice("[user] is fitting a bard onto [animal]..."), span_notice("I start fitting a bard onto [animal]..."))

@@ -480,7 +480,10 @@
 			to_chat(user, span_warning("[src] can now be moved."))
 		else
 			anchored = TRUE
-			to_chat(user, span_warning("You anchor [src]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You anchor [src].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I anchor [src]."))
+			// [/NEW-DAWN-EDIT]
 		playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
 		return
 	..()

@@ -443,3 +443,35 @@ font[color="#a06c1e"] {
 font[color="#ccbb82"] {
 	color: var(--new-dawn-accent);
 }
+
+:root a.class_desc_YES_LINK:link,
+:root a.class_desc_YES_LINK:visited,
+:root a.class_desc_YES_LINK:active {
+	color: var(--new-dawn-accent);
+}
+
+:root a.bottom_buttons:link,
+:root a.bottom_buttons:visited,
+:root a.bottom_buttons:active {
+	color: #ff0000;
+}
+
+:root a.mo_bottom_buttons:link,
+:root a.mo_bottom_buttons:visited,
+:root a.mo_bottom_buttons:active {
+	color: var(--new-dawn-link);
+}
+
+:root a.class_desc_YES_LINK:hover,
+:root a.bottom_buttons:hover,
+:root a.mo_bottom_buttons:hover {
+	color: var(--new-dawn-highlight);
+}
+
+font[color="#cf2a2a"] {
+	color: #ff0000;
+}
+
+font[color="#91cf68"] {
+	color: var(--new-dawn-highlight);
+}

@@ -206,10 +206,16 @@
 	if(.)
 		return
 	user.changeNext_move(CLICK_CD_MELEE)
-	to_chat(user, span_info("You start concealing the tracks.."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_info("You start concealing the tracks..")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_info("I start concealing the tracks..."))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 4 SECONDS, target = src))
 		return
-	to_chat(user, span_warning("Nobody should be able to follow these tracks anymore.."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_warning("Nobody should be able to follow these tracks anymore..")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_warning("Nobody should be able to follow these tracks anymore."))
+	// [/NEW-DAWN-EDIT]
 	qdel(src)
 	return TRUE
 
@@ -384,9 +390,15 @@
 		. += "[span_nicegreen("These are your own tracks!")]<br>"
 	if(knowledge >= ANALYSIS_GOOD)
 		if(overwrites > 10)
-			. += "[span_warning("There are traces of many older tracks here, too..")]<br>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// . += "[span_warning("There are traces of many older tracks here, too..")]<br>" // NEW-DAWN-EDIT - ORIGINAL
+			. += "[span_warning("There are traces of many older tracks here, too.")]<br>"
+			// [/NEW-DAWN-EDIT]
 		else if(overwrites >= 2)
-			. += "[span_warning("There are traces of around [overwrites] older tracks here, too..")]<br>"
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// . += "[span_warning("There are traces of around [overwrites] older tracks here, too..")]<br>" // NEW-DAWN-EDIT - ORIGINAL
+			. += "[span_warning("There are traces of around [overwrites] older tracks here, too.")]<br>"
+			// [/NEW-DAWN-EDIT]
 		var/mob/living/carbon/human/H = user
 		if(!isnull(H.current_mark) && H.current_mark == creator)
 			. += span_nicegreen("This track belongs to your mark.")
@@ -562,7 +574,10 @@
 	return .
 
 /obj/effect/track/structure/attack_right(mob/user)
-	to_chat(user,span_info("You can't distinguish an object like this."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user,span_info("You can't distinguish an object like this.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user,span_warning("I can't distinguish an object like this."))
+	// [/NEW-DAWN-EDIT]
 	return
 
 /obj/effect/track/attack_right(mob/user)
@@ -571,10 +586,16 @@
 		if(H.get_skill_level(/datum/skill/misc/tracking) > SKILL_LEVEL_JOURNEYMAN)	//Expert+
 			if(!markable)
 				to_chat(H, span_warning("This is not enough to Mark them. I need proper tracks."))
-			to_chat(H, span_info("You start taking note of the person's gait, weight and other distinct features."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_info("You start taking note of the person's gait, weight and other distinct features.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_info("I start taking note of the person's gait, weight and other distinct features."))
+			// [/NEW-DAWN-EDIT]
 			if(do_after(user, (50 - H.STAPER*2)))
 				H.current_mark = creator
-				to_chat(H, span_warning("You've marked this person. You'll notice their tracks if you find any new ones."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(H, span_warning("You've marked this person. You'll notice their tracks if you find any new ones.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(H, span_warning("I've marked this person. I'll notice their tracks if I find any new ones."))
+				// [/NEW-DAWN-EDIT]
 		else
 			to_chat(H, span_info("I am not skilled enough for this! (Expert level required)"))
 
@@ -613,7 +634,10 @@
 	return .
 
 /obj/effect/track/thievescant/attack_right(mob/user)
-	to_chat(user,span_info("You can't distinguish an object like this."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user,span_info("You can't distinguish an object like this.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user,span_warning("I can't distinguish an object like this."))
+	// [/NEW-DAWN-EDIT]
 	return
 
 #undef ANALYSIS_TERRIBLE

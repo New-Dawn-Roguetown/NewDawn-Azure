@@ -166,8 +166,15 @@
 		if(C == user)
 			continue
 		valid_targets += C
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		user.visible_message(span_warning("[C] is connected to [user] with a voltic link!"),
 		span_warning("You create a static link with [C]."))
+		*/
+		user.visible_message(span_warning("[C] is connected to [user] with a voltic link!"),
+		span_warning("I create a static link with [C]."))
+		// [/NEW-DAWN-EDIT]
 
 	if(!valid_targets.len)
 		return

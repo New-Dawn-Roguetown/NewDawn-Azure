@@ -1,0 +1,173 @@
+:root {
+  --rogue-hit-taken: #e2604f;
+  --rogue-hit: #c97a5c;
+  --rogue-hit-seen: #b57c6e;
+  --rogue-crit: #dc6590;
+  --rogue-bodypart: #c48fa3;
+  --rogue-defense: #a19a86;
+  --rogue-armor: #9dabb0;
+  --rogue-armor-dented: #c2b08c;
+  --rogue-armor-worn: #c79a62;
+  --rogue-armor-break: #e0a958;
+  --rogue-action: #e3cd74;
+  --rogue-action-seen: #b1bb9f;
+  --rogue-refusal: #cf7146;
+  --rogue-warning: #dd7c48;
+  --rogue-examine: #b4afbe;
+  --rogue-remains: #cdbb8e;
+
+  --rogue-good: #9bbf7d;
+  --rogue-bad: #d95c4f;
+  --rogue-wound: #b96a68;
+  --rogue-violet: #a98cc0;
+  --rogue-blue: #8fb8cf;
+
+  --rogue-size-main: 100%;
+  --rogue-size-combat: 90%;
+  --rogue-size-common: 85%;
+  --rogue-size-quiet: 80%;
+}
+
+.userdanger,
+.hit-taken {
+  color: var(--rogue-hit-taken);
+  font-size: var(--rogue-size-main);
+  font-weight: bold;
+}
+
+.crit {
+  color: var(--rogue-crit);
+  font-size: var(--rogue-size-main);
+  font-weight: bold;
+}
+
+.danger:not(.hit-taken),
+.combatprimary {
+  color: var(--rogue-hit);
+  font-size: var(--rogue-size-combat);
+  font-weight: normal;
+}
+
+.combatsecondary,
+.msg-seen .danger {
+  color: var(--rogue-hit-seen);
+  font-size: var(--rogue-size-quiet);
+}
+
+.combatsecondarysmall {
+  font-size: var(--rogue-size-quiet);
+}
+
+.combatsecondarybodypart,
+.combatprimary .userdanger,
+.msg-seen .danger .userdanger {
+  color: var(--rogue-bodypart);
+  font-weight: bold;
+}
+
+.armoralert,
+.strike-quality {
+  color: var(--rogue-armor);
+  font-size: var(--rogue-size-quiet);
+}
+
+.armor-dented {
+  color: var(--rogue-armor-dented);
+  font-size: var(--rogue-size-quiet);
+}
+
+.armor-worn {
+  color: var(--rogue-armor-worn);
+  font-size: var(--rogue-size-quiet);
+}
+
+.armor-break,
+.danger.armor-break {
+  color: var(--rogue-armor-break);
+  font-size: var(--rogue-size-combat);
+  font-weight: bold;
+}
+
+.notice,
+.boldnotice,
+.smallnotice {
+  color: var(--rogue-action);
+  font-size: var(--rogue-size-common);
+}
+
+.msg-seen .notice,
+.msg-seen .smallnotice,
+.msg-seen .info {
+  color: var(--rogue-action-seen);
+  font-size: var(--rogue-size-common);
+}
+
+.warning,
+.warn {
+  color: var(--rogue-refusal);
+  font-size: var(--rogue-size-quiet);
+  font-style: italic;
+}
+
+.boldwarning {
+  color: var(--rogue-warning);
+  font-size: var(--rogue-size-combat);
+}
+
+.defense {
+  color: var(--rogue-defense);
+  font-size: var(--rogue-size-quiet);
+  font-style: italic;
+}
+
+.info {
+  color: var(--rogue-examine);
+  font-size: var(--rogue-size-quiet);
+}
+
+.remains {
+  color: var(--rogue-remains);
+  font-size: var(--rogue-size-quiet);
+}
+
+.good,
+.greentext {
+  color: var(--rogue-good);
+}
+
+.bad,
+.redtext {
+  color: var(--rogue-bad);
+}
+
+.artery {
+  color: var(--rogue-wound);
+}
+
+.purple,
+font[color='#8c00ff'],
+font[color='#7b0094'] {
+  color: var(--rogue-violet);
+}
+
+font[color='#0d5381'],
+font[color='#5ca2d1'],
+font[color='#00e1ff'] {
+  color: var(--rogue-blue);
+}
+
+font[color='#ffbd09'],
+font[color='#ffc400'] {
+  color: var(--rogue-armor-break);
+}
+
+span[style*='#3F5C6D'] {
+  color: var(--rogue-blue) !important;
+}
+
+$roles:
+  '.userdanger, .hit-taken, .crit, .danger, .combatprimary, .combatsecondary, .combatsecondarysmall, .combatsecondarybodypart, .armoralert, .armor-dented, .armor-worn, .armor-break, .notice, .boldnotice, .smallnotice, .warning, .warn, .boldwarning, .defense, .info, .remains';
+
+:is(#{$roles}) :is(#{$roles}) {
+  font-size: 1em;
+}

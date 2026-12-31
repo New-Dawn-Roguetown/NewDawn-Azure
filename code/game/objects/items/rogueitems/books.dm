@@ -422,7 +422,10 @@
 		return
 	..()
 	user.update_inv_hands()
-	to_chat(user, span_notice("You feel laughter echo in your head."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You feel laughter echo in your head.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I feel laughter echo in my head."))
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/book/rogue/secret/thefireisgone
 	name = "THE FIRE IS GONE"

@@ -67,9 +67,15 @@
 	uses--
 	SEND_SIGNAL(user, COMSIG_TREE_TRANSFORMED)
 	if(uses > 0)
-		to_chat(H, span_notice("You transform the tree into a wise tree. [uses] use\s remaining."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_notice("You transform the tree into a wise tree. [uses] use\s remaining.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_notice("I transform the tree into a wise tree. [uses] use\s remaining."))
+		// [/NEW-DAWN-EDIT]
 	else
-		to_chat(H, span_notice("You transform the tree into a wise tree."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_notice("You transform the tree into a wise tree.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_notice("I transform the tree into a wise tree."))
+		// [/NEW-DAWN-EDIT]
 	playsound(T, 'sound/ambience/noises/mystical (4).ogg', 50, TRUE)
 
 	if(uses <= 0)

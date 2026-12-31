@@ -18,7 +18,10 @@
 			if(client_ref.prefs.familiar_prefs.familiar_species[plane] && client_ref.prefs.familiar_prefs.familiar_names[plane])
 				if(client_ref.prefs.familiar_prefs.familiar_names[plane] in GLOB.chosen_names)
 					// special case: realname conflict
-					to_chat(client_ref, span_warning("Your familiar's name is already claimed, this round!"))
+					// [NEW-DAWN-EDIT] - ROGUESTYLE
+					// to_chat(client_ref, span_warning("Your familiar's name is already claimed, this round!")) // NEW-DAWN-EDIT - ORIGINAL
+					to_chat(client_ref, span_warning("My familiar's name is already claimed, this round!"))
+					// [/NEW-DAWN-EDIT]
 				else
 					// you have all the required fields set for a familiar of this type, congrats you can be summoned
 					preferred_candidates += candidate
@@ -127,8 +130,12 @@
 	if(QDELETED(fam))
 		to_chat(src, span_warning("The familiar is already gone."))
 		return
-	to_chat(src, span_warning("You feel your link with [fam.name] break."))
-	to_chat(fam, span_warning("You feel your link with [name] break, you are free."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(src, span_warning("You feel your link with [fam.name] break.")) // NEW-DAWN-EDIT - ORIGINAL
+	// to_chat(fam, span_warning("You feel your link with [name] break, you are free.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(src, span_warning("I feel my link with [fam.name] break."))
+	to_chat(fam, span_warning("I feel my link with [name] break, I am free."))
+	// [/NEW-DAWN-EDIT]
 
 	fam.familiar_summoner = null
 	GLOB.character_ckey_list -= fam.real_name

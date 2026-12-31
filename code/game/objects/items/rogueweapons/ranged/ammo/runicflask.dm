@@ -61,7 +61,10 @@
 	. = ..()
 	. += span_notice("Currently set to: <b>[tincture_names[tincture_mode]]</b>.")
 	. += span_notice("[tincture_descs[tincture_mode]]")
-	. += span_notice("Charges: [charges]/[TINCTURE_MAX_CHARGES].")
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// . += span_notice("Charges: [charges]/[TINCTURE_MAX_CHARGES].") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_remains("Charges: [charges]/[TINCTURE_MAX_CHARGES].")
+	// [/NEW-DAWN-EDIT]
 	. += span_info("Click to switch tincture mode. Click on a quiver to coat arrows.")
 	. += span_info("Click elemental dust on the flask to refuel.")
 	if(user.mind && user.get_skill_level(/datum/skill/craft/alchemy) >= SKILL_LEVEL_APPRENTICE)

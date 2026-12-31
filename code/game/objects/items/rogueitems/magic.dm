@@ -238,7 +238,10 @@
 
 	switch (severity)
 		if (0)
-			to_chat(user, span_boldwarning("You focus your thoughts on the orb, but it doesn't respond."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_boldwarning("You focus your thoughts on the orb, but it doesn't respond.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_boldwarning("I focus my thoughts on the orb, but it doesn't respond."))
+			// [/NEW-DAWN-EDIT]
 		if (1)
 			if (chance < 40)
 				failure_random_person(user, target)

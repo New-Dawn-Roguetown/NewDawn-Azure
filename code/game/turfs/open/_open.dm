@@ -155,5 +155,8 @@
 
 /turf/open/proc/scoop_away_snow(mob/living/user)
 	playsound(src, 'sound/items/dig_shovel.ogg', 100, TRUE)
-	to_chat(user, span_notice("You scoop away the snow."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You scoop away the snow.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I scoop away the snow."))
+	// [/NEW-DAWN-EDIT]
 	return TRUE

@@ -159,7 +159,10 @@
 		return FALSE
 	link.sever()
 	if(operator)
-		to_chat(operator, span_notice("You sever the bond on slot [link.slot_index]. Zads already in flight will still return."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(operator, span_notice("You sever the bond on slot [link.slot_index]. Zads already in flight will still return.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(operator, span_notice("I sever the bond on slot [link.slot_index]. Zads already in flight will still return."))
+		// [/NEW-DAWN-EDIT]
 	return TRUE
 
 /obj/item/roguemachine/zadcote/proc/consume_reserve(amount)
@@ -347,7 +350,10 @@
 	var/amount = voyeur_fund
 	voyeur_fund = 0
 	budget2change(amount, operator)
-	to_chat(operator, span_notice("You drain [amount]m from [src]'s scrying basin."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(operator, span_notice("You drain [amount]m from [src]'s scrying basin.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(operator, span_notice("I drain [amount]m from [src]'s scrying basin."))
+	// [/NEW-DAWN-EDIT]
 	playsound(loc, 'sound/misc/gold_misc.ogg', 60, FALSE, -1)
 	return TRUE
 
@@ -370,7 +376,10 @@
 			to_chat(user, span_warning("The zadcote's bomb crate is full."))
 			return
 		bomb_stock++
-		to_chat(user, span_notice("You feed a bottlebomb into [src]'s crate. ([bomb_stock] / [ZADCOTE_BOMB_STOCK_CAP])"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You feed a bottlebomb into [src]'s crate. ([bomb_stock] / [ZADCOTE_BOMB_STOCK_CAP])")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I feed a bottlebomb into [src]'s crate. ([bomb_stock] / [ZADCOTE_BOMB_STOCK_CAP])"))
+		// [/NEW-DAWN-EDIT]
 		playsound(loc, 'sound/items/firelight.ogg', 40, FALSE, -1)
 		qdel(I)
 		return
@@ -383,7 +392,10 @@
 		if(added <= 0)
 			return
 		voyeur_fund += added
-		to_chat(user, span_notice("You feed [C] into [src]'s scrying basin. ([voyeur_fund]m stored.)"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You feed [C] into [src]'s scrying basin. ([voyeur_fund]m stored.)")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I feed [C] into [src]'s scrying basin. ([voyeur_fund]m stored.)"))
+		// [/NEW-DAWN-EDIT]
 		playsound(loc, 'sound/misc/gold_misc.ogg', 60, FALSE, -1)
 		qdel(C)
 		return

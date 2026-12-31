@@ -211,7 +211,10 @@
 	if(!proximity_flag)	//Not adjacent
 		return
 	if(!ishuman(target)) //We're not robbing goats with this
-		to_chat(user, span_warning("You can only rob humen with this!!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You can only rob humen with this!!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can only rob humen with this."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(is_active)		//We're already draining
 		to_chat(user, span_warning("It's already extracting!"))

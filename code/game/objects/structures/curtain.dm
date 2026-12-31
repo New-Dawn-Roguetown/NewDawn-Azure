@@ -16,7 +16,10 @@
 
 /obj/structure/curtain/proc/toggle(mob/user)
 	if(directional && (!user || get_dir(src, user) != dir))
-		to_chat(user, span_notice("I cannot reach the curtain from this side."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("I cannot reach the curtain from this side.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot reach the curtain from this side."))
+		// [/NEW-DAWN-EDIT]
 		return
 	open = !open
 	update_icon()

@@ -254,7 +254,10 @@
 				to_chat(user, span_warning("[src] can now be moved."))
 			else
 				anchored = TRUE
-				to_chat(user, span_warning("You anchor [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You anchor [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_notice("I anchor [src]."))
+				// [/NEW-DAWN-EDIT]
 			playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
 			return
 	..()
@@ -590,7 +593,10 @@
 /obj/structure/table/wood/folding/attack_right(mob/user)
 	if(..())
 		return TRUE
-	user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_notice("[user] folds [src]."), span_notice("You fold [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] folds [src]."), span_notice("I fold [src]."))
+	// [/NEW-DAWN-EDIT]
 	new /obj/item/folding_table_stored(drop_location())
 	qdel(src)
 	return TRUE
@@ -747,7 +753,10 @@
 				to_chat(user, span_warning("[src] can now be moved."))
 			else
 				anchored = TRUE
-				to_chat(user, span_warning("You anchor [src]."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(user, span_warning("You anchor [src].")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(user, span_notice("I anchor [src]."))
+				// [/NEW-DAWN-EDIT]
 			playsound(src,pick('sound/foley/woodclimb.ogg'), 100, TRUE)
 			return
 		..()

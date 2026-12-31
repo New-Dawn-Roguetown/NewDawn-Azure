@@ -2,7 +2,10 @@
 	abstract_type = /datum/skill/labor
 	name = "Labor"
 	desc = ""
-	color = "#78c472"
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// color = "#78c472" // NEW-DAWN-EDIT - ORIGINAL
+	color = "#93b57c"
+	// [/NEW-DAWN-EDIT]
 
 /datum/skill/labor/farming
 	name = "Farming"

@@ -894,7 +894,10 @@
 					spawned.atc_sealed = TRUE
 			source_ship.add_favor(discounted_base)
 			var/tariff_active_cultural = !is_tax_exempt(H)
-			to_chat(H, span_notice("You buy [PA.name] from [source_ship.ship_name] for [total_cost]m[tariff_active_cultural && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_notice("You buy [PA.name] from [source_ship.ship_name] for [total_cost]m[tariff_active_cultural && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_notice("I buy [PA.name] from [source_ship.ship_name] for [total_cost]m[tariff_active_cultural && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [/NEW-DAWN-EDIT]
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
 			return TRUE
 		if("catalog_buy")
@@ -950,7 +953,10 @@
 				record_material_flow(MATERIAL_FLOW_IN, MATERIAL_SOURCE_MERCHANT_IMPORT, pathi, 1)
 				if(istype(spawned))
 					spawned.atc_sealed = TRUE
-			to_chat(H, span_notice("You order [PA.name] from the [C.name] for [total_cost]m[tariff_active && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_notice("You order [PA.name] from the [C.name] for [total_cost]m[tariff_active && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_notice("I order [PA.name] from the [C.name] for [total_cost]m[tariff_active && tax_amt > 0 ? " (incl. [tax_amt]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [/NEW-DAWN-EDIT]
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
 			return TRUE
 		if("bulk_buy")
@@ -1020,7 +1026,10 @@
 					spawned.atc_sealed = TRUE
 			source_ship.add_favor(gross)
 			playsound(loc, 'sound/misc/gold_misc.ogg', 70, FALSE, -1)
-			to_chat(H, span_notice("You buy [qty] [TG.name] from [source_ship.ship_name] for [format_mammon(total_cost)]m[tariff_active && tariff > 0 ? " (incl. [format_mammon(tariff)]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_notice("You buy [qty] [TG.name] from [source_ship.ship_name] for [format_mammon(total_cost)]m[tariff_active && tariff > 0 ? " (incl. [format_mammon(tariff)]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_notice("I buy [qty] [TG.name] from [source_ship.ship_name] for [format_mammon(total_cost)]m[tariff_active && tariff > 0 ? " (incl. [format_mammon(tariff)]m import tariff)" : ""][kin_saving > 0 ? " (Kinship saved [kin_saving]m)" : ""]."))
+			// [/NEW-DAWN-EDIT]
 			return TRUE
 		if("set_levy")
 			if(!is_command_center || !(H.job in profit_id) || !SSmerchant_trade)
@@ -1134,10 +1143,16 @@
 /obj/structure/roguemachine/goldface/proc/handle_hail_result(result, datum/trade_ship/ship, mob/user)
 	switch(result)
 		if("ok")
-			to_chat(user, span_notice("You signal the [ship.ship_name] to make port. She is being brought in now."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You signal the [ship.ship_name] to make port. She is being brought in now.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I signal the [ship.ship_name] to make port. She is being brought in now."))
+			// [/NEW-DAWN-EDIT]
 			speak_captain_hail(ship, user)
 		if("no_hails")
-			to_chat(user, span_warning("You have no hails left to spend today."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You have no hails left to spend today.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I have no hails left to spend today."))
+			// [/NEW-DAWN-EDIT]
 		if("no_dock_spots")
 			to_chat(user, span_warning("The pier is full. Send a docked vessel away first."))
 		if("ship_gone")
@@ -1157,7 +1172,10 @@
 /obj/structure/roguemachine/goldface/proc/handle_send_away_result(result, mob/user, ship_name)
 	switch(result)
 		if("ok", "departing")
-			to_chat(user, span_notice("You signal [ship_name] to depart. The pier is free again."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You signal [ship_name] to depart. The pier is free again.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I signal [ship_name] to depart. The pier is free again."))
+			// [/NEW-DAWN-EDIT]
 		if("early")
 			to_chat(user, span_warning("She has only just tied up. Give the captain a few moments to settle their business."))
 		if("ship_gone")

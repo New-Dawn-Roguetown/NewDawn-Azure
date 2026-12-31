@@ -20,13 +20,19 @@
 	. = ..()
 	var/turf/target_turf = get_step(user, user.dir)
 	if(!isopenturf(target_turf) || target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
-		to_chat(user, span_danger("I can't set the grill up here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_danger("I can't set the grill up here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't set the grill up here."))
+		// [/NEW-DAWN-EDIT]
 		return
 	user.visible_message(span_notice("[user] begins unfolding [src]."), span_notice("I begin unfolding [src]."))
 	if(!do_after(user, 2 SECONDS, target = src))
 		return
 	if(QDELETED(src) || get_step(user, user.dir) != target_turf || target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
-		to_chat(user, span_danger("I can't set the grill up here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_danger("I can't set the grill up here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't set the grill up here."))
+		// [/NEW-DAWN-EDIT]
 		return
 	var/obj/machinery/light/rogue/folding_grill/grill = new(target_turf)
 	grill.fueluse = min(stored_fuel, 30 MINUTES)

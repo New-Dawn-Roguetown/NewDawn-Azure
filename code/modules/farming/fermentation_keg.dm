@@ -356,7 +356,10 @@ GLOBAL_LIST_EMPTY(custom_fermentation_recipes)
 	var/ready = TRUE
 	if(!selected_recipe)
 		if(user)
-			to_chat(user, span_notice("You need to set a booze to brew!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You need to set a booze to brew!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I need to set a booze to brew!"))
+			// [/NEW-DAWN-EDIT]
 		ready = FALSE
 
 	if(brewing)

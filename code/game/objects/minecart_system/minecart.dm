@@ -90,18 +90,36 @@
 	if(!smacked.apply_damage(cartdamage, BRUTE, BODY_ZONE_CHEST))
 		return
 	if(obj_integrity <= max_integrity * 0.05)
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		smacked.visible_message(
 			span_danger("[src] smashes into [smacked], breaking into pieces!"),
 			span_userdanger("You are smacked by [src] as it breaks into pieces!"),
 		)
+		*/
+		smacked.visible_message(
+			span_danger("[src] smashes into [smacked], breaking into pieces!"),
+			span_userdanger("I am smacked by [src] as it breaks into pieces!"),
+		)
+		// [/NEW-DAWN-EDIT]
 		//playsound(src, 'sound/effects/break_stone.ogg', 50, vary = TRUE)
 		momentum = 0
 
 	else
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// NEW-DAWN-EDIT - ORIGINAL
+		/*
 		smacked.visible_message(
 			span_danger("[src] smashes into [smacked]!"),
 			span_userdanger("You are smacked by [src]!"),
 		)
+		*/
+		smacked.visible_message(
+			span_danger("[src] smashes into [smacked]!"),
+			span_userdanger("I am smacked by [src]!"),
+		)
+		// [/NEW-DAWN-EDIT]
 	//playsound(src, 'sound/effects/bang.ogg', 50, vary = TRUE)
 	take_damage(max_integrity * 0.05)
 	momentum = floor(momentum / momentum_mod)

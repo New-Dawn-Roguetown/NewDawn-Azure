@@ -12,7 +12,10 @@
 	if(absorb_stun(0)) //continuous effect, so we don't want it to increment the stuns absorbed.
 		return
 	if(!IsParalyzed())
-		to_chat(src, span_notice("You're too exhausted to keep going..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_notice("You're too exhausted to keep going...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_notice("I'm too exhausted to keep going..."))
+		// [/NEW-DAWN-EDIT]
 	var/prev = stam_paralyzed
 	stam_paralyzed = TRUE
 	if(!prev && getStaminaLoss() < 120) // Puts you a little further into the initial stamcrit, makes stamcrit harder to outright counter with chems.

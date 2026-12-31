@@ -2,7 +2,10 @@
 	abstract_type = /datum/skill/craft
 	name = "Craft"
 	desc = ""
-	color = "#4e7bb1"
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// color = "#4e7bb1" // NEW-DAWN-EDIT - ORIGINAL
+	color = "#7f9fc0"
+	// [/NEW-DAWN-EDIT]
 
 /datum/skill/craft/crafting
 	name = "Crafting"

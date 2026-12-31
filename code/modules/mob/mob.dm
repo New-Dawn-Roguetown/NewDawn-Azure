@@ -204,7 +204,10 @@ GLOBAL_VAR_INIT(mobids, 1)
 		if(!M.client)
 			continue
 		//This entire if/else chain could be in two lines but isn't for readibilties sake.
-		var/msg = message
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// var/msg = message // NEW-DAWN-EDIT - ORIGINAL
+		var/msg = message ? span_seen(message) : null
+		// [/NEW-DAWN-EDIT]
 		if(M.see_invisible < invisibility)//if src is invisible to M
 			msg = blind_message
 		if(!msg)
@@ -273,7 +276,10 @@ GLOBAL_VAR_INIT(mobids, 1)
 		var/strz
 		var/strdir
 		if(L.STAPER <= 8 && !(L in viewers(world.view, src)))
-			to_chat(L, span_warning("You hear something... somewhere!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(L, span_warning("You hear something... somewhere!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(L, span_warning("I hear something... somewhere!"))
+			// [/NEW-DAWN-EDIT]
 			continue
 		if(L.z != src.z)
 			var/zdiff = abs(L.z - src.z)
@@ -1288,17 +1294,26 @@ GLOBAL_VAR_INIT(mobids, 1)
 	set hidden = FALSE
 
 	if(!mind || !mind.sleep_adv)
-		to_chat(src, span_warning("You have no dreams to contemplate."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You have no dreams to contemplate.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I have no dreams to contemplate."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(!IsSleeping())
-		to_chat(src, span_warning("You must be asleep to enter your dreams."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You must be asleep to enter your dreams.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I must be asleep to enter my dreams."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	var/datum/sleep_adv/SA = mind.sleep_adv
 
 	if(SA.sleep_adv_points <= 0)
-		to_chat(src, span_warning("You lack the inspiration granted by a proper rest in order to contemplate your dreams."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_warning("You lack the inspiration granted by a proper rest in order to contemplate your dreams.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I lack the inspiration granted by a proper rest in order to contemplate my dreams."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	SA.show_ui(src)

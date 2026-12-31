@@ -851,7 +851,10 @@
 				var/mob/living/M = AM
 				M.Paralyze(10)
 				M.adjustFireLoss(25)
-				to_chat(M, span_danger("You're slammed into the floor by [user]!"))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(M, span_danger("You're slammed into the floor by [user]!")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(M, span_danger("I'm slammed into the floor by [user]!"))
+				// [/NEW-DAWN-EDIT]
 		else
 			if(isliving(AM))
 				var/mob/living/M = AM

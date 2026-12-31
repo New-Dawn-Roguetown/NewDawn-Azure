@@ -39,7 +39,10 @@
 				return
 			var/obj/item/natural/bundle/N = new bundletype(src.loc)
 			N.copy_seals(src)
-			to_chat(user, span_info("You [N.bundle_verb] the [N.stackname] into a [N.bundle_noun]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_info("You [N.bundle_verb] the [N.stackname] into a [N.bundle_noun].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_info("I [N.bundle_verb] the [N.stackname] into a [N.bundle_noun]."))
+			// [/NEW-DAWN-EDIT]
 			qdel(B)
 			qdel(src)
 			user.put_in_hands(N)
@@ -237,9 +240,15 @@
 	var/list/examine_list = .
 	var/after_desc = desc ? 3 : 2
 	if(amount == maxamount )
-		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can not take any more."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can not take any more.")) // NEW-DAWN-EDIT - ORIGINAL
+		examine_list.Insert(after_desc, span_remains("There are [amount] [stackname] in this [bundle_noun]. It cannot take any more."))
+		// [/NEW-DAWN-EDIT]
 	else
-		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can hold [maxamount - amount] more."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this [bundle_noun]. It can hold [maxamount - amount] more.")) // NEW-DAWN-EDIT - ORIGINAL
+		examine_list.Insert(after_desc, span_remains("There are [amount] [stackname] in this [bundle_noun]. It can hold [maxamount - amount] more."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/natural/bundle/proc/update_bundle()
 	if(firefuel != 0)

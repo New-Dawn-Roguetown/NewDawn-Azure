@@ -70,10 +70,19 @@ TWIRL CODE
 	return twirly
 
 /obj/item/proc/twirl_success(mob/living/user)
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// NEW-DAWN-EDIT - ORIGINAL
+	/*
 	user.visible_message(
 		span_notice("[user] twirls [src] in a dramatic flourish!"),
 		span_notice("You twirl [src] dramatically."),
 	)
+	*/
+	user.visible_message(
+		span_notice("[user] twirls [src] in a dramatic flourish!"),
+		span_notice("I twirl [src] dramatically."),
+	)
+	// [/NEW-DAWN-EDIT]
 	playsound(src, twirl_sound, 20, FALSE)
 
 /obj/item/proc/twirl_fumble(mob/living/user)

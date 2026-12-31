@@ -55,7 +55,10 @@
 						head.add_bodypart_feature(new_hair)
 						use_cream()
 						H.update_body()
-						user.visible_message(span_notice("[user] dyes [H]'s hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] hair."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] hair.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s hair."), span_notice("I dye [H == user ? "my" : "[H]'s"] hair."))
+						// [/NEW-DAWN-EDIT]
 
 		if("facial hair color")
 			var/new_facial_color = color_pick_sanitized(user, "Choose your facial hair color", "Facial Hair Color", H.facial_hair_color)
@@ -87,7 +90,10 @@
 						head.add_bodypart_feature(new_facial)
 						use_cream()
 						H.update_body()
-						user.visible_message(span_notice("[user] dyes [H]'s facial hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] facial hair."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s facial hair."), span_notice("You dye [H == user ? "your" : "[H]'s"] facial hair.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s facial hair."), span_notice("I dye [H == user ? "my" : "[H]'s"] facial hair."))
+						// [/NEW-DAWN-EDIT]
 
 		if("natural gradient")
 			var/datum/customizer_choice/bodypart_feature/hair/head/humanoid/hair_choice = CUSTOMIZER_CHOICE(/datum/customizer_choice/bodypart_feature/hair/head/humanoid)
@@ -124,7 +130,10 @@
 						head.add_bodypart_feature(new_hair)
 						use_cream()
 						H.rebuild_obscured_flags()
-						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("I dye [H == user ? "my" : "[H]'s"] natural gradient."))
+						// [/NEW-DAWN-EDIT]
 
 		if("natural gradient color")
 			var/new_gradient_color = color_pick_sanitized(user, "Choose your natural gradient color", "Natural Gradient Color", H.hair_color)
@@ -159,7 +168,10 @@
 						head.add_bodypart_feature(new_hair)
 						use_cream()
 						H.rebuild_obscured_flags()
-						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] natural gradient.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s natural gradient."), span_notice("I dye [H == user ? "my" : "[H]'s"] natural gradient."))
+						// [/NEW-DAWN-EDIT]
 
 		if("dye gradient")
 			var/datum/customizer_choice/bodypart_feature/hair/head/humanoid/hair_choice = CUSTOMIZER_CHOICE(/datum/customizer_choice/bodypart_feature/hair/head/humanoid)
@@ -196,7 +208,10 @@
 						head.add_bodypart_feature(new_hair)
 						use_cream()
 						H.rebuild_obscured_flags()
-						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("I dye [H == user ? "my" : "[H]'s"] gradient."))
+						// [/NEW-DAWN-EDIT]
 
 		if("dye gradient color")
 			var/new_gradient_color = color_pick_sanitized(user, "Choose your dye gradient color", "Dye Gradient Color", H.hair_color)
@@ -231,7 +246,10 @@
 						head.add_bodypart_feature(new_hair)
 						use_cream()
 						H.rebuild_obscured_flags()
-						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient."))
+						// [NEW-DAWN-EDIT] - ROGUESTYLE
+						// user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("You dye [H == user ? "your" : "[H]'s"] gradient.")) // NEW-DAWN-EDIT - ORIGINAL
+						user.visible_message(span_notice("[user] dyes [H]'s gradient."), span_notice("I dye [H == user ? "my" : "[H]'s"] gradient."))
+						// [/NEW-DAWN-EDIT]
 
 /obj/item/hair_dye_cream/proc/use_cream()
 	uses_remaining--

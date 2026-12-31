@@ -159,7 +159,10 @@
 /obj/item/rogueweapon/woodstaff/quarterstaff/lamplighter/MiddleClick(mob/user)
 	var/turf/target_turf = get_step(user,user.dir)
 	if(target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
-		to_chat(user, span_danger("I can't plant the staff here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_danger("I can't plant the staff here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't plant the staff here."))
+		// [/NEW-DAWN-EDIT]
 		return NONE
 	if(isopenturf(target_turf))
 		deploy_lampstaff(user, target_turf)
@@ -194,7 +197,10 @@
 /obj/item/rogueweapon/woodstaff/quarterstaff/lamplighter/warden/MiddleClick(mob/user)
 	var/turf/target_turf = get_step(user,user.dir)
 	if(target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
-		to_chat(user, span_danger("I can't plant the staff here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_danger("I can't plant the staff here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't plant the staff here."))
+		// [/NEW-DAWN-EDIT]
 		return NONE
 	if(isopenturf(target_turf))
 		deploy_lampstaff(user, target_turf)

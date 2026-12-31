@@ -124,7 +124,10 @@
 
 	if(SSrogueinfo.role_data[controlled_role])
 		SSrogueinfo.role_data[controlled_role]["note"] = new_note
-		to_chat(user, span_notice("You have updated the custom note for [controlled_role]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You have updated the custom note for [controlled_role].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I have updated the custom note for [controlled_role]."))
+		// [/NEW-DAWN-EDIT]
 	else
 		to_chat(user, span_alert("Error: No data entry found for [controlled_role]."))
 

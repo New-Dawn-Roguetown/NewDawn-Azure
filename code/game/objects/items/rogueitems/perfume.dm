@@ -36,7 +36,10 @@
 /obj/item/perfume/examine(mob/user)
 	. = ..()
 	if(uses_remaining)
-		. += "It has [uses_remaining] use\s left."
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// . += "It has [uses_remaining] use\s left." // NEW-DAWN-EDIT - ORIGINAL
+		. += span_remains("It has [uses_remaining] use\s left.")
+		// [/NEW-DAWN-EDIT]
 	else
 		. += "It is empty."
 
@@ -54,9 +57,15 @@
 	uses_remaining--
 	update_icon()
 	if(target == user)
-		user.visible_message(span_notice("[user] sprays [user.p_them()]self with \the [src]."), span_notice("You spray yourself with \the [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_notice("[user] sprays [user.p_them()]self with \the [src]."), span_notice("You spray yourself with \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] sprays [user.p_them()]self with \the [src]."), span_notice("I spray myself with \the [src]."))
+		// [/NEW-DAWN-EDIT]
 	else
-		user.visible_message(span_notice("[user] sprays [target] with \the [src]."), span_notice("You spray [target] with \the [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_notice("[user] sprays [target] with \the [src]."), span_notice("You spray [target] with \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] sprays [target] with \the [src]."), span_notice("I spray [target] with \the [src]."))
+		// [/NEW-DAWN-EDIT]
 	var/turf/my_turf = get_turf(user)
 	my_turf.pollute_turf(fragrance_type, 20)
 	user.changeNext_move(CLICK_CD_RANGE*2)

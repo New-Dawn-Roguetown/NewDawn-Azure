@@ -401,7 +401,10 @@ GLOBAL_LIST_EMPTY(used_colors)
 		return FALSE
 
 	if(target.reagents && target.reagents.total_volume)
-		to_chat(user, span_notice("I can't glaze [target] while it has liquid in it."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("I can't glaze [target] while it has liquid in it.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't glaze [target] while it has liquid in it."))
+		// [/NEW-DAWN-EDIT]
 		return TRUE
 
 	var/choice = choices[1]

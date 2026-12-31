@@ -62,13 +62,19 @@
 	var/tasks = list("TOIL","FIGHT","GUARD","SEEK")
 	var/tasks_choice = tgui_input_list(user, "WHAT IS THY BIDDING?", "IN HER NAME", tasks)
 	if(!tasks_choice)
-		to_chat(user, span_warning("You must assign a task for your skeleton!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must assign a task for your skeleton!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must assign a task for my skeleton!"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 
 	src.last_use_time = world.time
 
 	if(!do_after(user, 60, src))
-		to_chat(user, span_warning("You lose your concentration."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You lose your concentration.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I lose my concentration."))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(!HAS_TRAIT(user, TRAIT_CABAL))
 		to_chat(user, span_warning("The crystal rejects you! It shatters within your grasp!"))

@@ -134,7 +134,10 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 		return
 	for(var/obj/item/I in held_payload)
 		if(user && user.put_in_hands(I))
-			to_chat(user, span_notice("You take [I] from [src]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You take [I] from [src].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I take [I] from [src]."))
+			// [/NEW-DAWN-EDIT]
 			continue
 		I.forceMove(get_turf(src))
 	held_payload.Cut()

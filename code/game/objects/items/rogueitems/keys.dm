@@ -1245,7 +1245,10 @@
 		var/input = sanitize(input(user, "What would you name this key?", "", "") as text)
 		if(input)
 			name = input + " key"
-			to_chat(user, span_notice("You rename the key to [name]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You rename the key to [name].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I rename the key to [name]."))
+			// [/NEW-DAWN-EDIT]
 
 //custom key blank
 /obj/item/customblank //i'd prefer not to make a seperate item for this honestly
@@ -1263,22 +1266,34 @@
 	if(istype(I, /obj/item/rogueweapon/hammer))
 		var/input = input(user, "What would you like to set the key ID to?", "", 0) as num
 		input = max(0, input)
-		to_chat(user, span_notice("You set the key ID to [input]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You set the key ID to [input].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I set the key ID to [input]."))
+		// [/NEW-DAWN-EDIT]
 		lockhash = 10000 + input //having custom lock ids start at 10000 leaves it outside the range that opens normal doors, so you can't make a key that randomly unlocks existing key ids like the church
 
 /obj/item/customblank/attack_right(mob/user)
 	if(istype(user.get_active_held_item(), /obj/item/roguekey))
 		var/obj/item/roguekey/held = user.get_active_held_item()
 		src.lockhash = held.lockhash
-		to_chat(user, span_notice("You trace the teeth from [held] to [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You trace the teeth from [held] to [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I trace the teeth from [held] to [src]."))
+		// [/NEW-DAWN-EDIT]
 	else if(istype(user.get_active_held_item(), /obj/item/customlock))
 		var/obj/item/customlock/held = user.get_active_held_item()
 		src.lockhash = held.lockhash
-		to_chat(user, span_notice("You fine-tune [src] to the lock's internals."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You fine-tune [src] to the lock's internals.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I fine-tune [src] to the lock's internals."))
+		// [/NEW-DAWN-EDIT]
 	else if(istype(user.get_active_held_item(), /obj/item/rogueweapon/hammer) && src.lockhash != 0)
 		var/obj/item/roguekey/custom/F = new (get_turf(src))
 		F.lockhash = src.lockhash
-		to_chat(user, span_notice("You finish [F]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You finish [F].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I finish [F]."))
+		// [/NEW-DAWN-EDIT]
 		qdel(src)
 
 
@@ -1298,7 +1313,10 @@
 	if(istype(I, /obj/item/rogueweapon/hammer))
 		var/input = input(user, "What would you like to set the lock ID to?", "", 0) as num
 		input = max(0, input)
-		to_chat(user, span_notice("You set the lock ID to [input]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You set the lock ID to [input].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I set the lock ID to [input]."))
+		// [/NEW-DAWN-EDIT]
 		lockhash = 10000 + input //same deal as the customkey
 	else if(istype(I, /obj/item/roguekey))
 		var/obj/item/roguekey/ID = I
@@ -1317,15 +1335,24 @@
 	if(istype(user.get_active_held_item(), /obj/item/roguekey))//i need to figure out how to avoid these massive if/then trees, this sucks
 		var/obj/item/roguekey/held = user.get_active_held_item()
 		src.lockhash = held.lockhash
-		to_chat(user, span_notice("You align the lock's internals to [held].")) //locks for non-custom keys
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You align the lock's internals to [held].")) //locks for non-custom keys // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I align the lock's internals to [held].")) //locks for non-custom keys
+		// [/NEW-DAWN-EDIT]
 	else if(istype(user.get_active_held_item(), /obj/item/customblank))
 		var/obj/item/customblank/held = user.get_active_held_item()
 		src.lockhash = held.lockhash
-		to_chat(user, span_notice("You align the lock's internals to [held]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You align the lock's internals to [held].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I align the lock's internals to [held]."))
+		// [/NEW-DAWN-EDIT]
 	else if(istype(user.get_active_held_item(), /obj/item/rogueweapon/hammer) && src.lockhash != 0)
 		var/obj/item/customlock/finished/F = new (get_turf(src))
 		F.lockhash = src.lockhash
-		to_chat(user, span_notice("You finish [F]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You finish [F].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I finish [F]."))
+		// [/NEW-DAWN-EDIT]
 		qdel(src)
 
 //finished lock
@@ -1338,7 +1365,10 @@
 	if(istype(I, /obj/item/rogueweapon/hammer))
 		src.holdname = input(user, "What would you like to name this?", "", "") as text
 		if(holdname)
-			to_chat(user, span_notice("You label the [name] with [holdname]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You label the [name] with [holdname].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I label the [name] with [holdname]."))
+			// [/NEW-DAWN-EDIT]
 	else
 		..()
 
@@ -1355,7 +1385,10 @@
 			KE.lock_strength = 100
 			if(src.holdname)
 				KE.name = (src.holdname + " " + KE.name)
-			to_chat(user, span_notice("You add [src] to [K]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You add [src] to [K].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I add [src] to [K]."))
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 	if(istype(K, /obj/structure/mineral_door))
 		var/obj/structure/mineral_door/KE = K
@@ -1367,7 +1400,10 @@
 			KE.lock_strength = 100
 			if(src.holdname)
 				KE.name = src.holdname
-			to_chat(user, span_notice("You add [src] to [K]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You add [src] to [K].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I add [src] to [K]."))
+			// [/NEW-DAWN-EDIT]
 			qdel(src)
 	if(istype(K, /obj/structure/englauncher))
 		var/obj/structure/englauncher/KE = K
@@ -1378,5 +1414,8 @@
 			KE.lockhash = src.lockhash
 			if(src.holdname)
 				KE.name = src.holdname
-			to_chat(user, span_notice("You add [src] to [K]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You add [src] to [K].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I add [src] to [K]."))
+			// [/NEW-DAWN-EDIT]
 			qdel(src)

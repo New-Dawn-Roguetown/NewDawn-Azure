@@ -186,7 +186,10 @@
 
 /obj/structure/roller/proc/rotate_roller(mob/user)
 	setDir(turn(dir, 90))
-	to_chat(user, span_notice("You rotate [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You rotate [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I rotate [src]."))
+	// [/NEW-DAWN-EDIT]
 	/*
 	connected_rollers = list()
 	build_roller_chain()

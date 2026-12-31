@@ -33,6 +33,9 @@
 
 // tgchat styles
 @include meta.load-css('./tgchat/chat-dark.scss');
+// [NEW-DAWN-ADD] - ROGUESTYLE
+@include meta.load-css('~newdawn/styles/new_dawn_chat.scss');
+// [/NEW-DAWN-ADD]
 
 :root {
   --chat-text-color: #c9c1ba;

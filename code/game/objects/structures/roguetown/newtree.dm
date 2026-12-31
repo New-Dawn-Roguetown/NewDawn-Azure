@@ -128,7 +128,10 @@
 		if(!L.start_climb())
 			return
 		playsound(user, 'sound/foley/climb.ogg', 100, TRUE)
-		user.visible_message(span_warning("[user] starts to climb [src]."), span_warning("I start to climb [src]..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_warning("[user] starts to climb [src]."), span_warning("I start to climb [src]...")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] starts to climb [src]."), span_notice("I start to climb [src]..."))
+		// [/NEW-DAWN-EDIT]
 		var/climbed = do_after(L, used_time, target = src, extra_checks = L.climb_check_callback())
 		L.end_climb()
 		if(climbed)

@@ -64,7 +64,10 @@
 
 	if(mouthpiece?.loc == src)
 		user.put_in_active_hand(mouthpiece)
-		to_chat(user, span_notice("You grab \the [src]'s [mouthpiece]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You grab \the [src]'s [mouthpiece].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I grab \the [src]'s [mouthpiece]."))
+		// [/NEW-DAWN-EDIT]
 		return TRUE
 	else
 		to_chat(user, span_notice("\The [src] is already in use!"))
@@ -275,7 +278,10 @@
 		if(my_turf)
 			my_turf.pollute_turf(/datum/pollutant/smoke, 3)
 
-		to_chat(user, span_notice("You take a pleasant puff from \the [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You take a pleasant puff from \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I take a pleasant puff from \the [src]."))
+		// [/NEW-DAWN-EDIT]
 
 		if(!reagents.total_volume)
 			to_chat(user, span_warning("\The [src] goes out as the smoking mix burns out."))
@@ -283,7 +289,10 @@
 
 	else
 		if(lit)
-			user.visible_message(span_notice("[user] extinguishes \the [src]."), span_notice("You extinguish \the [src]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// user.visible_message(span_notice("[user] extinguishes \the [src]."), span_notice("You extinguish \the [src].")) // NEW-DAWN-EDIT - ORIGINAL
+			user.visible_message(span_notice("[user] extinguishes \the [src]."), span_notice("I extinguish \the [src]."))
+			// [/NEW-DAWN-EDIT]
 			extinguish()
 		else
 			to_chat(user, span_notice("[src] is already cold. Use a heat source on it to light it up."))
@@ -293,7 +302,10 @@
 		return
 	if(!reagents?.total_volume)
 		if(user)
-			to_chat(user, span_warning("You can't light \the [src] while it's empty! Pack it first."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You can't light \the [src] while it's empty! Pack it first.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I can't light \the [src] while it's empty! Pack it first."))
+			// [/NEW-DAWN-EDIT]
 		return
 
 	lit = TRUE
@@ -301,7 +313,10 @@
 	icon_state = "shisha_hand_lit"
 	playsound(src.loc, 'sound/items/firelight.ogg', 100)
 	if(user)
-		user.visible_message(span_notice("[user] lights \the [src] with a satisfying hiss."), span_notice("You light \the [src]. Candle flame is so romantic."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_notice("[user] lights \the [src] with a satisfying hiss."), span_notice("You light \the [src]. Candle flame is so romantic.")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_notice("[user] lights \the [src] with a satisfying hiss."), span_notice("I light \the [src]. Candle flame is so romantic."))
+		// [/NEW-DAWN-EDIT]
 	update_icon()
 
 /obj/item/portable_hookah/extinguish()

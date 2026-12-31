@@ -1341,30 +1341,48 @@
 	set name = "Fly Up"
 
 	if(src.pulledby != null)
-		to_chat(src, span_notice("I can't fly away while being grabbed!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_notice("I can't fly away while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I can't fly away while being grabbed!"))
+		// [/NEW-DAWN-EDIT]
 		return
-	src.visible_message(span_notice("[src] begins to ascend!"), span_notice("You take flight..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// src.visible_message(span_notice("[src] begins to ascend!"), span_notice("You take flight...")) // NEW-DAWN-EDIT - ORIGINAL
+	src.visible_message(span_notice("[src] begins to ascend!"), span_notice("I take flight..."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(src, fly_time))
 		if(src.pulledby == null)
 			src.zMove(UP, TRUE)
 			to_chat(src, span_notice("I fly up."))
 		else
-			to_chat(src, span_notice("I can't fly away while being grabbed!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_notice("I can't fly away while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("I can't fly away while being grabbed!"))
+			// [/NEW-DAWN-EDIT]
 
 /mob/living/simple_animal/proc/fly_down()
 	set category = "RoleUnique.Winged Form"
 	set name = "Fly Down"
 
 	if(src.pulledby != null)
-		to_chat(src, span_notice("I can't fly away while being grabbed!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_notice("I can't fly away while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_warning("I can't fly away while being grabbed!"))
+		// [/NEW-DAWN-EDIT]
 		return
-	src.visible_message(span_notice("[src] begins to descend!"), span_notice("You take flight..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// src.visible_message(span_notice("[src] begins to descend!"), span_notice("You take flight...")) // NEW-DAWN-EDIT - ORIGINAL
+	src.visible_message(span_notice("[src] begins to descend!"), span_notice("I take flight..."))
+	// [/NEW-DAWN-EDIT]
 	if(do_after(src, fly_time))
 		if(src.pulledby == null)
 			src.zMove(DOWN, TRUE)
 			to_chat(src, span_notice("I fly down."))
 		else
-			to_chat(src, span_notice("I can't fly away while being grabbed!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(src, span_notice("I can't fly away while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(src, span_warning("I can't fly away while being grabbed!"))
+			// [/NEW-DAWN-EDIT]
 //End flight
 
 /mob/living/simple_animal/proc/get_animal_voicepack()

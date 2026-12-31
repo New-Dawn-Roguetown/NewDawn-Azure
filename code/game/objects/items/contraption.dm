@@ -77,7 +77,10 @@
 	var/mob/living/player = user
 	var/skill = player.get_skill_level(/datum/skill/craft/engineering)
 	if(current_charge)
-		. += span_warning("The contraption has [current_charge] of [max_stored_charge] charges left.")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// . += span_warning("The contraption has [current_charge] of [max_stored_charge] charges left.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_remains("The contraption has [current_charge] of [max_stored_charge] charges left.")
+		// [/NEW-DAWN-EDIT]
 		. += span_warning("It uses [initial(accepted_power_source.name)] or [initial(prime_power_source.name)] to function.")
 	else
 		. += span_warning("This contraption requires a new [initial(accepted_power_source.name)] or [initial(prime_power_source.name)] to function.")
@@ -364,7 +367,10 @@
 	//deploy the table if the user clicks on it with an open turf in front of them
 	var/turf/target_turf = get_step(user,user.dir)
 	if(target_turf.is_blocked_turf(TRUE) || (locate(/mob/living) in target_turf))
-		to_chat(user, span_danger("I can't deploy the folding table here!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_danger("I can't deploy the folding table here!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I can't deploy the folding table here."))
+		// [/NEW-DAWN-EDIT]
 		return NONE
 	if(isopenturf(target_turf))
 		deploy_folding_table(user, target_turf)
@@ -372,7 +378,10 @@
 	return NONE
 
 /obj/item/rogueweapon/contraption/folding_table_stored/proc/deploy_folding_table(mob/user, atom/location)
-	to_chat(user, "<span class='notice'>You deploy the folding table.</span>")
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, "<span class='notice'>You deploy the folding table.</span>") // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, "<span class='notice'>I deploy the folding table.</span>")
+	// [/NEW-DAWN-EDIT]
 	new /obj/structure/table/wood/folding(location)
 	qdel(src)
 
@@ -481,7 +490,10 @@
 	if(do_after(user, 15 SECONDS * amputation_speed_mod * skill_modifier, target = patient))
 		playsound(get_turf(patient), 'sound/misc/guillotine.ogg', 20, TRUE)
 		limb_snip_candidate.drop_limb(TRUE)
-		user.visible_message(span_danger("[src] violently slams shut, amputating [patient]'s [limb_snip_candidate.name]."), span_notice("You amputate [patient]'s [limb_snip_candidate.name] with [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_danger("[src] violently slams shut, amputating [patient]'s [limb_snip_candidate.name]."), span_notice("You amputate [patient]'s [limb_snip_candidate.name] with [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_danger("[src] violently slams shut, amputating [patient]'s [limb_snip_candidate.name]."), span_notice("I amputate [patient]'s [limb_snip_candidate.name] with [src]."))
+		// [/NEW-DAWN-EDIT]
 		charge_deduction(amputee, user, 1)
 
 /obj/item/rogueweapon/contraption/shears/attack_obj(obj/O, mob/living/user)

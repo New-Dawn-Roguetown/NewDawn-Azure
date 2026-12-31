@@ -588,7 +588,10 @@
 		if(draws_on_allowance(user))
 			to_chat(user, span_warning(get_allowance_denial_text(user, F, amount)))
 		else
-			to_chat(user, span_warning("You can't withdraw that much from [F.name]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You can't withdraw that much from [F.name].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I can't withdraw that much from [F.name]."))
+			// [/NEW-DAWN-EDIT]
 		return
 	if(F.balance < amount)
 		to_chat(user, span_warning("[F.name] doesn't hold [amount]m."))
@@ -872,7 +875,10 @@
 		if(draws_on_allowance(user))
 			to_chat(user, span_warning(get_allowance_denial_text(user, F, amount)))
 		else
-			to_chat(user, span_warning("You can't withdraw that much from [F.name]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_warning("You can't withdraw that much from [F.name].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_warning("I can't withdraw that much from [F.name]."))
+			// [/NEW-DAWN-EDIT]
 		return
 	if(F.balance < amount)
 		to_chat(user, span_warning("[F.name] cannot honor a withdrawal of [amount]m."))

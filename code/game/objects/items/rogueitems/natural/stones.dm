@@ -354,7 +354,10 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 				return
 		return
 	else if(istype(W, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to chisel blocks."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to chisel blocks.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to chisel blocks."))
+		// [/NEW-DAWN-EDIT]
 	else
 		..()
 
@@ -515,7 +518,10 @@ GLOBAL_LIST_INIT(stone_personality_descs, list(
 			qdel(src)
 		return
 	else if(istype(W, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to chisel blocks."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to chisel blocks.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to chisel blocks."))
+		// [/NEW-DAWN-EDIT]
 	..()
 
 //begin ore loot rocks
@@ -664,4 +670,7 @@ BECAUSE this is a dungeon reward, and you're SUPPOSED to get SOMETHING, they've 
 			qdel(src)
 		return
 	else if(istype(W, /obj/item/rogueweapon/chisel/assembly))
-		to_chat(user, span_warning("You must use both hands to chisel blocks."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You must use both hands to chisel blocks.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I must use both hands to chisel blocks."))
+		// [/NEW-DAWN-EDIT]

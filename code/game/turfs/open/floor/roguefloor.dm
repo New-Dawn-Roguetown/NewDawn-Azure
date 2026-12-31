@@ -318,7 +318,10 @@
 			if(!istype(elements, /obj/effect/decal/cleanable/blood/footprints/mud))
 				continue
 			QDEL_NULL(elements)
-			to_chat(user, span_notice("You pad out any footprints in [src].."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You pad out any footprints in [src]..")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I pad out any footprints in [src]."))
+			// [/NEW-DAWN-EDIT]
 			qdel(C)
 
 	. = ..()
@@ -1942,7 +1945,10 @@
 				continue
 			possible_turfs += T
 		step_towards(H, pick(possible_turfs))
-		to_chat(H, span_warning("You slip on [src]!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You slip on [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I slip on [src]!"))
+		// [/NEW-DAWN-EDIT]
 
 /turf/open/floor/rogue/dark_ice/regular/proc/ice_crack()
 	for(var/mob/living/target in contents)

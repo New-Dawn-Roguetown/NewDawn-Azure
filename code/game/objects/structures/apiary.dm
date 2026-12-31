@@ -771,12 +771,18 @@
 
 /obj/item/bee_smoker/attack_self(mob/user)
 	if(!active && fuel > 0)
-		to_chat(user, span_notice("You light [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You light [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I light [src]."))
+		// [/NEW-DAWN-EDIT]
 		active = TRUE
 		update_icon()
 		process_smoker(user)
 	else if(active)
-		to_chat(user, span_notice("You extinguish [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You extinguish [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I extinguish [src]."))
+		// [/NEW-DAWN-EDIT]
 		active = FALSE
 		update_icon()
 	else
@@ -820,7 +826,10 @@
 	if(istype(I, /obj/item/natural/bundle/cloth))
 		var/obj/item/natural/bundle/cloth/C = I
 		if(C.amount >= 1 && fuel < max_fuel)
-			to_chat(user, span_notice("You stuff some cloth into [src]."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(user, span_notice("You stuff some cloth into [src].")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(user, span_notice("I stuff some cloth into [src]."))
+			// [/NEW-DAWN-EDIT]
 			C.use(1)
 			fuel = min(fuel + 5, max_fuel)
 			return TRUE
@@ -973,7 +982,10 @@
 			to_chat(user, span_notice("The bees don't appear to need treatment."))
 			return
 
-		to_chat(user, span_notice("You apply [src] to [A]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You apply [src] to [A].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I apply [src] to [A]."))
+		// [/NEW-DAWN-EDIT]
 
 		// Treatment effectiveness
 		var/effectiveness = treatment_strength
@@ -1191,7 +1203,10 @@
 	addtimer(CALLBACK(src, PROC_REF(send_out_bees)), rand(100, 300))
 
 /obj/structure/beehive/wild/attack_hand(mob/user)
-	user.visible_message(span_warning("[user] disturbs [src]!"), span_warning("You disturb the wild beehive!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_warning("[user] disturbs [src]!"), span_warning("You disturb the wild beehive!")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_warning("[user] disturbs [src]!"), span_warning("I disturb the wild beehive!"))
+	// [/NEW-DAWN-EDIT]
 
 	var/protected = is_wearing_bee_protection(user)
 
@@ -1199,7 +1214,10 @@
 		agitate_bees(user)
 
 	if(protected && prob(30))
-		to_chat(user, span_notice("You manage to extract some honey!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You manage to extract some honey!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I manage to extract some honey!"))
+		// [/NEW-DAWN-EDIT]
 		new /obj/item/reagent_containers/food/snacks/rogue/honey/wild(get_turf(src))
 
 /obj/structure/beehive/wild/proc/agitate_bees(mob/target)

@@ -134,7 +134,10 @@
 	if(length(buckled_mobs))
 		for(var/mob/living/carbon/human/rider in buckled_mobs)
 			unbuckle_mob(rider, TRUE)
-			to_chat(rider, span_warning("You fall off [src] as they collapse!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(rider, span_warning("You fall off [src] as they collapse!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(rider, span_warning("I fall off [src] as they collapse!"))
+			// [/NEW-DAWN-EDIT]
 			to_chat(src, span_warning("[rider] tumbles off you as you fall!"))
 
 /mob/living/carbon/human/attackby(obj/item/I, mob/living/user, params)

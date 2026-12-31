@@ -272,7 +272,10 @@
 		return TRUE
 	if(action == "refresh_market")
 		if(world.time < last_market_refresh + MARKET_REFRESH_COOLDOWN)
-			to_chat(H, span_warning("You just refreshed. Wait a moment."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_warning("You just refreshed. Wait a moment.")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_warning("I just refreshed. Wait a moment."))
+			// [/NEW-DAWN-EDIT]
 			return TRUE
 		last_market_refresh = world.time
 		update_static_data(H)

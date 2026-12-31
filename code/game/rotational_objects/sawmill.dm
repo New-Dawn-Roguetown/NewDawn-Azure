@@ -93,17 +93,26 @@
 	var/mob/living/carbon/victim = grab.grabbed
 	if(!istype(victim))
 		return ..()
-	user.visible_message(span_danger("[user] starts forcing [victim] onto [src]!"), span_danger("You start forcing [victim] onto [src]!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_danger("[user] starts forcing [victim] onto [src]!"), span_danger("You start forcing [victim] onto [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_danger("[user] starts forcing [victim] onto [src]!"), span_danger("I start forcing [victim] onto [src]!"))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 10 SECONDS, src))
 		return TRUE
 	if(QDELETED(grab) || grab.grabbed != victim || !is_spinning())
 		return TRUE
 	playsound(src, pick('sound/combat/gib (1).ogg', 'sound/combat/gib (2).ogg'), 200, FALSE, 3)
 	if(user.get_skill_level(/datum/skill/craft/engineering) < SAWMILL_SAFE_ENGINEERING && prob(50))
-		user.visible_message(span_danger("[user] gets an arm caught in [src] instead!"), span_danger("You get your arm caught in [src]!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_danger("[user] gets an arm caught in [src] instead!"), span_danger("You get your arm caught in [src]!")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_danger("[user] gets an arm caught in [src] instead!"), span_danger("I get my arm caught in [src]!"))
+		// [/NEW-DAWN-EDIT]
 		user.apply_damage(4 * max(1, rotations_per_minute / 8), BRUTE, active_hand_zone(user))
 		return TRUE
-	victim.visible_message(span_danger("[victim] is forced onto [src]'s blade!"), span_userdanger("You are forced onto [src]'s blade!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// victim.visible_message(span_danger("[victim] is forced onto [src]'s blade!"), span_userdanger("You are forced onto [src]'s blade!")) // NEW-DAWN-EDIT - ORIGINAL
+	victim.visible_message(span_danger("[victim] is forced onto [src]'s blade!"), span_userdanger("I am forced onto [src]'s blade!"))
+	// [/NEW-DAWN-EDIT]
 	victim.apply_damage(10 * (rotations_per_minute / 8), BRUTE, BODY_ZONE_CHEST)
 	victim.emote("painscream")
 	return TRUE
@@ -122,14 +131,20 @@
 		if(leg)
 			legs += leg
 	if(!length(legs))
-		H.visible_message(span_danger("[H] falls onto [src]'s blade!"), span_userdanger("You fall onto [src]'s blade!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// H.visible_message(span_danger("[H] falls onto [src]'s blade!"), span_userdanger("You fall onto [src]'s blade!")) // NEW-DAWN-EDIT - ORIGINAL
+		H.visible_message(span_danger("[H] falls onto [src]'s blade!"), span_userdanger("I fall onto [src]'s blade!"))
+		// [/NEW-DAWN-EDIT]
 		H.apply_damage(10 * (rotations_per_minute / 8), BRUTE, BODY_ZONE_CHEST)
 		var/obj/item/bodypart/chest = H.get_bodypart(BODY_ZONE_CHEST)
 		chest?.add_wound(/datum/wound/slash/disembowel)
 		H.emote("painscream")
 		return
 	var/obj/item/bodypart/caught = pick(legs)
-	H.visible_message(span_danger("[H] gets a leg caught in [src]'s blade!"), span_userdanger("You get a leg caught in [src]'s blade!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// H.visible_message(span_danger("[H] gets a leg caught in [src]'s blade!"), span_userdanger("You get a leg caught in [src]'s blade!")) // NEW-DAWN-EDIT - ORIGINAL
+	H.visible_message(span_danger("[H] gets a leg caught in [src]'s blade!"), span_userdanger("I get a leg caught in [src]'s blade!"))
+	// [/NEW-DAWN-EDIT]
 	if(prob(25))
 		caught.dismember(skip_checks = TRUE)
 	else
@@ -282,7 +297,10 @@
 	var/engineering_skill = user.get_skill_level(/datum/skill/craft/engineering)
 	if(engineering_skill >= SAWMILL_SAFE_ENGINEERING || !prob(10))
 		return FALSE
-	user.visible_message(span_danger("[user] gets a hand caught in [src]'s blade!"), span_danger("You get your hand caught in [src]'s blade!"))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_danger("[user] gets a hand caught in [src]'s blade!"), span_danger("You get your hand caught in [src]'s blade!")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_danger("[user] gets a hand caught in [src]'s blade!"), span_danger("I get my hand caught in [src]'s blade!"))
+	// [/NEW-DAWN-EDIT]
 	user.apply_damage(max(2, round((4 * max(1, rotations_per_minute / 8)) / max(1, engineering_skill), 1)), BRUTE, active_hand_zone(user))
 	playsound(src, 'sound/foley/sawing.ogg', 100, FALSE)
 	return TRUE
@@ -291,7 +309,10 @@
 	if(!istype(user) || !user.Adjacent(src))
 		return
 	var/new_product = setting_dowels ? "planks" : "dowels"
-	user.visible_message(span_notice("[user] starts to set [src] to cut [new_product]."), span_notice("You start to set [src] to cut [new_product]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_notice("[user] starts to set [src] to cut [new_product]."), span_notice("You start to set [src] to cut [new_product].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] starts to set [src] to cut [new_product]."), span_notice("I start to set [src] to cut [new_product]."))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 1.2 SECONDS, src))
 		return
 	if(catch_hand(user))
@@ -300,7 +321,10 @@
 	current_item = null
 	progress = 0
 	empty_alert = FALSE
-	to_chat(user, span_notice("You set [src] to cut [new_product]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You set [src] to cut [new_product].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I set [src] to cut [new_product]."))
+	// [/NEW-DAWN-EDIT]
 
 /obj/structure/sawmill/proc/toggle_machine(mob/living/user)
 	if(!istype(user) || !user.Adjacent(src))
@@ -309,19 +333,28 @@
 		to_chat(user, span_warning("[src] has no rotational power to draw on."))
 		return
 	var/was_working = working
-	user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("You start to [was_working ? "shut down" : "start up"] [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("You start to [was_working ? "shut down" : "start up"] [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("I start to [was_working ? "shut down" : "start up"] [src]."))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 1.2 SECONDS, src))
 		return
 	if(was_working && catch_hand(user))
 		return
 	if(working)
 		stop_work()
-		to_chat(user, span_notice("You shut down [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You shut down [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I shut down [src]."))
+		// [/NEW-DAWN-EDIT]
 	else
 		working = TRUE
 		empty_alert = FALSE
 		update_visuals()
-		to_chat(user, span_notice("You start up [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start up [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start up [src]."))
+		// [/NEW-DAWN-EDIT]
 
 /obj/effect/overlay/sawmill_feed
 	icon = 'icons/obj/sawmill.dmi'
@@ -372,7 +405,10 @@
 		return TRUE
 	if(!user.transferItemToLoc(I, src))
 		return TRUE
-	user.visible_message(span_notice("[user] loads [I] onto [src]."), span_notice("You load [I] onto [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_notice("[user] loads [I] onto [src]."), span_notice("You load [I] onto [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] loads [I] onto [src]."), span_notice("I load [I] onto [src]."))
+	// [/NEW-DAWN-EDIT]
 	playsound(src, 'sound/foley/dropsound/wooden_drop.ogg', 70, TRUE, -1)
 	return TRUE
 
@@ -388,7 +424,10 @@
 	var/obj/item/taken = contents[length(contents)]
 	taken.forceMove(drop_location())
 	user.put_in_hands(taken)
-	to_chat(user, span_notice("You take [taken] off [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You take [taken] off [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I take [taken] off [src]."))
+	// [/NEW-DAWN-EDIT]
 	return TRUE
 
 /obj/structure/sawmill_tray/Entered(atom/movable/AM, atom/oldLoc)

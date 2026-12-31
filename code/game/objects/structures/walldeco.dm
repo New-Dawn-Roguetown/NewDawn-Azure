@@ -527,7 +527,10 @@
 	. = ..()
 	if(istype(I, /obj/item/reagent_containers/food/snacks/rogue/peppersteak))
 		say("... une petite sieste s'impose...")
-		to_chat(user, span_smallnotice("You stuff a piece of steak into the alarm, quietening it for a while..."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_smallnotice("You stuff a piece of steak into the alarm, quietening it for a while...")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_smallnotice("I stuff a piece of steak into the alarm, quietening it for a while..."))
+		// [/NEW-DAWN-EDIT]
 		last_steak = world.time
 		qdel(I)
 	if(istype(I, /obj/item/roguekey/lord) || istype(I, /obj/item/roguekey/skeleton))

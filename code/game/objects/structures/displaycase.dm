@@ -181,7 +181,10 @@
 		return
 
 	if(!added_roundstart)
-		to_chat(user, "<span class='warning'>You've already put something new in this case!</span>")
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, "<span class='warning'>You've already put something new in this case!</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, "<span class='warning'>I've already put something new in this case!</span>")
+		// [/NEW-DAWN-EDIT]
 		return
 
 	if(user.transferItemToLoc(W, src))

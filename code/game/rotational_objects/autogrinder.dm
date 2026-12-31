@@ -263,23 +263,35 @@
 
 	var/was_working = working
 	var/engineering_skill = user.get_skill_level(/datum/skill/craft/engineering)
-	user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("You start to [was_working ? "shut down" : "start up"] [src]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("You start to [was_working ? "shut down" : "start up"] [src].")) // NEW-DAWN-EDIT - ORIGINAL
+	user.visible_message(span_notice("[user] starts to [was_working ? "shut down" : "start up"] [src]."), span_notice("I start to [was_working ? "shut down" : "start up"] [src]."))
+	// [/NEW-DAWN-EDIT]
 	if(!do_after(user, 1.2 SECONDS, src))
 		return
 
 	if(was_working && engineering_skill < 3 && prob(10))
-		user.visible_message(span_danger("[user] gets a hand caught under [src]'s stone!"), span_danger("You get your hand caught under [src]'s grinding stone!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// user.visible_message(span_danger("[user] gets a hand caught under [src]'s stone!"), span_danger("You get your hand caught under [src]'s grinding stone!")) // NEW-DAWN-EDIT - ORIGINAL
+		user.visible_message(span_danger("[user] gets a hand caught under [src]'s stone!"), span_danger("I get my hand caught under [src]'s grinding stone!"))
+		// [/NEW-DAWN-EDIT]
 		user.apply_damage(max(2, round((4 * max(1, rotations_per_minute / 8)) / max(1, engineering_skill), 1)), BRUTE, active_hand_zone(user))
 		playsound(src, 'sound/foley/stone_scrape.ogg', 100, FALSE)
 		return
 
 	if(working)
 		stop_work()
-		to_chat(user, span_notice("You shut down [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You shut down [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I shut down [src]."))
+		// [/NEW-DAWN-EDIT]
 	else
 		working = TRUE
 		update_working_visuals()
-		to_chat(user, span_notice("You start up [src]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_notice("You start up [src].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_notice("I start up [src]."))
+		// [/NEW-DAWN-EDIT]
 
 /*
  * The hopper that feeds the autogrinder. A permanently open, lidless feed bin: grist dropped onto

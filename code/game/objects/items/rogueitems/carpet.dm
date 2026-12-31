@@ -14,7 +14,10 @@
 
 /obj/item/carpet/examine(mob/user)
 	. = ..()
-	desc += "It has [amount] uses left."
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// desc += "It has [amount] uses left." // NEW-DAWN-EDIT - ORIGINAL
+	. += span_remains("It has [amount] uses left.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/carpet/exotic
 	name = "roll of exotic carpet"
@@ -23,9 +26,13 @@
 	icon_state = "clothroll"
 	amount = 1
 
+// [NEW-DAWN-REMOVE] - ROGUESTYLE
+/*
 /obj/item/carpet/exotic/examine(mob/user)
 	. = ..()
 	desc += "It has [amount] uses left."
+*/
+// [/NEW-DAWN-REMOVE]
 
 /obj/item/carpet/exotic/attack_self(mob/living/carbon/human/user)
 	var/obj/effect/decal/carpet/pickrug
@@ -58,9 +65,13 @@
 	icon_state = "clothroll"
 	amount = 6
 
+// [NEW-DAWN-REMOVE] - ROGUESTYLE
+/*
 /obj/item/carpet/standard/examine(mob/user)
 	. = ..()
 	desc += "It has [amount] uses left."
+*/
+// [/NEW-DAWN-REMOVE]
 
 /obj/item/carpet/standard/attack_self(mob/living/carbon/human/user)
 	var/turf/open/floor/carpet/pickrug

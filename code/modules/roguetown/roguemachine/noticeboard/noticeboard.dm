@@ -370,7 +370,10 @@
 	switch(action)
 		if("refresh_market")
 			if(world.time < last_market_refresh + MARKET_REFRESH_COOLDOWN)
-				to_chat(H, span_warning("You just refreshed the market. Wait a moment."))
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
+				// to_chat(H, span_warning("You just refreshed the market. Wait a moment.")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(H, span_warning("I just refreshed the market. Wait a moment."))
+				// [/NEW-DAWN-EDIT]
 				return TRUE
 			last_market_refresh = world.time
 			update_static_data(H)
@@ -401,7 +404,10 @@
 		to_chat(H, span_warning("Unknown posting kind."))
 		return
 	if(tier == POSTING_TIER_LISTING && !(H.job in NOTICEBOARD_LISTING_ROLES))
-		to_chat(H, span_warning("Your role can't pin a Standing Listing."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("Your role can't pin a Standing Listing.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("My role can't pin a Standing Listing."))
+		// [/NEW-DAWN-EDIT]
 		return
 	var/title = sanitize_input("[params["title"]]", NOTICEBOARD_TITLE_MAX_LENGTH)
 	var/body = sanitize_input("[params["body"]]", NOTICEBOARD_BODY_MAX_LENGTH, multiline = TRUE)
@@ -428,14 +434,20 @@
 
 /obj/structure/roguemachine/noticeboard/proc/handle_authority_remove_post(mob/living/carbon/human/H, list/params)
 	if(!(H.job in NOTICEBOARD_AUTHORITY_ROLES))
-		to_chat(H, span_warning("You can't take down other people's postings."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You can't take down other people's postings.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I can't take down other people's postings."))
+		// [/NEW-DAWN-EDIT]
 		return
 	var/posting_id = "[params["posting_id"]]"
 	var/datum/noticeboard_posting/P = noticeboard_find_post_by_id(posting_id)
 	if(!P)
 		return
 	if(P.tier == POSTING_TIER_LISTING)
-		to_chat(H, span_warning("You can't take down a Standing Listing. Only the person who pinned it can."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You can't take down a Standing Listing. Only the person who pinned it can.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I can't take down a Standing Listing. Only the person who pinned it can."))
+		// [/NEW-DAWN-EDIT]
 		return
 	playsound(loc, 'sound/foley/dropsound/paper_drop.ogg', 50, FALSE, -1)
 	loc.visible_message(span_smallred("[H] tears down a posting!"))

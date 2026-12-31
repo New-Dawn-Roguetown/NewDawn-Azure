@@ -72,7 +72,10 @@
 	if(!isliving(M))
 		return FALSE
 	if(M.pulledby)
-		to_chat(M, span_notice("I can't fly up while being grabbed!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(M, span_notice("I can't fly up while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(M, span_warning("I can't fly up while being grabbed!"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	M.visible_message(span_notice("[M] begins to ascend!"), span_notice("I take flight upward..."))
 	if(do_after(M, 3 SECONDS))
@@ -96,7 +99,10 @@
 	if(!isliving(M))
 		return FALSE
 	if(M.pulledby)
-		to_chat(M, span_notice("I can't fly down while being grabbed!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(M, span_notice("I can't fly down while being grabbed!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(M, span_warning("I can't fly down while being grabbed!"))
+		// [/NEW-DAWN-EDIT]
 		return FALSE
 	M.visible_message(span_notice("[M] begins to descend!"), span_notice("I descend..."))
 	if(do_after(M, 1 SECONDS))

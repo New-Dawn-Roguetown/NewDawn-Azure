@@ -424,9 +424,15 @@
 
 /obj/item/storage/belt/rogue/leather/tossbelt/attack_turf(turf/T, mob/living/user)
 	if(held.len >= max_storage)
-		to_chat(user, span_warning("Your [src.name] is full!"))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("Your [src.name] is full!")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("My [src.name] is full!"))
+		// [/NEW-DAWN-EDIT]
 		return
-	to_chat(user, span_notice("You begin to gather the ammunition..."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You begin to gather the ammunition...")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I begin to gather the ammunition..."))
+	// [/NEW-DAWN-EDIT]
 	for(var/obj/item/K in T.contents)
 		if(!is_type_in_list(K, accepts))
 			continue

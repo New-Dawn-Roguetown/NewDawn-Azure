@@ -951,14 +951,20 @@ GLOBAL_LIST_EMPTY(escrow_machines)
 	if(!length(cart))
 		return
 	if(has_active_order(key))
-		to_chat(user, span_warning("You already have an active commission here. Finish or cancel it before posting another."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You already have an active commission here. Finish or cancel it before posting another.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I already have an active commission here. Finish or cancel it before posting another."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(manifest_item_count(key) > item_cap_per_order)
 		to_chat(user, span_warning("This commission asks for more than [item_cap_per_order] item\s. Trim the manifest, or ask a guild member to raise the limit."))
 		return
 	var/datum/fund/account = SStreasury.get_account(user)
 	if(!account)
-		to_chat(user, span_warning("You cannot post without a MEISTER account."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(user, span_warning("You cannot post without a MEISTER account.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(user, span_warning("I cannot post without a MEISTER account."))
+		// [/NEW-DAWN-EDIT]
 		return
 	var/total = manifest_total(user)
 	if(account.balance < total)
@@ -977,7 +983,10 @@ GLOBAL_LIST_EMPTY(escrow_machines)
 	orders += O
 	manifests -= key
 	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
-	to_chat(user, span_notice("Your commission has been posted."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("Your commission has been posted.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("My commission has been posted."))
+	// [/NEW-DAWN-EDIT]
 	update_icon()
 
 /obj/structure/roguemachine/escrow/proc/cancel_order(datum/escrow_order/O, mob/user)
@@ -1019,7 +1028,10 @@ GLOBAL_LIST_EMPTY(escrow_machines)
 	O.status = "claimed"
 	O.smith_name = escrow_key(user)
 	O.day_claimed = GLOB.dayspassed
-	to_chat(user, span_notice("You claim [O.commissioner_name]'s commission."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You claim [O.commissioner_name]'s commission.")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I claim [O.commissioner_name]'s commission."))
+	// [/NEW-DAWN-EDIT]
 	notify_commissioner(O, "[user.real_name] has claimed your commission at [src].")
 
 /obj/structure/roguemachine/escrow/proc/release_order(datum/escrow_order/O, mob/user, forced = FALSE)
@@ -1079,7 +1091,10 @@ GLOBAL_LIST_EMPTY(escrow_machines)
 	if(commissioner_refund > 0 && commissioner_fund)
 		SStreasury.transfer(escrow_fund, commissioner_fund, commissioner_refund, "Commission refund", LEDGER_CITIZEN_ESCROW, SStreasury.escrow_account(commissioner_fund))
 	playsound(loc, 'sound/misc/coindispense.ogg', 100, FALSE, -1)
-	to_chat(user, span_notice("You settle the commission partially and collect [smith_payout]m. [commissioner_refund]m has been returned to [O.commissioner_name]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(user, span_notice("You settle the commission partially and collect [smith_payout]m. [commissioner_refund]m has been returned to [O.commissioner_name].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(user, span_notice("I settle the commission partially and collect [smith_payout]m. [commissioner_refund]m has been returned to [O.commissioner_name]."))
+	// [/NEW-DAWN-EDIT]
 	notify_commissioner(O, "Your commission at [src] was partly fulfilled ([done_count]/[needed_count]). The finished items were left at [src], and [commissioner_refund]m has been returned to your account.")
 	update_icon()
 

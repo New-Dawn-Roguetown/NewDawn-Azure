@@ -114,7 +114,10 @@
 		mind.AddSpell(granted || new spell_type)
 	mind.add_antag_datum(/datum/antagonist/gnoll/notorious)
 	add_verb(src, /mob/living/carbon/human/proc/gnoll_inspect_skin)
-	to_chat(src, span_notice("You are a [gnoll_class.name]."))
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
+	// to_chat(src, span_notice("You are a [gnoll_class.name].")) // NEW-DAWN-EDIT - ORIGINAL
+	to_chat(src, span_notice("I am a [gnoll_class.name]."))
+	// [/NEW-DAWN-EDIT]
 
 /datum/antagonist/gnoll/notorious
 	show_in_roundend = FALSE

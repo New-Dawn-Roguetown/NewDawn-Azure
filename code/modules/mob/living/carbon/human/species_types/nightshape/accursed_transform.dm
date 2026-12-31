@@ -37,14 +37,23 @@
 		return
 
 	if(!chosen_name)
-		to_chat(H, span_warning("You hesitated, and the wilds chose for you. Your form shall be unpredictable."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You hesitated, and the wilds chose for you. Your form shall be unpredictable.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I hesitated, and the wilds chose for me. My form shall be unpredictable."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 	chosen_form_path = possible_forms[chosen_name]
 	if(chosen_form_path)
-		to_chat(H, span_notice("You have chosen the path of the [chosen_name]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_notice("You have chosen the path of the [chosen_name].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_notice("I have chosen the path of the [chosen_name]."))
+		// [/NEW-DAWN-EDIT]
 	else
-		to_chat(H, span_notice("You have chosen an unpredictable nature. Each night you shall take a different form."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_notice("You have chosen an unpredictable nature. Each night you shall take a different form.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_notice("I have chosen an unpredictable nature. Each night I shall take a different form."))
+		// [/NEW-DAWN-EDIT]
 
 /datum/component/night_form/proc/get_transform_path()
 	return chosen_form_path || possible_forms[pick(possible_forms)]
@@ -90,12 +99,18 @@
 			if(H.show_redflash())
 				H.flash_fullscreen("redflash3")
 			H.emote("pain", forced = TRUE)
-			to_chat(H, span_danger("Your body twists and reforms!"))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_danger("Your body twists and reforms!")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_danger("My body twists and reforms!"))
+			// [/NEW-DAWN-EDIT]
 			H.Stun(20)
 			H.Knockdown(20)
 
 		else if(world.time >= transforming + 5 SECONDS)
-			to_chat(H, span_warning("Your muscles begin to ache..."))
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
+			// to_chat(H, span_warning("Your muscles begin to ache...")) // NEW-DAWN-EDIT - ORIGINAL
+			to_chat(H, span_warning("My muscles begin to ache..."))
+			// [/NEW-DAWN-EDIT]
 
 	else if(transformed)
 		if(GLOB.tod != "night")

@@ -222,7 +222,10 @@
 	if(istype(ai_controller))
 		QDEL_NULL(ai_controller)
 	if(cloned_target)
-		to_chat(src, span_notice("You are a doppelganger wearing the form of [copied_name]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(src, span_notice("You are a doppelganger wearing the form of [copied_name].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, span_notice("I am a doppelganger wearing the form of [copied_name]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(!(locate(/datum/action/cooldown/doppel_take_form) in actions))
 		var/datum/action/cooldown/doppel_take_form/take_form = new(src)

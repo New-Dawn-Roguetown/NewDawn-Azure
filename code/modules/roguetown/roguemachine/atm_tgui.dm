@@ -282,7 +282,10 @@
 		return
 	var/datum/merc_contract/contract = get_merc_contract(H)
 	if(contract)
-		to_chat(H, span_warning("You are under contract with [contract.hirer_name]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You are under contract with [contract.hirer_name].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I am under contract with [contract.hirer_name]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	grant_merc_contract(H, in_hand = TRUE)
 	playsound(src, 'sound/misc/machinetalk.ogg', 100, FALSE, -1)
@@ -378,7 +381,10 @@
 	var/total = coin_amt * mod
 	if(SStreasury.get_balance(H) < total)
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
-		to_chat(H, span_warning("You don't have enough in your account."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You don't have enough in your account.")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I don't have enough in my account."))
+		// [/NEW-DAWN-EDIT]
 		return
 	if(!SStreasury.withdraw_money_account(total, H))
 		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
@@ -424,7 +430,10 @@
 		to_chat(H, span_warning("That institution has no fund to draw from."))
 		return
 	if(!V.can_withdraw(H) && !V.draws_on_allowance(H))
-		to_chat(H, span_warning("You are not authorised to withdraw from [V.get_patron_label() || V.get_faction_label()]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You are not authorised to withdraw from [V.get_patron_label() || V.get_faction_label()].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I am not authorised to withdraw from [V.get_patron_label() || V.get_faction_label()]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	V.disburse(H, params)
 
@@ -435,7 +444,10 @@
 		to_chat(H, span_warning("That institution has no fund to lend from."))
 		return
 	if(!V.can_issue_loan(H))
-		to_chat(H, span_warning("You are not authorised to draft loans for [V.get_faction_label()]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You are not authorised to draft loans for [V.get_faction_label()].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I am not authorised to draft loans for [V.get_faction_label()]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	V.draft_personal_loan(H, params)
 
@@ -446,7 +458,10 @@
 		to_chat(H, span_warning("That institution has no fund to lend from."))
 		return
 	if(!V.can_issue_loan(H))
-		to_chat(H, span_warning("You are not authorised to draft indentures for [V.get_faction_label()]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You are not authorised to draft indentures for [V.get_faction_label()].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I am not authorised to draft indentures for [V.get_faction_label()]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	V.draft_indenture(H, params)
 
@@ -457,7 +472,10 @@
 		to_chat(H, span_warning("That institution does not extend patronage."))
 		return
 	if(!V.can_issue_loan(H))
-		to_chat(H, span_warning("You are not authorised to draft patronage for [V.get_patron_label()]."))
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
+		// to_chat(H, span_warning("You are not authorised to draft patronage for [V.get_patron_label()].")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(H, span_warning("I am not authorised to draft patronage for [V.get_patron_label()]."))
+		// [/NEW-DAWN-EDIT]
 		return
 	V.draft_patronage_writ(H)
 
