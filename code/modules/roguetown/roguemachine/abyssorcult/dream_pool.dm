@@ -86,9 +86,15 @@
 /obj/structure/roguemachine/dream_pool/examine(mob/user)
 	. = ..()
 	if(linked_door?.gate_closed)
-		. += "\n<span class='notice'>Incredibly heavy, rusty doors obscure the contents of this elaborate metallic indentation. It looks very old.</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "\n<span class='notice'>Incredibly heavy, rusty doors obscure the contents of this elaborate metallic indentation. It looks very old.</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='notice'>Incredibly heavy, rusty doors obscure the contents of this elaborate metallic indentation. It looks very old.</span>"
+		// [/NEW-DAWN-EDIT]
 	else
-		. += "\n<span class='notice'>The gate doors have retracted. A swirling vortex bombards you with imagery of a strange realm. Just looking into it makes you dizzy, best not to stare... Especially as something gazes back from beneath the surface.</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "\n<span class='notice'>The gate doors have retracted. A swirling vortex bombards you with imagery of a strange realm. Just looking into it makes you dizzy, best not to stare... Especially as something gazes back from beneath the surface.</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='notice'>The gate doors have retracted. A swirling vortex bombards me with imagery of a strange realm. Just looking into it makes me dizzy, best not to stare... Especially as something gazes back from beneath the surface.</span>"
+		// [/NEW-DAWN-EDIT]
 		INVOKE_ASYNC(src, PROC_REF(do_patron_gaze), user)
 
 /obj/structure/roguemachine/dream_pool/proc/do_patron_gaze(mob/user)

@@ -56,25 +56,49 @@
 			perint = FLOOR((lmob.STAPER + lmob.STAINT)/2,1)
 		if(HAS_TRAIT(user,TRAIT_LEGENDARY_ALCHEMIST))
 			if(!isnull(complete_name))
-				. += span_notice(" Completely attuned to making [complete_name].")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice(" Completely attuned to making [complete_name].") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Completely attuned to making [complete_name].")
+				// [/NEW-DAWN-EDIT]
 			if(!isnull(major_name))
-				. += span_notice(" Strongly attuned to making [major_name].")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice(" Strongly attuned to making [major_name].") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Strongly attuned to making [major_name].")
+				// [/NEW-DAWN-EDIT]
 			if(!isnull(med_name))
-				. += span_notice(" Moderately attuned to making [med_name].")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice(" Moderately attuned to making [med_name].") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Moderately attuned to making [med_name].")
+				// [/NEW-DAWN-EDIT]
 			if(!isnull(minor_name))
-				. += span_notice(" Minorly attuned to making [minor_name].")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice(" Minorly attuned to making [minor_name].") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Minorly attuned to making [minor_name].")
+				// [/NEW-DAWN-EDIT]
 		else
 			if(!isnull(complete_smell) && (!istype(src, /obj/item/alch/hag_moss) || user.mind?.has_antag_datum(/datum/antagonist/hag)))
-				. += span_notice(" Smells overwhelmingly of [complete_smell].") // normal people don't know moss can be used that way
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice(" Smells overwhelmingly of [complete_smell].") // normal people don't know moss can be used that way // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Smells overwhelmingly of [complete_smell].") // normal people don't know moss can be used that way
+				// [/NEW-DAWN-EDIT]
 			if(!isnull(major_smell))
 				if(alch_skill >= SKILL_LEVEL_NOVICE || perint >= 6)
-					. += span_notice(" Smells strongly of [major_smell].")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_notice(" Smells strongly of [major_smell].") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_notice("Smells strongly of [major_smell].")
+					// [/NEW-DAWN-EDIT]
 			if(!isnull(med_smell))
 				if(alch_skill >= SKILL_LEVEL_APPRENTICE || perint >= 10)
-					. += span_notice(" Smells slightly of [med_smell].")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_notice(" Smells slightly of [med_smell].") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_notice("Smells slightly of [med_smell].")
+					// [/NEW-DAWN-EDIT]
 			if(!isnull(minor_smell))
 				if(alch_skill >= SKILL_LEVEL_EXPERT || perint >= 16)
-					. += span_notice(" Smells weakly of [minor_smell].")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_notice(" Smells weakly of [minor_smell].") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_notice("Smells weakly of [minor_smell].")
+					// [/NEW-DAWN-EDIT]
 /obj/item/alch/viscera
 	name = "viscera"
 	desc = "Butchered entrails. Quite useful for alchemy, if a little unappealing to handle."

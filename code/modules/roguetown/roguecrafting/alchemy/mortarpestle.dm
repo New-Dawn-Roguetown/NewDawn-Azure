@@ -32,7 +32,10 @@
 	. += ..()
 	if(length(to_grind))
 		. += ("[english_list(to_grind)] [length(to_grind) == 1 ? "is" : "are"] inside the mortar ([length(to_grind)]/[MORTAR_MAX_ITEMS]).")
-	. += span_notice("Left click with a pestle to grind the items inside into alchemical ingredients. Middle Click with a pestle to grind or juice them. Right click to remove one. Click it with a container that cannot hold reagents to dump its grindable or juiceable contents in.")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_notice("Left click with a pestle to grind the items inside into alchemical ingredients. Middle Click with a pestle to grind or juice them. Right click to remove one. Click it with a container that cannot hold reagents to dump its grindable or juiceable contents in.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_notice("Left-click with a pestle to grind the items inside into alchemical ingredients. Middle-click with a pestle to grind or juice them. Right-click to remove one. Click it with a container that cannot hold reagents to dump its grindable or juiceable contents in.")
+	// [/NEW-DAWN-EDIT]
 
 
 /obj/item/reagent_containers/glass/mortar/Exited(atom/movable/gone, direction)

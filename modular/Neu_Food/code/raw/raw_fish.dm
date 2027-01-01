@@ -640,7 +640,10 @@
 		var/minutes_left = round(time_left, 0.1)
 		. += span_notice("It feels inert and cannot be squeezed yet. About [minutes_left] more minutes required.")
 	else
-		. += span_notice("You swear you can hear it demand you squeeze it in your hand.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("You swear you can hear it demand you squeeze it in your hand.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("I swear I can hear it demand I squeeze it in my hand.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/reagent_containers/food/snacks/fish/salmon/black_headed
 	name = "black-headed salmon"

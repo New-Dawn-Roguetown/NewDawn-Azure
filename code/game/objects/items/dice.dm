@@ -82,7 +82,10 @@
 
 /obj/item/dice/examine()
 	. = ..()
-	. += span_notice("It has landed on a [result]")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_notice("It has landed on a [result]") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_notice("It has landed on a [result].")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/dice/Initialize(mapload)
 	. = ..()

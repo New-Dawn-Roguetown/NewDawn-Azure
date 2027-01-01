@@ -44,9 +44,15 @@
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_CURSE_SCAR) || GLOB.hag_rite_active)
 		var/datum/reagent/R = required_reagent
-		. += "<br><span class='boldwarning'>The scar on your skin pulses. The roots of this ward crave [units_needed] units of [initial(R.name)].</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "<br><span class='boldwarning'>The scar on your skin pulses. The roots of this ward crave [units_needed] units of [initial(R.name)].</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='boldwarning'>The scar on my skin pulses. The roots of this ward crave [units_needed] units of [initial(R.name)].</span>"
+		// [/NEW-DAWN-EDIT]
 	else
-		. += "<br><span class='notice'>It seems to be feeding on something in the air, but you can't tell what.</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "<br><span class='notice'>It seems to be feeding on something in the air, but you can't tell what.</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='notice'>It seems to be feeding on something in the air, but I can't tell what.</span>"
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/roguemachine/hag_ward/attackby(obj/item/I, mob/user)
 	if(!HAS_TRAIT(user, TRAIT_CURSE_SCAR) && !GLOB.hag_rite_active)

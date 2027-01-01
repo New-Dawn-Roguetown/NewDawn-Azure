@@ -84,7 +84,10 @@
 		. += span_gamedeadsay("This is the VILE DAGGER of a SOUL-THIEF! SLAY ITS MASTER and BREAK IT by invoking a Necran ritual upon it!")
 	if(stored_souls.len)
 		// tried some bullshit w/ the expression being in here like the pale aura from dnr for practice
-		. += span_gamedeadsay("You can hear [stored_souls.len] soul[stored_souls.len > 1 ? "s" : ""] screaming from within...")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_gamedeadsay("You can hear [stored_souls.len] soul[stored_souls.len > 1 ? "s" : ""] screaming from within...") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_gamedeadsay("I can hear [stored_souls.len] soul[stored_souls.len > 1 ? "s" : ""] screaming from within...")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/profane/twirl_success(mob/living/user)
 	. = ..()

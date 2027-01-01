@@ -141,7 +141,10 @@
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
 		if(H.patron.type == /datum/patron/inhumen/graggar)
-			. += span_danger("You know this gem well. They are born out of great violence, but only if it involves the mightiest of warriors. </br>Fleshcrafting it with the meat of whatever warrior birthed this gem will allow me to summon another of their kind into this world.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_danger("You know this gem well. They are born out of great violence, but only if it involves the mightiest of warriors. </br>Fleshcrafting it with the meat of whatever warrior birthed this gem will allow me to summon another of their kind into this world.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_danger("I know this gem well. They are born out of great violence, but only if it involves the mightiest of warriors. </br>Fleshcrafting it with the meat of whatever warrior birthed this gem will allow me to summon another of their kind into this world.")
+			// [/NEW-DAWN-EDIT]
 
 /obj/item/roguegem/blood_diamond/Initialize(mapload)
 	..()

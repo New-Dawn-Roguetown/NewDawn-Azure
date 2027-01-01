@@ -496,9 +496,15 @@
 			if(isboiling)
 				. += "There's \a [attachment.name] on it, it is boiling." // This is common shorthand for the contents don't nitpick
 			else
-				. += "There's \a [attachment.name] on it. It is not boiling"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += "There's \a [attachment.name] on it. It is not boiling" // NEW-DAWN-EDIT - ORIGINAL
+				. += "There's \a [attachment.name] on it. It is not boiling."
+				// [/NEW-DAWN-EDIT]
 		if(on)
-			. += span_notice("Right click to start fanning the flame and make it cook faster.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("Right click to start fanning the flame and make it cook faster.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("Right-click to start fanning the flame and make it cook faster.")
+			// [/NEW-DAWN-EDIT]
 
 /obj/machinery/light/rogue/hearth/attack_right(mob/user)
 	var/datum/skill/craft/cooking/cs = user?.get_skill_level(/datum/skill/craft/cooking)
@@ -786,7 +792,10 @@
 		else
 			. += "There's \a [attachment.name] on it. It is not boiling."
 		if(on)
-			. += span_notice("Right click to start fanning the flame and make it cook faster.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("Right click to start fanning the flame and make it cook faster.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("Right-click to start fanning the flame and make it cook faster.")
+			// [/NEW-DAWN-EDIT]
 
 /obj/machinery/light/rogue/campfire/attack_right(mob/user)
 	var/datum/skill/craft/cooking/cs = user?.get_skill_level(/datum/skill/craft/cooking)

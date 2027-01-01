@@ -623,7 +623,10 @@
 	var/ghost = isobserver(user)
 	if(note && length(note.info))
 		if(!in_range(user, src) && !ghost)
-			. += "There's a [note.name] attached to it. You can't read it from here."
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "There's a [note.name] attached to it. You can't read it from here." // NEW-DAWN-EDIT - ORIGINAL
+			. += "There's a [note.name] attached to it. I can't read it from here."
+			// [/NEW-DAWN-EDIT]
 		else
 			. += "There's a [note.name] attached to it..."
 			. += note.examine(user)

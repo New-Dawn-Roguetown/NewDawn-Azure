@@ -588,7 +588,10 @@
 
 /obj/structure/table/wood/folding/examine()
 	. = ..()
-	. += span_blue("Right-Click to fold the table.")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_blue("Right-Click to fold the table.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_blue("Right-click to fold the table.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/structure/table/wood/folding/attack_right(mob/user)
 	if(..())

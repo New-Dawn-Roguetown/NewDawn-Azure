@@ -326,7 +326,10 @@
 /datum/status_effect/antimagic
 	id = "antimagic"
 	duration = 10 SECONDS
-	examine_text = "<span class='notice'>They seem to be covered in a dull, grey aura.</span>"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_text = "<span class='notice'>They seem to be covered in a dull, grey aura.</span>" // NEW-DAWN-EDIT - ORIGINAL
+	examine_text = "<span class='notice'>SUBJECTPRONOUN is covered in a dull, grey aura.</span>"
+	// [/NEW-DAWN-EDIT]
 
 /datum/status_effect/antimagic/on_apply()
 	owner.visible_message("<span class='notice'>[owner] is coated with a dull aura!</span>")

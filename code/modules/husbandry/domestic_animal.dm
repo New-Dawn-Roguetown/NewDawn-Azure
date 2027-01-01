@@ -397,18 +397,30 @@ GLOBAL_VAR_INIT(branded_livestock_herds, 0)
 		. += span_info("It eats bodies it finds, except dead livestock, anything on a meathook, and anything that was played by a player.")
 	if(!pawn.adult_growth)
 		if(profile.max_herd_size > 1)
-			. += span_info("Right click to set its task, or to Gather the adults beside it into a herd.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_info("Right click to set its task, or to Gather the adults beside it into a herd.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_info("Right-click to set its task, or to Gather the adults beside it into a herd.")
+			// [/NEW-DAWN-EDIT]
 		else
-			. += span_info("Right click to set its task.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_info("Right click to set its task.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_info("Right-click to set its task.")
+			// [/NEW-DAWN-EDIT]
 	else if(profile.max_herd_size > 1)
-		. += span_info("Right click to Gather the young beside it into a herd.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("Right click to Gather the young beside it into a herd.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("Right-click to Gather the young beside it into a herd.")
+		// [/NEW-DAWN-EDIT]
 	. += span_info("Only branded animals will breed. Brand will be inherited by their children, following the mother's.")
 	if(pawn.gender == FEMALE && length(pawn.childtype))
 		. += span_info("Breeding needs a male of its kind nearby. Animals will only breed on hay or dirt indoors.")
 	if(istype(pawn, /mob/living/simple_animal/hostile/retaliate/rogue/chicken))
 		. += span_info("Hens lay on a nest of fibers or sticks. Eggs only hatch with a rooster nearby.")
 	if(udder)
-		. += span_info("Left click it with a bucket to milk it.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("Left click it with a bucket to milk it.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("Left-click it with a bucket to milk it.")
+		// [/NEW-DAWN-EDIT]
 	if(grows_fleece())
 		. += span_info("Shear it with scissors on the Snip intent.")
 	. += span_info("Petting an animal several time will befriend them, making them unlikely to attack you.")

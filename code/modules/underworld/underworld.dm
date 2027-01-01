@@ -35,7 +35,10 @@
 /obj/structure/underworld/carriageman/examine(mob/living/user)
 	. = ..()
 	if((user.patron?.type == /datum/patron/divine/necra) && (HAS_TRAIT(user, TRAIT_RITUALIST)))
-		. += (span_cult(" I could exchange a toll to refresh my rites..."))
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += (span_cult(" I could exchange a toll to refresh my rites...")) // NEW-DAWN-EDIT - ORIGINAL
+		. += (span_cult("I could exchange a toll to refresh my rites..."))
+		// [/NEW-DAWN-EDIT]
 		return
 
 /obj/structure/underworld/carriageman/Initialize(mapload)

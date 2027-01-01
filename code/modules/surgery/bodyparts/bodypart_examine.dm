@@ -1,6 +1,9 @@
 /obj/item/bodypart/examine(mob/user)
 	. = ..()
-	. += inspect_limb(user)
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += inspect_limb(user) // NEW-DAWN-EDIT - ORIGINAL
+	. += capitalize_lines(inspect_limb(user))
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/bodypart/head/examine(mob/user)
 	. = ..()

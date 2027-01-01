@@ -4093,6 +4093,7 @@
 #include "modular_new_dawn\code\modules\client\humanoid_genitals.dm"
 #include "modular_new_dawn\code\modules\examine\examine_divider.dm"
 #include "modular_new_dawn\code\modules\examine\examine_icons.dm"
+#include "modular_new_dawn\code\modules\examine\examine_message.dm"
 #include "modular_new_dawn\code\modules\examine\item_details.dm"
 #include "modular_new_dawn\code\modules\examine\skill_details.dm"
 #include "modular_new_dawn\code\modules\examine\weapon_ratings.dm"

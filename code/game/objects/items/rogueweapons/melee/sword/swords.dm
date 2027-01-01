@@ -2296,7 +2296,10 @@
 /obj/item/rogueweapon/sword/long/judgement/vlord/examine(mob/user)
 	. = ..()
 	if(user.mind?.has_antag_datum(/datum/antagonist/vampire))
-		. += span_notice("You can feel the unholy blade's enchantment resonate with your cursed nature, anyone that does not bear your curse will be unable to touch it.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("You can feel the unholy blade's enchantment resonate with your cursed nature, anyone that does not bear your curse will be unable to touch it.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("I can feel the unholy blade's enchantment resonate with my cursed nature, anyone that does not bear my curse will be unable to touch it.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/sword/long/judgement/vlord/Initialize(mapload)
 	..()

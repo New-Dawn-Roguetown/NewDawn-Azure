@@ -180,7 +180,10 @@
 	else if(!attuned)
 		. += span_notice("Use in-hand to attune this canister to an aspect.")
 	else if (filled)
-		. += span_notice("It is attuned to [current_aspect_name]")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("It is attuned to [current_aspect_name]") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("It is attuned to [current_aspect_name].")
+		// [/NEW-DAWN-EDIT]
 	ui_interact(user)
 	return .
 

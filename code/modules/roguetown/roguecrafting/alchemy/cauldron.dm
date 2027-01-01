@@ -212,7 +212,10 @@
 
 /obj/machinery/light/rogue/cauldron/folding/examine()
 	. = ..()
-	. += span_blue("Right-Click to fold the cauldron. Empty it first.")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_blue("Right-Click to fold the cauldron. Empty it first.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_blue("Right-click to fold the cauldron. Empty it first.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/machinery/light/rogue/cauldron/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))

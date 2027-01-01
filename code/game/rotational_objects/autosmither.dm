@@ -92,11 +92,20 @@
 	if (user.get_skill_level(/datum/skill/craft/engineering) > 3)
 		switch(next_step)
 			if(STEP_FIDDLE)
-				. += span_notice("To toggle the machine, fiddle with the dials")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("To toggle the machine, fiddle with the dials") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("To toggle the machine, fiddle with the dials.")
+				// [/NEW-DAWN-EDIT]
 			if(STEP_BUTTON)
-				. += span_notice("To toggle the machine, push the buttons")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("To toggle the machine, push the buttons") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("To toggle the machine, push the buttons.")
+				// [/NEW-DAWN-EDIT]
 			if(STEP_LEVER)
-				. += span_notice("To toggle the machine, pull the lever")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("To toggle the machine, pull the lever") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("To toggle the machine, pull the lever.")
+				// [/NEW-DAWN-EDIT]
 
 /obj/structure/autosmither/get_mechanics_examine(mob/user)
 	. = ..()

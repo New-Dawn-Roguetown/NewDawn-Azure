@@ -25,8 +25,12 @@
 /obj/structure/handcart/examine(mob/user)
 	. = ..()
 	if(Adjacent(user))
-		. += "Its current capacity is: ([current_capacity]/[maximum_capacity])"
-		. += "It contains: [counting_english_list(contained_items)]"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "Its current capacity is: ([current_capacity]/[maximum_capacity])" // NEW-DAWN-EDIT - ORIGINAL
+		// . += "It contains: [counting_english_list(contained_items)]" // NEW-DAWN-EDIT - ORIGINAL
+		. += "Its current capacity is [current_capacity]/[maximum_capacity]."
+		. += "It contains [counting_english_list(contained_items)]."
+		// [/NEW-DAWN-EDIT]
 	if(upgrade_level)
 		. += span_notice("This cart has a <i>level [upgrade_level]</i> woodcutters wheelbrace installed.")
 

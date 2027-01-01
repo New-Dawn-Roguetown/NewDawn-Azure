@@ -38,7 +38,10 @@ GLOBAL_VAR_INIT(year_integer, text2num(year)) // = 2013???
 		else
 			msg += "<B>[capitalize(parse_zone(checked_zone))]:</B>"
 			msg += "<span class='dead'>Limb is missing!</span>"
-		to_chat(usr, "<span class='info'>[msg.Join("\n")]</span>")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// to_chat(usr, "<span class='info'>[msg.Join("\n")]</span>") // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(usr, examine_message(usr, capitalize_lines(msg)))
+		// [/NEW-DAWN-EDIT]
 
 	if(href_list["embedded_object"] && usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY))
 		var/obj/item/bodypart/L = locate(href_list["embedded_limb"]) in bodyparts

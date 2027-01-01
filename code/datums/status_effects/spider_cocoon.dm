@@ -9,7 +9,10 @@
 	id = "healing_spider"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/healing/spider_cocoon
 	duration = 1800 SECONDS
-	examine_text = "SUBJECTPRONOUN is covered in spider silk... eww!"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_text = "SUBJECTPRONOUN is covered in spider silk... eww!" // NEW-DAWN-EDIT - ORIGINAL
+	examine_text = "SUBJECTPRONOUN is covered in spider silk!"
+	// [/NEW-DAWN-EDIT]
 	healing_on_tick = 1
 	outline_colour = "#4e4c4c00"
 	var/blood_healing_on_tick = 20

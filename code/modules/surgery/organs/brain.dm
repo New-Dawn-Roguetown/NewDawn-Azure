@@ -131,17 +131,26 @@ GLOBAL_LIST_INIT(allowed_traumas, list(
 			if(brain_death || brainmob.health <= HEALTH_THRESHOLD_DEAD)
 				. += span_info("It's lifeless and severely damaged.")
 			else if(organ_flags & ORGAN_FAILING)
-				. += span_info("It seems to still have a bit of energy within it, but it's rather damaged... You may be able to restore it with some <b>mannitol</b>.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_info("It seems to still have a bit of energy within it, but it's rather damaged... You may be able to restore it with some <b>mannitol</b>.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_info("It seems to still have a bit of energy within it, but it's rather damaged... I may be able to restore it with some <b>mannitol</b>.")
+				// [/NEW-DAWN-EDIT]
 			else
 				. += span_info("I can feel the small spark of life still left in this one.")
 		else if(organ_flags & ORGAN_FAILING)
-			. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_info("It seems particularly lifeless and is rather damaged... I may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
+			// [/NEW-DAWN-EDIT]
 		else
 			. += span_info("This one seems particularly lifeless. Perhaps it will regain some of its luster later.")
 	else
 		if(decoy_override)
 			if(organ_flags & ORGAN_FAILING)
-				. += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_info("It seems particularly lifeless and is rather damaged... You may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_info("It seems particularly lifeless and is rather damaged... I may be able to restore it with some <b>mannitol</b> in case it becomes functional again later.")
+				// [/NEW-DAWN-EDIT]
 			else
 				. += span_info("This one seems particularly lifeless. Perhaps it will regain some of its luster later.")
 		else

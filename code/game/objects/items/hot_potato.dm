@@ -82,7 +82,10 @@
 /obj/item/hot_potato/examine(mob/user)
 	. = ..()
 	if(active)
-		. += "<span class='warning'>[src] is flashing red-hot! You should probably get rid of it!</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "<span class='warning'>[src] is flashing red-hot! You should probably get rid of it!</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='warning'>[src] is flashing red-hot! I should probably get rid of it!</span>"
+		// [/NEW-DAWN-EDIT]
 		if(show_timer)
 			. += "<span class='warning'>[src]'s timer looks to be at [DisplayTimeText(activation_time - world.time)]!</span>"
 

@@ -31,7 +31,10 @@
 	var/t_has = p_have()
 	var/t_is = p_are()
 	var/obscure_name = FALSE
-	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> "
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A> " // NEW-DAWN-EDIT - ORIGINAL
+	var/race_name = "<a href='?src=[REF(src)];species_lore=1'><u>[dna.species.race_title || dna.species.name]</u></A>"
+	// [/NEW-DAWN-EDIT]
 	var/origin_name = "<a href='?src=[REF(src)];origin_lore=1'><u>[dna.species.origin]</u></A>"
 	var/datum/antagonist/maniac/maniac = user.mind?.has_antag_datum(/datum/antagonist/maniac) //obfusicate examining other races
 	var/datum/antagonist/zombie/zombie = user.mind?.has_antag_datum(/datum/antagonist/zombie) //obfusicate examining other races
@@ -82,14 +85,23 @@
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
 		if(item)
-			. += span_notice("You get the feeling [src]'s most valuable possession is \a [item].")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("You get the feeling [src]'s most valuable possession is \a [item].") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("I get the feeling [src]'s most valuable possession is \a [item].")
+			// [/NEW-DAWN-EDIT]
 		var/mammonsonperson = get_mammons_in_atom(src)
 		var/mammonsinbank = SStreasury.get_balance(src)
 		var/totalvalue = mammonsonperson + mammonsinbank
 		if(totalvalue && HAS_TRAIT(user, TRAIT_GILDED_SIGHT))
-			. += span_notice("They carry [mammonsonperson] mammons, with [format_mammon(mammonsinbank)] stored away, totaling [format_mammon(totalvalue)].")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("They carry [mammonsonperson] mammons, with [format_mammon(mammonsinbank)] stored away, totaling [format_mammon(totalvalue)].") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("[t_He] carr[p_s() ? "ies" : "y"] [mammonsonperson] mammons, with [format_mammon(mammonsinbank)] stored away, totaling [format_mammon(totalvalue)].")
+			// [/NEW-DAWN-EDIT]
 		else if(mammonsonperson && mammonsonperson >= 100)
-			. += span_notice("They carry about [mammonsonperson] mammons with them.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("They carry about [mammonsonperson] mammons with them.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("[t_He] carr[p_s() ? "ies" : "y"] about [mammonsonperson] mammons.")
+			// [/NEW-DAWN-EDIT]
 	var/obscured = check_obscured_slots()
 	var/skipface = (wear_mask && (wear_mask.flags_inv & HIDEFACE)) || (head && (head.flags_inv & HIDEFACE))
 	if(HAS_TRAIT(user, TRAIT_ROYALSERVANT))
@@ -103,7 +115,10 @@
 			if(favorite_drink)
 				tastes += culinary_flag_name(GLOB.culinary_drinks, favorite_drink)
 			if(length(tastes))
-				. += span_notice("They have a taste for [english_list(tastes)].")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("They have a taste for [english_list(tastes)].") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("[m3] a taste for [english_list(tastes)].")
+				// [/NEW-DAWN-EDIT]
 
 	var/is_stupid = FALSE
 	var/is_smart = FALSE
@@ -156,7 +171,10 @@
 		var/str = "[m3] [wear_pants.generate_tooltip(wear_pants.get_examine_string(user))][accessory_msg]. "
 		str += wear_pants.integrity_check(is_smart, guarded)
 		if(is_stupid)
-			str = "[m3] a pair of some pants! "
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// str = "[m3] a pair of some pants! " // NEW-DAWN-EDIT - ORIGINAL
+			str = "[m3] a pair of some pants!"
+			// [/NEW-DAWN-EDIT]
 		. += str
 
 	if(head && !(SLOT_HEAD in obscured))
@@ -285,7 +303,10 @@
 		if(glasses)
 			. += "[m3] [get_item_examine_label(glasses, user)] covering [m2] eyes."
 		else if(eye_color == BLOODCULT_EYE)
-			. += span_warning("<B>[m2] eyes are glowing an unnatural red!</B>")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_warning("<B>[m2] eyes are glowing an unnatural red!</B>") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_warning("<B>[capitalize(m2)] eyes are glowing an unnatural red!</B>")
+			// [/NEW-DAWN-EDIT]
 
 	if(ears && !(SLOT_HEAD in obscured))
 		. += "[m3] [get_item_examine_label(ears, user)] on [m2] ears."
@@ -322,7 +343,10 @@
 	// [/NEW-DAWN-EDIT]
 
 	if(wear_wrists && !(SLOT_WRISTS in obscured))
-		var/str = "[m3] [wear_wrists.generate_tooltip(wear_wrists.get_examine_string(user))] on [m2] wrists."
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// var/str = "[m3] [wear_wrists.generate_tooltip(wear_wrists.get_examine_string(user))] on [m2] wrists." // NEW-DAWN-EDIT - ORIGINAL
+		var/str = "[m3] [wear_wrists.generate_tooltip(wear_wrists.get_examine_string(user))] on [m2] wrists. "
+		// [/NEW-DAWN-EDIT]
 		str += wear_wrists.integrity_check(is_smart, guarded)
 		if (is_stupid)
 			str = "[m3] something on [m2] wrists!"
@@ -350,7 +374,10 @@
 		. += "<A href='?src=[REF(src)];item=[effect.device]'><span class='warning'>[m3] \a [effect.device] implanted.</span></A>"
 
 	if(HAS_TRAIT(src, TRAIT_SILVER_BLESSED) && user.mind?.has_antag_datum(/datum/antagonist/vampire))
-		. += span_redtext ("SILVER-BLOODED...")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_redtext ("SILVER-BLOODED...") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_redtext("SILVER-BLOODED!")
+		// [/NEW-DAWN-EDIT]
 
 	var/list/msg = list()
 
@@ -517,9 +544,15 @@
 		var/minutes = floor(total_seconds / 60)
 		var/seconds = total_seconds % 60
 		if(minutes > 0)
-			msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [minutes] minute[minutes == 1 ? "" : "s"], [seconds] second[seconds == 1 ? "" : "s"].</font>"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [minutes] minute[minutes == 1 ? "" : "s"], [seconds] second[seconds == 1 ? "" : "s"].</font>" // NEW-DAWN-EDIT - ORIGINAL
+			msg += "<font color='#ffbd09'>A temporary ward surrounds [user == src ? "me" : p_them()]. It will last for [minutes] minute[minutes == 1 ? "" : "s"], [seconds] second[seconds == 1 ? "" : "s"].</font>"
+			// [/NEW-DAWN-EDIT]
 		else
-			msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [seconds] second[seconds == 1 ? "" : "s"].</font>"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// msg += "<font color='#ffbd09'>A temporary ward surrounds them. It will last for [seconds] second[seconds == 1 ? "" : "s"].</font>" // NEW-DAWN-EDIT - ORIGINAL
+			msg += "<font color='#ffbd09'>A temporary ward surrounds [user == src ? "me" : p_them()]. It will last for [seconds] second[seconds == 1 ? "" : "s"].</font>"
+			// [/NEW-DAWN-EDIT]
 
 	if(!appears_dead)
 		if(!skipface)
@@ -639,11 +672,20 @@
 		var/phys_msg
 		if(str_desc && con_desc)
 			var/connector = ((strength_diff > 0) == (con_diff > 0)) ? "and" : "but"
-			phys_msg = "[t_He] look[p_s()] [str_desc] [connector] [con_desc] than me."
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// phys_msg = "[t_He] look[p_s()] [str_desc] [connector] [con_desc] than me." // NEW-DAWN-EDIT - ORIGINAL
+			phys_msg = "[t_He] look[p_s()] [str_desc] [connector] [con_desc] than I."
+			// [/NEW-DAWN-EDIT]
 		else if(str_desc)
-			phys_msg = "[t_He] look[p_s()] [str_desc] than me."
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// phys_msg = "[t_He] look[p_s()] [str_desc] than me." // NEW-DAWN-EDIT - ORIGINAL
+			phys_msg = "[t_He] look[p_s()] [str_desc] than I."
+			// [/NEW-DAWN-EDIT]
 		else if(con_desc)
-			phys_msg = "[t_He] look[p_s()] [con_desc] than me."
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// phys_msg = "[t_He] look[p_s()] [con_desc] than me." // NEW-DAWN-EDIT - ORIGINAL
+			phys_msg = "[t_He] look[p_s()] [con_desc] than I."
+			// [/NEW-DAWN-EDIT]
 		else
 			phys_msg = "[t_He] look[p_s()] about as strong as I."
 
@@ -662,13 +704,22 @@
 		var/int_diff = final_int - L.STAINT
 		switch(int_diff)
 			if(5 to INFINITY)
-				. += span_revenwarning("[t_He] look[p_s()] far more intelligent than me.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_revenwarning("[t_He] look[p_s()] far more intelligent than me.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_revenwarning("[t_He] look[p_s()] far more intelligent than I.")
+				// [/NEW-DAWN-EDIT]
 			if(2 to 5)
-				. += span_revenminor("[t_He] look[p_s()] smarter than me.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_revenminor("[t_He] look[p_s()] smarter than me.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_revenminor("[t_He] look[p_s()] smarter than I.")
+				// [/NEW-DAWN-EDIT]
 			if(-1 to 1)
 				. += "[t_He] look[p_s()] about as intelligent as I."
 			if(-5 to -2)
-				. += span_revennotice("[t_He] look[p_s()] dumber than me.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_revennotice("[t_He] look[p_s()] dumber than me.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_revennotice("[t_He] look[p_s()] dumber than I.")
+				// [/NEW-DAWN-EDIT]
 			if(-INFINITY to -5)
 				. += span_revennotice("[t_He] look[p_s()] as blunt-minded as a rock.")
 
@@ -690,9 +741,15 @@
 					var/obj/item/srcheld = get_active_held_item()
 					var/skilldiff = round(user.get_wskill(userheld, /datum/skill/combat/unarmed) - get_wskill(srcheld, /datum/skill/combat/unarmed), 1)
 					if(!skilldiff)
-						. += "<font size = 3><i>[skilldiff_report(skilldiff)] in our wielded skills.</i></font>"
+						// [NEW-DAWN-EDIT] - EXAMINE STYLE
+						// . += "<font size = 3><i>[skilldiff_report(skilldiff)] in our wielded skills.</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+						. += "<i>[skilldiff_report(skilldiff)] in our wielded skills.</i>"
+						// [/NEW-DAWN-EDIT]
 					else
-						. += "<font size = 3><i>[skilldiff_report(skilldiff)] in my wielded skill than they are in theirs.</i></font>"
+						// [NEW-DAWN-EDIT] - EXAMINE STYLE
+						// . += "<font size = 3><i>[skilldiff_report(skilldiff)] in my wielded skill than they are in theirs.</i></font>" // NEW-DAWN-EDIT - ORIGINAL
+						. += "<i>[skilldiff_report(skilldiff)] in my wielded skill than [p_they()] [p_are()] in [p_their()] own.</i>"
+						// [/NEW-DAWN-EDIT]
 
 	if(lip_style)
 		switch(lip_color)
@@ -731,7 +788,10 @@
 			var/mob/living/carbon/human/H = user
 			if(H.dna?.species?.type == /datum/species/gnoll)
 				if(user.advjob)
-					. += span_notice("<i>They are a [advjob] of the pack.</i>")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_notice("<i>They are a [advjob] of the pack.</i>") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_notice("<i>[m1] a [advjob] of the pack.</i>")
+					// [/NEW-DAWN-EDIT]
 
 	var/trait_exam = common_trait_examine()
 	if(!isnull(trait_exam))
@@ -766,7 +826,9 @@
 	. = list()
 	if(HAS_TRAIT(src, TRAIT_DEADITE))
 		. += span_userdanger("DEADITE!")
-		. += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
+		// [NEW-DAWN-REMOVE] - EXAMINE STYLE
+		// . += span_warning("Uneasy steps, the sound of profane flesh and bone knitting itself and a stench of rot. A walking corpse!")
+		// [/NEW-DAWN-REMOVE]
 
 /mob/living/carbon/human/proc/generate_main_examine_body(mob/user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, list/unknown_names)
 	. = list()
@@ -848,7 +910,7 @@
 			else
 				// [NEW-DAWN-EDIT] - CHAT BOXES
 				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
-				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name]."))
 				// [/NEW-DAWN-EDIT]
 		else
 			if(display_as_wanderer)
@@ -864,11 +926,14 @@
 			else
 				// [NEW-DAWN-EDIT] - CHAT BOXES
 				// . += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
-				. += (span_info("This is the <EM>[used_name]</EM>, the [race_name]."))
+				. += (span_info("This is <EM>[used_name]</EM>, the [race_name]."))
 				// [/NEW-DAWN-EDIT]
 
 		if(HN && HN.identity.name == "Unknown")
-			. += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky // NEW-DAWN-EDIT - ORIGINAL
+			. += (span_redtext("Surely [p_they()] must have a name, but I can't seem to recall it...")) // freaky
+			// [/NEW-DAWN-EDIT]
 
 		var/pronoun
 		if(!dna.species.use_skin_tone_wording_for_examine)
@@ -901,11 +966,17 @@
 
 		if(HAS_TRAIT(src, TRAIT_WITCH))
 			if(HAS_TRAIT(user, TRAIT_NOBLE) || HAS_TRAIT(user, TRAIT_INQUISITION) || HAS_TRAIT(user, TRAIT_WITCH))
-				. += span_warning("A witch! Their presence brings an unsettling aura.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_warning("A witch! Their presence brings an unsettling aura.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_warning("A witch! [p_their(TRUE)] presence brings an unsettling aura.")
+				// [/NEW-DAWN-EDIT]
 			else if(HAS_TRAIT(user, TRAIT_FREEMAN) || HAS_TRAIT(user, TRAIT_CABAL) || HAS_TRAIT(user, TRAIT_HORDE) || HAS_TRAIT(user, TRAIT_DEPRAVED))
 				. += span_notice("A practitioner of the old ways.")
 			else
-				. += span_notice("Something about them seems... different.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("Something about them seems... different.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("Something about [p_them()] seems different...")
+				// [/NEW-DAWN-EDIT]
 
 		if((HAS_TRAIT(user, TRAIT_ANCIENT_HAG) || HAS_TRAIT(user, TRAIT_FEYBOUND) || HAS_TRAIT(user, TRAIT_FEYTOUCHED) || istype(user, /mob/living/carbon/human/species/familiar/fae)) && (HAS_TRAIT(src, TRAIT_FEYBOUND) || HAS_TRAIT(src, TRAIT_FEYTOUCHED)))
 			. += span_nicegreen("Someone touched by, or created by fey. Perhaps a vessel of the past, or a deeply affected puppet.")
@@ -924,14 +995,18 @@
 			. += span_notice("[m3] been granted the title of \"[GLOB.lord_titles[name]]\".")
 
 		if(show_descriptors || observer_privilege)
-			var/datum/political_faction/faction = political_faction_seen_by(user)
+			// [NEW-DAWN-REMOVE] - EXAMINE STYLE
+			// var/datum/political_faction/faction = political_faction_seen_by(user)
+			// [/NEW-DAWN-REMOVE]
 			var/fellow = user != src && is_political_noble(user)
 			if(is_political_noble(src) && !is_ruler)
 				var/noble_line = "[fellow ? "A fellow" : "A"] noble"
 				if(noble_rank > NOBLE_RANK_NONE)
 					noble_line += " (<span class='tooltip' title=\"[GLOB.noble_rank_descs[noble_rank]]\">[GLOB.noble_rank_titles[noble_rank]]</span>)"
-				if(faction && !faction.examine_text)
-					noble_line += " of the [faction.name] faction"
+				// [NEW-DAWN-REMOVE] - EXAMINE STYLE
+				// if(faction && !faction.examine_text)
+					// noble_line += " of the [faction.name] faction"
+				// [/NEW-DAWN-REMOVE]
 				var/datum/noble_estate/estate = SSeconomy.estates[src]
 				if(estate && (fellow || observer_privilege) && !HAS_TRAIT(src, TRAIT_OUTLAW))
 					var/estate_name = estate.estate_name()
@@ -940,10 +1015,12 @@
 					else if(estate_name)
 						noble_line += ", with an estate in [estate_name]"
 				standing += "[noble_line]."
-				if(faction?.examine_text)
-					standing += faction.examine_line(TRUE, user == src)
-			else if(faction)
-				standing += faction.examine_line(is_political_noble(src), user == src)
+				// [NEW-DAWN-REMOVE] - EXAMINE STYLE
+				// if(faction?.examine_text)
+					// standing += faction.examine_line(TRUE, user == src)
+			// else if(faction)
+				// standing += faction.examine_line(is_political_noble(src), user == src)
+				// [/NEW-DAWN-REMOVE]
 
 		if(length(standing))
 			. += span_smallnotice(jointext(standing, " "))
@@ -1025,7 +1102,10 @@
 			if(ishuman(user))
 				var/mob/living/carbon/human/viewer = user
 				if((viewer.job in GLOB.garrison_positions) || (viewer.job in GLOB.retinue_positions) || (viewer.job in GLOB.courtier_positions) || (viewer.job in GLOB.noble_positions))
-					. += span_smallred("Destitute..")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_smallred("Destitute..") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_smallred("DESTITUTE!")
+					// [/NEW-DAWN-EDIT]
 
 		if(length(GLOB.tennite_schisms))
 			var/datum/tennite_schism/S = GLOB.tennite_schisms[1]
@@ -1045,12 +1125,18 @@
 				if(family_relation)
 					. += span_love(family_relation)
 			if(H.marriedto == name && !(family_relation in list("My husband.", "My wife.", "My spouse.")))
-				. += span_love("It's my spouse.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_love("It's my spouse.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_love("My spouse.")
+				// [/NEW-DAWN-EDIT]
 
 		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 			for(var/datum/bounty/b in GLOB.head_bounties)
 				if(b.target == real_name)
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_syndradio("[m3] a bounty on [m2] head of [b.amount] mammon for [b.reason], issued by [b.employer].") // NEW-DAWN-EDIT - ORIGINAL
 					. += span_syndradio("[m3] a bounty on [m2] head of [b.amount] mammon for [b.reason], issued by [b.employer].")
+					// [/NEW-DAWN-EDIT]
 					break
 
 		if(name in GLOB.court_agents)
@@ -1063,7 +1149,10 @@
 				. += span_aiprivradio("[m1] as lovesick as I.")
 
 			if(has_flaw(/datum/charflaw/addiction/junkie) && user.has_flaw(/datum/charflaw/addiction/junkie))
-				. += span_deadsay("[m1] carrying the same dust marks on their nose as I.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_deadsay("[m1] carrying the same dust marks on their nose as I.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_deadsay("[m1] carrying the same dust marks on [m2] nose as I.")
+				// [/NEW-DAWN-EDIT]
 
 			if(has_flaw(/datum/charflaw/addiction/smoker) && user.has_flaw(/datum/charflaw/addiction/smoker))
 				. += span_suppradio("[m1] enveloped by the familiar, faint stench of smoke. I know it well.")
@@ -1075,7 +1164,10 @@
 				var/datum/charflaw/addiction/factionalist/pflaw = user.get_flaw(/datum/charflaw/addiction/factionalist)
 				if(ishuman(user))
 					if(has_flaw(/datum/charflaw/addiction/factionalist))
-						. += span_nicegreen("[m1] is the kind who sticks to their own. I understand.")
+						// [NEW-DAWN-EDIT] - EXAMINE STYLE
+						// . += span_nicegreen("[m1] is the kind who sticks to their own. I understand.") // NEW-DAWN-EDIT - ORIGINAL
+						. += span_nicegreen("[m1] the kind who sticks to [m2] own. I understand.")
+						// [/NEW-DAWN-EDIT]
 						user.sate_addiction(/datum/charflaw/addiction/factionalist)
 					else if(pflaw)
 						if(pflaw.check_faction(src))
@@ -1109,10 +1201,16 @@
 						. += span_voyeurvice("[m1] [english_list(vice_desc)]...")
 
 			if(has_flaw(/datum/charflaw/sleepless) && HAS_TRAIT(user, TRAIT_INK_AFFINITY))
-				. += span_secradio("[m1] forsaken by the Dream, sleep escapes them entirely.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_secradio("[m1] forsaken by the Dream, sleep escapes them entirely.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_secradio("[m1] forsaken by the Dream, sleep escapes [p_them()] entirely.")
+				// [/NEW-DAWN-EDIT]
 
 			if(HAS_TRAIT(user, TRAIT_EMPATH) && HAS_TRAIT(src, TRAIT_PERMAMUTE))
-				. += span_notice("[m3] no voice. [m1] mute!") // [they have] no voice [they are] mute.
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_notice("[m3] no voice. [m1] mute!") // [they have] no voice [they are] mute. // NEW-DAWN-EDIT - ORIGINAL
+				. += span_notice("[m3] no voice. [m1] mute.") // [they have] no voice [they are] mute.
+				// [/NEW-DAWN-EDIT]
 
 		var/villain_text = get_villain_text(user)
 		if(villain_text)
@@ -1128,7 +1226,10 @@
 			. +=span_notice(clergy_text)
 
 		if (HAS_TRAIT(src, TRAIT_LEPROSY))
-			. += span_necrosis("A LEPER...")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_necrosis("A LEPER...") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_necrosis("LEPER!")
+			// [/NEW-DAWN-EDIT]
 
 		var/we_got_spooked
 		if (HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) && user != src)
@@ -1141,11 +1242,20 @@
 		if (HAS_TRAIT(src, TRAIT_BEAUTIFUL) || HAS_TRAIT(src, TRAIT_BEAUTIFUL_UNCANNY) || (issunelf(src) && issunelf(user)))
 			switch (pronouns)
 				if (HE_HIM)
-					. += span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_beautiful_masc("[m1] handsome![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					// [/NEW-DAWN-EDIT]
 				if (SHE_HER)
-					. += span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_beautiful_fem("[m1] beautiful![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					// [/NEW-DAWN-EDIT]
 				if (THEY_THEM, IT_ITS)
-					. += span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_beautiful_nb("[m1] good-looking![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					// [/NEW-DAWN-EDIT]
 
 		if (HAS_TRAIT(src, TRAIT_UNSEEMLY))
 			switch (pronouns)
@@ -1164,16 +1274,31 @@
 			if(!HAS_TRAIT(user, TRAIT_DEATHSIGHT))
 				if(src.stat == DEAD)
 					if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
-						. += span_cult("A ghastly red-mist spills from their chest. Their soul yearns to be returned to their body...")
+						// [NEW-DAWN-EDIT] - EXAMINE STYLE
+						// . += span_cult("A ghastly red-mist spills from their chest. Their soul yearns to be returned to their body...") // NEW-DAWN-EDIT - ORIGINAL
+						. += span_cult("A ghastly red-mist spills from [p_their()] chest. [p_their(TRUE)] soul yearns to be returned to [p_their()] body...")
+						// [/NEW-DAWN-EDIT]
 					else
-						. += span_danger("Their body holds not even a glimmer of life. No miracle or medicine can bring them back.")
+						// [NEW-DAWN-EDIT] - EXAMINE STYLE
+						// . += span_danger("Their body holds not even a glimmer of life. No miracle or medicine can bring them back.") // NEW-DAWN-EDIT - ORIGINAL
+						. += span_danger("[p_their(TRUE)] body holds not even a glimmer of life. No miracle or medicine can bring [p_them()] back.")
+						// [/NEW-DAWN-EDIT]
 				else if(user.get_skill_level(/datum/skill/misc/medicine) >= SKILL_LEVEL_EXPERT)
-					. += span_danger("Their humors are visibly unbalanced. This will be their only chance at lyfe.")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_danger("Their humors are visibly unbalanced. This will be their only chance at lyfe.") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_danger("[p_their(TRUE)] humors are visibly unbalanced. This will be [p_their()] only chance at lyfe.")
+					// [/NEW-DAWN-EDIT]
 			else if(HAS_TRAIT(user, TRAIT_DEATHSIGHT))
 				if(HAS_TRAIT_FROM_ONLY(src, TRAIT_DNR, GRAGGAR_ASSASSINATED))
-					. += span_cult("Their soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring them back!")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_cult("Their soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring them back!") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_cult("[p_their(TRUE)] soul is screaming! It's been stolen by an Assassin of Graggar! Find and destroy the dagger that contains it to bring [p_them()] back!")
+					// [/NEW-DAWN-EDIT]
 				else
-					. += span_danger("They extrude a pale aura. Their soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] their only chance at lyfe.")
+					// [NEW-DAWN-EDIT] - EXAMINE STYLE
+					// . += span_danger("They extrude a pale aura. Their soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] their only chance at lyfe.") // NEW-DAWN-EDIT - ORIGINAL
+					. += span_danger("[p_they(TRUE)] extrude[p_s()] a pale aura. [p_their(TRUE)] soul [stat == DEAD ? "was not" : "is not"] clean. This [stat == DEAD ? "was" : "is"] [p_their()] only chance at lyfe.")
+					// [/NEW-DAWN-EDIT]
 
 	if (HAS_TRAIT(src, TRAIT_CRITICAL_WEAKNESS) && (!HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS)))
 		if(isliving(user))
@@ -1197,7 +1322,10 @@
 				if(!bodypart)
 					continue
 				. += "<a href='?src=[REF(src)];inspect_limb=[zone]'>Inspect [parse_zone(zone)]</a>"
-			. += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>" // NEW-DAWN-EDIT - ORIGINAL
+			. += "<a href='?src=[REF(src)];check_hb=1'>Check heartbeat</a>"
+			// [/NEW-DAWN-EDIT]
 		else
 			var/checked_zone = check_zone(user.zone_selected)
 			var/heartbeat
@@ -1236,9 +1364,15 @@
 		if(E.examine_text)
 			var/new_text = replacetext(E.examine_text, "SUBJECTPRONOUN", pronoun_replacement)
 			new_text = replacetext(new_text, "[pronoun_replacement] is", "[pronoun_replacement] [p_are()]")
-			dat += "[new_text]\n"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// dat += "[new_text]\n" // NEW-DAWN-EDIT - ORIGINAL
+			dat += findtext(new_text, "<") ? new_text : span_info(new_text)
+			// [/NEW-DAWN-EDIT]
 	if(dat.len)
-		return dat.Join()
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// return dat.Join() // NEW-DAWN-EDIT - ORIGINAL
+		return dat.Join("\n")
+		// [/NEW-DAWN-EDIT]
 
 /// Returns patron-related examine text for the mob, if any. Can return null.
 /mob/living/proc/get_heretic_text(mob/examiner)
@@ -1325,7 +1459,10 @@
 	if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(examiner, TRAIT_PURITAN))
 		inquisition_text = "Our honored priest, this estate's keeper, and my trusted confidant."
 	if(HAS_TRAIT(src, TRAIT_MANORKEEPER) && HAS_TRAIT(examiner, TRAIT_MANORKEEPER))
-		inquisition_text = "Myself. I am a honored priest, this estate's keeper, and the Inquisitor's confidant."
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// inquisition_text = "Myself. I am a honored priest, this estate's keeper, and the Inquisitor's confidant." // NEW-DAWN-EDIT - ORIGINAL
+		inquisition_text = "Myself. I am an honored priest, this estate's keeper, and the Inquisitor's confidant."
+		// [/NEW-DAWN-EDIT]
 	return inquisition_text
 
 /mob/living/proc/get_clergy_text(mob/examiner)

@@ -455,7 +455,10 @@
 						else
 							. += "It contains [round(total_volume)] [UNIT_FORM_STRING(round(total_volume))] of <font color=[reagent_color]>something.</font>"
 			else
-				. += "Nothing."
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += "Nothing." // NEW-DAWN-EDIT - ORIGINAL
+				. += span_info("It's empty.")
+				// [/NEW-DAWN-EDIT]
 		else if(reagents.flags & AMOUNT_VISIBLE)
 			if(reagents.total_volume)
 				// [NEW-DAWN-EDIT] - ROGUESTYLE
@@ -463,7 +466,10 @@
 				. += span_remains("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.")
 				// [/NEW-DAWN-EDIT]
 			else
-				. += span_danger("It's empty.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_danger("It's empty.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_info("It's empty.")
+				// [/NEW-DAWN-EDIT]
 
 		//SNIFFING
 		if (user.zone_selected == BODY_ZONE_PRECISE_NOSE && get_dist(src, user) <= 1)

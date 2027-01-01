@@ -88,7 +88,10 @@
 /obj/effect/hunting_track/examine(mob/user)
 	. = ..()
 	if(trail_depth > 0)
-		. += span_notice("You are tracking this track.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("You are tracking this track.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("I am following these tracks.")
+		// [/NEW-DAWN-EDIT]
 	if(track_dir)
 		var/dir_text = dir2text(track_dir)
 		. += span_notice("The tracks seem to be heading <b>[dir_text]</b>.")
@@ -98,7 +101,10 @@
 
 	// Skill 4+ identifies the category
 	if(hunt_category)
-		. += span_notice("You identify these signs as belonging to <b>[hunt_category.name]</b>.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("You identify these signs as belonging to <b>[hunt_category.name]</b>.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("I identify these signs as belonging to <b>[hunt_category.name]</b>.")
+		// [/NEW-DAWN-EDIT]
 
 	// Skill 5+ shows area efficiency
 	if(skill >= 5)

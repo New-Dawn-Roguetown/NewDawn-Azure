@@ -1095,7 +1095,10 @@
 
 	var/mob/living/carbon/human/human = user
 	if(human.patron == GLOB.patronlist[/datum/patron/divine/xylix])
-		. += span_notice("This is an amulet of Xylix! By shift-right clicking it, I can alter its shape to whatever befits my whim.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("This is an amulet of Xylix! By shift-right clicking it, I can alter its shape to whatever befits my whim.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This is an amulet of Xylix! By shift-right-clicking it, I can alter its shape to whatever befits my whim.")
+		// [/NEW-DAWN-EDIT]
 
 
 /obj/item/clothing/neck/roguetown/psicross/xylix/get_examine_highlight_status()

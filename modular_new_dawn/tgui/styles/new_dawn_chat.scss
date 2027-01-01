@@ -21,6 +21,7 @@
   --rogue-wound: #b96a68;
   --rogue-violet: #a98cc0;
   --rogue-blue: #8fb8cf;
+  --rogue-name: #e6dfd6;
 
   --rogue-size-main: 100%;
   --rogue-size-combat: 90%;
@@ -170,4 +171,209 @@ $roles:
 
 :is(#{$roles}) :is(#{$roles}) {
   font-size: 1em;
+}
+
+.examine_text {
+  color: var(--rogue-examine);
+  font-size: var(--rogue-size-common);
+
+  span,
+  font,
+  small {
+    font-size: 1em;
+  }
+
+  .icon {
+    width: 1.765em;
+    height: 1.765em;
+  }
+
+  em {
+    color: var(--rogue-name);
+  }
+
+  :is(
+    .info,
+    .small,
+    .blue,
+    .smallracialstatinfo
+  ) {
+    color: var(--rogue-examine);
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  :is(.remains, .notice, .smallnotice, .tinynotice, .boldnotice) {
+    color: var(--rogue-remains);
+    font-style: normal;
+  }
+
+  .boldnotice {
+    font-weight: bold;
+  }
+
+  :is(.warning, .boldwarning, .warningbig, .redinfo) {
+    color: var(--rogue-warning);
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  .danger,
+  :is(font[color='red'], font[color='#ff0000'], font[color='#b40000']) {
+    color: var(--rogue-bad);
+    font-size: 1em;
+    font-weight: normal;
+  }
+
+  .userdanger {
+    color: var(--rogue-hit-taken);
+    font-size: 1em;
+    font-weight: bold;
+  }
+
+  .bloody {
+    color: #b8443f;
+    font-style: normal;
+  }
+
+  .artery {
+    color: #c9a3a1;
+    font-style: normal;
+  }
+
+  .cult {
+    color: #a85a50;
+    font-style: normal;
+  }
+
+  .redtext {
+    color: #cf6d5c;
+    font-style: normal;
+  }
+
+  .smallred {
+    color: #b97b5e;
+    font-style: normal;
+  }
+
+  .syndradio {
+    color: #b98a6c;
+    font-style: normal;
+  }
+
+  .infection {
+    color: #a5ae5c;
+    font-style: normal;
+  }
+
+  .necrosis {
+    color: #87975a;
+    font-style: normal;
+  }
+
+  :is(.good, .green, .smallgreen, .greentext, .boldgreen) {
+    color: var(--rogue-good);
+    font-style: normal;
+  }
+
+  .nicegreen {
+    color: #9dbcb6;
+    font-style: normal;
+  }
+
+  :is(.love, .rose) {
+    color: #d6b6c2;
+    font-style: normal;
+  }
+
+  .beautifulmasc {
+    color: #8ea6c8;
+    font-style: normal;
+  }
+
+  .beautifulfem {
+    color: #cf8ba7;
+    font-style: normal;
+  }
+
+  .beautifulnb {
+    color: #b496ca;
+    font-style: normal;
+  }
+
+  .aiprivradio {
+    color: var(--rogue-bodypart);
+    font-style: normal;
+  }
+
+  .secradio {
+    color: #bd7171;
+    font-style: normal;
+  }
+
+  .suppradio {
+    color: #c0a06d;
+    font-style: normal;
+  }
+
+  .voyeurvice {
+    color: #a9829a;
+    font-style: normal;
+  }
+
+  :is(.deadsay, .gamedeadsay, .dead) {
+    color: #b8aacb;
+    font-style: normal;
+  }
+
+  .purple {
+    color: var(--rogue-violet);
+    font-style: normal;
+  }
+
+  .revennotice {
+    color: #8d9bb7;
+    font-style: normal;
+  }
+
+  .revenminor {
+    color: #a695c2;
+    font-style: normal;
+  }
+
+  .revenwarning {
+    color: #b691d0;
+    font-style: normal;
+  }
+
+  font[color='#008b56'] {
+    color: #82ad99;
+  }
+
+  font[color='#2c8b00'] {
+    color: #95ad76;
+  }
+
+  font[color='#5454FF' i],
+  font[color='#46bacf'] {
+    color: var(--rogue-blue);
+  }
+
+  font[color='#ffae00'],
+  font[color='#ffbd09'],
+  font[color='#cfa446'],
+  font[color='yellow'] {
+    color: var(--rogue-armor-break);
+  }
+
+  :is(b, strong) {
+    font-weight: bold;
+  }
+
+  .mechanics_text :is(span, font, b) {
+    color: var(--rogue-examine);
+    font-weight: normal;
+    font-style: normal;
+    animation: none;
+  }
 }

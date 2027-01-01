@@ -47,9 +47,15 @@
 /obj/machinery/light/rogue/smelter/examine(mob/user, params)
 	. = ..()
 	. += span_info("It can hold up to <b>[max_contained_items] ores at a time</b>.")
-	. += span_info("Left click to insert an item. If it is a fuel item, a prompt will show on whether you want to fuel or smelt it. Right click on the furnace to put an item inside for smelting only.")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_info("Left click to insert an item. If it is a fuel item, a prompt will show on whether you want to fuel or smelt it. Right click on the furnace to put an item inside for smelting only.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_info("Left-click to insert an item. If it is a fuel item, a prompt will show on whether you want to fuel or smelt it. Right-click on the furnace to put an item inside for smelting only.")
+	// [/NEW-DAWN-EDIT]
 	if(length(contained_items))
-		. += span_notice("Peeking inside, you can see:")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("Peeking inside, you can see:") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("Peeking inside, I can see:")
+		// [/NEW-DAWN-EDIT]
 		for(var/obj/item/item as anything in contained_items)
 			. += span_info("- [item]")
 

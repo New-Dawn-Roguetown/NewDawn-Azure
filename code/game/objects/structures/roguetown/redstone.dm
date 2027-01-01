@@ -233,10 +233,16 @@ GLOBAL_LIST_EMPTY(redstone_objs)
 		return
 	if(levertype == "inquisition")
 		if(HAS_TRAIT(L, TRAIT_INQUISITION))
-			. += span_notice("You recognize the subtle signs of a concealed mechanism, hidden in plain sight.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("You recognize the subtle signs of a concealed mechanism, hidden in plain sight.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("I recognize the subtle signs of a concealed mechanism, hidden in plain sight.")
+			// [/NEW-DAWN-EDIT]
 	if(levertype == "bathhouse")
 		if(HAS_TRAIT(L, TRAIT_BATHHOUSE) || HAS_TRAIT(L, TRAIT_AGENT_BATHHOUSE))
-			. += span_notice("You recognize the subtle signs of a concealed mechanism, hidden in plain sight.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_notice("You recognize the subtle signs of a concealed mechanism, hidden in plain sight.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_notice("I recognize the subtle signs of a concealed mechanism, hidden in plain sight.")
+			// [/NEW-DAWN-EDIT]
 	else if(L.STAPER >= 15)
 		. += span_notice("There may be more to this shelf than meets the eye.")
 		L.emote("huh")

@@ -62,7 +62,10 @@
 /obj/structure/pillory/examine(mob/user)
 	. = ..()
 
-	var/msg = "It is [latched ? "latched" : "unlatched"] and [locked ? "locked." : "unlocked."]<br/>"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// var/msg = "It is [latched ? "latched" : "unlatched"] and [locked ? "locked." : "unlocked."]<br/>" // NEW-DAWN-EDIT - ORIGINAL
+	var/msg = "It is [latched ? "latched" : "unlatched"] and [locked ? "locked." : "unlocked."]"
+	// [/NEW-DAWN-EDIT]
 	. += msg
 
 /obj/structure/pillory/attack_right(mob/living/user)

@@ -32,7 +32,10 @@
 		var/percentage_left = uses / max_uses
 		switch(percentage_left)
 			if(0 to 0.15)
-				msg = "There's just a tiny bit left of what it used to be; You're not sure it'll last much longer."
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// msg = "There's just a tiny bit left of what it used to be; You're not sure it'll last much longer." // NEW-DAWN-EDIT - ORIGINAL
+				msg = "There's just a tiny bit left of what it used to be. I'm not sure it'll last much longer."
+				// [/NEW-DAWN-EDIT]
 			if(0.15 to 0.30)
 				msg = "It's dissolved quite a bit, but there's still some life to it."
 			if(0.30 to 0.50)

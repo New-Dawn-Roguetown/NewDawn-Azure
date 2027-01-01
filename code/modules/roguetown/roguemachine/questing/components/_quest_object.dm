@@ -47,7 +47,10 @@
 	var/datum/quest/Q = quest_ref.resolve()
 	if(!Q || Q.complete || !holds_quest_scroll(user, Q))
 		return
-	examine_list += span_notice("This looks like an item you need for your contract: [Q.title]!")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_list += span_notice("This looks like an item you need for your contract: [Q.title]!") // NEW-DAWN-EDIT - ORIGINAL
+	examine_list += span_notice("This looks like an item I need for my contract: [Q.title]!")
+	// [/NEW-DAWN-EDIT]
 
 /datum/component/quest_object/proc/on_mob_examine(datum/source, mob/user, list/examine_list)
 	SIGNAL_HANDLER
@@ -55,7 +58,10 @@
 	var/datum/quest/Q = quest_ref.resolve()
 	if(!Q || Q.complete || !holds_quest_scroll(user, Q))
 		return
-	examine_list += span_notice("This looks like the target of your contract: [Q.title]!")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_list += span_notice("This looks like the target of your contract: [Q.title]!") // NEW-DAWN-EDIT - ORIGINAL
+	examine_list += span_notice("This looks like the target of my contract: [Q.title]!")
+	// [/NEW-DAWN-EDIT]
 	if(Q.target_spawn_area != get_area_name(get_turf(parent)))
 		examine_list += span_notice("It was last reported in the [Q.target_spawn_area] area.")
 

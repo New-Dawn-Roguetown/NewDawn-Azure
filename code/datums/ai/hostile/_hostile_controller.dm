@@ -90,7 +90,10 @@
 	if(blackboard[BB_HOSTILE_FRIEND] == WEAKREF(user))
 		var/mob/living/living_pawn = pawn
 		if(!IS_DEAD_OR_INCAP(living_pawn))
-			examine_text += span_notice("[pawn.p_they(TRUE)] seem[pawn.p_s()] happy to see you!")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// examine_text += span_notice("[pawn.p_they(TRUE)] seem[pawn.p_s()] happy to see you!") // NEW-DAWN-EDIT - ORIGINAL
+			examine_text += span_notice("[pawn.p_they(TRUE)] seem[pawn.p_s()] happy to see me!")
+			// [/NEW-DAWN-EDIT]
 
 // next section is regarding commands
 

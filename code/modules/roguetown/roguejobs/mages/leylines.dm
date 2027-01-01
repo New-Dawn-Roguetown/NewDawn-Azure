@@ -95,13 +95,19 @@ GLOBAL_LIST_EMPTY(leyline_activations)
 			. += span_info((fam.is_aligned_leyline(src)?"A leyline convergence attuned to my home plane! I could efficiently heal this body by resting within.":"A leyline convergence! I could heal this body by resting within."))
 		return
 	if(!isarcyne(user))
-		. += span_info("You sense faint energy from the stones, but cannot comprehend its nature.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("You sense faint energy from the stones, but cannot comprehend its nature.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("I sense faint energy from the stones, but cannot comprehend its nature.")
+		// [/NEW-DAWN-EDIT]
 		return
 	check_daily_reset()
 	var/charges = get_leyline_charges(user)
 	var/remaining = max_uses_per_day - uses_today
 	. += span_info("This [name] pulses with arcyne energy.")
-	. += span_info("This leyline can be used [remaining] more time[remaining != 1 ? "s" : ""] todae. You have enough mana for [charges] more ritual[charges != 1 ? "s" : ""].")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_info("This leyline can be used [remaining] more time[remaining != 1 ? "s" : ""] todae. You have enough mana for [charges] more ritual[charges != 1 ? "s" : ""].") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_info("This leyline can be used [remaining] more time[remaining != 1 ? "s" : ""] todae. I have enough mana for [charges] more ritual[charges != 1 ? "s" : ""].")
+	// [/NEW-DAWN-EDIT]
 	if(max_tier)
 		. += span_info("Maximum ritual circle: [max_tier].")
 	. += span_info("Draw a summoning circle nearby to begin a leyline encounter.")
@@ -134,7 +140,10 @@ GLOBAL_LIST_EMPTY(leyline_activations)
 				counts[3]++
 			if(prefs.familiar_names["void"])
 				counts[4]++
-	.+= "You can sense [counts[1]] fae spirits, [counts[1]] infernal spirits, [counts[3]] elemental spirits, and [counts[4]] void spirits, just beyond the veil."
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// .+= "You can sense [counts[1]] fae spirits, [counts[1]] infernal spirits, [counts[3]] elemental spirits, and [counts[4]] void spirits, just beyond the veil." // NEW-DAWN-EDIT - ORIGINAL
+	.+= "I can sense [counts[1]] fae spirits, [counts[2]] infernal spirits, [counts[3]] elemental spirits, and [counts[4]] void spirits, just beyond the veil."
+	// [/NEW-DAWN-EDIT]
 
 
 /obj/structure/leyline/tamed

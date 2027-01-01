@@ -190,7 +190,10 @@
 
 /datum/component/leechtick_attachment/proc/on_examine(source, mob/living/examiner, list/examine_list)
 	SIGNAL_HANDLER
-	examine_list += span_warning("A leech tick is attached to [examiner == parent ? "you" : "them"]!")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_list += span_warning("A leech tick is attached to [examiner == parent ? "you" : "them"]!") // NEW-DAWN-EDIT - ORIGINAL
+	examine_list += span_warning("A leech tick is attached to [examiner == parent ? "me" : "them"]!")
+	// [/NEW-DAWN-EDIT]
 
 /datum/component/leechtick_attachment/proc/on_grab_self_attempt(mob/living/source, mob/living/target, zone, params)
 	SIGNAL_HANDLER

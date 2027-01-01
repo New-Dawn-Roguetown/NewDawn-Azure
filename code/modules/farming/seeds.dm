@@ -33,7 +33,10 @@
 	else
 		show_real_identity = TRUE
 	if(show_real_identity)
-		. += span_info("I can tell these are [seed_identity]")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("I can tell these are [seed_identity]") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("I can tell these are [seed_identity].")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/seeds/attack_turf(turf/T, mob/living/user)
 	var/obj/structure/soil/soil = get_soil_on_turf(T)

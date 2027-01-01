@@ -676,7 +676,10 @@
 	if(obj_broken)
 		return
 	var/day = LOWER_TEXT(get_current_day_of_week_name())
-	. += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]" // NEW-DAWN-EDIT - ORIGINAL
+	. += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]."
+	// [/NEW-DAWN-EDIT]
 //		if(SSshuttle.emergency.mode == SHUTTLE_DOCKED)
 //			if(SSshuttle.emergency.timeLeft() < 30 MINUTES)
 //				. += span_warning("The last boat will leave in [round(SSshuttle.emergency.timeLeft()/600)] minutes.")
@@ -728,7 +731,10 @@
 	if(obj_broken)
 		return
 	var/day = LOWER_TEXT(get_current_day_of_week_name())
-	. += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]" // NEW-DAWN-EDIT - ORIGINAL
+	. += "Oh no, it's [station_time_timestamp("hh:mm")] on a [day]."
+	// [/NEW-DAWN-EDIT]
 
 /obj/structure/fluff/wallclock/Initialize(mapload)
 	soundloop = new(src, FALSE)
@@ -855,7 +861,10 @@
 
 /obj/structure/fluff/alch/folding/examine()
 	. = ..()
-	. += span_blue("Right-Click to fold the lab.")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_blue("Right-Click to fold the lab.") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_blue("Right-click to fold the lab.")
+	// [/NEW-DAWN-EDIT]
 
 /obj/structure/fluff/alch/folding/attack_right(mob/user)
 	if(do_after(user, 5 SECONDS, target = src))

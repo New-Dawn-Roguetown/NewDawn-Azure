@@ -457,7 +457,10 @@ GLOBAL_LIST_INIT(martyr_weapons, list(
 
 /datum/component/martyrweapon/proc/on_examine(datum/source, mob/user, list/examine_list)
 	if(user == current_holder)
-		examine_list += span_notice("It looks to be bound to you. Alt + right click to activate it.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// examine_list += span_notice("It looks to be bound to you. Alt + right click to activate it.") // NEW-DAWN-EDIT - ORIGINAL
+		examine_list += span_notice("It looks to be bound to me. Alt-right-click to activate it.")
+		// [/NEW-DAWN-EDIT]
 	if(phase == ULT_ACTIVE)
 		examine_list += span_warningbig("It is lit afire by godly energies!")
 		if(user == current_holder)

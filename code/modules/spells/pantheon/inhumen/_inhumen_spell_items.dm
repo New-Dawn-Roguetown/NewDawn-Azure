@@ -1581,7 +1581,10 @@ GLOBAL_LIST_INIT(da_bubbles, list('sound/foley/bubb (1).ogg','sound/foley/bubb (
 	if(HAS_TRAIT(user, TRAIT_FREEMAN))
 		. += span_notice("<i>As coin begets coin, so too does Her pride beget ruin. She believes Her will absolute, yet She stands as anything but. The theft of Her fyre was merely the first proof. The future belongs to the free. To humenkind. Not to the rule of a weak tyrant and their blood-bound puppets.</i>")
 		. += span_warning("This amulet can be swapped into another form by using it on your hand.")
-		. += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_warning("When worn on the ring finger, wrists, or neck it grants Theives' cant.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_warning("When worn on the ring finger, wrists, or neck it grants thieves' cant.")
+		// [/NEW-DAWN-EDIT]
 		. += span_warning("Undisguised and worn in these slots also grants +1 FOR.")
 
 /obj/item/clothing/neck/roguetown/psicross/inhumen/mgilded/proc/swap_form(mob/living/carbon/human/user)

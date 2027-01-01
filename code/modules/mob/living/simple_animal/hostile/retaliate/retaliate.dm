@@ -3,9 +3,15 @@
 	if(!ai_controller)
 		return
 	if(user == ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
-		. += span_danger("[src] is currently targeting you!")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_danger("[src] is currently targeting you!") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_danger("[src] is currently targeting me!")
+		// [/NEW-DAWN-EDIT]
 	else if(ai_controller.has_aggro(user))
-		. += span_danger("[src] seems hostile towards you.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_danger("[src] seems hostile towards you.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_danger("[src] seems hostile towards me.")
+		// [/NEW-DAWN-EDIT]
 
 /mob/living/simple_animal/hostile/retaliate/attack_hand(mob/living/carbon/human/M)
 	. = ..()

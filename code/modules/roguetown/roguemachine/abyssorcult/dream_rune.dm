@@ -56,9 +56,15 @@
 /obj/structure/roguemachine/ritual_rune/examine(mob/user)
 	. = ..()
 	if(linked_pool)
-		. += "\n<span class='purple'>It is attuned to a nearby dream pool.</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "\n<span class='purple'>It is attuned to a nearby dream pool.</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='purple'>It is attuned to a nearby dream pool.</span>"
+		// [/NEW-DAWN-EDIT]
 	else
-		. += "\n<span class='warning'>It lies completely dormant. It needs to be activated near a dream pool to get attuned.</span>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "\n<span class='warning'>It lies completely dormant. It needs to be activated near a dream pool to get attuned.</span>" // NEW-DAWN-EDIT - ORIGINAL
+		. += "<span class='warning'>It lies completely dormant. It needs to be activated near a dream pool to get attuned.</span>"
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/roguemachine/ritual_rune/Destroy()
 	linked_pool = null

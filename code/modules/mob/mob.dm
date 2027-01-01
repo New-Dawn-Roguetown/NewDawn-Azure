@@ -530,7 +530,10 @@ GLOBAL_VAR_INIT(mobids, 1)
 		if(examine_time && (world.time - examine_time < EXAMINE_MORE_WINDOW))
 			var/list/more = A.examine_more(src)
 			if(length(more))
-				to_chat(src, client.prefs.no_examine_blocks ? more.Join("\n") : examine_block(more.Join("\n")))
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// to_chat(src, client.prefs.no_examine_blocks ? more.Join("\n") : examine_block(more.Join("\n"))) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat(src, examine_message(src, more))
+				// [/NEW-DAWN-EDIT]
 				return
 		client.recent_examines[ref_to_atom] = world.time // set to when we last normal examine'd them
 		addtimer(CALLBACK(src, PROC_REF(clear_from_recent_examines), ref_to_atom), RECENT_EXAMINE_MAX_WINDOW)
@@ -547,7 +550,7 @@ GLOBAL_VAR_INIT(mobids, 1)
 				// [/NEW-DAWN-EDIT]
 			// [NEW-DAWN-EDIT] - MECHANICS STYLE
 			// var/mechanics_result_str = "<details><summary><span class='smallnotice'>Mechanics</span></summary>[mech_lines.Join("<br>")]</details>" // NEW-DAWN-EDIT - ORIGINAL
-			var/mechanics_result_str = "<details><summary><span class='info'>Mechanics</span></summary>[mech_lines.Join("<br>")]</details>"
+			var/mechanics_result_str = "<details class='mechanics_text'><summary><span class='info'>Mechanics</span></summary>[mech_lines.Join("<br>")]</details>"
 			// [/NEW-DAWN-EDIT]
 			result[result.len] += mechanics_result_str // append to last line so the join doesn't insert a blank line before the dropdown
 
@@ -565,7 +568,10 @@ GLOBAL_VAR_INIT(mobids, 1)
 			var/materia_result_str = "<details><summary><span class='info'>Prima Materia</span></summary>[materia_lines.Join("<br>")]</details>"
 			// [/NEW-DAWN-EDIT]
 			result[result.len] += materia_result_str // append to last line so the join doesn't insert a blank line before the dropdown
-		to_chat(src, usr.client.prefs.no_examine_blocks ? result.Join("\n") : examine_block(result.Join("\n")))
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// to_chat(src, usr.client.prefs.no_examine_blocks ? result.Join("\n") : examine_block(result.Join("\n"))) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat(src, examine_message(src, result))
+		// [/NEW-DAWN-EDIT]
 
 	SEND_SIGNAL(src, COMSIG_MOB_EXAMINATE, A)
 

@@ -86,7 +86,10 @@
 		. += span_warning("This contraption requires a new [initial(accepted_power_source.name)] or [initial(prime_power_source.name)] to function.")
 	if(misfire_chance)
 		if(skill > 2)
-			. += span_warning("You calculate this contraptions chance of failure to be anywhere between [max(0, (misfire_chance - skill) - rand(4))]% and [max(2, (misfire_chance - skill) + rand(3))]%.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_warning("You calculate this contraptions chance of failure to be anywhere between [max(0, (misfire_chance - skill) - rand(4))]% and [max(2, (misfire_chance - skill) + rand(3))]%.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_warning("I calculate this contraption's chance of failure to be anywhere between [max(0, (misfire_chance - skill) - rand(4))]% and [max(2, (misfire_chance - skill) + rand(3))]%.")
+			// [/NEW-DAWN-EDIT]
 		else
 			. += span_warning("It seems slightly unstable...")
 	if(skill >= 6 && sneaky_misfire_chance)
@@ -273,7 +276,10 @@
 	if(user.get_skill_level(/datum/skill/craft/engineering) >= 3)
 		. += span_notice("Its buffer [buffer ? "contains [buffer]." : "is empty."]")
 	else
-		. += span_notice("All you can make out is a bunch of gibberish.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("All you can make out is a bunch of gibberish.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("All I can make out is a bunch of gibberish.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/contraption/linker/get_mechanics_examine(mob/user)
 	. = ..()

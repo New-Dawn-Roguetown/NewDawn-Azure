@@ -6,7 +6,7 @@
 
 	// [NEW-DAWN-EDIT] - CHAT BOXES
 	// . = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>!") // NEW-DAWN-EDIT - ORIGINAL
-	. = list("<span class='info'>This is \a <EM>[src]</EM>!")
+	. = list("<span class='info'>This is \a <EM>[src]</EM>.")
 	// [/NEW-DAWN-EDIT]
 	var/list/obscured = check_obscured_slots()
 
@@ -57,7 +57,10 @@
 			else if (temp < 50)
 				msg += "[m3] a lot of bruises!\n"
 			else
-				msg += "<B>[m1] black and blue!!</B>\n"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// msg += "<B>[m1] black and blue!!</B>\n" // NEW-DAWN-EDIT - ORIGINAL
+				msg += "<B>[m1] black and blue!</B>\n"
+				// [/NEW-DAWN-EDIT]
 
 		temp = getFireLoss()
 		if(temp)
@@ -66,24 +69,36 @@
 			else if (temp < 50)
 				msg += "[m3] many burns!\n"
 			else
-				msg += "<B>[m1] dragon food!!</B>\n"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// msg += "<B>[m1] dragon food!!</B>\n" // NEW-DAWN-EDIT - ORIGINAL
+				msg += "<B>[m1] dragon food!</B>\n"
+				// [/NEW-DAWN-EDIT]
 
 		temp = getCloneLoss()
 		if(temp)
 			if(temp < 25)
 				msg += "[t_He] [t_is] slightly deformed.\n"
 			else if (temp < 50)
-				msg += "[t_He] [t_is] <b>moderately</b> deformed!\n"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// msg += "[t_He] [t_is] <b>moderately</b> deformed!\n" // NEW-DAWN-EDIT - ORIGINAL
+				msg += "[t_He] [t_is] deformed!\n"
+				// [/NEW-DAWN-EDIT]
 			else
 				msg += "<b>[t_He] [t_is] severely deformed!</b>\n"
 
 	if(has_status_effect(/datum/status_effect/fire_handler/fire_stacks))
 		msg += "[t_He] [t_is] covered in something flammable.\n"
 	if(has_status_effect(/datum/status_effect/fire_handler/wet_stacks))
-		msg += "[t_He] look[p_s()] a little soaked.\n"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// msg += "[t_He] look[p_s()] a little soaked.\n" // NEW-DAWN-EDIT - ORIGINAL
+		msg += "[m1] soaked.\n"
+		// [/NEW-DAWN-EDIT]
 
 	if(pulledby && pulledby.grab_state)
-		msg += "[m1] restrained by [pulledby]'s grip.\n"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// msg += "[m1] restrained by [pulledby]'s grip.\n" // NEW-DAWN-EDIT - ORIGINAL
+		msg += "[m1] being grabbed by [pulledby].\n"
+		// [/NEW-DAWN-EDIT]
 
 	msg += "</span>"
 

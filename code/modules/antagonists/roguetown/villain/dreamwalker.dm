@@ -303,7 +303,10 @@
 /obj/item/ingot/sylveric/examine(mob/user)
 	. = ..()
 	if(HAS_TRAIT(user, TRAIT_DREAMWALKER))
-		. += span_notice("You can feel the metal resonate with your dream energy. If you strike another sylveric ingot with this one, you can shape it into a weapon.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("You can feel the metal resonate with your dream energy. If you strike another sylveric ingot with this one, you can shape it into a weapon.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("I can feel the metal resonate with my dream energy. If I strike another sylveric ingot with this one, I can shape it into a weapon.")
+		// [/NEW-DAWN-EDIT]
 
 // Handle attacking one sylveric ingot with another
 /obj/item/ingot/sylveric/attackby(obj/item/I, mob/living/user, params)

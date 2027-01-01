@@ -580,11 +580,20 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		switch (bitecount)
 			if(0)
 			if(1)
-				. += span_smallnotice("[src] was bitten by someone!\n")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_smallnotice("[src] was bitten by someone!\n") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_smallnotice("[src] was bitten by someone!")
+				// [/NEW-DAWN-EDIT]
 			if(2,3)
-				. += span_smallnotice("[src] was bitten [bitecount] times!\n")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_smallnotice("[src] was bitten [bitecount] times!\n") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_smallnotice("[src] was bitten [bitecount] times!")
+				// [/NEW-DAWN-EDIT]
 			else
-				. += span_smallnotice("[src] was bitten multiple times!\n")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_smallnotice("[src] was bitten multiple times!\n") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_smallnotice("[src] was bitten multiple times!")
+				// [/NEW-DAWN-EDIT]
 	// [NEW-DAWN-EDIT] - ITEM DETAILS
 	// . += food_examine_lines(user) // NEW-DAWN-EDIT - ORIGINAL
 	. += get_food_warnings()

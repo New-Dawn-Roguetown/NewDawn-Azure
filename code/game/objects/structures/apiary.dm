@@ -294,7 +294,10 @@
 		. += span_artery("There is no queen within the hive. The colony seems strangely unsettled.")
 
 	if(sleeping_bees > 0)
-		. += span_blue("You can hear the soft, muffled hum of sleeping bees within.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_blue("You can hear the soft, muffled hum of sleeping bees within.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_blue("I can hear the soft, muffled hum of sleeping bees within.")
+		// [/NEW-DAWN-EDIT]
 
 	if(stored_combs <= 0)
 		. += span_notice("There are no honeycombs ready to harvest.")

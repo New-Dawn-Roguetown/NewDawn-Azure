@@ -13,7 +13,12 @@
 			for(var/obj/item/embedded as anything in simple_embedded_objects)
 				msg += "<a href='?src=[REF(src)];embedded_object=[REF(embedded)]'>[embedded.name]</a>"
 
-		to_chat(usr, span_info("[msg.Join("\n")]"))
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// to_chat(usr, span_info("[msg.Join("\n")]")) // NEW-DAWN-EDIT - ORIGINAL
+		if(!length(msg))
+			msg += "[p_their(TRUE)] body bears no wounds."
+		to_chat(usr, examine_message(usr, msg))
+		// [/NEW-DAWN-EDIT]
 
 	if(href_list["embedded_object"] && usr.canUseTopic(src, BE_CLOSE, NO_DEXTERITY))
 		var/obj/item/I = locate(href_list["embedded_object"]) in simple_embedded_objects

@@ -130,8 +130,12 @@
 /obj/item/twstrap/examine(mob/user)
 	. = ..()
 	if(Adjacent(user))
-		. += "Its current capacity is: ([tweps.len]/[max_storage])"
-		. += "It contains: [counting_english_list(tweps)]"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "Its current capacity is: ([tweps.len]/[max_storage])" // NEW-DAWN-EDIT - ORIGINAL
+		// . += "It contains: [counting_english_list(tweps)]" // NEW-DAWN-EDIT - ORIGINAL
+		. += "Its current capacity is [tweps.len]/[max_storage]."
+		. += "It contains [counting_english_list(tweps)]."
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/twstrap/update_icon()
 	switch(tweps.len)

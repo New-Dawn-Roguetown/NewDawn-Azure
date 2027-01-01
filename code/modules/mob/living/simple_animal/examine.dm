@@ -127,18 +127,33 @@
 
 	if(Adjacent(user))
 		if(has_simple_wounds)
-			. += "<a href='?src=[REF(src)];inspect_animal=1'>Inspect Wounds</a>"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "<a href='?src=[REF(src)];inspect_animal=1'>Inspect Wounds</a>" // NEW-DAWN-EDIT - ORIGINAL
+			. += "<a href='?src=[REF(src)];inspect_animal=1'>Inspect wounds</a>"
+			// [/NEW-DAWN-EDIT]
 		if(user != src)
-			. += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "<a href='?src=[REF(src)];check_hb=1'>Check Heartbeat</a>" // NEW-DAWN-EDIT - ORIGINAL
+			. += "<a href='?src=[REF(src)];check_hb=1'>Check heartbeat</a>"
+			// [/NEW-DAWN-EDIT]
 
 	if(tame)
 		. += span_notice("This animal appears to be tamed.")
 	if(ssaddle)
-		. += span_notice("This animal is saddled: ([ssaddle.name]).")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("This animal is saddled: ([ssaddle.name]).") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This animal is saddled with \a [ssaddle].")
+		// [/NEW-DAWN-EDIT]
 	if(ccaparison)
-		. += span_notice("This animal is wearing a caparison: ([ccaparison.name]).")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("This animal is wearing a caparison: ([ccaparison.name]).") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This animal is wearing \a [ccaparison].")
+		// [/NEW-DAWN-EDIT]
 	if(bbarding)
-		. += span_notice("This animal is wearing a bard: ([bbarding.name]).")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("This animal is wearing a bard: ([bbarding.name]).") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This animal is wearing \a [bbarding].")
+		// [/NEW-DAWN-EDIT]
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 	// [NEW-DAWN-EDIT] - CHAT BOXES

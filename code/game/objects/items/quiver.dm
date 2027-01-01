@@ -258,12 +258,21 @@
 	if(!arrows.len)
 		. += span_notice("Empty.")
 		return
-	. += span_notice("[arrows.len] inside. ([get_current_weight()]/[max_storage] weight)")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_notice("[arrows.len] inside. ([get_current_weight()]/[max_storage] weight)") // NEW-DAWN-EDIT - ORIGINAL
+	var/list/ammo_lines = list()
+	// [/NEW-DAWN-EDIT]
 	var/list/ammo_types = get_ammo_types()
 	for(var/ammo_path in ammo_types)
 		var/list/info = ammo_types[ammo_path]
 		var/selected_marker = (ammo_path == preferred_ammo_type) ? " (selected)" : ""
-		. += span_notice("	[info["name"]] x[info["count"]][selected_marker]")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("	[info["name"]] x[info["count"]][selected_marker]") // NEW-DAWN-EDIT - ORIGINAL
+		ammo_lines += span_info(" &bull; [info["name"]] x[info["count"]][selected_marker]")
+		// [/NEW-DAWN-EDIT]
+	// [NEW-DAWN-ADD] - EXAMINE STYLE
+	. += "<details><summary>[span_notice("[arrows.len] inside.")]</summary>[ammo_lines.Join("<br>")]</details>"
+	// [/NEW-DAWN-ADD]
 
 /obj/item/quiver/get_mechanics_examine(mob/user)
 	. = ..()

@@ -174,15 +174,27 @@ GLOBAL_LIST_EMPTY(custom_fermentation_recipes)
 /obj/structure/fermentation_keg/examine(mob/user)
 	. =..()
 	if(heated)
-		. += "Internal Temperature of around [heat - 271.3]C."
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "Internal Temperature of around [heat - 271.3]C." // NEW-DAWN-EDIT - ORIGINAL
+		. += "Internal temperature of around [heat - 271.3]C."
+		// [/NEW-DAWN-EDIT]
 	if(ready_to_bottle)
 		. += span_boldnotice("[made_item]")
 		if(age_start_time)
-			. += "Aged for [(world.time - age_start_time) * 0.1] Seconds.\n"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "Aged for [(world.time - age_start_time) * 0.1] Seconds.\n" // NEW-DAWN-EDIT - ORIGINAL
+			. += "Aged for [(world.time - age_start_time) * 0.1] seconds."
+			// [/NEW-DAWN-EDIT]
 		if(beer_left)
-			. += "[((beer_left / FLOOR((selected_recipe.brewed_amount * selected_recipe.per_brew_amount) , 1))) * 100]% Full"
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += "[((beer_left / FLOOR((selected_recipe.brewed_amount * selected_recipe.per_brew_amount) , 1))) * 100]% Full" // NEW-DAWN-EDIT - ORIGINAL
+			. += "[((beer_left / FLOOR((selected_recipe.brewed_amount * selected_recipe.per_brew_amount) , 1))) * 100]% full."
+			// [/NEW-DAWN-EDIT]
 		if(!tapped)
-			. += span_blue("Middle-Click on the Barrel to Tap it. It will lose its sale value.")
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
+			// . += span_blue("Middle-Click on the Barrel to Tap it. It will lose its sale value.") // NEW-DAWN-EDIT - ORIGINAL
+			. += span_blue("Middle-click on the barrel to tap it. It will lose its sale value.")
+			// [/NEW-DAWN-EDIT]
 
 	else if(selected_recipe)
 		var/message = "Currently making: [selected_recipe.name].\n"
@@ -193,9 +205,15 @@ GLOBAL_LIST_EMPTY(custom_fermentation_recipes)
 			if(heated && !selected_recipe.heat_required)
 				multiplier = 0.5
 			if((selected_recipe.brew_time * multiplier) >= 1 MINUTES)
-				message += "Once set, will take [(selected_recipe.brew_time / 600) * multiplier] Minutes.\n"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// message += "Once set, will take [(selected_recipe.brew_time / 600) * multiplier] Minutes.\n" // NEW-DAWN-EDIT - ORIGINAL
+				message += "Once set, will take [(selected_recipe.brew_time / 600) * multiplier] minutes.\n"
+				// [/NEW-DAWN-EDIT]
 			else
-				message += "Once set, will take [(selected_recipe.brew_time / 10) & multiplier] Seconds.\n"
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// message += "Once set, will take [(selected_recipe.brew_time / 10) & multiplier] Seconds.\n" // NEW-DAWN-EDIT - ORIGINAL
+				message += "Once set, will take [(selected_recipe.brew_time / 10) & multiplier] seconds.\n"
+				// [/NEW-DAWN-EDIT]
 
 		//How many are brewed
 		if(selected_recipe.brewed_amount)
@@ -210,7 +228,10 @@ GLOBAL_LIST_EMPTY(custom_fermentation_recipes)
 		if(selected_recipe.helpful_hints)
 			message += "[selected_recipe.helpful_hints].\n"
 
-		. += span_blue("Right-Click on the Barrel to clear it. Left-Click to start brewing. Brewing will remove all existing reagents in the barrel!")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_blue("Right-Click on the Barrel to clear it. Left-Click to start brewing. Brewing will remove all existing reagents in the barrel!") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_blue("Right-click on the barrel to clear it. Left-click to start brewing. Brewing will remove all existing reagents in the barrel!")
+		// [/NEW-DAWN-EDIT]
 		/*
 		if(istype(selected_recipe, /datum/brewing_recipe/custom_recipe))
 			var/datum/brewing_recipe/custom_recipe/recipe = selected_recipe
@@ -219,7 +240,10 @@ GLOBAL_LIST_EMPTY(custom_fermentation_recipes)
 		*/
 		. += message
 	else
-		. += span_blue("Right-Click on the Barrel to select a recipe.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_blue("Right-Click on the Barrel to select a recipe.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_blue("Right-click on the barrel to select a recipe.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/fermentation_keg/proc/shopping_run(mob/user)
 	if(brewing)

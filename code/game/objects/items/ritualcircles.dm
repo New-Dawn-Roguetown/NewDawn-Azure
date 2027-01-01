@@ -1093,7 +1093,10 @@
 /obj/structure/ritualcircle/necra/examine(mob/user)
 	. = ..()
 	if(coinslot)
-		. += "</br>The circle has been sprinkled with [coinslot] toll coins..."
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += "</br>The circle has been sprinkled with [coinslot] toll coins..." // NEW-DAWN-EDIT - ORIGINAL
+		. += "The circle has been sprinkled with [coinslot] toll coins..."
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/ritualcircle/necra/attackby(obj/item/I, mob/user, params)
 	. = ..()
@@ -1297,7 +1300,10 @@
 
 /obj/item/soulthread/examine(mob/user)
 	. = ..()
-	. += "</br><span class='notice'>[strungtogether]/[max_threads] threads woven together.</span>"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += "</br><span class='notice'>[strungtogether]/[max_threads] threads woven together.</span>" // NEW-DAWN-EDIT - ORIGINAL
+	. += "<span class='notice'>[strungtogether]/[max_threads] threads woven together.</span>"
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/soulthread/proc/process_total(total, mob/user)
 	var/turf/T = get_turf(src)

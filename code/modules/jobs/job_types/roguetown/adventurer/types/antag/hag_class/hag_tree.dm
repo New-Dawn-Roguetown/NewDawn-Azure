@@ -446,11 +446,18 @@
 
 /obj/item/alch/hag_moss/lullaby/examine(mob/user)
 	. = ..()
-	. += "<br><span class='italic'>You recall a childhood rhyme regarding this bloom...</span>"
-	. += "<br>[span_notice("Smell too deep, fall asleep,")]"
-	. += "[span_warning("Into the soil, quiet and steep.")]"
-	. += "<br>[span_danger("Hear her hum a hollow strain,")]"
-	. += "[span_boldnotice("To wash away your fear and pain.")]"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += "<br><span class='italic'>You recall a childhood rhyme regarding this bloom...</span>" // NEW-DAWN-EDIT - ORIGINAL
+	// . += "<br>[span_notice("Smell too deep, fall asleep,")]" // NEW-DAWN-EDIT - ORIGINAL
+	// . += "[span_warning("Into the soil, quiet and steep.")]" // NEW-DAWN-EDIT - ORIGINAL
+	// . += "<br>[span_danger("Hear her hum a hollow strain,")]" // NEW-DAWN-EDIT - ORIGINAL
+	// . += "[span_boldnotice("To wash away your fear and pain.")]" // NEW-DAWN-EDIT - ORIGINAL
+	. += "<span class='italic'>I recall a childhood rhyme regarding this bloom...</span>"
+	. += span_info("<i>Smell too deep, fall asleep,</i>")
+	. += span_info("<i>Into the soil, quiet and steep.</i>")
+	. += span_info("<i>Hear her hum a hollow strain,</i>")
+	. += span_info("<i>To wash away your fear and pain.</i>")
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/alch/hag_moss/pride
 	name = "Mother's pride"

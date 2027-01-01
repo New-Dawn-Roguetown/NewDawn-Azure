@@ -159,7 +159,10 @@ This allows the devs to draw whatever shape they want at the cost of it feeling 
 		str += "\n<i>Max Range: ["\Roman [range]"]"
 	if(requires_wielding)
 		str += "\n<i>Requires wielding if the weapon can be held in two hands.</i>"
-	str += "\n<i><font size = 1>This ability can be used by right clicking while in STRONG stance or by using the Special MMB.</font></i>"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// str += "\n<i><font size = 1>This ability can be used by right clicking while in STRONG stance or by using the Special MMB.</font></i>" // NEW-DAWN-EDIT - ORIGINAL
+	str += "\n<i><font size = 1>This ability can be used by right-clicking while in STRONG stance or by using the Special middle-click.</font></i>"
+	// [/NEW-DAWN-EDIT]
 	str += "</details>"
 	return str
 

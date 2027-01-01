@@ -327,7 +327,10 @@ third; SUNSET, little neat ability. it may be buggy. don't quote me on that. it 
 
 /obj/item/rogueweapon/katar/lirvan_talon/examine(mob/user)
 	. = ..()
-	. += span_notice(" [wealth_value] teeth. [force] force.") //idk if it's gonna show up properly on examine, so, safety til test
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_notice(" [wealth_value] teeth. [force] force.") //idk if it's gonna show up properly on examine, so, safety til test // NEW-DAWN-EDIT - ORIGINAL
+	. += span_notice("[wealth_value] teeth. [force] force.") //idk if it's gonna show up properly on examine, so, safety til test
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/katar/lirvan_talon/dropped(mob/living/user, silent)
 	. = ..()

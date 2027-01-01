@@ -20,7 +20,10 @@
 	if(TR)
 		. += span_notice("This area is a part of the " + TR.region_name + " threat region.")
 	else
-		. += span_notice("This area is not part of the warden's charge")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("This area is not part of the warden's charge") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This area is not part of the warden's charge.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/item/signal_horn/attack_self(mob/living/user)
 	. = ..()

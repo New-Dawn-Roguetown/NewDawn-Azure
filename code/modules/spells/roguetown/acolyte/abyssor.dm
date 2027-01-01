@@ -770,7 +770,10 @@
 	var/perception_malus = 0
 	var/outline_colour ="#00051f"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/abyssal
-	examine_text = "SUBJECTPRONOUN has muscles swollen with a strange pale strength."
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// examine_text = "SUBJECTPRONOUN has muscles swollen with a strange pale strength." // NEW-DAWN-EDIT - ORIGINAL
+	examine_text = "SUBJECTPRONOUN is swollen with a strange pale strength."
+	// [/NEW-DAWN-EDIT]
 	id = "abyssal_strength"
 	duration = 450 SECONDS
 

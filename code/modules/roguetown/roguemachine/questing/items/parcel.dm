@@ -172,6 +172,9 @@
 		. += span_warning("The owner is no longer with us. This [sealed_noun] cannot be opened.")
 		return
 	if(owner == user)
-		. += span_notice("It is magickally sealed to you. You can open it.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("It is magickally sealed to you. You can open it.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("It is magickally sealed to me. I can open it.")
+		// [/NEW-DAWN-EDIT]
 	else
 		. += span_warning("Magickally sealed to [owner_name]. Only they can open it.")

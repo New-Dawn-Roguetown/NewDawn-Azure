@@ -265,9 +265,15 @@
 	if(istype(examined_datum, /datum/antagonist/zombie))
 		return span_boldnotice("Another deadite.")
 	if(istype(examined_datum, /datum/antagonist/skeleton))
-		return span_boldnotice("Another deadite. My Ally.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// return span_boldnotice("Another deadite. My Ally.") // NEW-DAWN-EDIT - ORIGINAL
+		return span_boldnotice("Another deadite. My ally.")
+		// [/NEW-DAWN-EDIT]
 	if(istype(examined_datum, /datum/antagonist/lich))
-		return span_boldnotice("Another Deadite.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// return span_boldnotice("Another Deadite.") // NEW-DAWN-EDIT - ORIGINAL
+		return span_boldnotice("Another deadite.")
+		// [/NEW-DAWN-EDIT]
 
 /datum/outfit/job/roguetown/lich/post_equip(mob/living/carbon/human/H)
 	..()

@@ -19,7 +19,10 @@
 /obj/structure/roguemachine/talkstatue/mercenary/examine(mob/user)
 	. = ..()
 	if(mutable)
-		. += span_info("Right click to [muted ? "unmute" : "mute"] its calls for hire.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("Right click to [muted ? "unmute" : "mute"] its calls for hire.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("Right-click to [muted ? "unmute" : "mute"] its calls for hire.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/roguemachine/talkstatue/mercenary/attack_right(mob/user)
 	user.changeNext_move(CLICK_CD_INTENTCAP)

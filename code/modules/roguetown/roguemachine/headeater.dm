@@ -17,7 +17,10 @@
 /obj/structure/roguemachine/headeater/examine()
 	. = ..()
 	if(!istype(src, /obj/structure/roguemachine/headeater/treasureseeker))
-		. += span_smallnotice("Crown's Headeater Levy: [round(SStreasury.get_tax_rate(TAX_CATEGORY_HEADEATER_LEVY) * 100)]%")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_smallnotice("Crown's Headeater Levy: [round(SStreasury.get_tax_rate(TAX_CATEGORY_HEADEATER_LEVY) * 100)]%") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_smallnotice("Crown's Headeater Levy: [round(SStreasury.get_tax_rate(TAX_CATEGORY_HEADEATER_LEVY) * 100)]%.")
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/roguemachine/headeater/attackby(obj/item/H, mob/user, params)
 	. = ..()

@@ -70,7 +70,10 @@
 /obj/structure/roguemachine/scomm/examine(mob/user)
 	. = ..()
 	. += span_small("The normal line has a delay of [NORMAL_SCOM_TRANSMISSION_DELAY / 10] seconds. Private lines do not suffer from this limitation.")
-	. += span_smallnotice("You see some rats inside scurrying about! Maybe they'd like a slice of cheese?")
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// . += span_smallnotice("You see some rats inside scurrying about! Maybe they'd like a slice of cheese?") // NEW-DAWN-EDIT - ORIGINAL
+	. += span_smallnotice("I see some rats inside scurrying about! Maybe they'd like a slice of cheese?")
+	// [/NEW-DAWN-EDIT]
 	if(scom_number)
 		. += span_smallnotice("Its designation is #[scom_number][scom_tag ? ", labeled as [scom_tag]" : ""].")
 	. += "<a href='?src=[REF(src)];directory=1'>Directory</a>"

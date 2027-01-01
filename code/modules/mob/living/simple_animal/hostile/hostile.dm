@@ -34,7 +34,10 @@
 /mob/living/simple_animal/hostile/examine(mob/user)
 	. = ..()
 	if(user in friends)
-		. += span_notice("[src] seems friendly towards you.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("[src] seems friendly towards you.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("[src] seems friendly towards me.")
+		// [/NEW-DAWN-EDIT]
 
 /mob/living/simple_animal/hostile/Login()
 	. = ..()

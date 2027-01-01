@@ -822,7 +822,10 @@
 	else if(happiness_tier == 3)
 		. += span_good("The tree radiates vibrant energy.")
 	else if(happiness_tier == 4)
-		. += span_good("The tree bustles with an incandescent light. You feel... perfection.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_good("The tree bustles with an incandescent light. You feel... perfection.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_good("The tree bustles with an incandescent light. I feel... perfection.")
+		// [/NEW-DAWN-EDIT]
 
 	if(water_happiness < 25)
 		. += span_info("It could use more water.")
@@ -840,7 +843,10 @@
 		. += span_info("The branches are elaborately pruned.")
 
 	if(length(tree_offerings) < 3)
-		. += span_info("The tree yearns for an offering. Whispers enter your mind. A red crystal that shimmers... Something that sculpts one's form... A glittering seed...")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_info("The tree yearns for an offering. Whispers enter your mind. A red crystal that shimmers... Something that sculpts one's form... A glittering seed...") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("The tree yearns for an offering. Whispers enter my mind. A red crystal that shimmers... Something that sculpts one's form... A glittering seed...")
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/eoran_pomegranate_tree/proc/reset_care()
 	//The benefit of rare offerings are kept through harvests.

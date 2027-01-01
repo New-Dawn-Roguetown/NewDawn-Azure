@@ -159,9 +159,15 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 	if(!assigned_quest.quest_receiver_reference)
 		. += span_notice("This contract hasn't been claimed yet. Open it to claim it for yourself!")
 	else if(assigned_quest.complete)
-		. += span_notice("\nThis contract is complete! Return it to the Contract Ledger to claim your reward.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("\nThis contract is complete! Return it to the Contract Ledger to claim your reward.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This contract is complete! Return it to the Contract Ledger to claim your reward.")
+		// [/NEW-DAWN-EDIT]
 	else
-		. += span_notice("\nThis contract is still in progress.")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_notice("\nThis contract is still in progress.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_notice("This contract is still in progress.")
+		// [/NEW-DAWN-EDIT]
 	if(unattended_since && assigned_quest.lapses_unattended() && !is_attended())
 		var/minutes = max(1, round(unattended_time_left() / (1 MINUTES)))
 		. += span_warning("It has been left unattended. It will crumble to dust in [minutes] minute\s unless its holder takes it back.")

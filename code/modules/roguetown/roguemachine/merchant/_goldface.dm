@@ -174,7 +174,10 @@
 		if(agent_realm && agent_realm != SSmerchant_trade.current_kinship_realm)
 			var/datum/foreign_realm/AKR = SSmerchant_trade.realms[agent_realm]
 			if(AKR)
-				. += span_info("<b>[AKR.name]</b> counts you as kin. Your Goldface buys from their ships cost [round((1 - KINSHIP_BUY_MULT) * 100)]% less.")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_info("<b>[AKR.name]</b> counts you as kin. Your Goldface buys from their ships cost [round((1 - KINSHIP_BUY_MULT) * 100)]% less.") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_info("<b>[AKR.name]</b> counts me as kin. My Goldface buys from their ships cost [round((1 - KINSHIP_BUY_MULT) * 100)]% less.")
+				// [/NEW-DAWN-EDIT]
 
 /obj/structure/roguemachine/goldface/proc/get_effective_fee()
 	if(is_public && SSmerchant_trade?.gnome_automation_unlocked)

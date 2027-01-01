@@ -134,9 +134,15 @@
 		if(poll_category)
 			var/pretty = SStreasury.get_poll_levy_category_pretty_name(poll_category)
 			if(SStreasury.is_tax_exempt(H, TAX_CATEGORY_POLL_LEVY))
-				. += span_smallnotice("Poll levy ([pretty]): exempt by Charter")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_smallnotice("Poll levy ([pretty]): exempt by Charter") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_smallnotice("Poll levy ([pretty]): exempt by Charter.")
+				// [/NEW-DAWN-EDIT]
 			else
-				. += span_smallnotice("Poll levy class: [pretty]")
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// . += span_smallnotice("Poll levy class: [pretty]") // NEW-DAWN-EDIT - ORIGINAL
+				. += span_smallnotice("Poll levy class: [pretty].")
+				// [/NEW-DAWN-EDIT]
 
 
 /obj/structure/roguemachine/atm/proc/drill(obj/structure/roguemachine/atm)

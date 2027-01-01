@@ -436,7 +436,10 @@
 
 /datum/status_effect/buff/champion/on_creation()
 	spawn(5) // sob doesnt work without this??
-		examine_text = "<font color='yellow'>SUBJECTPRONOUN is the Champion Of [owner.mind.ward.real_name]!</font>"
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// examine_text = "<font color='yellow'>SUBJECTPRONOUN is the Champion Of [owner.mind.ward.real_name]!</font>" // NEW-DAWN-EDIT - ORIGINAL
+		examine_text = "<font color='yellow'>SUBJECTPRONOUN is the Champion of [owner.mind.ward.real_name]!</font>"
+		// [/NEW-DAWN-EDIT]
 	return ..()
 
 /datum/status_effect/buff/champion/tick()

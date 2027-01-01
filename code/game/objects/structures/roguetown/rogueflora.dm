@@ -1179,7 +1179,10 @@
 			can_special = TRUE
 
 	if(can_special)
-		. += span_infection("\n[special_examine]")
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
+		// . += span_infection("\n[special_examine]") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_infection("[special_examine]")
+		// [/NEW-DAWN-EDIT]
 
 /obj/structure/flora/rogueshroom/happy/white
 	name = "marrow-cap"
