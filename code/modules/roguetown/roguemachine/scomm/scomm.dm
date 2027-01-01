@@ -238,6 +238,10 @@
 		return
 	var/can_garrison = HAS_TRAIT(user, TRAIT_GARRISON_ITEM)
 	var/can_church = istype(user.get_item_by_slot(SLOT_RING), /obj/item/scomstone/bad/church)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(istype(user.get_item_by_slot(SLOT_RING_L), /obj/item/scomstone/bad/church))
+		can_church = TRUE
+	// [/NEW-DAWN-ADD]
 	if(!can_garrison && !can_church)
 		to_chat(user, span_warning("You are not authorized to use any private SCOMlines. Press the RIGHT button to open a jabberline."))
 		return

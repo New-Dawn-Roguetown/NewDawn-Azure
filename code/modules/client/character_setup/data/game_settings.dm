@@ -6,6 +6,12 @@
 		"tgui_lock" = tgui_lock,
 		"ambientocclusion" = ambientocclusion,
 		"windowflashing" = windowflashing,
+		// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+		"animated_runechat" = animated_runechat,
+		// [/NEW-DAWN-ADD]
+		// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+		"simple_shadows" = simple_shadows,
+		// [/NEW-DAWN-ADD]
 		"clientfps" = clientfps,
 		"auto_fit_viewport" = auto_fit_viewport,
 		"schizo_voice" = (toggles & SCHIZO_VOICE),
@@ -36,7 +42,10 @@
 	return GLOB.tgui_themes[tgui_theme] || tgui_theme
 
 /datum/preferences/proc/get_parchment_skin_display_name()
-	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins["leatherbound"]
+	// [NEW-DAWN-EDIT] - THEMES
+	// return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins["leatherbound"] // NEW-DAWN-EDIT - ORIGINAL
+	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins[initial(parchment_skin)]
+	// [/NEW-DAWN-EDIT]
 
 /datum/preferences/proc/get_statbrowser_theme_display_name()
 	return GLOB.statbrowser_themes[statbrowser_theme] || GLOB.statbrowser_themes["dark"]

@@ -378,10 +378,17 @@
 	if(!job_greet_text)
 		return
 	var/used_title = get_used_title(player)
-	to_chat(player, span_notice("You are the <b>[used_title]</b>"))
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// to_chat(player, span_notice("You are the <b>[used_title]</b>")) // NEW-DAWN-EDIT - ORIGINAL
+	var/greeting = span_notice("You are the <b>[used_title]</b>")
+	// [/NEW-DAWN-EDIT]
 	if(tutorial)
-		to_chat(player, span_notice("*-----------------*"))
-		to_chat(player, span_notice(tutorial))
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// 	to_chat(player, span_notice("*-----------------*")) // NEW-DAWN-EDIT - ORIGINAL
+	// 	to_chat(player, span_notice(tutorial)) // NEW-DAWN-EDIT - ORIGINAL
+		greeting += "<hr>[span_notice(tutorial)]"
+	to_chat_boxed(player, greeting)
+	// [/NEW-DAWN-EDIT]
 
 //Only override this proc
 //H is usually a human unless an /equip override transformed it

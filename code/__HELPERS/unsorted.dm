@@ -716,7 +716,10 @@ will handle it, but:
 			wash_obj(H.cloak, clean)
 			H.update_inv_cloak()
 
-		for(var/obj/item/I in list(H.wear_wrists, H.backr, H.backl, H.beltr, H.beltl, H.mouth, H.wear_ring))
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// for(var/obj/item/I in list(H.wear_wrists, H.backr, H.backl, H.beltr, H.beltl, H.mouth, H.wear_ring)) // NEW-DAWN-EDIT - ORIGINAL
+		for(var/obj/item/I in list(H.wear_wrists, H.backr, H.backl, H.beltr, H.beltl, H.mouth, H.wear_ring, H.wear_ring_l))
+		// [/NEW-DAWN-EDIT]
 			wash_obj(I, clean)
 			I.update_slot_icon()
 

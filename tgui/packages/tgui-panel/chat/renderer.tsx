@@ -67,6 +67,17 @@ function createMessageNode() {
   return node;
 }
 
+// [NEW-DAWN-ADD] - CHAT FADE
+const MESSAGE_FADE_IN_MS = 400;
+
+function fadeInMessage(node: HTMLElement): void {
+  node.animate([{ opacity: 0 }, { opacity: 1 }], {
+    duration: MESSAGE_FADE_IN_MS,
+    easing: 'ease-out',
+  });
+}
+// [/NEW-DAWN-ADD]
+
 function createReconnectedNode() {
   const node = document.createElement('div');
   node.className = 'Chat__reconnected';
@@ -558,6 +569,11 @@ class ChatRenderer {
           }
         }
       }
+      // [NEW-DAWN-ADD] - CHAT FADE
+      if (!message.node && !prepend && notifyListeners) {
+        fadeInMessage(node);
+      }
+      // [/NEW-DAWN-ADD]
       // Store the node in the message
       message.node = node;
       // Query all possible selectors to find out the message type

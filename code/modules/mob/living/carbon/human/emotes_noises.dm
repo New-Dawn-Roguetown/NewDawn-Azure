@@ -51,7 +51,10 @@
 	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/wild_tongue))
 		set name = "Mreow"
 		set category = "Emotes.Wildtongue" //Wildtongue
-		emote("meow", intentional = TRUE, animal = TRUE)
+		// [NEW-DAWN-EDIT] - EMOTE PANEL
+		emote("meow", intentional = TRUE, animal = TRUE) // NEW-DAWN-EDIT - ORIGINAL
+		emote("mreow", intentional = TRUE, animal = TRUE)
+		// [/NEW-DAWN-EDIT]
 	else
 		to_chat(usr, span_warning("Your tongue doesn't do that"))
 		return

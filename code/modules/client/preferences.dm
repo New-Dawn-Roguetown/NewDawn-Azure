@@ -24,14 +24,21 @@ GLOBAL_LIST_EMPTY(chosen_names)
 
 	//Antag preferences
 	var/list/be_special = list()		//Special role selection
-	var/showrolls = TRUE
+	// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+	// var/showrolls = TRUE // NEW-DAWN-EDIT - ORIGINAL
+	var/showrolls = FALSE
+	// [/NEW-DAWN-EDIT]
 
 	// Custom Keybindings
 	var/list/key_bindings = list()
 
 	var/tgui_lock = TRUE
-	var/tgui_theme = "azure_default"
-	var/parchment_skin = "leatherbound"
+	// [NEW-DAWN-EDIT] - THEMES
+	// var/tgui_theme = "azure_default" // NEW-DAWN-EDIT - ORIGINAL
+	// var/parchment_skin = "leatherbound" // NEW-DAWN-EDIT - ORIGINAL
+	var/tgui_theme = "new_dawn"
+	var/parchment_skin = "new_dawn"
+	// [/NEW-DAWN-EDIT]
 	var/statbrowser_theme = "dark"
 	var/vv_dark_mode = TRUE
 	var/windowflashing = TRUE
@@ -104,7 +111,10 @@ GLOBAL_LIST_EMPTY(chosen_names)
 
 	var/anonymize = TRUE
 	var/masked_examine = FALSE
-	var/full_examine = FALSE
+	// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+	// var/full_examine = FALSE // NEW-DAWN-EDIT - ORIGINAL
+	var/full_examine = TRUE
+	// [/NEW-DAWN-EDIT]
 	var/mute_animal_emotes = FALSE
 	var/autoconsume = FALSE
 	var/no_examine_blocks = FALSE
@@ -113,7 +123,10 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/no_language_icon = FALSE
 	var/no_redflash = FALSE
 	var/no_storyteller_events = FALSE
-	var/top_examine = FALSE
+	// [NEW-DAWN-EDIT] - DEFAULT PREFERENCES
+	// var/top_examine = FALSE // NEW-DAWN-EDIT - ORIGINAL
+	var/top_examine = TRUE
+	// [/NEW-DAWN-EDIT]
 	var/show_nsfw_clothed = FALSE
 
 	var/list/exp = list()
@@ -220,6 +233,8 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	/// Per-character theme override for examine panel viewers
 	var/examine_theme
 
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	// Vocal bark prefs
 	var/bark_id = "mutedc3"
 	var/bark_speed = 4
@@ -227,6 +242,8 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/bark_variance = 0.2
 	COOLDOWN_DECLARE(bark_previewing)
 	var/mute_barks = FALSE
+	*/
+	// [/NEW-DAWN-EDIT]
 
 /datum/preferences/New(client/C)
 	parent = C

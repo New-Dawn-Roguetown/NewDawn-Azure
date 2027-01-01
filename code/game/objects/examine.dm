@@ -58,6 +58,12 @@
 	if(mailedto && !istype(src, /obj/item/paper) && !istype(src, /obj/item/smallDelivery))
 		. += span_small("It's addressed to [mailedto].")
 
+// [NEW-DAWN-ADD] - ITEM DETAILS
+	. += get_item_notices(user)
+
+/obj/item/proc/get_item_details(mob/user)
+	. = list()
+// [/NEW-DAWN-ADD]
 	var/derived_cat = get_derived_category(type)
 	var/display_cat = derived_cat
 	if(derived_cat)
@@ -65,7 +71,9 @@
 		if(bucket && bucket != NAVIGATOR_BUCKET_REFUSED_FOOD && bucket != NAVIGATOR_BUCKET_REFUSED_BULK)
 			display_cat = bucket
 	var/list/quality_data = quality_examine_suffix()
-	var/cat_tag = display_cat ? "<b>[display_cat]</b>" : ""
+	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// var/cat_tag = display_cat ? "<b>[display_cat]</b>" : "" // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 
 	// The price traits gate ONLY the mammon value - category and quality are always shown.
 	var/value_line = "Value: Unknown"
@@ -81,9 +89,16 @@
 			value_line = "Value: ~[fumbled_value] mammon (uncertain)"
 
 	// Category always rides along with the value line.
-	. += span_info("[value_line][cat_tag ? " - [cat_tag]" : ""].")
+	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// . += span_info("[value_line][cat_tag ? " - [cat_tag]" : ""].") // NEW-DAWN-EDIT - ORIGINAL
+	. += format_item_detail(value_line)
+	if(display_cat)
+		. += format_item_detail("Category: [display_cat]")
+	// [/NEW-DAWN-EDIT]
 
 	if(quality_data)
+		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		/* NEW-DAWN-EDIT - ORIGINAL
 		switch(quality_data["style"])
 			if("warning")
 				. += span_warning("[quality_data["text"]].")
@@ -91,6 +106,9 @@
 				. += span_green("[quality_data["text"]].")
 			else
 				. += span_info("[quality_data["text"]].")
+		*/
+		. += format_item_detail(quality_data["text"], quality_data["style"])
+		// [/NEW-DAWN-EDIT]
 
 	var/list/seals = list()
 	if(atc_sealed)
@@ -118,9 +136,15 @@
 		var/list/craft_lines = list()
 		if(anvilrepair)
 			var/datum/skill/S = anvilrepair
-			craft_lines += "Repair: Hammer (<b>[initial(S.name)]</b>)"
+			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// craft_lines += "Repair: Hammer (<b>[initial(S.name)]</b>)" // NEW-DAWN-EDIT - ORIGINAL
+			craft_lines += "Repair: [initial(S.name)]"
+			// [/NEW-DAWN-EDIT]
 		if(sewrepair)
-			craft_lines += "Repair: Needle (<b>Sewing</b>)"
+			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// craft_lines += "Repair: Needle (<b>Sewing</b>)" // NEW-DAWN-EDIT - ORIGINAL
+			craft_lines += "Repair: Sewing"
+			// [/NEW-DAWN-EDIT]
 		if(salvage_result && salvage_amount && sewrepair)
 			var/atom/A = salvage_result
 			craft_lines += "Salvage: <b>[salvage_amount] [title_case(initial(A.name))]</b> (scissors)"
@@ -128,9 +152,21 @@
 			var/obj/item/smelted = smeltresult
 			craft_lines += "Smelt: <b>[title_case(initial(smelted.name))]</b>"
 		if(length(craft_lines))
-			. += span_info(craft_lines.Join(" - "))
+			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// . += span_info(craft_lines.Join(" - ")) // NEW-DAWN-EDIT - ORIGINAL
+			for(var/craft_line in craft_lines)
+				. += format_item_detail(craft_line)
+			// [/NEW-DAWN-EDIT]
 
-	. += span_info(weight_tier_examine_line())
+	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// . += span_info(weight_tier_examine_line()) // NEW-DAWN-EDIT - ORIGINAL
+	. += format_item_detail(weight_tier_examine_line())
+	// [/NEW-DAWN-EDIT]
+
+// [NEW-DAWN-ADD] - ITEM DETAILS
+/obj/item/proc/get_item_notices(mob/user)
+	. = list()
+// [/NEW-DAWN-ADD]
 
 	var/examine_highlight_status = get_examine_highlight_status()
 	if(examine_highlight_status)

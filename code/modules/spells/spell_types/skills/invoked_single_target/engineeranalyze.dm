@@ -23,7 +23,10 @@
 	//see the health of a structure, hopefully to be used for repairs or tracking down connected redstone structures
 	if(isstructure(targets[1]))
 		var/obj/structure/analyzedstructure = targets[1]
-		var/list/examination = list("<span class='info'>ø ------------ ø")
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+		var/list/examination = list()
+		// [/NEW-DAWN-EDIT]
 		examination += "☼ ANALYZING: [capitalize(analyzedstructure.name)] "
 		if (length(analyzedstructure.desc) > 1)
 			examination += "☼ Description: [capitalize(analyzedstructure.desc)] "
@@ -39,14 +42,20 @@
 					examination += "	- [attachedstructures.name] "
 			else
 				examination += "☼ NO ATTACHED STRUCTURES"
-		examination += "ø ------------ ø</span>"
-		to_chat(user, examination.Join("\n"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
+		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info(examination.Join("\n")))
+		// [/NEW-DAWN-EDIT]
 		return examination
 
 	//see the health of a wall, I hope this can be used for repair options in the future
 	if(isturf(targets[1]) && istype(targets[1], /turf/closed/wall/))
 		var/turf/closed/wall/analyzeturf = targets[1]
-		var/list/examination = list("<span class='info'>ø ------------ ø")
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+		var/list/examination = list()
+		// [/NEW-DAWN-EDIT]
 		examination += "☼ ANALYZING: [capitalize(analyzeturf.name)] "
 		if (length(analyzeturf.desc) > 1)
 			examination += "☼ Description: [capitalize(analyzeturf.desc)] "
@@ -55,8 +64,11 @@
 		else
 			healthpercent = (analyzeturf.turf_integrity/analyzeturf.max_integrity) * 100
 			examination += "☼ Integrity: [healthpercent]% ([analyzeturf.turf_integrity]/[analyzeturf.max_integrity]) "
-		examination += "ø ------------ ø</span>"
-		to_chat(user, examination.Join("\n"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
+		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info(examination.Join("\n")))
+		// [/NEW-DAWN-EDIT]
 		return examination
 	//engineers can check constructs for injuries
 	var/advanced = FALSE
@@ -74,12 +86,18 @@
 				continue
 			if(BP.status == BODYPART_ROBOTIC)
 				robotic = TRUE
-				var/list/examination = list("<span class='info'>ø ------------ ø")
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+				var/list/examination = list()
+				// [/NEW-DAWN-EDIT]
 				examination += "☼ ANALYZING: [BP.name] "
 				examination += "☼ Description: [BP.desc] "
 				examination += BP.check_for_injuries(user, advanced)
-				examination += "ø ------------ ø</span>"
-				to_chat(user, examination.Join("\n"))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
+				// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
+				to_chat_boxed(user, span_info(examination.Join("\n")))
+				// [/NEW-DAWN-EDIT]
 		return robotic
 	revert_cast()
 	return FALSE

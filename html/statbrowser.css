@@ -484,3 +484,68 @@ img {
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
+
+/* [NEW-DAWN-ADD] - EMOTE PANEL */
+.emote-toolbar {
+	display: flex;
+	gap: 4px;
+	margin-bottom: 6px;
+}
+
+.emote-toolbar .verb-search {
+	flex: 1;
+	min-width: 0;
+	margin: 0;
+}
+
+.emote-view,
+.emote-star {
+	flex: none;
+	padding: 0.2em 0.5em 0.1em;
+	border: 1px solid;
+	border-color: var(--tab-border);
+	background: var(--tab-grad);
+	box-shadow: var(--tab-inset);
+	color: var(--text-muted);
+	font-family: var(--font);
+	font-size: 12px;
+	letter-spacing: 0.03em;
+	cursor: pointer;
+}
+
+.emote-view:hover,
+.emote-star:hover {
+	background: var(--tab-hover-grad);
+	border-color: var(--tab-hover-border);
+	color: var(--text);
+}
+
+.emote-view[aria-pressed="true"] {
+	background: var(--tab-active-grad);
+	border-color: var(--tab-active-border);
+	color: var(--tab-active-text);
+}
+
+.emote-link {
+	flex: 1;
+	display: flex;
+	min-width: 0;
+}
+
+.emote-star {
+	margin: 1px 1px 1px 0;
+	padding: 0 0.3em;
+}
+
+.emote-star::before {
+	content: "\2606";
+}
+
+.emote-star[aria-pressed="true"] {
+	color: var(--tab-active-text);
+}
+
+.emote-star[aria-pressed="true"]::before {
+	content: "\2605";
+}
+/* [/NEW-DAWN-ADD] */

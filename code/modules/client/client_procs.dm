@@ -1299,6 +1299,9 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			continue
 		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
+	// [NEW-DAWN-ADD] - EMOTE PANEL
+	send_emote_favourites()
+	// [/NEW-DAWN-ADD]
 	stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
 
 /client/verb/fix_stat_panel()
@@ -1326,6 +1329,10 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			var/stat_text = stat_help_text(payload["stat"])
 			if(stat_text)
 				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
+		// [NEW-DAWN-ADD] - EMOTE PANEL
+		if("Emote-Favourite")
+			set_emote_favourite(payload["name"], payload["favourite"])
+		// [/NEW-DAWN-ADD]
 
 /// Attempts to make the client orbit the given object, for administrative purposes.
 /// If they are not an observer, will try to aghost them.

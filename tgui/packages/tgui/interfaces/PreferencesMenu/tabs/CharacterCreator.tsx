@@ -10,6 +10,12 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
+// [NEW-DAWN-ADD] - PREVIEW WINDOW
+import {
+  CharacterPreviewControls,
+  EMBEDDED_PREVIEW,
+} from '../components/CharacterPreviewControls';
+// [/NEW-DAWN-ADD]
 import { useConstantPrefs } from '../constant_data';
 import type { AllPagesData } from './CharacterCreator/data';
 import { SubtabAppearance } from './CharacterCreator/subtabs/Appearance';
@@ -140,6 +146,10 @@ const Sidebar = () => {
         <Stack.Item fontSize={1.2} style={{ wordBreak: 'break-all' }}>
           {real_name}
         </Stack.Item>
+        {/* [NEW-DAWN-ADD] - PREVIEW WINDOW */}
+        <CharacterPreviewControls />
+        {EMBEDDED_PREVIEW && (<>
+        {/* [/NEW-DAWN-ADD] */}
         <Stack.Item width={15} height={15}>
           {/* This needs to be turned off when there's a popup because otherwise it'll intersect */}
           {previewVisible ? (
@@ -203,6 +213,9 @@ const Sidebar = () => {
             </Stack.Item>
           </Stack>
         </Stack.Item>
+        {/* [NEW-DAWN-ADD] - PREVIEW WINDOW */}
+        </>)}
+        {/* [/NEW-DAWN-ADD] */}
         <Stack.Item>
           <Button
             fluid

@@ -21,8 +21,10 @@
 
 /mob/living/carbon/human/examine(mob/user)
 	. = list()
-	if(!user.client?.prefs?.top_examine)
-		. += span_info("ø ------------ ø")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// if(!user.client?.prefs?.top_examine) // NEW-DAWN-EDIT - ORIGINAL
+	// 	. += span_info("ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 	var/observer_privilege = isobserver(user)
 	var/t_He = p_they(TRUE)
 	var/t_his = p_their()
@@ -73,6 +75,9 @@
 
 	if(user.client?.prefs?.top_examine)
 		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
+	// [NEW-DAWN-ADD] - CHAT BOXES
+	var/divider_line = length(.)
+	// [/NEW-DAWN-ADD]
 
 	if(user != src && HAS_TRAIT(user, TRAIT_MATTHIOS_EYES) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		var/atom/item = get_most_expensive()
@@ -285,6 +290,8 @@
 	if(ears && !(SLOT_HEAD in obscured))
 		. += "[m3] [get_item_examine_label(ears, user)] on [m2] ears."
 
+	// [NEW-DAWN-EDIT] - SECOND RING SLOT
+	/* NEW-DAWN-EDIT - ORIGINAL
 	if(wear_ring && !(SLOT_RING in obscured))
 		var/str = "[m3] [wear_ring.generate_tooltip(wear_ring.get_examine_string(user))] on [m2] hands. "
 		if(is_smart && istype(wear_ring, /obj/item/clothing/ring/active))
@@ -297,6 +304,22 @@
 		if(is_stupid)
 			str = "[m3] some sort of ring!"
 		. += str
+	*/
+	for(var/obj/item/worn_ring in list(wear_ring, wear_ring_l))
+		if(SLOT_RING in obscured)
+			break
+		var/str = "[m3] [worn_ring.generate_tooltip(worn_ring.get_examine_string(user))] on [m2] hands. "
+		if(is_smart && istype(worn_ring, /obj/item/clothing/ring/active))
+			var/obj/item/clothing/ring/active/AR = worn_ring
+			if(AR.cooldowny)
+				if(world.time < AR.cooldowny + AR.cdtime)
+					str += span_warning("It cannot activate again, yet.")
+				else
+					str += span_warning("It is ready to use.")
+		if(is_stupid)
+			str = "[m3] some sort of ring!"
+		. += str
+	// [/NEW-DAWN-EDIT]
 
 	if(wear_wrists && !(SLOT_WRISTS in obscured))
 		var/str = "[m3] [wear_wrists.generate_tooltip(wear_wrists.get_examine_string(user))] on [m2] wrists."
@@ -694,6 +717,10 @@
 	if(!isnull(trait_exam))
 		. += trait_exam
 
+	// [NEW-DAWN-ADD] - CHAT BOXES
+	if(!user.client?.prefs?.top_examine)
+		divider_line = length(.)
+	// [/NEW-DAWN-ADD]
 	if(!user.client?.prefs?.top_examine)
 		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
 
@@ -710,6 +737,9 @@
 					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! SLAY THEM!\"</i>")
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
+	// [NEW-DAWN-ADD] - CHAT BOXES
+	insert_examine_divider(., divider_line)
+	// [/NEW-DAWN-ADD]
 
 /// Zombies always show up as deadites to others, even behind masks. OOC hint, not metagaming: you can very clearly tell what this abomination is.
 /mob/living/carbon/human/proc/deadite_examine()
@@ -723,12 +753,18 @@
 	var/ssd_examine_text = get_ssd_examine_text(m3)
 	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
-		. += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.")
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// . += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("This is <EM>[name]</EM>.")
+		// [/NEW-DAWN-EDIT]
 		. += deadite_examine()
 		if(ssd_examine_text)
 			. += ssd_examine_text
 	else if(obscure_name && !client?.prefs?.masked_examine)
-		. += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.")
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// . += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.") // NEW-DAWN-EDIT - ORIGINAL
+		. += span_info("This is an unknown <EM>[name]</EM>.")
+		// [/NEW-DAWN-EDIT]
 		. += deadite_examine()
 		if(ssd_examine_text)
 			. += ssd_examine_text
@@ -780,18 +816,36 @@
 
 		if ((valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
 			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
+				// [/NEW-DAWN-EDIT]
 			else if(used_title)
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
+				// [/NEW-DAWN-EDIT]
 			else
-				. += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+				// [/NEW-DAWN-EDIT]
 		else
 			if(display_as_wanderer)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("This is <EM>[used_name]</EM>, the wandering [race_name]."))
+				// [/NEW-DAWN-EDIT]
 			else if(used_title)
-				. += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("This is <EM>[used_name]</EM>, the [race_name] [used_title]."))
+				// [/NEW-DAWN-EDIT]
 			else
-				. += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name]."))
+				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// . += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
+				. += (span_info("This is the <EM>[used_name]</EM>, the [race_name]."))
+				// [/NEW-DAWN-EDIT]
 
 		if(HN && HN.identity.name == "Unknown")
 			. += (span_redtext("Surely they must have a name, but... I can't seem to recall it?")) // freaky
@@ -1217,11 +1271,20 @@
 	if(HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 		return
 	if(HAS_TRAIT(src, TRAIT_FREEMAN) && HAS_TRAIT(examiner, TRAIT_FREEMAN))
-		heretic_text += "⚖️"
+		// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+		// heretic_text += "⚖️" // NEW-DAWN-EDIT - ORIGINAL
+		heretic_text += "⚖︎"
+		// [/NEW-DAWN-EDIT]
 	if((HAS_TRAIT(src, TRAIT_FEYTOUCHED) || HAS_TRAIT(src, TRAIT_FEYBOUND)) && (HAS_TRAIT(examiner, TRAIT_ANCIENT_HAG) || HAS_TRAIT(examiner, TRAIT_FEYTOUCHED) || HAS_TRAIT(examiner, TRAIT_FEYBOUND)))
-		heretic_text += "🌿"
+		// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+		// heretic_text += "🌿" // NEW-DAWN-EDIT - ORIGINAL
+		heretic_text += "❧"
+		// [/NEW-DAWN-EDIT]
 	if(HAS_TRAIT(src, TRAIT_ANCIENT_HAG) && (HAS_TRAIT(examiner, TRAIT_ANCIENT_HAG) || HAS_TRAIT(examiner, TRAIT_FEYTOUCHED) || HAS_TRAIT(examiner, TRAIT_FEYBOUND)))
-		heretic_text += "🌳"
+		// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+		// heretic_text += "🌳" // NEW-DAWN-EDIT - ORIGINAL
+		heretic_text += "♣︎"
+		// [/NEW-DAWN-EDIT]
 
 	return heretic_text
 

@@ -269,6 +269,8 @@ export type IdentityData = {
   voice_pack: string;
   voice_pitch: number;
 
+  // [NEW-DAWN-EDIT] - BARKS
+  /* NEW-DAWN-EDIT - ORIGINAL
   bark_id: string;
   bark_name: string;
   bark_speed: number;
@@ -280,6 +282,8 @@ export type IdentityData = {
   bark_variance: number;
   min_bark_variance: number;
   max_bark_variance: number;
+  */
+  // [/NEW-DAWN-EDIT]
 
   char_toggles: CharToggle[];
 

@@ -399,6 +399,10 @@
 		items += shoes
 	if(wear_ring)
 		items += wear_ring
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	if(wear_ring_l)
+		items += wear_ring_l
+	// [/NEW-DAWN-ADD]
 	if(wear_wrists)
 		items += wear_wrists
 	if(wear_armor)

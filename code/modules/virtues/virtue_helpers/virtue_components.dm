@@ -2,10 +2,14 @@
 #define ALTER_EGO_VOICE_INDEX 9
 
 /datum/component/alter_ego
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	/// Vocal bark captured when the alter ego was put on
 	var/natural_bark
 	// Vocal bark used while the alter ego is active
 	var/alter_bark
+	*/
+	// [/NEW-DAWN-EDIT]
 	/// Voice color captured when the alter ego was put on
 	var/natural_color
 	/// Voice color used while the alter ego is active
@@ -33,13 +37,19 @@
 /datum/component/alter_ego/proc/apply(state)
 	var/mob/living/carbon/human/H = parent
 	if(state)
-		natural_bark = H.vocal_bark_id
+		// [NEW-DAWN-EDIT] - BARKS
+		// natural_bark = H.vocal_bark_id // NEW-DAWN-EDIT - ORIGINAL
+		// [/NEW-DAWN-EDIT]
 		natural_color = H.voice_color
 		natural_voice = H.get_descriptor_of_slot(MOB_DESCRIPTOR_SLOT_VOICE, H.mob_descriptors)
 		natural_entry = H.custom_entry(ALTER_EGO_VOICE_INDEX)
 	active = state
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	if(alter_bark)
 		H.set_bark(active ? alter_bark : natural_bark)
+	*/
+	// [/NEW-DAWN-EDIT]
 	if(alter_color)
 		H.voice_color = active ? alter_color : natural_color
 	if(!alter_voice)
@@ -135,6 +145,8 @@
 	remove_verb(src, /mob/living/carbon/human/proc/alterego_voice)
 
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 /mob/living/carbon/human/proc/alterego_bark()
 	set name = "Alter Ego: Vocal Bark (Can only use Once!)"
 	set category = "RoleUnique.Virtue"
@@ -156,6 +168,8 @@
 
 	to_chat(src, span_notice("Alter ego vocal bark set."))
 	remove_verb(src, /mob/living/carbon/human/proc/alterego_bark)
+*/
+// [/NEW-DAWN-EDIT]
 
 /mob/living/carbon/human/proc/alterego_looks()
 	set name = "Alter Ego: Descriptors (Can only use Once!)"
@@ -182,7 +196,10 @@
 	set category = "RoleUnique.Virtue"
 
 	var/datum/component/alter_ego/ego = LoadComponent(/datum/component/alter_ego)
-	if(!ego.alter_bark && !ego.alter_color && !ego.alter_voice && !length(ego.alter_looks))
+	// [NEW-DAWN-EDIT] - BARKS
+	// if(!ego.alter_bark && !ego.alter_color && !ego.alter_voice && !length(ego.alter_looks)) // NEW-DAWN-EDIT - ORIGINAL
+	if(!ego.alter_color && !ego.alter_voice && !length(ego.alter_looks))
+	// [/NEW-DAWN-EDIT]
 		to_chat(src, span_info("I haven't shaped my alter ego yet."))
 		return
 	ego.apply(!ego.active)

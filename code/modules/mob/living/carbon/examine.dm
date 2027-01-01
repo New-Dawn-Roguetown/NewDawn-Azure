@@ -4,7 +4,10 @@
 	var/t_has = p_have()
 	var/t_is = p_are()
 
-	. = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>!")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// . = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>!") // NEW-DAWN-EDIT - ORIGINAL
+	. = list("<span class='info'>This is \a <EM>[src]</EM>!")
+	// [/NEW-DAWN-EDIT]
 	var/list/obscured = check_obscured_slots()
 
 	var/m1 = "[t_He] [t_is]"
@@ -106,6 +109,9 @@
 			else
 				. += span_warning("<B>[t_He] look[p_s()] stronger than I.</B>")
 
-	. += "✠ ------------ ✠</span>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// . += "✠ ------------ ✠</span>" // NEW-DAWN-EDIT - ORIGINAL
+	.[length(.)] += "</span>"
+	// [/NEW-DAWN-EDIT]
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)

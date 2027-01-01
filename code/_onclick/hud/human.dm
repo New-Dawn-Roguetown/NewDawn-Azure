@@ -172,14 +172,23 @@
 
 	build_hand_slots()
 
-	inv_box = new /atom/movable/screen/inventory()
-	inv_box.name = "ring"
-	inv_box.icon = ui_style
-	inv_box.icon_state = "ring"
-	inv_box.screen_loc = rogueui_ringr
-	inv_box.slot_id = SLOT_RING
+	// [NEW-DAWN-EDIT] - SECOND RING SLOT
+	// inv_box = new /atom/movable/screen/inventory() // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.name = "ring" // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.icon = ui_style // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.icon_state = "ring" // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.screen_loc = rogueui_ringr // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.slot_id = SLOT_RING // NEW-DAWN-EDIT - ORIGINAL
+	// inv_box.hud = src // NEW-DAWN-EDIT - ORIGINAL
+	// static_inventory += inv_box // NEW-DAWN-EDIT - ORIGINAL
+	inv_box = new /atom/movable/screen/inventory/ring()
 	inv_box.hud = src
 	static_inventory += inv_box
+
+	inv_box = new /atom/movable/screen/inventory/ring/left()
+	inv_box.hud = src
+	static_inventory += inv_box
+	// [/NEW-DAWN-EDIT]
 
 	inv_box = new /atom/movable/screen/inventory()
 	inv_box.name = "wrists"
@@ -699,8 +708,16 @@
 			H.wear_shirt.screen_loc = rogueui_shirt
 			screenmob.client.screen += H.wear_shirt
 		if(H.wear_ring)
-			H.wear_ring.screen_loc = rogueui_ringr
+			// [NEW-DAWN-EDIT] - SECOND RING SLOT
+			// H.wear_ring.screen_loc = rogueui_ringr // NEW-DAWN-EDIT - ORIGINAL
+			H.wear_ring.screen_loc = rogueui_ringr_item
+			// [/NEW-DAWN-EDIT]
 			screenmob.client.screen += H.wear_ring
+		// [NEW-DAWN-ADD] - SECOND RING SLOT
+		if(H.wear_ring_l)
+			H.wear_ring_l.screen_loc = rogueui_ringl_item
+			screenmob.client.screen += H.wear_ring_l
+		// [/NEW-DAWN-ADD]
 		if(H.wear_wrists)
 			H.wear_wrists.screen_loc = rogueui_wrists
 			screenmob.client.screen += H.wear_wrists

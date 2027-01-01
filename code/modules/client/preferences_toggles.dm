@@ -29,6 +29,8 @@
 		prefs.save_preferences()
 		toggle_fullscreeny(prefs.toggles & TOGGLE_FULLSCREEN)
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/toggle_screenshake()
 	set category = "Preferences.Options"
 	set name = "Toggle Screen Shake"
@@ -39,6 +41,8 @@
 			to_chat(src, "Screen shake enabled.")
 		else
 			to_chat(src, "Screen shake disabled.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/toggle_action_buttons()
 	set category = "Preferences.Options"
@@ -140,6 +144,8 @@
 		else
 			to_chat(src, "Your messages will now be automatically punctuated.")
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/toggle_language_fonts()
 	set category = "Preferences.Options"
 	set name = "Toggle Language Fonts"
@@ -150,6 +156,8 @@
 			to_chat(src, "You will no longer see languages in their stylized fonts.")
 		else
 			to_chat(src, "You will now see languages in their stylized fonts.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/toggle_language_icon()
 	set category = "Preferences.Options"
@@ -162,6 +170,8 @@
 		else
 			to_chat(src, "You will now see the language icon in front of a language.")
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/toggle_redflash()
 	set category = "Preferences.Options"
 	set name = "Toggle Red Screen Flash"
@@ -172,6 +182,8 @@
 		if(istype(C))
 			C.update_damage_hud() // Fixes that the overlay is not removed when toggling if already present.
 		to_chat(src, "You will see the red flashing effect [prefs.no_redflash ? "less" : "more"] frequently.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/toggle_nsfwclothed()
 	set category = "Preferences.Examine"
@@ -233,6 +245,8 @@
 		prefs.save_preferences()
 	to_chat(src, "You will [prefs.combat_toggles & CMODE_STRIPPING ? "" : "not"] be able to open the strip menu in combat mode.")
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/cmode_erp()
 	set name = "Combat Mode ERP"
 	set category = "Preferences.Options"
@@ -241,6 +255,8 @@
 		prefs.combat_toggles ^= CMODE_ERP_BLOCK
 		prefs.save_preferences()
 	to_chat(src, "You will[prefs.combat_toggles & CMODE_ERP_BLOCK ? " not" : ""] be able to open the ERP panel in combat mode.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/antighost()
 	set name = "Toggle Antighost"
@@ -281,6 +297,8 @@
 
 	to_chat(src, "Your character will [text] voice their successful attacks.")
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/toggle_xptext() // Whether the user can see the balloon XP pop ups.
 	set category = "Preferences.Options"
 	set name = "Toggle XP Text"
@@ -288,7 +306,11 @@
 		prefs.combat_toggles ^= XP_TEXT
 		prefs.save_preferences()
 	to_chat(src, "You will[prefs.combat_toggles & XP_TEXT ? "" : " not"] see XP pop ups.")
+*/
+// [/NEW-DAWN-EDIT]
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/vocal_barks()
 	set name = "Toggle Vocal Barks"
 	set category = "Preferences.Audio"
@@ -297,6 +319,8 @@
 		prefs.mute_barks = !prefs.mute_barks
 		prefs.save_preferences()
 	to_chat(src, "You will [prefs.mute_barks ? "not " : ""]hear vocal barks.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/toggle_hitzonetext() // Whether the user can see a text popup for where they got hit.
 	set category = "Preferences.Options"
@@ -456,6 +480,8 @@
 	prefs.save_preferences()
 	to_chat(src, "You will [prefs.admin_chat_toggles & CHAT_ADMINSPAWN ? "see" : "not see any"] spawn logs.")
 
+// [NEW-DAWN-EDIT] - FIXED PREFERENCES
+/* NEW-DAWN-EDIT - ORIGINAL
 /client/verb/full_examine()
 	set category = "Preferences.Options"
 	set name = "Toggle Full Examine"
@@ -466,6 +492,8 @@
 			to_chat(src, "Examines will be fully shown.")
 		else
 			to_chat(src, "Examines will have some information behind dropdowns.")
+*/
+// [/NEW-DAWN-EDIT]
 
 /client/verb/toggle_showooc()
 	set category = "Preferences.Options"

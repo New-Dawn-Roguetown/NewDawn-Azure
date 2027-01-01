@@ -334,7 +334,9 @@ GLOBAL_LIST_EMPTY(fey_vessels)
 			else if(choice == "Alter Ego")
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_color)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_voice)
-				add_verb(recipient, /mob/living/carbon/human/proc/alterego_bark)
+				// [NEW-DAWN-EDIT] - BARKS
+				// add_verb(recipient, /mob/living/carbon/human/proc/alterego_bark) // NEW-DAWN-EDIT - ORIGINAL
+				// [/NEW-DAWN-EDIT]
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_looks)
 				add_verb(recipient, /mob/living/carbon/human/proc/alterego_swap)
 				recipient.AddComponent(/datum/component/alter_ego)

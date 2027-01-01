@@ -166,6 +166,9 @@ GLOBAL_LIST_EMPTY(fake_ckeys)
 	var/list/bot = list()
 	var/list/misc = list()
 	var/dat = {"
+	<!-- \[NEW-DAWN-ADD\] - THEME -->
+	[monochrome ? "" : new_dawn_theme_css()]
+	<!-- \[/NEW-DAWN-ADD\] -->
 	<head><style>
 		.manifest {border-collapse:collapse;}
 		.manifest td, th {border:1px solid [monochrome?"black":"#DEF; background-color:white; color:black"]; padding:.25em}

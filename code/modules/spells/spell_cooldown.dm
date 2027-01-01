@@ -1747,7 +1747,10 @@
 
 /// Examine the spell when shift-clicking the action button.
 /datum/action/cooldown/spell/proc/examine(mob/user)
-	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>") // NEW-DAWN-EDIT - ORIGINAL
+	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
+	// [/NEW-DAWN-EDIT]
 	var/display_desc = get_display_desc(owner)
 	if(display_desc)
 		inspec += "\n[display_desc]"
@@ -1756,7 +1759,10 @@
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
-	to_chat(user, "[inspec.Join()]")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
+	to_chat_boxed(user, inspec.Join())
+	// [/NEW-DAWN-EDIT]
 
 /datum/action/cooldown/spell/get_display_desc(mob/user)
 	. = ..()

@@ -995,11 +995,37 @@ $plain-gods: (
 }
 
 .examine_block {
-  background: #1b1c1e;
-  border: 1px solid #a4bad6;
+  // [NEW-DAWN-EDIT] - CHAT BOXES
+  // background: #1b1c1e; // NEW-DAWN-EDIT - ORIGINAL
+  // border: 1px solid #a4bad6; // NEW-DAWN-EDIT - ORIGINAL
+  background: hsla(0, 0%, 100%, 0.02);
+  border: 1px solid hsla(0, 0%, 100%, 0.1);
+  // [/NEW-DAWN-EDIT]
   margin: 0.5em;
   padding: 0.5em 0.75em;
 }
+
+// [NEW-DAWN-ADD] - CHAT BOXES
+.examine_block hr {
+  margin: 0.5em 0;
+  border: none;
+  border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+}
+// [/NEW-DAWN-ADD]
+
+// [NEW-DAWN-ADD] - CHAT BOXES
+summary {
+  cursor: pointer;
+}
+
+summary::marker {
+  color: #777777;
+}
+
+details[open] > summary::marker {
+  color: #ffffff;
+}
+// [/NEW-DAWN-ADD]
 
 .examine_block .icon {
   width: 1.5em;
@@ -1054,31 +1080,49 @@ $plain-gods: (
 }
 
 .boxed_message {
-  background: hsl(220, 10%, 10%);
+  // [NEW-DAWN-EDIT] - CHAT BOXES
+  // background: hsl(220, 10%, 10%); // NEW-DAWN-EDIT - ORIGINAL
+  background: hsla(0, 0%, 100%, 0.02);
+  // [/NEW-DAWN-EDIT]
   border: var(--border-thickness-tiny) solid;
   border-left: var(--border-thickness-large) solid;
-  border-color: hsla(220, 40%, 75%, 0.25);
+  // [NEW-DAWN-EDIT] - CHAT BOXES
+  // border-color: hsla(220, 40%, 75%, 0.25); // NEW-DAWN-EDIT - ORIGINAL
+  border-color: hsla(0, 0%, 100%, 0.1);
+  // [/NEW-DAWN-EDIT]
   margin: var(--space-m) 0;
   padding: var(--space-m) var(--space-l);
   border-radius: var(--border-radius-medium);
 
   &.red_box {
-    background: hsl(0, 20%, 10%);
+    // [NEW-DAWN-EDIT] - CHAT BOXES
+    // background: hsl(0, 20%, 10%); // NEW-DAWN-EDIT - ORIGINAL
+    background: hsla(0, 100%, 50%, 0.03);
+    // [/NEW-DAWN-EDIT]
     border-color: hsla(0, 100%, 50%, 0.5);
   }
 
   &.green_box {
-    background: hsl(140, 20%, 10%);
+    // [NEW-DAWN-EDIT] - CHAT BOXES
+    // background: hsl(140, 20%, 10%); // NEW-DAWN-EDIT - ORIGINAL
+    background: hsla(120, 100%, 50%, 0.03);
+    // [/NEW-DAWN-EDIT]
     border-color: hsla(120, 100%, 50%, 0.5);
   }
 
   &.blue_box {
-    background: hsl(220, 20%, 10%);
+    // [NEW-DAWN-EDIT] - CHAT BOXES
+    // background: hsl(220, 20%, 10%); // NEW-DAWN-EDIT - ORIGINAL
+    background: hsla(225, 90%, 65%, 0.03);
+    // [/NEW-DAWN-EDIT]
     border-color: hsla(225, 90%, 65%, 0.5);
   }
 
   &.purple_box {
-    background: hsl(260, 25%, 12.5%);
+    // [NEW-DAWN-EDIT] - CHAT BOXES
+    // background: hsl(260, 25%, 12.5%); // NEW-DAWN-EDIT - ORIGINAL
+    background: hsla(260, 100%, 75%, 0.03);
+    // [/NEW-DAWN-EDIT]
     border-color: hsla(260, 100%, 75%, 0.5);
   }
 

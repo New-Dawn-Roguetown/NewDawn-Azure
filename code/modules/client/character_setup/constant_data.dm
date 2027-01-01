@@ -15,7 +15,9 @@
 		"MIN_VOICE_PITCH" = MIN_VOICE_PITCH,
 		"MAX_VOICE_PITCH" = MAX_VOICE_PITCH,
 		// Lists
-		"barksounds" = get_barksounds(),
+		// [NEW-DAWN-EDIT] - BARKS
+		// "barksounds" = get_barksounds(), // NEW-DAWN-EDIT - ORIGINAL
+		// [/NEW-DAWN-EDIT]
 		"charflaws" = get_charflaws(),
 		"classes" = get_classes(),
 		"combat_music" = get_combat_music(),
@@ -117,6 +119,8 @@ Add a new override in your modular folder that looks like this:
 	return data
 */
 
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 /datum/asset/json/preferences/proc/get_barksounds()
 	. = list()
 	for(var/id in GLOB.bark_list)
@@ -124,6 +128,8 @@ Add a new override in your modular folder that looks like this:
 		if(B::ignore)
 			continue
 		. += B::name
+*/
+// [/NEW-DAWN-EDIT]
 
 /datum/asset/json/preferences/proc/get_charflaws()
 	. = list()

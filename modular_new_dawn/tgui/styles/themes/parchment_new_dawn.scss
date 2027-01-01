@@ -1,0 +1,97 @@
+@use '~tgui/styles/themes/parchment_base' as *;
+
+.theme-parchment-new-dawn:root {
+  --p-tint-min: 0.62;
+  --p-tint-max: 1;
+  --p-tint-chroma: 0.4;
+
+  @include parchment-skin(
+    (
+      'bg': #000000,
+      'bg-light': #000000,
+      'bg-deep': #0b0b0b,
+      'bg-shadow': #2e2e2e,
+      'titlebar': #000000,
+      'ink': #bbbbbb,
+      'ink-soft': #949494,
+      'ink-faint': #858585,
+      'label': #949494,
+      'title': #949494,
+      'seal-red': #ff0000,
+      'seal-red-soft': #d70000,
+      'seal-green': #5f9a55,
+      'seal-blue': #a4aebb,
+      'seal-amber': #d09000,
+      'button-bg': rgba(148, 148, 148, 0.1),
+      'tab-active-bg': rgba(148, 148, 148, 0.25),
+      'card-bg': rgba(148, 148, 148, 0.06),
+      'card-shadow': rgba(0, 0, 0, 0.6),
+      'banner-bg': rgba(215, 0, 0, 0.2),
+      'banner-bg-soft': rgba(215, 0, 0, 0.12),
+      'badge-text': #ffffff,
+      'section': rgba(148, 148, 148, 0.05),
+      'section-shadow': none,
+      'titlebar-shadow': none,
+      'accent': rgba(148, 148, 148, 0.3),
+      'accent-bright': #949494,
+      'border': rgba(148, 148, 148, 0.3),
+      'line': #4b4b4b,
+      'rule': rgba(148, 148, 148, 0.4),
+      'control-bg': rgba(148, 148, 148, 0.1),
+      'hover-bg': rgba(164, 174, 187, 0.2),
+      'hover-border': #a4aebb,
+      'hover-shadow': none,
+      'active-bg': rgba(164, 174, 187, 0.3),
+      'active-shadow': inset 1px 1px 3px rgba(0, 0, 0, 0.75),
+      'selected-bg': rgba(148, 148, 148, 0.3),
+      'selected-border': #a4aebb,
+      'selected-text': #ffffff,
+      'field-bg': #0b0b0b,
+      'selection-bg': rgba(164, 174, 187, 0.4),
+      'disabled': #5e5e5e,
+      'scrollbar-thumb': #4b4b4b,
+      'glow': transparent,
+      'close': #949494,
+      'close-hover': #ffffff,
+      'close-hover-bg': rgba(215, 0, 0, 0.4),
+      'link': #a4aebb,
+      'link-visited': #a4aebb,
+      'link-hover': #ffffff,
+    )
+  );
+
+  --font-family: 'New Dawn Body', Georgia, serif;
+  font-synthesis-weight: none;
+  --p-font-family: 'New Dawn Body', 'New Dawn Text', Georgia, serif;
+  --p-title-font: 'New Dawn Body', Georgia, serif;
+
+  --p-font-tiny: 13px;
+  --p-font-small: 13px;
+  --p-font-body: 14px;
+  --p-font-lead: 14px;
+  --p-font-title: 16px;
+  --p-font-head: 18px;
+
+  .TitleBar {
+    border-bottom: 2px solid #161616;
+  }
+
+  .TitleBar__title {
+    font-family: var(--p-title-font);
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .Section__title {
+    font-weight: normal;
+    letter-spacing: normal;
+  }
+
+  .Section__titleText {
+    font-family: var(--p-title-font);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

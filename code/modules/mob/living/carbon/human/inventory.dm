@@ -18,6 +18,10 @@
 			return belt
 		if(SLOT_RING)
 			return wear_ring
+		// [NEW-DAWN-ADD] - SECOND RING SLOT
+		if(SLOT_RING_L)
+			return wear_ring_l
+		// [/NEW-DAWN-ADD]
 		if(SLOT_WRISTS)
 			return wear_wrists
 		if(SLOT_MOUTH)
@@ -67,7 +71,11 @@
 		gloves,
 		shoes,
 		belt,
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// wear_ring, // NEW-DAWN-EDIT - ORIGINAL
 		wear_ring,
+		wear_ring_l,
+		// [/NEW-DAWN-EDIT]
 		wear_wrists,
 		l_store,
 		r_store,
@@ -120,6 +128,11 @@
 		if(SLOT_RING)
 			wear_ring = I
 			update_inv_wear_id()
+		// [NEW-DAWN-ADD] - SECOND RING SLOT
+		if(SLOT_RING_L)
+			wear_ring_l = I
+			update_inv_wear_id()
+		// [/NEW-DAWN-ADD]
 		if(SLOT_WRISTS)
 
 			wear_wrists = I
@@ -210,7 +223,13 @@
 
 	//Item is handled and in slot, valid to call callback, for this proc should always be true
 	if(!not_handled)
-		I.equipped(src, slot, initial)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// I.equipped(src, slot, initial) // NEW-DAWN-EDIT - ORIGINAL
+		var/equipped_slot = slot
+		if(slot == SLOT_RING_L)
+			equipped_slot = SLOT_RING
+		I.equipped(src, equipped_slot, initial)
+		// [/NEW-DAWN-EDIT]
 
 	if(hud_used)
 		hud_used.throw_icon?.update_icon()
@@ -290,6 +309,12 @@
 		wear_ring = null
 		if(!QDELETED(src))
 			update_inv_wear_id()
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	else if(I == wear_ring_l)
+		wear_ring_l = null
+		if(!QDELETED(src))
+			update_inv_wear_id()
+	// [/NEW-DAWN-ADD]
 	else if(I == wear_wrists)
 		wear_wrists = null
 		if(!QDELETED(src))

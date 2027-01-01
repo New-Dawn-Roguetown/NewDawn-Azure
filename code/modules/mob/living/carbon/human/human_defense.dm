@@ -165,6 +165,9 @@
 /mob/living/carbon/human/checkwornweight()
 	var/weight = 0
 	var/list/body_parts = list(head, wear_mask, wear_wrists, wear_shirt, wear_neck, wear_armor, wear_pants, back, gloves, shoes, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	body_parts += wear_ring_l
+	// [/NEW-DAWN-ADD]
 	for(var/bp in body_parts)
 		if(!bp)
 			continue
@@ -540,6 +543,10 @@
 				damaged += .
 			if(wear_ring)
 				inventory_items_to_kill += wear_ring
+			// [NEW-DAWN-ADD] - SECOND RING SLOT
+			if(wear_ring_l)
+				inventory_items_to_kill += wear_ring_l
+			// [/NEW-DAWN-ADD]
 			if(r_store)
 				inventory_items_to_kill += r_store
 			if(l_store)
@@ -644,7 +651,10 @@
 	return ..()
 
 /mob/living/carbon/human/proc/check_for_injuries(mob/user = src, advanced = FALSE, silent = FALSE)
-	var/list/examination = list("<span class='info'>ø ------------ ø")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+	var/list/examination = list()
+	// [/NEW-DAWN-EDIT]
 	var/m1
 	var/deep_examination = advanced
 	if(user == src)
@@ -704,17 +714,25 @@
 			continue
 		examination += bodypart.check_for_injuries(user, deep_examination)
 
-	examination += "ø ------------ ø</span>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 	if(has_status_effect(/datum/status_effect/zombie_infection) || infected)
 		examination += span_boldwarning("[m1] slowly rotting away.")
 
 	if(!silent)
-		to_chat(user, examination.Join("\n"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info(examination.Join("\n")))
+		// [/NEW-DAWN-EDIT]
 	return examination
 
 /mob/living/carbon/human/proc/check_limb_for_injuries(mob/user = src, choice = BODY_ZONE_CHEST, advanced = FALSE, silent = FALSE)
 	choice = check_zone(choice)
-	var/list/examination = list("<span class='info'>ø ------------ ø")
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
+	var/list/examination = list()
+	// [/NEW-DAWN-EDIT]
 	var/deep_examination = advanced
 	if(user == src)
 		if(!deep_examination)
@@ -734,9 +752,14 @@
 		examination += examined_part.check_for_injuries(user, advanced)
 	else
 		examination += span_info("☼ [capitalize(parse_zone(choice))]: <span class='deadsay'><B>MISSING</B></span>")
-	examination += "ø ------------ ø</span>"
+	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
+	// [/NEW-DAWN-EDIT]
 	if(!silent)
-		to_chat(user, examination.Join("\n"))
+		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
+		to_chat_boxed(user, span_info(examination.Join("\n")))
+		// [/NEW-DAWN-EDIT]
 	return examination
 
 /mob/living/carbon/human/damage_clothes(damage_amount, damage_type = BRUTE, damage_flag = 0, def_zone)
@@ -811,6 +834,9 @@
 			if(BODY_ZONE_PRECISE_R_FOOT)
 				def_zone = BODY_ZONE_R_LEG
 	var/list/body_parts = list(skin_armor, head, wear_mask, wear_wrists, gloves, wear_neck, cloak, wear_armor, wear_shirt, shoes, wear_pants, backr, backl, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	body_parts += wear_ring_l
+	// [/NEW-DAWN-ADD]
 	for(var/bp in body_parts)
 		if(!bp)
 			continue
@@ -843,6 +869,9 @@
 			if(BODY_ZONE_PRECISE_R_FOOT)
 				def_zone = BODY_ZONE_R_LEG
 	var/list/body_parts = list(skin_armor, head, wear_mask, wear_wrists, gloves, wear_neck, cloak, wear_armor, wear_shirt, shoes, wear_pants, backr, backl, belt, s_store, glasses, ears, wear_ring) //Everything but pockets. Pockets are l_store and r_store. (if pockets were allowed, putting something armored, gloves or hats for example, would double up on the armor)
+	// [NEW-DAWN-ADD] - SECOND RING SLOT
+	body_parts += wear_ring_l
+	// [/NEW-DAWN-ADD]
 	var/list/used_armor = list()
 	for(var/bp in body_parts)
 		if(!bp)

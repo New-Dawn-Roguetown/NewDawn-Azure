@@ -37,6 +37,8 @@
 		"voice_pack" = voice_pack,
 		"voice_pitch" = voice_pitch,
 
+		// [NEW-DAWN-EDIT] - BARKS
+		/* NEW-DAWN-EDIT - ORIGINAL
 		"bark_id" = bark_id,
 		"bark_name" = null,
 		"bark_speed" = bark_speed,
@@ -48,6 +50,8 @@
 		"bark_variance" = bark_variance,
 		"min_bark_variance" = null,
 		"max_bark_variance" = null,
+		*/
+		// [/NEW-DAWN-EDIT]
 
 		"char_toggles" = list(),
 
@@ -89,6 +93,8 @@
 	data["selected_faith"] = selected_faith.name
 	data["selected_patron"] = selected_patron.name
 
+	// [NEW-DAWN-EDIT] - BARKS
+	/* NEW-DAWN-EDIT - ORIGINAL
 	var/datum/bark/B = GLOB.bark_list[bark_id]
 	data["bark_name"] = B::name
 
@@ -98,6 +104,8 @@
 	data["max_bark_pitch"] = B::maxpitch
 	data["min_bark_variance"] = B::minvariance
 	data["max_bark_variance"] = B::maxvariance
+	*/
+	// [/NEW-DAWN-EDIT]
 
 	var/list/toggles_data = list()
 	for(var/list/entry as anything in GLOB.char_toggles)

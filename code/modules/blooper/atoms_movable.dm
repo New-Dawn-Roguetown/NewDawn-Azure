@@ -1,3 +1,5 @@
+// [NEW-DAWN-EDIT] - BARKS
+/* NEW-DAWN-EDIT - ORIGINAL
 /* Originally written by Bhijn & Myr on Citadel[1], with various other contributions since- see the Splurt & Citadel github for a full list of contributors.
 [1]https://github.com/Citadel-Station-13/Citadel-Station-13/pull/15677
 */
@@ -81,3 +83,5 @@
 						falloff = 1,
 						S = vocal_bark,
 		)
+*/
+// [/NEW-DAWN-EDIT]

@@ -14,7 +14,10 @@ export type PinData = {
 type ActFn = (action: string, params?: Record<string, unknown>) => void;
 
 export const pinGlyph = (scope?: string): string =>
-  scope === 'saved' ? '📌' : scope === 'round' ? '★' : '☆';
+  // [NEW-DAWN-EDIT] - TEXT SYMBOLS
+  // scope === 'saved' ? '📌' : scope === 'round' ? '★' : '☆'; // NEW-DAWN-EDIT - ORIGINAL
+  scope === 'saved' ? '⚑' : scope === 'round' ? '★' : '☆';
+// [/NEW-DAWN-EDIT]
 
 export const pinTitle = (scope?: string): string =>
   scope === 'saved'

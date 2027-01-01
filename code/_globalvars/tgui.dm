@@ -1,5 +1,8 @@
 GLOBAL_DATUM(changelog_tgui, /datum/changelog)
 GLOBAL_LIST_INIT(tgui_themes, list(
+	// [NEW-DAWN-ADD] - THEMES
+	"new_dawn" = "New Dawn",
+	// [/NEW-DAWN-ADD]
 	"azure_default" = "Ascendant",
 	"azure_ascendant" = "New Ascendant",
 	"azure_green" = "Oaken",
@@ -12,6 +15,9 @@ GLOBAL_LIST_INIT(tgui_themes, list(
 ))
 
 GLOBAL_LIST_INIT(parchment_skins, list(
+	// [NEW-DAWN-ADD] - THEMES
+	"new_dawn" = "New Dawn",
+	// [/NEW-DAWN-ADD]
 	"vellum" = "Vellum",
 	"parchment" = "Parchment",
 	"leatherbound" = "Leatherbound",

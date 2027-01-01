@@ -531,7 +531,10 @@
 		active_item = TRUE
 		to_chat(user, span_red("'..the way of death, indiscriminate and total..'"))
 		user.change_stat(STATKEY_STR, 1)
-		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, REF(src))
+		// [/NEW-DAWN-EDIT]
 	return
 
 /obj/item/clothing/ring/statrontz/dropped(mob/living/user)
@@ -539,7 +542,10 @@
 	if(active_item)
 		to_chat(user, span_red("'..but without violence, what would stop evil from triumphing?'"))
 		user.change_stat(STATKEY_STR, -1)
-		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, REF(src))
+		// [/NEW-DAWN-EDIT]
 		active_item = FALSE
 	return
 
@@ -577,8 +583,14 @@
 		user.change_stat(STATKEY_CON, 1)
 		user.change_stat(STATKEY_WIL, 1)
 		user.change_stat(STATKEY_STR, 1)
-		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		ADD_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, REF(src))
+		// [/NEW-DAWN-EDIT]
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// ADD_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		ADD_TRAIT(user, TRAIT_INFINITE_STAMINA, REF(src))
+		// [/NEW-DAWN-EDIT]
 	return
 
 /obj/item/clothing/ring/statdorpel/dropped(mob/living/user)
@@ -592,8 +604,14 @@
 		user.change_stat(STATKEY_CON, -1)
 		user.change_stat(STATKEY_WIL, -1)
 		user.change_stat(STATKEY_STR, -1)
-		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, REF(src))
+		// [/NEW-DAWN-EDIT]
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// REMOVE_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC) // NEW-DAWN-EDIT - ORIGINAL
+		REMOVE_TRAIT(user, TRAIT_INFINITE_STAMINA, REF(src))
+		// [/NEW-DAWN-EDIT]
 		active_item = FALSE
 	return
 

@@ -10,7 +10,10 @@ import type { BooleanLike } from 'tgui-core/react';
 export interface PenisCustomizer extends CustomizerChoice {
   penis_size: string;
   penis_functional: BooleanLike;
-  sheath_type: string;
+  // [NEW-DAWN-EDIT] - GENITALS
+  // sheath_type: string; // NEW-DAWN-EDIT - ORIGINAL
+  sheath_type: string | null;
+  // [/NEW-DAWN-EDIT]
 }
 export const FeatureChoicePenis = (props: { customizer: Customizer }) => {
   const { customizer } = props;
@@ -47,19 +50,23 @@ export const FeatureChoicePenis = (props: { customizer: Customizer }) => {
             {penis_functional ? 'YES' : 'NO'}
           </Button>
         </LabeledGridList.Item>
-        <LabeledGridList.Item label="Sheath">
-          <Button
-            fluid
-            onClick={() =>
-              act('change_customizer', {
-                customizer: customizer.type,
-                customizer_task: 'sheath_type',
-              })
-            }
-          >
-            {sheath_type}
-          </Button>
-        </LabeledGridList.Item>
+        {/* [NEW-DAWN-EDIT] - GENITALS */}
+        {!!sheath_type && (
+          <LabeledGridList.Item label="Sheath">
+            <Button
+              fluid
+              onClick={() =>
+                act('change_customizer', {
+                  customizer: customizer.type,
+                  customizer_task: 'sheath_type',
+                })
+              }
+            >
+              {sheath_type}
+            </Button>
+          </LabeledGridList.Item>
+        )}
+        {/* [/NEW-DAWN-EDIT] */}
       </LabeledGridList>
     </Stack.Item>
   );

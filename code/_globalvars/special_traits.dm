@@ -47,21 +47,20 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		apply_lastlegs_trait(character, player, MERCILESS_ROUND)
 	if(player.prefs.qsr_pref)
 		apply_qsr_trait(character, player)
-	character.mind.triumph_discount_remaining = donator_triumph_discount(get_donator_tier(player.ckey))
-	for(var/item_name in player.prefs.gear_list)
-		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-		if(!LI)
-			continue
-		// [NEW-DAWN-ADD] - TAT
-		if(character.tat_consume_loadout_item(LI))
-			continue
-		// [/NEW-DAWN-ADD]
-		if(LI.triumph_cost)
-			// Tag triumph cost items so that it is charged properly
-			character.mind.special_items["[LI.name][TRIUMPH_STASH_SUFFIX]"] = LI.path
-		else
-			character.mind.special_items[LI.name] = LI.path
-		character.mind.special_items_metadata[LI.name] = player.prefs.gear_list[item_name]
+	// [NEW-DAWN-EDIT] - LOADOUT
+	//character.mind.triumph_discount_remaining = donator_triumph_discount(get_donator_tier(player.ckey)) // NEW-DAWN-EDIT - ORIGINAL
+	//for(var/item_name in player.prefs.gear_list) // NEW-DAWN-EDIT - ORIGINAL
+	//	var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name] // NEW-DAWN-EDIT - ORIGINAL
+	//	if(!LI) // NEW-DAWN-EDIT - ORIGINAL
+	//		continue // NEW-DAWN-EDIT - ORIGINAL
+	//	if(LI.triumph_cost) // NEW-DAWN-EDIT - ORIGINAL
+	//		// Tag triumph cost items so that it is charged properly // NEW-DAWN-EDIT - ORIGINAL
+	//		character.mind.special_items["[LI.name][TRIUMPH_STASH_SUFFIX]"] = LI.path // NEW-DAWN-EDIT - ORIGINAL
+	//	else // NEW-DAWN-EDIT - ORIGINAL
+	//		character.mind.special_items[LI.name] = LI.path // NEW-DAWN-EDIT - ORIGINAL
+	//	character.mind.special_items_metadata[LI.name] = player.prefs.gear_list[item_name] // NEW-DAWN-EDIT - ORIGINAL
+	character.mind.stash_loadout(player.prefs, character)
+	// [/NEW-DAWN-EDIT]
 	var/datum/job/assigned_job = SSjob.GetJob(character.mind?.assigned_role)
 	if(assigned_job)
 		assigned_job.clamp_stats(character)

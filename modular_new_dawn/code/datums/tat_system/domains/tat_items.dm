@@ -26,6 +26,12 @@
 /datum/mind
 	var/list/tat_stash_keys = list()
 
+/obj/item
+	var/datum/loadout_item/tat_loadout_item
+
+/datum/tat_items
+	var/list/loadout_copies_left = list()
+
 /datum/mind/proc/tat_lock_stash_item(key, obj/item/I)
 	if(!(key in tat_stash_keys))
 		return
@@ -544,6 +550,20 @@
 		I.update_icon()
 		return
 
+/datum/tat_items/proc/find_loadout_item(item_path)
+	for(var/item_name in owner_build.owner_preferences?.gear_list)
+		var/datum/loadout_item/item = GLOB.loadout_items_by_name[item_name]
+		if(item?.path == item_path)
+			return item
+
+/datum/tat_items/proc/mark_loadout_copy(item_path, obj/item/I)
+	if(!loadout_copies_left[item_path])
+		return
+	loadout_copies_left[item_path]--
+	I.tat_loadout_item = find_loadout_item(item_path)
+	if(I.tat_loadout_item && !I.tat_loadout_item.keep_loadout_stats)
+		I.apply_loadout_reproduction()
+
 /datum/tat_items/proc/apply_paint_to_item(item_path, obj/item/I)
 	var/list/paint = item_paint[item_path]
 	if(!paint)
@@ -564,9 +584,10 @@
 		I.AddComponent(/datum/component/unsellable, "was brought along as personal gear")
 	apply_loadout_metadata(item_path, I)
 	apply_paint_to_item(item_path, I)
+	mark_loadout_copy(item_path, I)
 	return I
 
-/datum/tat_items/proc/add_item_path_to_mind_stash(mob/living/carbon/human/H, item_path)
+/datum/tat_items/proc/add_item_path_to_mind_stash(mob/living/carbon/human/H, item_path, datum/loadout_item/loadout_item)
 	ensure_runtime_item_entry(item_path)
 	var/base_name = get_entry(item_path)["name"]
 	var/key = base_name
@@ -576,6 +597,8 @@
 		index++
 	H.mind.special_items[key] = item_path
 	H.mind.tat_stash_keys += key
+	if(loadout_item)
+		H.mind.loadout_stash[key] = loadout_item
 	if(item_paint[item_path])
 		H.mind.special_items_metadata[key] = list(
 			"color" = item_paint[item_path]["primary"],
@@ -590,8 +613,9 @@
 			return
 	if(ispath(item_path, /obj/item/storage/belt/rogue/pouch/coins))
 		return
+	var/datum/loadout_item/loadout_item = I.tat_loadout_item
 	qdel(I)
-	add_item_path_to_mind_stash(H, item_path)
+	add_item_path_to_mind_stash(H, item_path, loadout_item)
 
 /datum/tat_items/proc/spawn_item_to_exact_slot_or_bag(mob/living/carbon/human/H, item_path, equip_slot)
 	var/obj/item/I = spawn_build_item(H, item_path)
@@ -663,6 +687,7 @@
 			add_item_path_to_mind_stash(H, item_path)
 
 /datum/tat_items/proc/apply_to_human(mob/living/carbon/human/H)
+	loadout_copies_left = build_loadout_granted_item_amounts()
 	var/list/assigned_slots = list()
 	for(var/item_path in item_loadout)
 		for(var/slot_id in item_loadout[item_path]["slots"])

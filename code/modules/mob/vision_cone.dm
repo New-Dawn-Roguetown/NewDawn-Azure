@@ -262,6 +262,9 @@
 /mob/proc/update_cone_show()
 	if(!client)
 		return
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	client.simple_shadows?.update()
+	// [/NEW-DAWN-ADD]
 	if(client.perspective != MOB_PERSPECTIVE)
 		// Show cone if we're looking at our head.
 		if(isdullahan(src))

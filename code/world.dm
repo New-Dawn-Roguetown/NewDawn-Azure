@@ -18,7 +18,7 @@
 	hub = "Exadv1.spacestation13"
 	// [NEW-DAWN-EDIT] - REBRAND
 	// name = "AZURE PEAK" // NEW-DAWN-EDIT - ORIGINAL
-	name = "NEW DAWN"
+	name = "New Dawn"
 	// [/NEW-DAWN-EDIT]
 	fps = 20
 #ifdef FIND_REF_NO_CHECK_TICK

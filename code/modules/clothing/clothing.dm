@@ -743,13 +743,23 @@ BLIND		// can't see anything
 			return examine_text
 
 	var/str
-	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
+	// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+	// str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>" // NEW-DAWN-EDIT - ORIGINAL
+	// str += "<b>BLOCK:</b> " // NEW-DAWN-EDIT - ORIGINAL
+	// str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | " // NEW-DAWN-EDIT - ORIGINAL
+	// str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | " // NEW-DAWN-EDIT - ORIGINAL
+	// str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]" // NEW-DAWN-EDIT - ORIGINAL
+	str += "<b>ABSORPTION:</b> [colorgrade_rating("⚒︎ Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
 	str += "<b>BLOCK:</b> "
-	str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]"
+	str += "[colorgrade_rating("⚔︎ Slash", armor.slash, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("† Stab", armor.stab, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("➶ Pierce", armor.piercing, elaborate = TRUE)]"
+	// [/NEW-DAWN-EDIT]
 	if(armor.fire > NONE)
-		str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)]"
+		// [NEW-DAWN-EDIT] - TEXT SYMBOLS
+		// str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)]" // NEW-DAWN-EDIT - ORIGINAL
+		str += "<br><b>RESIST:</b> [colorgrade_rating("♨︎ Fire", armor.fire, elaborate = TRUE)]"
+		// [/NEW-DAWN-EDIT]
 
 	if(examine_highlight_status)
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)

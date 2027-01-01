@@ -11,7 +11,10 @@
 	else if(ishuman(M))
 		var/mob/living/carbon/human/H = M
 		//if they are holding or wearing a card that has access, that works
-		if(check_access(H.get_active_held_item()) || src.check_access(H.wear_ring))
+		// [NEW-DAWN-EDIT] - SECOND RING SLOT
+		// if(check_access(H.get_active_held_item()) || src.check_access(H.wear_ring)) // NEW-DAWN-EDIT - ORIGINAL
+		if(check_access(H.get_active_held_item()) || check_access(H.wear_ring) || check_access(H.wear_ring_l))
+		// [/NEW-DAWN-EDIT]
 			return TRUE
 	else if(isanimal(M))
 		var/mob/living/simple_animal/A = M

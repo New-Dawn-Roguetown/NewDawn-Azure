@@ -12,6 +12,10 @@
 /turf/proc/reconsider_lights()
 	for(var/datum/lighting_corner/corner as anything in corners)
 		corner?.vis_update()
+	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
+	if(length(GLOB.simple_shadow_viewers))
+		update_simple_shadows()
+	// [/NEW-DAWN-ADD]
 
 /turf/proc/lighting_clear_overlay()
 	if (lighting_object)

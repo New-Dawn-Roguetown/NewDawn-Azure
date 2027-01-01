@@ -73,6 +73,11 @@
 		return
 	if(!html && !text)
 		CRASH("Empty or null string in to_chat proc call.")
+	// [NEW-DAWN-ADD] - CHAT BOXES
+	if(GLOB.chat_box_target && target == GLOB.chat_box_target)
+		GLOB.chat_box_lines += html
+		return
+	// [/NEW-DAWN-ADD]
 	if(target == world)
 		target = GLOB.clients
 

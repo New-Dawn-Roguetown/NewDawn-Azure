@@ -11,6 +11,16 @@ import {
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { useIncrementalLimit } from './common/IncrementalList';
+// [NEW-DAWN-ADD] - LOADOUT
+import {
+  buildLoadoutRows,
+  compareGroups,
+  LoadoutDescription,
+  LoadoutGroupRow,
+  type LoadoutRow,
+  useCollapsedGroups,
+} from './common/LoadoutGroups';
+// [/NEW-DAWN-ADD]
 import {
   BUTTON_BG,
   compactButtonStyle,
@@ -45,6 +55,10 @@ type LoadoutItem = {
   triumph_cost: number | null;
   color_channels: string[];
   preview_layers: PreviewLayer[] | null;
+  // [NEW-DAWN-ADD] - LOADOUT
+  display_name: string;
+  sub_category: string;
+  // [/NEW-DAWN-ADD]
 };
 
 const ITEM_ICON_SIZE = '32px';
@@ -55,18 +69,31 @@ const CATEGORY_SIDEBAR_WIDTH = '150px';
 const WINDOW_WIDTH = 900;
 const WINDOW_HEIGHT = 600;
 const CATEGORY_ORDER = [
-  'Hats',
-  'Cloaks',
-  'Shirts',
-  'Pants',
-  'Shoes',
+  // [NEW-DAWN-EDIT] - LOADOUT
+  // 'Hats', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Cloaks', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Shirts', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Pants', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Shoes', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Accessories', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Jewelry', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Tools', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Caparison', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Misc', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Triumphs', // NEW-DAWN-EDIT - ORIGINAL
+  // 'Donator', // NEW-DAWN-EDIT - ORIGINAL
+  'Headwear',
+  'Upperwear',
+  'Lowerwear',
+  'Footwear',
+  'Outerwear',
   'Accessories',
   'Jewelry',
   'Tools',
-  'Caparison',
   'Misc',
-  'Triumphs',
-  'Donator',
+  'Caparison',
+  'Kits',
+  // [/NEW-DAWN-EDIT]
 ];
 
 const ACTIVE_BG = 'var(--p-tab-active-bg)';
@@ -710,7 +737,10 @@ const DyeBar = (props: {
 
 const SavedLoadoutsTable = () => {
   const { act, data } = useBackend<Data>();
-  const { saved_loadouts, max_points } = data;
+  // [NEW-DAWN-EDIT] - LOADOUT
+  // const { saved_loadouts, max_points } = data; // NEW-DAWN-EDIT - ORIGINAL
+  const { saved_loadouts } = data;
+  // [/NEW-DAWN-EDIT]
 
   return (
     <Box p={1}>
@@ -723,9 +753,13 @@ const SavedLoadoutsTable = () => {
           <Table.Cell collapsing textAlign="center" style={headerCellStyle}>
             Items
           </Table.Cell>
+          {/* [NEW-DAWN-EDIT] - LOADOUT */}
+          {/* NEW-DAWN-EDIT - ORIGINAL
           <Table.Cell collapsing textAlign="center" style={headerCellStyle}>
             Cost
           </Table.Cell>
+          */}
+          {/* [/NEW-DAWN-EDIT] */}
           <Table.Cell collapsing style={headerCellStyle} />
         </Table.Row>
         {saved_loadouts.map((saved, index) => {
@@ -750,6 +784,8 @@ const SavedLoadoutsTable = () => {
               <Table.Cell collapsing textAlign="center" color={INK_SOFT}>
                 {saved ? saved.count : '-'}
               </Table.Cell>
+              {/* [NEW-DAWN-EDIT] - LOADOUT */}
+              {/* NEW-DAWN-EDIT - ORIGINAL
               <Table.Cell
                 collapsing
                 textAlign="center"
@@ -757,6 +793,8 @@ const SavedLoadoutsTable = () => {
               >
                 {saved ? `${saved.cost}pt` : '-'}
               </Table.Cell>
+              */}
+              {/* [/NEW-DAWN-EDIT] */}
               <Table.Cell collapsing>
                 <div style={savedActionsStyle}>
                   {saved && (
@@ -850,13 +888,18 @@ const LoadoutDisplay = () => {
     selected,
     total_cost,
     max_points,
-    total_triumph_cost,
-    effective_triumph_cost,
-    player_triumphs,
-    is_donator,
-    triumph_discount,
-    donator_bonus,
+    // [NEW-DAWN-EDIT] - LOADOUT
+    // total_triumph_cost, // NEW-DAWN-EDIT - ORIGINAL
+    // effective_triumph_cost, // NEW-DAWN-EDIT - ORIGINAL
+    // player_triumphs, // NEW-DAWN-EDIT - ORIGINAL
+    // is_donator, // NEW-DAWN-EDIT - ORIGINAL
+    // triumph_discount, // NEW-DAWN-EDIT - ORIGINAL
+    // donator_bonus, // NEW-DAWN-EDIT - ORIGINAL
+    // [/NEW-DAWN-EDIT]
   } = data;
+  // [NEW-DAWN-ADD] - LOADOUT
+  const { collapsed, toggle, toggleAll } = useCollapsedGroups();
+  // [/NEW-DAWN-ADD]
 
   const sortedCategories = [...categories].sort(compareCategories);
   const currentCategory = activeCategory || sortedCategories[0] || '';
@@ -881,15 +924,25 @@ const LoadoutDisplay = () => {
   const filteredItems = items
     .filter((item) => {
       if (search) {
-        return item.name.toLowerCase().includes(search.toLowerCase());
+        // [NEW-DAWN-EDIT] - LOADOUT
+        // return item.name.toLowerCase().includes(search.toLowerCase()); // NEW-DAWN-EDIT - ORIGINAL
+        return item.display_name.toLowerCase().includes(search.toLowerCase());
+        // [/NEW-DAWN-EDIT]
       }
       return showAll || item.category === currentCategory;
     })
     .sort((a, b) => {
-      if (showAll && a.category !== b.category) {
-        return compareCategories(a.category, b.category);
-      }
-      return a.name.localeCompare(b.name);
+      // [NEW-DAWN-EDIT] - LOADOUT
+      // if (showAll && a.category !== b.category) { // NEW-DAWN-EDIT - ORIGINAL
+      //   return compareCategories(a.category, b.category); // NEW-DAWN-EDIT - ORIGINAL
+      // } // NEW-DAWN-EDIT - ORIGINAL
+      // return a.name.localeCompare(b.name); // NEW-DAWN-EDIT - ORIGINAL
+      return (
+        compareCategories(a.category, b.category) ||
+        compareGroups(a.sub_category, b.sub_category) ||
+        a.display_name.localeCompare(b.display_name)
+      );
+      // [/NEW-DAWN-EDIT]
     });
 
   const outfitColors = Array.from(
@@ -914,12 +967,26 @@ const LoadoutDisplay = () => {
   const pinnedItems = selectedFirst
     ? filteredItems.filter((item) => selectedNames.has(item.name))
     : [];
-  const displayItems = selectedFirst
-    ? [
-        ...pinnedItems,
-        ...filteredItems.filter((item) => !selectedNames.has(item.name)),
-      ]
-    : filteredItems;
+  // [NEW-DAWN-EDIT] - LOADOUT
+  // const displayItems = selectedFirst // NEW-DAWN-EDIT - ORIGINAL
+  //   ? [ // NEW-DAWN-EDIT - ORIGINAL
+  //       ...pinnedItems, // NEW-DAWN-EDIT - ORIGINAL
+  //       ...filteredItems.filter((item) => !selectedNames.has(item.name)), // NEW-DAWN-EDIT - ORIGINAL
+  //     ] // NEW-DAWN-EDIT - ORIGINAL
+  //   : filteredItems; // NEW-DAWN-EDIT - ORIGINAL
+  const { rows, groupKeys } = buildLoadoutRows({
+    items: selectedFirst
+      ? filteredItems.filter((item) => !selectedNames.has(item.name))
+      : filteredItems,
+    selectedNames,
+    collapsed: search ? new Set<string>() : collapsed,
+    showCategory: showAll || !!search,
+  });
+  const displayItems: LoadoutRow<LoadoutItem>[] = [
+    ...pinnedItems.map((item) => ({ item })),
+    ...rows,
+  ];
+  // [/NEW-DAWN-EDIT]
 
   const { limit, sentinel } = useIncrementalLimit(
     displayItems.length,
@@ -930,8 +997,12 @@ const LoadoutDisplay = () => {
     ? []
     : Array.from(
         new Set(
-          displayItems.slice(0, limit).flatMap((item) =>
-            (item.preview_layers || [])
+          // [NEW-DAWN-EDIT] - LOADOUT
+          // displayItems.slice(0, limit).flatMap((item) => // NEW-DAWN-EDIT - ORIGINAL
+          displayItems.slice(0, limit).flatMap((row) =>
+            // (item.preview_layers || []) // NEW-DAWN-EDIT - ORIGINAL
+            (row.item?.preview_layers || [])
+            // [/NEW-DAWN-EDIT]
               .map((layer) => tintKey(layer.color))
               .filter((key): key is string => !!key),
           ),
@@ -950,6 +1021,15 @@ const LoadoutDisplay = () => {
             onChange={(val) => setSearch(val)}
           />
         </div>
+        {/* [NEW-DAWN-ADD] - LOADOUT */}
+        {groupKeys.length > 0 && !search && (
+          <ToggleButton
+            label="Collapse All"
+            active={groupKeys.every((key) => collapsed.has(key))}
+            onClick={() => toggleAll(groupKeys)}
+          />
+        )}
+        {/* [/NEW-DAWN-ADD] */}
         <ToggleButton
           label="Selected First"
           active={selectedFirst}
@@ -1010,6 +1090,8 @@ const LoadoutDisplay = () => {
                 <Table.Cell style={{ ...headerCellStyle, paddingLeft: '30px' }}>
                   Name
                 </Table.Cell>
+                {/* [NEW-DAWN-EDIT] - LOADOUT */}
+                {/* NEW-DAWN-EDIT - ORIGINAL
                 <Table.Cell
                   collapsing
                   textAlign="center"
@@ -1017,9 +1099,28 @@ const LoadoutDisplay = () => {
                 >
                   Cost
                 </Table.Cell>
+                */}
+                {/* [/NEW-DAWN-EDIT] */}
                 <Table.Cell style={headerCellStyle}>Description</Table.Cell>
               </Table.Row>
-              {displayItems.slice(0, limit).flatMap((item, index) => {
+              {/* [NEW-DAWN-EDIT] - LOADOUT */}
+              {/* {displayItems.slice(0, limit).flatMap((item, index) => { // NEW-DAWN-EDIT - ORIGINAL */}
+              {displayItems.slice(0, limit).flatMap((row, index) => {
+                if (row.group) {
+                  const { group } = row;
+                  return [
+                    pinnedItems.length > 0 && index === pinnedItems.length && (
+                      <ListDivider key="divider_rest" label="Not Selected" />
+                    ),
+                    <LoadoutGroupRow
+                      key={`group_${group.key}`}
+                      group={group}
+                      onToggle={() => toggle(group.key)}
+                    />,
+                  ];
+                }
+                const { item } = row;
+                // [/NEW-DAWN-EDIT]
                 const isSelected = selectedNames.has(item.name);
                 const meta = selectedMap.get(item.name);
                 const pinnedCount = pinnedItems.length;
@@ -1071,7 +1172,12 @@ const LoadoutDisplay = () => {
                         </Box>
                         {!compact && <ItemIcon layers={item.preview_layers} />}
                         <Box bold={isSelected} py={0.5}>
+                          {/* [NEW-DAWN-EDIT] - LOADOUT */}
+                          {/* NEW-DAWN-EDIT - ORIGINAL
                           {item.name}
+                          */}
+                          {item.display_name}
+                          {/* [/NEW-DAWN-EDIT] */}
                           {isSelected &&
                             (meta?.color ||
                               meta?.detail_color ||
@@ -1091,6 +1197,8 @@ const LoadoutDisplay = () => {
                         </Box>
                       </Box>
                     </Table.Cell>
+                    {/* [NEW-DAWN-EDIT] - LOADOUT */}
+                    {/* NEW-DAWN-EDIT - ORIGINAL
                     <Table.Cell collapsing color={INK_SOFT} textAlign="center">
                       {item.cost}pt
                       {item.triumph_cost ? (
@@ -1100,6 +1208,11 @@ const LoadoutDisplay = () => {
                       ) : null}
                     </Table.Cell>
                     <Table.Cell color={INK_SOFT}>{item.desc}</Table.Cell>
+                    */}
+                    <Table.Cell color={INK_SOFT}>
+                      <LoadoutDescription desc={item.desc} />
+                    </Table.Cell>
+                    {/* [/NEW-DAWN-EDIT] */}
                   </Table.Row>,
                   isSelected && (
                     <TweakRow
@@ -1128,8 +1241,15 @@ const LoadoutDisplay = () => {
             color={total_cost >= max_points ? SEAL_RED : INK}
             mr={1.5}
           >
+            {/* [NEW-DAWN-EDIT] - LOADOUT */}
+            {/* NEW-DAWN-EDIT - ORIGINAL
             Budget: {total_cost}/{max_points}
+            */}
+            Items: {total_cost}/{max_points}
+            {/* [/NEW-DAWN-EDIT] */}
           </Box>
+          {/* [NEW-DAWN-EDIT] - LOADOUT */}
+          {/* NEW-DAWN-EDIT - ORIGINAL
           <Box
             inline
             bold
@@ -1162,9 +1282,17 @@ const LoadoutDisplay = () => {
               Donator - +{donator_bonus} budget, {triumph_discount} TRI free
             </Box>
           )}
+          */}
+          {/* [/NEW-DAWN-EDIT] */}
           <div style={noteStyle}>
+            {/* [NEW-DAWN-EDIT] - LOADOUT */}
+            {/* NEW-DAWN-EDIT - ORIGINAL
             Free loadout items cannot be sold, smelted, or salvaged. Triumph
             items are exempt.
+            */}
+            Loadout items cannot be sold, smelted, or salvaged. Their armor and
+            weapon stats are reduced.
+            {/* [/NEW-DAWN-EDIT] */}
           </div>
           <div style={noteStyle}>
             Descriptions from the last {REMOVED_MEMORY} removed items are kept
