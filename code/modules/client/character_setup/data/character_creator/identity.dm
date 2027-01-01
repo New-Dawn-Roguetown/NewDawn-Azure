@@ -111,6 +111,10 @@
 	for(var/list/entry as anything in GLOB.char_toggles)
 		UNTYPED_LIST_ADD(toggles_data, entry + list("enabled" = !!(char_toggles & entry["flag"])))
 	data["char_toggles"] = toggles_data
+	// [NEW-DAWN-ADD] - ERP
+	data["defiant"] = defiant
+	data["defiant_desc"] = ERP_DEFIANT_DESC
+	// [/NEW-DAWN-ADD]
 
 	return data
 

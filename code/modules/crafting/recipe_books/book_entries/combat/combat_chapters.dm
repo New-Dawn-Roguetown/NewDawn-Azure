@@ -892,6 +892,8 @@
 	name = "18. Misc. Tips"
 
 /datum/book_entry/combat/misc/inner_book_html(mob/user)
+	// [NEW-DAWN-EDIT] - ERP
+	/* NEW-DAWN-EDIT - ORIGINAL
 	return {"
 		<div>
 		<p>Other advices</p>
@@ -902,6 +904,18 @@
 		</ul>
 		</div>
 	"}
+	*/
+	return {"
+		<div>
+		<p>Other advices</p>
+
+		<ul>
+			<li>Middle-Clicking at the groin while it is exposed will remove your underwear.</li>
+			<li>Middle-Click dragging yourself onto another player begins mechanical intimacy, provided you are both adults. Your middle-click intent must be unset for the drag to be read as such. Someone in combat mode can only be approached this way if you have grabbed them, or if they are tied up or buckled to a chair or bed. If their character is Defiant, which is the default and is set in the character menu, combat mode blocks it entirely.</li>
+		</ul>
+		</div>
+	"}
+	// [/NEW-DAWN-EDIT]
 
 
 /datum/book_entry/combat/looting

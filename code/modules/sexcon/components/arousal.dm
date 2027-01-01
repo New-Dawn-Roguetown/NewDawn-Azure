@@ -163,6 +163,13 @@
 	record_round_statistic(STATS_PLEASURES)
 
 /datum/component/arousal/proc/ejaculate()
+	// [NEW-DAWN-ADD] - ERP
+	var/datum/erp_link/link = get_primary_erp_link(parent)
+	if(link)
+		link.handle_climax(parent, src)
+		finish_erp_links_after_climax(parent)
+		return
+	// [/NEW-DAWN-ADD]
 	var/mob/living/mob = parent
 	var/list/parent_sessions = return_sessions_with_user(parent)
 	var/datum/sex_session/highest_priority = return_highest_priority_action(parent_sessions, parent)
@@ -365,6 +372,10 @@
 		return
 	if(prob(50))
 		return
+	// [NEW-DAWN-ADD] - ERP
+	if(user.client?.prefs?.erp_profile?.moaning == FALSE)
+		return
+	// [/NEW-DAWN-ADD]
 	var/chosen_emote
 	switch(arousal_amt)
 		if(0 to 5)
@@ -392,6 +403,11 @@
 	var/datum/sex_session/highest_priority = return_highest_priority_action(parent_sessions, parent)
 	if(pain_amt < PAIN_MILD_EFFECT && highest_priority?.doing_subtly)
 		be_quiet = TRUE
+	// [NEW-DAWN-ADD] - ERP
+	var/datum/erp_link/link = get_primary_erp_link(parent)
+	if(pain_amt < PAIN_MILD_EFFECT && link?.hidden)
+		be_quiet = TRUE
+	// [/NEW-DAWN-ADD]
 	last_moan = world.time
 	user.emote(chosen_emote, quiet = be_quiet)
 

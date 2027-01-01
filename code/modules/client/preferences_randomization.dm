@@ -91,6 +91,9 @@
 	statpack = new /datum/statpack/wildcard/fated
 	qsr_pref = initial(qsr_pref)
 	char_toggles = initial(char_toggles)
+	// [NEW-DAWN-ADD] - ERP
+	defiant = TRUE
+	// [/NEW-DAWN-ADD]
 	favorite_cuisine = initial(favorite_cuisine)
 	favorite_dish = initial(favorite_dish)
 	favorite_drink = initial(favorite_drink)

@@ -85,6 +85,8 @@
 	// Need to drag yourself to the target.
 	if(dragged != user)
 		return
+	// [NEW-DAWN-EDIT] - ERP
+	/* NEW-DAWN-EDIT - ORIGINAL
 	if(!(human_user.can_do_sex && target.can_do_sex))
 		to_chat(user, "<span class='warning'>I can't do this.</span>")
 		return
@@ -102,6 +104,9 @@
 		if(!user.cmode)
 			to_chat(user, "<span class='warning'>I'm already sexing.</span>")
 		return
+	*/
+	human_user.open_erp_panel(target)
+	// [/NEW-DAWN-EDIT]
 
 /proc/get_sex_session(mob/giver, mob/taker)
 	for(var/datum/sex_session/session as anything in GLOB.sex_sessions)

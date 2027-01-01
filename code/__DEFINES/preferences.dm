@@ -133,7 +133,11 @@ GLOBAL_LIST_INIT(clothespref_list, list(CLOTHES_M, CLOTHES_F)) // INSTRUCTIONS F
 GLOBAL_LIST_INIT(char_toggles, list(
 	list("flag" = CHAR_TOGGLE_DODGE, "name" = "Defense Style", "off" = "Parry", "on" = "Dodge", "desc" = "Determines whether your character starts with Parry or Dodge as their preferred defense stance."),
 	list("flag" = CHAR_TOGGLE_DNR, "name" = "Unrevivable", "off" = "No", "on" = "Yes", "desc" = "Prevents your character from being revived after death."),
+	// [NEW-DAWN-REMOVE] - ERP
+	/*
 	list("flag" = CHAR_TOGGLE_FREEUSE, "name" = "Free Use", "off" = "Off", "on" = "On", "desc" = "Determines whether Free Use is enabled by default in the ERP panel. Free Use enables your partner to bypass positioning and exposure checks.")
+	*/
+	// [/NEW-DAWN-REMOVE]
 ))
 
 // Voice types (LETHALSTONE)

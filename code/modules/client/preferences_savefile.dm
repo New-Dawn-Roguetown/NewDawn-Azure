@@ -161,6 +161,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["crt"]				>> crt
 	S["grain"]				>> grain
 	S["sexable"]			>> sexable
+	// [NEW-DAWN-ADD] - ERP
+	load_erp_profile(S)
+	// [/NEW-DAWN-ADD]
 	S["shake"]				>> shake
 	S["mastervol"]			>> mastervol
 	S["compliance_notifs"]  >> compliance_notifs
@@ -346,6 +349,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["crt"], crt)
 	WRITE_FILE(S["grain"], grain)
 	WRITE_FILE(S["sexable"], sexable)
+	// [NEW-DAWN-ADD] - ERP
+	save_erp_profile(S)
+	// [/NEW-DAWN-ADD]
 	WRITE_FILE(S["shake"], shake)
 	WRITE_FILE(S["mastervol"], mastervol)
 	WRITE_FILE(S["lastchangelog"], lastchangelog)
@@ -702,6 +708,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		S["dnr"] >> legacy_dnr
 		char_toggles = legacy_dnr ? CHAR_TOGGLE_DNR : NONE
 
+	// [NEW-DAWN-ADD] - ERP
+	load_defiant(S)
+	// [/NEW-DAWN-ADD]
+
 	S["update_mutant_colors"] >> update_mutant_colors
 	ooze_color_shifting = null
 	S["ooze_color_shifting"] >> ooze_color_shifting
@@ -1019,6 +1029,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	// [/NEW-DAWN-EDIT]
 
 	WRITE_FILE(S["char_toggles"] , char_toggles)
+	// [NEW-DAWN-ADD] - ERP
+	WRITE_FILE(S["defiant"], defiant)
+	// [/NEW-DAWN-ADD]
 	WRITE_FILE(S["update_mutant_colors"] , update_mutant_colors)
 	WRITE_FILE(S["headshot_link"] , headshot_link)
 	WRITE_FILE(S["headshot_artist_credit"] , headshot_artist_credit)

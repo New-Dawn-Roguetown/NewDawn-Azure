@@ -286,6 +286,10 @@ export type IdentityData = {
   // [/NEW-DAWN-EDIT]
 
   char_toggles: CharToggle[];
+  // [NEW-DAWN-ADD] - ERP
+  defiant: BooleanLike;
+  defiant_desc: string;
+  // [/NEW-DAWN-ADD]
 
   virtues: VirtueWithMetadata[];
 

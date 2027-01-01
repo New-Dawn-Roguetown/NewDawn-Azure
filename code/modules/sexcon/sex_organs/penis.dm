@@ -11,6 +11,9 @@
 	var/penis_type = PENIS_TYPE_PLAIN
 	var/penis_size = DEFAULT_PENIS_SIZE
 	var/functional = TRUE
+	// [NEW-DAWN-ADD] - ERP
+	var/manual_erect_state
+	// [/NEW-DAWN-ADD]
 
 /obj/item/organ/penis/get_cache_key()
 	return "[..()]-[sheath_type]-[erect_state]-[penis_size]"
@@ -46,6 +49,10 @@
 			new_state = ERECT_STATE_PARTIAL
 		if(36 to 100)
 			new_state = ERECT_STATE_HARD
+	// [NEW-DAWN-ADD] - ERP
+	if(!isnull(manual_erect_state))
+		new_state = manual_erect_state
+	// [/NEW-DAWN-ADD]
 	update_erect_state(new_state)
 
 /obj/item/organ/penis/proc/update_erect_state(new_state = ERECT_STATE_NONE)

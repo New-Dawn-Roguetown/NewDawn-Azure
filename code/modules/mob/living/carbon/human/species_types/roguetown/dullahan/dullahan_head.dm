@@ -13,6 +13,8 @@
 		return
 	if(dragged != user)
 		return
+	// [NEW-DAWN-EDIT] - ERP
+	/* NEW-DAWN-EDIT - ORIGINAL
 	if(!user.can_do_sex())
 		to_chat(user, "<span class='warning'>I can't do this.</span>")
 		return
@@ -29,6 +31,11 @@
 		log_combat(user, target, "tried unwanted ERP menu against")
 		return
 	user.start_sex_session(target)
+	*/
+	var/mob/living/carbon/human/human_user = user
+	if(istype(human_user))
+		human_user.open_erp_panel(target)
+	// [/NEW-DAWN-EDIT]
 
 // Attach head.
 /obj/item/bodypart/head/dullahan/melee_attack_chain(mob/living/carbon/human/user, mob/living/carbon/human/target, params)

@@ -130,6 +130,9 @@
 
 	character.d_intent = (char_toggles & CHAR_TOGGLE_DODGE) ? INTENT_DODGE : INTENT_PARRY
 	character.freeuse = !!(char_toggles & CHAR_TOGGLE_FREEUSE)
+	// [NEW-DAWN-ADD] - ERP
+	character.defiant = defiant
+	// [/NEW-DAWN-ADD]
 
 	if(parent)
 		var/list/L = get_player_curses(parent.ckey)

@@ -1,0 +1,305 @@
+$lust: #e05aa8;
+$lust-deep: #8a2472;
+$lust-pale: #f8cbe4;
+$violet-deep: #472a78;
+$gold: #e9c27c;
+$wound: #b5373f;
+$wound-deep: #4a1219;
+$muted: #b9a0bd;
+$edge: #552452;
+
+.ErpPanel {
+  .Window__contentPadding {
+    height: calc(100% - 1rem);
+  }
+
+  .Section {
+    border: 1px solid $edge;
+    border-bottom-color: $violet-deep;
+  }
+
+  .Tabs {
+    background: transparent;
+    border-bottom: 1px solid $edge;
+  }
+
+  .Tab--selected {
+    background: linear-gradient(to top, rgba($lust-deep, 0.75), transparent);
+    border-bottom: 2px solid $lust;
+    color: $lust-pale;
+  }
+
+  .Dropdown__control {
+    background-color: #241028;
+    border: 1px solid $edge;
+
+    &:hover {
+      border-color: $lust;
+    }
+  }
+
+  &__body {
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .Button.ErpPanel__stop,
+  &__stop.Button {
+    background-color: $wound-deep;
+    border-color: $wound;
+    color: #ffd9d9;
+    font-weight: bold;
+
+    &:hover {
+      background-color: #721b25;
+      border-color: #e0606a;
+    }
+
+    &.Button--disabled {
+      background-color: #1a1015;
+      border-color: #3a2430;
+      color: #85707a;
+    }
+  }
+
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    &--centered {
+      justify-content: center;
+    }
+  }
+
+  .Button.ErpPanel__pill {
+    margin: 0;
+    padding: 0 9px;
+
+    &.Button--selected {
+      border-color: $lust;
+      color: #fff;
+    }
+
+    &.ErpPanel__pill--extreme {
+      border-color: $wound;
+      color: #e8a0a4;
+
+      &.Button--selected {
+        background-color: $wound-deep;
+        color: #fff;
+      }
+    }
+  }
+
+  &__stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__stepperValue {
+    min-width: 84px;
+    text-align: center;
+    color: $lust-pale;
+  }
+
+  &__meter {
+    position: relative;
+    height: 22px;
+    margin-top: 4px;
+    overflow: hidden;
+    background: #120815;
+    border: 1px solid $edge;
+
+    &--clickable {
+      cursor: pointer;
+
+      &:hover {
+        border-color: $lust;
+      }
+    }
+
+    &--lust .ErpPanel__meterFill {
+      background: linear-gradient(
+        to right,
+        #4b2a86,
+        #85307f 35%,
+        #c0408f 75%,
+        #dc5aa6
+      );
+    }
+
+    &--pain .ErpPanel__meterFill {
+      background: linear-gradient(to right, $wound-deep, #8f2b33);
+    }
+  }
+
+  &__meterFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    transition: width 0.2s linear;
+  }
+
+  &__meterText {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px;
+    line-height: 20px;
+    color: #fff;
+    text-shadow: 0 0 3px #000, 0 0 3px #000;
+  }
+
+  &__browser {
+    height: calc(100vh - 430px);
+    min-height: 260px;
+  }
+
+  &__column {
+    flex: 0 0 112px;
+    min-width: 0;
+  }
+
+  .Button.ErpPanel__organ {
+    margin: 0 0 4px;
+
+    .Button__content {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  &__slots {
+    margin-left: auto;
+    color: $muted;
+
+    &--busy {
+      color: #e0787f;
+    }
+  }
+
+  &__action {
+    display: flex;
+    align-items: stretch;
+    margin-bottom: 3px;
+    background: rgba(#2d1230, 0.7);
+    border: 1px solid $edge;
+    border-left: 3px solid $lust;
+
+    &:hover {
+      background: rgba($lust-deep, 0.42);
+      border-color: $lust;
+    }
+
+    &--extreme {
+      border-left-color: $wound;
+    }
+
+    &--blocked,
+    &--blocked:hover {
+      background: rgba(#130e18, 0.8);
+      border-color: #2b1f33;
+      border-left-color: $violet-deep;
+    }
+  }
+
+  .Button.ErpPanel__actionButton {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    padding: 2px 8px;
+    border: none;
+    background: transparent;
+    white-space: normal;
+    opacity: 1;
+  }
+
+  &__actionName {
+    line-height: 1.4;
+    color: #f3dfee;
+  }
+
+  &__action--blocked &__actionName {
+    color: #9c8ba6;
+  }
+
+  &__reason {
+    line-height: 1.3;
+    font-size: 12px;
+    color: #b79be8;
+  }
+
+  .Button.ErpPanel__star {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    margin: 0;
+    border: none;
+    color: #6d5575;
+
+    &:hover {
+      color: $lust-pale;
+    }
+
+    &--active {
+      color: $gold;
+    }
+  }
+
+  &__card {
+    margin-bottom: 6px;
+    padding: 6px 8px;
+    background: rgba(#1c0c20, 0.8);
+    border: 1px solid $edge;
+    border-bottom-color: $violet-deep;
+  }
+
+  &__cardTitle {
+    font-weight: bold;
+    line-height: 1.5;
+    color: $lust-pale;
+  }
+
+  &__hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: $muted;
+  }
+
+  &__field {
+    margin-top: 4px;
+  }
+
+  &__fieldLabel {
+    flex: 0 0 104px;
+    color: $muted;
+  }
+
+  &__preview {
+    padding: 2px 8px;
+    border-left: 2px solid $lust;
+    font-style: italic;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    color: $lust-pale;
+  }
+
+  &__warning {
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    line-height: 1.4;
+    background: rgba($wound-deep, 0.5);
+    border: 1px solid $wound;
+    color: #f0c9cb;
+  }
+
+  &__empty {
+    padding: 12px;
+    text-align: center;
+    color: $muted;
+  }
+}

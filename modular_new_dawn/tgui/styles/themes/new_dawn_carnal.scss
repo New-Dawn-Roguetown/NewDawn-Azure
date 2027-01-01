@@ -1,0 +1,63 @@
+@use '~tgui/styles/themes/azure_base' as *;
+
+.theme-new_dawn_carnal:root {
+  @include azure-theme(
+    (
+      'base': #0c0610,
+      'base-light': #1e0b22,
+      'base-dark': #08050a,
+      'section': hsla(296, 45%, 7%, 0.72),
+      'section-title': #f2a3d0,
+      'text': #e0cde0,
+      'label': #b9a0bd,
+      'accent': #552452,
+      'accent-bright': #e05aa8,
+      'border': #241028,
+      'btn-text': #e0cde0,
+      'btn-selected': #8a2472,
+      'btn-disabled': #85708a,
+      'scrollbar-thumb': #66295f,
+      'glow': transparent,
+      'link': #f2a3d0,
+      'link-visited': #c3a6e6,
+      'link-hover': #ffffff,
+    ),
+    '../assets/azure_default/topbar_red.svg'
+  );
+
+  scrollbar-color: #66295f #0c0610;
+
+  .Layout__content {
+    background:
+      radial-gradient(
+        ellipse 90% 34% at 50% 0%,
+        rgba(#e05aa8, 0.32) 0%,
+        rgba(#8a2472, 0.16) 52%,
+        transparent 100%
+      ),
+      radial-gradient(
+        circle at 4% 103%,
+        rgba(#9a6be0, 0.34) 0%,
+        rgba(#472a78, 0.26) 20%,
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 101% 76%,
+        rgba(#e05aa8, 0.24) 0%,
+        rgba(#5e2390, 0.24) 15%,
+        transparent 36%
+      ),
+      #0c0610;
+  }
+
+  .TitleBar {
+    border-bottom: 2px solid #552452;
+    box-shadow: none;
+  }
+
+  .TitleBar__title,
+  .Section__titleText {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}

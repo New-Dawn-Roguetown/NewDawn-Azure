@@ -175,6 +175,13 @@
 				break
 			return CHARACTER_ACT_DATA_UPDATE
 
+		// [NEW-DAWN-ADD] - ERP
+		if("toggle_defiant")
+			toggle_defiant(user)
+			verbose_pref_log_change(user, "notice", "Defiant", defiant ? "Off" : "On", defiant ? "On" : "Off")
+			return CHARACTER_ACT_DATA_UPDATE
+		// [/NEW-DAWN-ADD]
+
 		if("set_culinary_axis")
 			set_culinary_axis(params["axis"], text2num(params["flag"]))
 			verbose_pref_log_notification(user, "notice", "Culinary axis [params["axis"]] changed")

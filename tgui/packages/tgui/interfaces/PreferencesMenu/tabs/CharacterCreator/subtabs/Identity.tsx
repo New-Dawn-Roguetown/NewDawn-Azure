@@ -660,7 +660,10 @@ const SubtabIdentityCardBark = () => {
 
 const SubtabIdentityCardToggles = () => {
   const { act, data } = useBackendStrict<IdentityData>();
-  const { char_toggles } = data;
+  // [NEW-DAWN-EDIT] - ERP
+  // const { char_toggles } = data; // NEW-DAWN-EDIT - ORIGINAL
+  const { char_toggles, defiant, defiant_desc } = data;
+  // [/NEW-DAWN-EDIT]
 
   return (
     <Section
@@ -691,6 +694,17 @@ const SubtabIdentityCardToggles = () => {
             </Button.Checkbox>
           </LabeledGridList.Item>
         ))}
+        {/* [NEW-DAWN-ADD] - ERP */}
+        <LabeledGridList.Item label="Defiant" tooltip={defiant_desc}>
+          <Button.Checkbox
+            fluid
+            checked={!!defiant}
+            onClick={() => act('toggle_defiant')}
+          >
+            {defiant ? 'On' : 'Off'}
+          </Button.Checkbox>
+        </LabeledGridList.Item>
+        {/* [/NEW-DAWN-ADD] */}
       </LabeledGridList>
     </Section>
   );
