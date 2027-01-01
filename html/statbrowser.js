@@ -800,6 +800,9 @@ function draw_verbs(cat) {
       content.appendChild(additions[cat]);
     }
   }
+  // [NEW-DAWN-ADD] - EMOTE GROUPS
+  if (lastVerbCat == 'Emotes') group_emotes();
+  // [/NEW-DAWN-ADD]
   filterVerbs();
 }
 

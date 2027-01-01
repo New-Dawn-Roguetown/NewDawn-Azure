@@ -1,0 +1,35 @@
+.emote-cell[data-emote-group] .grid-item-text {
+	color: var(--emote-colour);
+}
+
+.emote-cell[data-emote-group="gestures"] {
+	--emote-colour: #6fb583;
+}
+
+.emote-cell[data-emote-group="joy"] {
+	--emote-colour: #f7c5a6;
+}
+
+.emote-cell[data-emote-group="affection"] {
+	--emote-colour: #e68aa6;
+}
+
+.emote-cell[data-emote-group="sorrow"] {
+	--emote-colour: #7fcbd3;
+}
+
+.emote-cell[data-emote-group="anger"] {
+	--emote-colour: #e0645c;
+}
+
+.emote-cell[data-emote-group="body"] {
+	--emote-colour: #b5907c;
+}
+
+.emote-cell[data-emote-group="inhuman"] {
+	--emote-colour: #d6984a;
+}
+
+.emote-cell[data-emote-group="trials"] {
+	--emote-colour: #a8e3c2;
+}

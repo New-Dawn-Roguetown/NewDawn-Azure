@@ -442,8 +442,12 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	tgui_panel.initialize()
 	stat_panel.initialize(
 		inline_html = file("html/statbrowser.html"),
-		inline_js = file("html/statbrowser.js"),
-		inline_css = file("html/statbrowser.css"),
+		// [NEW-DAWN-EDIT] - EMOTE GROUPS
+		// inline_js = file("html/statbrowser.js"), // NEW-DAWN-EDIT - ORIGINAL
+		// inline_css = file("html/statbrowser.css"), // NEW-DAWN-EDIT - ORIGINAL
+		inline_js = get_statbrowser_script(),
+		inline_css = get_statbrowser_styles(),
+		// [/NEW-DAWN-EDIT]
 	)
 	apply_statbrowser_theme()
 	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS)
