@@ -127,7 +127,10 @@
 		var/datum/action/cooldown/spell/ability = new ability_type(src)
 		ability.Grant(src)
 
-/mob/living/simple_animal/hostile/retaliate/rogue/white_stag/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE)
+// [NEW-DAWN-EDIT] - VRCOMBAT
+// /mob/living/simple_animal/hostile/retaliate/rogue/white_stag/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE) // NEW-DAWN-EDIT - ORIGINAL
+/mob/living/simple_animal/hostile/retaliate/rogue/white_stag/apply_damage(damage = 0, damagetype = BRUTE, def_zone = null, blocked = FALSE, forced = FALSE, spread_damage = FALSE, bclass = null, wounds_handled = FALSE)
+// [/NEW-DAWN-EDIT]
 	. = ..()
 	if(damage > 5 && stat != DEAD)
 		apply_status_effect(/datum/status_effect/buff/white_rush)
