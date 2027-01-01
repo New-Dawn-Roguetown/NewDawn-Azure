@@ -79,7 +79,7 @@
 	if(current_charge)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += span_warning("The contraption has [current_charge] of [max_stored_charge] charges left.") // NEW-DAWN-EDIT - ORIGINAL
-		. += span_remains("The contraption has [current_charge] of [max_stored_charge] charges left.")
+		. += span_notice("The contraption has [current_charge] of [max_stored_charge] charges left.")
 		// [/NEW-DAWN-EDIT]
 		. += span_warning("It uses [initial(accepted_power_source.name)] or [initial(prime_power_source.name)] to function.")
 	else

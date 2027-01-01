@@ -36,7 +36,7 @@
 
 /atom/movable/screen/alert/status_effect/buff/residual_focus/examine_ui(mob/user)
 	var/datum/status_effect/buff/residual_focus/effect = attached_effect
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
 	// inspec += "<br><span class='notice'><b>[name]</b></span>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
@@ -45,7 +45,7 @@
 		inspec += "<br>[desc]"
 	if(istype(effect))
 		inspec += "<br><span class='notice'>Remaining energy to recover: [round(effect.pool, 0.1)]</span>"
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
 	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, inspec.Join())

@@ -295,7 +295,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 	if(!known_people.len)
 		return
 	known_people = sortList(known_people)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/contents = "<center>People that [name] knows:</center><BR>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/people = list()
 	// [/NEW-DAWN-EDIT]
@@ -322,11 +322,11 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 				known_people[P]["FJOB"] = (H.get_role_title() || "unknown")
 				fjob = known_people[P]["FJOB"]
 		if(fcolor && fjob)
-			// [NEW-DAWN-ADD] - CHAT BOXES
+			// [NEW-DAWN-ADD] - ROGUESTYLE
 			var/person = ""
 			// [/NEW-DAWN-ADD]
 			if (fheresy)
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// 	contents +="<B><font color=#f1d669>[fheresy]</font></B> " // NEW-DAWN-EDIT - ORIGINAL
 			// contents += "<B>[link ? "<a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_headshot;overridevisible=1'>" : ""]<font color=#[fcolor];text-shadow:0 0 10px #8d5958, 0 0 20px #8d5958, 0 0 30px #8d5958, 0 0 40px #8d5958, 0 0 50px #e60073, 0 0 60px #8d5958, 0 0 70px #8d5958;>[P]</font>[link ? "</a>" : ""]</B>[rumors ? " <a style='margin: 0px; padding: 0px;' href='?src=[REF(H)];task=view_rumours_gossip;'>?</a>" : ""]<BR>[fjob], [capitalize(fgender)], [fspecies], [fage]" // NEW-DAWN-EDIT - ORIGINAL
 			// contents += "<BR>" // NEW-DAWN-EDIT - ORIGINAL
@@ -341,7 +341,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 			people += person
 			// [/NEW-DAWN-EDIT]
 
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/datum/browser/popup = new(user, "PEOPLEIKNOW", "", 260, 400) // NEW-DAWN-EDIT - ORIGINAL
 	// popup.set_content(contents) // NEW-DAWN-EDIT - ORIGINAL
 	// popup.open() // NEW-DAWN-EDIT - ORIGINAL

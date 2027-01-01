@@ -112,9 +112,6 @@ GLOBAL_LIST_INIT(canonical_integrity_zones, list(
 		sync_zone_basis()
 	return zone_integrity[zone]
 
-/// Integrity fraction: the ONE definition of "how intact is this", used everywhere.
-/// 1 = pristine, 0 = broken. Non-zoned items break at integrity_failure, so the fraction is
-/// measured over the usable range above that threshold. Zones break at 0, so a zone's raw ratio already fits.
 /obj/item/proc/get_integrity_fraction()
 	if(obj_broken || !max_integrity)
 		return 0
@@ -131,8 +128,6 @@ GLOBAL_LIST_INIT(canonical_integrity_zones, list(
 		return 0
 	return get_overall_zone_ratio()
 
-/// Integrity fraction for a specific body zone. Falls back to the whole-item fraction for
-/// items (or zones) without per-zone integrity, e.g. helmets and masks.
 /obj/item/clothing/proc/get_zone_integrity_ratio(def_zone)
 	if(!zone_integrity || !istext(def_zone))
 		return get_integrity_fraction()
@@ -271,7 +266,6 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 	var/title = "<b>DURABILITY:</b> [total_percent]%[help_link]"
 	return "\n<details><summary>[title]</summary>[jointext(lines, "<br>")]</details>"
 
-/// Sets obj_integrity. Zoned clothing distributes the change across its zones so both always agree.
 /obj/proc/set_integrity(value)
 	obj_integrity = clamp(value, 0, max_integrity)
 
@@ -305,7 +299,6 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 	else
 		update_overall_integrity(TRUE)
 
-/// Sets max_integrity. Zoned clothing rescales its zones and keeps obj_integrity derived from them.
 /obj/proc/set_max_integrity(new_max)
 	max_integrity = new_max
 
@@ -338,7 +331,6 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 	update_overall_integrity(TRUE)
 	return obj_integrity - old_integrity
 
-/// Inverse of get_integrity_fraction(): 0 puts the item at its break threshold, 1 at max.
 /obj/item/proc/integrity_needs_repair()
 	return max_integrity && obj_integrity < max_integrity
 
@@ -394,7 +386,7 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 		return
 	var/mob/living/wearer = loc
 	for(var/i in broken_before + 1 to length(broken_zones))
-		wearer.visible_message(span_armor_break("The [name]'s [get_zone_name(broken_zones[i])] has been breached!"))
+		wearer.visible_message("<span class='armoralert'><strong>The [name]'s [get_zone_name(broken_zones[i])] has been breached!</strong></span>")
 
 /mob/living/proc/acid_armor_message(def_zone)
 	return ""
@@ -403,7 +395,7 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 	var/obj/item/clothing/sizzling = get_best_armor(def_zone, "acid")
 	if(!sizzling)
 		return ""
-	return " <span class='armor-worn'>The [sizzling.name] begins to sizzle!</span>"
+	return " <span class='armoralert'><em>The [sizzling.name] begins to sizzle!</em></span>"
 
 /obj/item/clothing
 	var/shown_zone_break = FALSE

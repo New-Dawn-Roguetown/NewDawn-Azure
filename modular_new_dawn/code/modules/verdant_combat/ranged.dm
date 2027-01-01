@@ -56,7 +56,6 @@
 	var/list/loss = projectile_falloff(distance, falloff_start_distance, 0, 0, falloff_accuracy_per_turf, firer_skill_level)
 	return loss[3]
 
-// Formula: center = (LUC > 10 && (LUC - 10) / 2 > stat - 10 ? (LUC - 10) * 0.0125 : (stat - 10) * 0.025) + skill * 0.05
 /proc/ranged_variance_center(luck, bonus_stat, skill_level, luck_only = FALSE)
 	var/center = 0
 	if(luck_only)
@@ -79,7 +78,6 @@
 		BB.damage *= max(bonus_stat / 20, 1)
 	BB.firer_skill_level = skill_level
 
-// Formula: stat = heavy bow ? max(STR, 10 + floor((PER - 10) / 2)) : PER
 /proc/bow_bonus_stat(mob/living/user, heavy_bow)
 	if(!heavy_bow)
 		return user.STAPER

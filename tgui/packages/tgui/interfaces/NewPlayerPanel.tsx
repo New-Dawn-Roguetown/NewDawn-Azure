@@ -7,7 +7,7 @@ import {
   Icon,
   Section,
   Stack,
-  // [NEW-DAWN-EDIT] - LOBBY HINTS
+  // [NEW-DAWN-EDIT] - LOBBY
   // Tooltip, // NEW-DAWN-EDIT - ORIGINAL
   // [/NEW-DAWN-EDIT]
 } from 'tgui-core/components';
@@ -15,7 +15,7 @@ import { round } from 'tgui-core/math';
 import type { BooleanLike } from 'tgui-core/react';
 import { toTitleCase } from 'tgui-core/string';
 
-// [NEW-DAWN-EDIT] - WELCOME TITLE
+// [NEW-DAWN-EDIT] - LOBBY
 // import { TegakiAnimation } from './common/TegakiAnimation'; // NEW-DAWN-EDIT - ORIGINAL
 // [/NEW-DAWN-EDIT]
 
@@ -53,7 +53,7 @@ export const NewPlayerPanel = () => {
   switch (ticker_state) {
     case TickerState.Startup:
     case TickerState.Pregame:
-      // [NEW-DAWN-EDIT] - WELCOME TITLE
+      // [NEW-DAWN-EDIT] - LOBBY
       // calculatedHeight = 600; // NEW-DAWN-EDIT - ORIGINAL
       calculatedHeight = 635;
       // [/NEW-DAWN-EDIT]
@@ -61,7 +61,7 @@ export const NewPlayerPanel = () => {
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      // [NEW-DAWN-EDIT] - WELCOME TITLE
+      // [NEW-DAWN-EDIT] - LOBBY
       // calculatedHeight = 400; // NEW-DAWN-EDIT - ORIGINAL
       calculatedHeight = 435;
       // [/NEW-DAWN-EDIT]
@@ -97,7 +97,7 @@ const WelcomeAnimation = () => {
   const { data } = useBackend<Data>();
   const { server_name } = data;
 
-  // [NEW-DAWN-EDIT] - WELCOME TITLE
+  // [NEW-DAWN-EDIT] - LOBBY
   /* NEW-DAWN-EDIT - ORIGINAL
   return (
     <Box mt={1}>
@@ -194,7 +194,7 @@ const PreGame = () => {
                     {ready ? 'Ready' : 'Not Ready'}
                   </Button.Checkbox>
                 </Stack.Item>
-                {/* [NEW-DAWN-EDIT] - LOBBY HINTS */}
+                {/* [NEW-DAWN-EDIT] - LOBBY */}
                 {/* NEW-DAWN-EDIT - ORIGINAL
                 <Stack.Item>
                   <Tooltip content="Ready up for 20 mammons in a stashed pouch, full hydration, full nutrition, a great meal buff and +1 triumph!">

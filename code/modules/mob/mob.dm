@@ -544,11 +544,11 @@ GLOBAL_VAR_INIT(mobids, 1)
 		if(length(mechanics_result))
 			var/list/mech_lines = list()
 			for(var/line in mechanics_result)
-				// [NEW-DAWN-EDIT] - MECHANICS STYLE
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
 				// mech_lines += "<span class='smallnotice'> - </span>[line]" // NEW-DAWN-EDIT - ORIGINAL
 				mech_lines += "[span_info(" &bull; ")][line]"
 				// [/NEW-DAWN-EDIT]
-			// [NEW-DAWN-EDIT] - MECHANICS STYLE
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
 			// var/mechanics_result_str = "<details><summary><span class='smallnotice'>Mechanics</span></summary>[mech_lines.Join("<br>")]</details>" // NEW-DAWN-EDIT - ORIGINAL
 			var/mechanics_result_str = "<details class='mechanics_text'><summary><span class='info'>Mechanics</span></summary>[mech_lines.Join("<br>")]</details>"
 			// [/NEW-DAWN-EDIT]
@@ -559,14 +559,11 @@ GLOBAL_VAR_INIT(mobids, 1)
 			var/list/materia_lines = list()
 			for(var/path in O.materia)
 				var/datum/materia_aspect/aspect = path
-				// [NEW-DAWN-EDIT] - MECHANICS STYLE
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
 				// materia_lines += "<span class='info'> - </span><span data-component=\"TooltipHTML\" data-html=\"[html_encode(aspect::desc)]\" class=\"tooltip info\">[aspect::name]</span>" // NEW-DAWN-EDIT - ORIGINAL
 				materia_lines += "<span class='info'> &bull; </span><span data-component=\"TooltipHTML\" data-html=\"[html_encode(aspect::desc)]\" class=\"tooltip info\">[aspect::name]</span>"
 				// [/NEW-DAWN-EDIT]
-			// [NEW-DAWN-EDIT] - MECHANICS STYLE
-			// var/materia_result_str = "<details><summary><span class='smallnotice'>Prima Materia</span></summary>[materia_lines.Join("<br>")]</details>" // NEW-DAWN-EDIT - ORIGINAL
-			var/materia_result_str = "<details><summary><span class='info'>Prima Materia</span></summary>[materia_lines.Join("<br>")]</details>"
-			// [/NEW-DAWN-EDIT]
+			var/materia_result_str = "<details><summary><span class='smallnotice'>Prima Materia</span></summary>[materia_lines.Join("<br>")]</details>"
 			result[result.len] += materia_result_str // append to last line so the join doesn't insert a blank line before the dropdown
 		// [NEW-DAWN-EDIT] - EXAMINE STYLE
 		// to_chat(src, usr.client.prefs.no_examine_blocks ? result.Join("\n") : examine_block(result.Join("\n"))) // NEW-DAWN-EDIT - ORIGINAL

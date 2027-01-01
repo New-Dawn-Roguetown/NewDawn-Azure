@@ -239,10 +239,7 @@
 		// status += span_dead("SKELETON") // NEW-DAWN-EDIT - ORIGINAL
 		status += wound_tooltip(skeleton_tip(), span_dead("SKELETON"))
 		// [/NEW-DAWN-EDIT]
-	// [NEW-DAWN-EDIT] - VRCOMBAT
-	// else if(rotted) // NEW-DAWN-EDIT - ORIGINAL
 	else if(rotted)
-	// [/NEW-DAWN-EDIT]
 		// [NEW-DAWN-EDIT] - VRCOMBAT
 		// status += span_necrosis("NECROSIS") // NEW-DAWN-EDIT - ORIGINAL
 		status += wound_tooltip(necrosis_tip(), span_necrosis("NECROSIS"))

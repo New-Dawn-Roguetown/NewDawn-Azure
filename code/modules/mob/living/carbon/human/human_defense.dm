@@ -298,7 +298,7 @@
 				do_sparks(2, TRUE, current_turf)
 				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// visible_message(span_warning("[src] deflects \the [I]!")) // NEW-DAWN-EDIT - ORIGINAL
-				visible_message(span_evasion("[src] deflects \the [I]!"))
+				visible_message(span_combatsecondary("[src] deflects \the [I]!"))
 				// [/NEW-DAWN-EDIT]
 				return
 
@@ -414,15 +414,8 @@
 		// [/NEW-DAWN-EDIT]
 		var/attack_verb = pick(M.a_intent.attack_verb)
 		var/hit_area = parse_zone(affecting.body_zone, affecting)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// NEW-DAWN-EDIT - ORIGINAL
-		/*
 		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hit_area)]![next_attack_msg.Join()]"), \
 					span_danger("\The [M] [attack_verb] me in the [span_userdanger(hit_area)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		*/
-		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hit_area)]![next_attack_msg.Join()]"), \
-					span_hit_taken("\The [M] [attack_verb] me in the [span_userdanger(hit_area)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		// [/NEW-DAWN-EDIT]
 		next_attack_msg.Cut()
 		if(nodmg)
 			return FALSE
@@ -697,7 +690,7 @@
 	return ..()
 
 /mob/living/carbon/human/proc/check_for_injuries(mob/user = src, advanced = FALSE, silent = FALSE)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
 	var/list/examination = list()
 	// [/NEW-DAWN-EDIT]
@@ -781,14 +774,14 @@
 		examination += span_info("☼ [capitalize(missing_slot)] is [span_dead("<B>missing</B>")].")
 
 	// [/NEW-DAWN-ADD]
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
 	if(has_status_effect(/datum/status_effect/zombie_infection) || infected)
 		examination += span_boldwarning("[m1] slowly rotting away.")
 
 	if(!silent)
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
 		to_chat_boxed(user, span_info(examination.Join("\n")))
 		// [/NEW-DAWN-EDIT]
@@ -796,7 +789,7 @@
 
 /mob/living/carbon/human/proc/check_limb_for_injuries(mob/user = src, choice = BODY_ZONE_CHEST, advanced = FALSE, silent = FALSE)
 	choice = check_zone(choice)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/examination = list("<span class='info'>ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
 	var/list/examination = list()
 	// [/NEW-DAWN-EDIT]
@@ -819,11 +812,11 @@
 		examination += examined_part.check_for_injuries(user, advanced)
 	else
 		examination += span_info("☼ [capitalize(parse_zone(choice))]: <span class='deadsay'><B>MISSING</B></span>")
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// examination += "ø ------------ ø</span>" // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
 	if(!silent)
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(user, examination.Join("\n")) // NEW-DAWN-EDIT - ORIGINAL
 		to_chat_boxed(user, span_info(examination.Join("\n")))
 		// [/NEW-DAWN-EDIT]

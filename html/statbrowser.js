@@ -632,7 +632,7 @@ function make_verb_onclick(command) {
   };
 }
 
-// [NEW-DAWN-ADD] - EMOTE PANEL
+// [NEW-DAWN-ADD] - EMOTES
 var emote_favourites = [];
 var emote_favourites_only = false;
 
@@ -737,7 +737,7 @@ function draw_verbs(cat) {
     filterVerbs();
   };
   statcontentdiv.appendChild(verbSearchBox);
-  // [NEW-DAWN-ADD] - EMOTE PANEL
+  // [NEW-DAWN-ADD] - EMOTES
   if (cat == 'Emotes') add_emote_toolbar(verbSearchBox);
   // [/NEW-DAWN-ADD]
   var table = document.createElement('div');
@@ -779,7 +779,7 @@ function draw_verbs(cat) {
       t.textContent = command;
       t.className = 'grid-item-text';
       a.appendChild(t);
-      // [NEW-DAWN-ADD] - EMOTE PANEL
+      // [NEW-DAWN-ADD] - EMOTES
       if (cat == 'Emotes') a = create_emote_cell(a, command);
       // [/NEW-DAWN-ADD]
       (subCat ? additions[subCat] : table).appendChild(a);
@@ -800,7 +800,7 @@ function draw_verbs(cat) {
       content.appendChild(additions[cat]);
     }
   }
-  // [NEW-DAWN-ADD] - EMOTE GROUPS
+  // [NEW-DAWN-ADD] - EMOTES
   if (lastVerbCat == 'Emotes') group_emotes();
   // [/NEW-DAWN-ADD]
   filterVerbs();
@@ -813,12 +813,12 @@ function filterVerbs() {
     .getElementsByClassName('grid-item');
   for (var i = 0; i < items.length; i++) {
     var show = !q || items[i].textContent.toLowerCase().indexOf(q) !== -1;
-    // [NEW-DAWN-ADD] - EMOTE PANEL
+    // [NEW-DAWN-ADD] - EMOTES
     show = show && matches_emote_view(items[i]);
     // [/NEW-DAWN-ADD]
     items[i].style.display = show ? '' : 'none';
   }
-  // [NEW-DAWN-ADD] - EMOTE PANEL
+  // [NEW-DAWN-ADD] - EMOTES
   update_emote_sections();
   // [/NEW-DAWN-ADD]
 }

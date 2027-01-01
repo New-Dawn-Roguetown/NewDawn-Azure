@@ -1,7 +1,7 @@
 SUBSYSTEM_DEF(runechat)
 	name = "Runechat"
 	priority = FIRE_PRIORITY_DEFAULT
-	// [NEW-DAWN-ADD] - RUNECHAT DELAY
+	// [NEW-DAWN-ADD] - RUNECHAT
 	flags = SS_TICKER
 	wait = 1
 	// [/NEW-DAWN-ADD]

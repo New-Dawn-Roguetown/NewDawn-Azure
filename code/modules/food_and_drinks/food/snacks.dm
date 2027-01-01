@@ -513,7 +513,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		if(FARE_LAVISH)		parts += "Quality: Lavish"
 	parts += "Nutrition: [get_nutrition_to_text()]"
 	if(!portable)
-		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
 		// parts += "Table: Required (For Nobles)" // NEW-DAWN-EDIT - ORIGINAL
 		parts += "Table: Required for nobles"
 		// [/NEW-DAWN-EDIT]
@@ -541,7 +541,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 			parts += "looks great"
 
 	var/list/lines = list()
-	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
 	// var/info = parts.Join(" | ") // NEW-DAWN-EDIT - ORIGINAL
 	// lines += span_smallnotice("[info].") // NEW-DAWN-EDIT - ORIGINAL
 	for(var/part in parts)
@@ -554,12 +554,12 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 	if(length(dish_names))
 		tag_parts += "Dish: [english_list(dish_names)]"
 	if(length(tag_parts))
-		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
 		// lines += span_smallnotice("[tag_parts.Join(" | ")].") // NEW-DAWN-EDIT - ORIGINAL
 		for(var/tag_part in tag_parts)
 			lines += format_item_detail(tag_part)
 		// [/NEW-DAWN-EDIT]
-// [NEW-DAWN-ADD] - ITEM DETAILS
+// [NEW-DAWN-ADD] - EXAMINE STYLE
 	return lines
 
 /obj/item/reagent_containers/food/snacks/proc/get_food_warnings()
@@ -594,7 +594,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 				// . += span_smallnotice("[src] was bitten multiple times!\n") // NEW-DAWN-EDIT - ORIGINAL
 				. += span_smallnotice("[src] was bitten multiple times!")
 				// [/NEW-DAWN-EDIT]
-	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
 	// . += food_examine_lines(user) // NEW-DAWN-EDIT - ORIGINAL
 	. += get_food_warnings()
 	// [/NEW-DAWN-EDIT]

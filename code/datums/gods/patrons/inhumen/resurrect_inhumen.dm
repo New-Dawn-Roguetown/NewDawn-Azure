@@ -152,7 +152,7 @@
 	icon_state = "pom_regret"
 
 /atom/movable/screen/alert/status_effect/debuff/matthios_debt/examine_ui(mob/user)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
 	// inspec += "<br><span class='notice'><b>[name]</b></span>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
@@ -163,7 +163,7 @@
 		var/datum/status_effect/debuff/matthios_debt/D = L.has_status_effect(/datum/status_effect/debuff/matthios_debt)
 		if(D)
 			inspec += "<br><span class='boldwarning'>Need... [D.debt_remaining] more mammon...</span>"
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
 	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, inspec.Join())

@@ -22,14 +22,14 @@
 	if(!ishuman(user))
 		return ""
 	if(istype(user.rmb_intent, /datum/rmb_intent/strong))
-		return " <span class='strike-quality'>A brutal blow!</span>"
+		return " <span class='armoralert'>A brutal blow!</span>"
 	if(istype(user.rmb_intent, /datum/rmb_intent/weak))
-		return " <span class='strike-quality'>A restrained strike.</span>"
+		return " <span class='armoralert'>A restrained strike.</span>"
 	if(user.last_variance_percentile)
 		if(user.last_variance_percentile <= VARIANCE_LOW_PERCENTILE)
-			return " <span class='strike-quality'>A glancing blow.</span>"
+			return " <span class='armoralert'>A glancing blow.</span>"
 		if(user.last_variance_percentile >= VARIANCE_HIGH_PERCENTILE)
-			return " <span class='strike-quality'>The strike lands squarely.</span>"
+			return " <span class='armoralert'>The strike lands squarely.</span>"
 	return ""
 
 /mob/living/carbon/human/proc/smash_knockback(mob/living/user, actual_damage)

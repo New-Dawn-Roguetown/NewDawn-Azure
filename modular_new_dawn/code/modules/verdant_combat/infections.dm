@@ -49,18 +49,17 @@
 	if(!necrotic_overlay_applied || affected.skeletonized)
 		return
 	affected.rotted = FALSE
+	affected.update_disabled()
 	affected.owner?.update_body_parts()
 
 /datum/wound/infection/proc/get_con_modifier()
 	return owner ? owner.infection_con_modifier() : 1
 
-/// How much slower infection and rot run on this body; hardier bodies resist longer.
 /mob/living/proc/infection_con_modifier()
 	if(!ishuman(src))
 		return 1
 	return clamp(1 + ((STACON - 10) * 0.05), 0.5, 2)
 
-/// Rot that harms nothing: on corpses, and on the walking dead.
 /datum/wound/infection/proc/is_harmless()
 	return owner && (owner.stat == DEAD || HAS_TRAIT(owner, TRAIT_DEADITE) || HAS_TRAIT(owner, TRAIT_ROTMAN))
 
@@ -93,7 +92,6 @@
 	tick_clock(INFECTION_CLOCK_PAUSE_GAP)
 	apply_stage_effects()
 
-/// Advances the infection on its own timer; a tick gap longer than pause_gap stops the clock for that gap. Returns TRUE on a stage change.
 /datum/wound/infection/proc/try_throb()
 	if(infection_stage >= INFECTION_STAGE_SKELETAL || world.time < throb_until || is_harmless())
 		return
@@ -124,7 +122,6 @@
 			notice_rot()
 	return FALSE
 
-/// Advances to at least target_stage without messages.
 /datum/wound/infection/proc/advance_to(target_stage)
 	noticed = TRUE
 	while(infection_stage < target_stage && bodypart_owner && !QDELETED(src))
@@ -145,7 +142,7 @@
 	switch(infection_stage)
 		if(INFECTION_STAGE_FESTERING)
 			name = "festering wound"
-			check_name = span_infection_purple("<B>FESTERING</B>")
+			check_name = span_purple("<B>FESTERING</B>")
 			if(!silent)
 				to_chat(owner, span_userdanger("The wound on my [bodypart_owner.name] begins to fester!"))
 			last_stage_duration = (rand(20 MINUTES, 40 MINUTES) * INFECTION_LATER_STAGE_TIME_MULT * get_con_modifier()) / progression_multiplier
@@ -199,7 +196,13 @@
 /datum/wound/infection/proc/reenable_bodypart()
 	if(!bodypart_owner)
 		return
-	bodypart_owner.set_disabled(BODYPART_NOT_DISABLED)
+	var/was_rotted = bodypart_owner.rotted
+	bodypart_owner.rotted = FALSE
+	var/other_disability = bodypart_owner.is_disabled()
+	bodypart_owner.rotted = was_rotted
+	bodypart_owner.set_disabled(other_disability)
+	if(other_disability)
+		return
 	owner?.visible_message(span_notice("[owner]'s [bodypart_owner.name] relaxes slightly."))
 
 /datum/wound/infection/proc/apply_necrotic_overlay()

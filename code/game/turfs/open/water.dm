@@ -818,7 +818,9 @@
 		if(!A.anchored)
 			found_movable = TRUE
 			if((A.loc == src))
+				// [NEW-DAWN-ADD] - VRCOMBAT
 				A.set_glide_size(MOVEMENT_ADJUSTED_GLIDE_SIZE(SSrivers.wait, 1))
+				// [/NEW-DAWN-ADD]
 				A.ConveyorMove(dir)
 
 	// stop processing once there's nothing left to move

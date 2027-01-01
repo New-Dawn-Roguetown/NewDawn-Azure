@@ -274,7 +274,7 @@
 //Define this on the class via tempo-capable var or suffer our curse of woe
 //Genuinely, don't add-trait this, ask Dev general on discord how to impliment this or check tempo-related PRs.
 #define TRAIT_TEMPO	"Tempo Capable"
-// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+// [NEW-DAWN-ADD] - RUNECHAT
 #define TRAIT_SHAKY_SPEECH "Shaky Speech"
 // [/NEW-DAWN-ADD]
 

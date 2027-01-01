@@ -156,15 +156,9 @@
 	var/list/examine_list = .
 	var/after_desc = desc ? 3 : 2
 	if(amount == maxamount )
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can not take any more.")) // NEW-DAWN-EDIT - ORIGINAL
-		examine_list.Insert(after_desc, span_remains("There are [amount] [stackname] in this bundle. It cannot take any more."))
-		// [/NEW-DAWN-EDIT]
+		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can not take any more."))
 	else
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can hold [maxamount - amount] more.")) // NEW-DAWN-EDIT - ORIGINAL
-		examine_list.Insert(after_desc, span_remains("There are [amount] [stackname] in this bundle. It can hold [maxamount - amount] more."))
-		// [/NEW-DAWN-EDIT]
+		examine_list.Insert(after_desc, span_smallnotice("There are [amount] [stackname] in this bundle. It can hold [maxamount - amount] more."))
 
 /obj/item/construction/bundle/proc/update_bundle()
 	if(firefuel != 0)

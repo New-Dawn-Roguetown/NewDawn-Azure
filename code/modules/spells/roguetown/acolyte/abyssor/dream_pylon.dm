@@ -69,13 +69,13 @@
 		var/effect_name = initial(G.trail_type.name)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += "\n<span class='notice'>It is charged with geyser energy to erupt into <b>[effect_name]</b>. It appears to have <b>[uses_text]</b> uses left.</span>" // NEW-DAWN-EDIT - ORIGINAL
-		. += "<span class='notice'>It is charged with geyser energy to erupt into <b>[effect_name]</b>. </span>[span_remains("It appears to have <b>[uses_text]</b> uses left.")]"
+		. += "<span class='notice'>It is charged with geyser energy to erupt into <b>[effect_name]</b>. It appears to have <b>[uses_text]</b> uses left.</span>"
 		// [/NEW-DAWN-EDIT]
 	else if(infusion_payload)
 		var/infusion_name = initial(infusion_payload.id)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += "\n<span class='notice'>It is imbued with the essence of <b>[infusion_name]</b>. It appears to have <b>[uses_text]</b> uses left.</span>" // NEW-DAWN-EDIT - ORIGINAL
-		. += "<span class='notice'>It is imbued with the essence of <b>[infusion_name]</b>. </span>[span_remains("It appears to have <b>[uses_text]</b> uses left.")]"
+		. += "<span class='notice'>It is imbued with the essence of <b>[infusion_name]</b>. It appears to have <b>[uses_text]</b> uses left.</span>"
 		// [/NEW-DAWN-EDIT]
 	else
 		// [NEW-DAWN-EDIT] - EXAMINE STYLE

@@ -38,7 +38,7 @@
 	if(uses_remaining)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += "It has [uses_remaining] use\s left." // NEW-DAWN-EDIT - ORIGINAL
-		. += span_remains("It has [uses_remaining] use\s left.")
+		. += span_notice("It has [uses_remaining] use\s left.")
 		// [/NEW-DAWN-EDIT]
 	else
 		. += "It is empty."

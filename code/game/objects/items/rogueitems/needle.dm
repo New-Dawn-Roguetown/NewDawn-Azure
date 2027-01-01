@@ -52,11 +52,11 @@
 	*/
 	if(!infinite)
 		if(stringamt > 0)
-			. += span_remains("It has [stringamt] uses left.")
+			. += span_notice("It has [stringamt] uses left.")
 		else
-			. += span_remains("It has no uses left.")
+			. += span_notice("It has no uses left.")
 	else
-		. += span_remains("Can be used indefinitely.")
+		. += span_notice("Can be used indefinitely.")
 	// [/NEW-DAWN-EDIT]
 
 /obj/item/needle/get_mechanics_examine(mob/user)

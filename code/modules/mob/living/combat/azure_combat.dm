@@ -106,7 +106,7 @@
 	if(!IM)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// visible_message(span_warning("[src] deflects [L]'s strike with [p_their()] bare hands!")) // NEW-DAWN-EDIT - ORIGINAL
-		visible_message(span_evasion("[src] deflects [L]'s strike with [p_their()] bare hands!"))
+		visible_message(span_combatsecondary("[src] deflects [L]'s strike with [p_their()] bare hands!"))
 		// [/NEW-DAWN-EDIT]
 		playsound(src, 'sound/combat/clash_struck.ogg', 100)
 		L.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)

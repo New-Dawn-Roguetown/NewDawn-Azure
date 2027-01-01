@@ -50,7 +50,7 @@
 		return FALSE
 
 /atom/movable/screen/proc/examine_ui(mob/user)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
 	// inspec += "<br><span class='notice'><b>[name]</b></span>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
@@ -58,7 +58,7 @@
 	if(desc)
 		inspec += "<br>[desc]"
 
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
 	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, inspec.Join())
@@ -104,11 +104,11 @@
 	var/list/modifiers = params2list(params)
 
 	if(modifiers["right"])
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// var/ht // NEW-DAWN-EDIT - ORIGINAL
 		// [/NEW-DAWN-EDIT]
 		var/mob/living/L = usr
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(L, "*----*") // NEW-DAWN-EDIT - ORIGINAL
 		// if(ishuman(usr)) // NEW-DAWN-EDIT - ORIGINAL
 		// 	var/mob/living/carbon/human/M = usr // NEW-DAWN-EDIT - ORIGINAL
@@ -743,7 +743,7 @@
 			L.playsound_local(L, 'sound/misc/click.ogg', 100)
 			L.toggle_compliance()
 		else if(modifiers["shift"] && modifiers["left"])
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// to_chat(usr, span_info("* --- *\n\ // NEW-DAWN-EDIT - ORIGINAL
 			// Combat mode button.\n\ // NEW-DAWN-EDIT - ORIGINAL
 			// <b>Left click:</b> toggles combat mode at-will, allowing you to parry or dodge attacks. Usually costs energy (blue stamina) to keep active. Also allows some more destructive interactions with objects.\n\ // NEW-DAWN-EDIT - ORIGINAL
@@ -1915,7 +1915,7 @@
 	if(ishuman(usr))
 		var/mob/living/carbon/human/M = usr
 		if(modifiers["left"])
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// if(M.charflaws.len) // NEW-DAWN-EDIT - ORIGINAL
 			// 	to_chat(M, "*----*") // NEW-DAWN-EDIT - ORIGINAL
 			// 	for(var/datum/charflaw/cf in M.charflaws) // NEW-DAWN-EDIT - ORIGINAL
@@ -2019,7 +2019,7 @@
 				show_intents(M)
 		if(modifiers["right"])
 			if(M.rmb_intent)
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
 				// to_chat(M, "<span class='info'>[name]: [desc]</span>") // NEW-DAWN-EDIT - ORIGINAL
 				// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
@@ -2094,7 +2094,7 @@
 			if(stored_intent)
 				M.swap_rmb_intent(type = stored_intent)
 		if(modifiers["right"])
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
 			// to_chat(M, "<span class='info'>[name]: [desc]</span>") // NEW-DAWN-EDIT - ORIGINAL
 			// to_chat(M, "<span class='info'>* --- *</span>") // NEW-DAWN-EDIT - ORIGINAL
@@ -2188,7 +2188,7 @@
 	if(isliving(user))
 		var/mob/living/L = user
 		var/remaining = max(L.max_stamina - L.stamina, 0)
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(user, span_info("<b>Stamina:</b> [round(remaining, 0.1)] / [round(L.max_stamina, 0.1)]")) // NEW-DAWN-EDIT - ORIGINAL
 		to_chat_boxed(user, span_info("<b>Stamina:</b> [round(remaining, 0.1)] / [round(L.max_stamina, 0.1)]"))
 		// [/NEW-DAWN-EDIT]
@@ -2211,7 +2211,7 @@
 /atom/movable/screen/energy/examine_ui(mob/user)
 	if(isliving(user))
 		var/mob/living/L = user
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(user, span_info("<b>Energy:</b> [round(L.energy, 0.1)] / [round(L.max_energy, 0.1)]")) // NEW-DAWN-EDIT - ORIGINAL
 		to_chat_boxed(user, span_info("<b>Energy:</b> [round(L.energy, 0.1)] / [round(L.max_energy, 0.1)]"))
 		// [/NEW-DAWN-EDIT]

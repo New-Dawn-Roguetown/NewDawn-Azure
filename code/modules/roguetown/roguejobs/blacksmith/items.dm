@@ -150,7 +150,7 @@
 	. = ..()
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// . += span_info("It has [uses] uses left.") // NEW-DAWN-EDIT - ORIGINAL
-	. += span_remains("It has [uses] uses left.")
+	. += span_notice("It has [uses] uses left.")
 	// [/NEW-DAWN-EDIT]
 
 /obj/item/polishing_cream/attack_obj(obj/O, mob/living/user)

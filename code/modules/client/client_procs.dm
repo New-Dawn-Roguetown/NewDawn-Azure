@@ -442,7 +442,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	tgui_panel.initialize()
 	stat_panel.initialize(
 		inline_html = file("html/statbrowser.html"),
-		// [NEW-DAWN-EDIT] - EMOTE GROUPS
+		// [NEW-DAWN-EDIT] - EMOTES
 		// inline_js = file("html/statbrowser.js"), // NEW-DAWN-EDIT - ORIGINAL
 		// inline_css = file("html/statbrowser.css"), // NEW-DAWN-EDIT - ORIGINAL
 		inline_js = get_statbrowser_script(),
@@ -1303,7 +1303,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			continue
 		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
-	// [NEW-DAWN-ADD] - EMOTE PANEL
+	// [NEW-DAWN-ADD] - EMOTES
 	send_emote_favourites()
 	// [/NEW-DAWN-ADD]
 	stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
@@ -1333,7 +1333,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			var/stat_text = stat_help_text(payload["stat"])
 			if(stat_text)
 				to_chat(src, "<span class='notice stathelp'>[stat_text]</span>")
-		// [NEW-DAWN-ADD] - EMOTE PANEL
+		// [NEW-DAWN-ADD] - EMOTES
 		if("Emote-Favourite")
 			set_emote_favourite(payload["name"], payload["favourite"])
 		// [/NEW-DAWN-ADD]

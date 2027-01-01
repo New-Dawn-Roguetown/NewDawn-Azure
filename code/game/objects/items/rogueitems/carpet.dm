@@ -16,7 +16,7 @@
 	. = ..()
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// desc += "It has [amount] uses left." // NEW-DAWN-EDIT - ORIGINAL
-	. += span_remains("It has [amount] uses left.")
+	. += span_notice("It has [amount] uses left.")
 	// [/NEW-DAWN-EDIT]
 
 /obj/item/carpet/exotic

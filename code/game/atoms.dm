@@ -387,7 +387,7 @@
 	if(SEND_SIGNAL(src, COMSIG_ATOM_GET_EXAMINE_NAME, user, override) & COMPONENT_EXNAME_CHANGED)
 		. = override.Join("")
 
-	// [NEW-DAWN-ADD] - EXAMINE ICONS
+	// [NEW-DAWN-ADD] - EXAMINE STYLE
 	var/examine_icon = get_examine_icon(user)
 	if(examine_icon)
 		. = "[examine_icon] [.]"
@@ -461,10 +461,7 @@
 				// [/NEW-DAWN-EDIT]
 		else if(reagents.flags & AMOUNT_VISIBLE)
 			if(reagents.total_volume)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// . += span_notice("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.") // NEW-DAWN-EDIT - ORIGINAL
-				. += span_remains("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.")
-				// [/NEW-DAWN-EDIT]
+				. += span_notice("It has [round(reagents.total_volume)] [UNIT_FORM_STRING(round(reagents.total_volume))] left.")
 			else
 				// [NEW-DAWN-EDIT] - EXAMINE STYLE
 				// . += span_danger("It's empty.") // NEW-DAWN-EDIT - ORIGINAL

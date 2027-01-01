@@ -19,7 +19,7 @@
 
 /datum/wound/burn/frostbite
 	name = "severe frostbite"
-	check_name = span_frostbite("<B>FROSTBITE</B>")
+	check_name = span_blue("<B>FROSTBITE</B>")
 	severity = WOUND_SEVERITY_SEVERE
 	whp = 40
 	woundpain = 20
@@ -119,7 +119,7 @@
 
 /datum/wound/burn/electrical
 	name = "deep electrical burn"
-	check_name = span_electrical("<B>ELECTRICAL BURN</B>")
+	check_name = span_yellow("<B>ELECTRICAL BURN</B>")
 	severity = WOUND_SEVERITY_SEVERE
 	whp = 45
 	woundpain = 25
@@ -155,7 +155,7 @@
 
 /datum/wound/burn/acid
 	name = "severe acid burn"
-	check_name = span_acid("<B>ACID BURN</B>")
+	check_name = span_green("<B>ACID BURN</B>")
 	severity = WOUND_SEVERITY_SEVERE
 	whp = 50
 	woundpain = 30
@@ -203,7 +203,7 @@
 
 /datum/wound/burn/charred
 	name = "charred tissue"
-	check_name = span_charred("<B>CHARRED</B>")
+	check_name = span_warning("<B>CHARRED</B>")
 	severity = WOUND_SEVERITY_FATAL
 	crit_message = list(
 		"%VICTIM's %BODYPART is charred to the bone!",

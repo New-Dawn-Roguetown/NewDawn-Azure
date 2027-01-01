@@ -21,7 +21,7 @@
 
 /mob/living/carbon/human/examine(mob/user)
 	. = list()
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// if(!user.client?.prefs?.top_examine) // NEW-DAWN-EDIT - ORIGINAL
 	// 	. += span_info("ø ------------ ø") // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
@@ -78,7 +78,7 @@
 
 	if(user.client?.prefs?.top_examine)
 		. += generate_main_examine_body(user, m1, m2, m3, obscure_name, race_name, origin_name, observer_privilege, unknown_names)
-	// [NEW-DAWN-ADD] - CHAT BOXES
+	// [NEW-DAWN-ADD] - ROGUESTYLE
 	var/divider_line = length(.)
 	// [/NEW-DAWN-ADD]
 
@@ -797,7 +797,7 @@
 	if(!isnull(trait_exam))
 		. += trait_exam
 
-	// [NEW-DAWN-ADD] - CHAT BOXES
+	// [NEW-DAWN-ADD] - ROGUESTYLE
 	if(!user.client?.prefs?.top_examine)
 		divider_line = length(.)
 	// [/NEW-DAWN-ADD]
@@ -817,7 +817,7 @@
 					. += "<span style='color:#3F5C6D'>The profane dagger</span> whispers, " + span_cult("<i>\"That's [src.real_name]! SLAY THEM!\"</i>")
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
-	// [NEW-DAWN-ADD] - CHAT BOXES
+	// [NEW-DAWN-ADD] - ROGUESTYLE
 	insert_examine_divider(., divider_line)
 	// [/NEW-DAWN-ADD]
 
@@ -835,7 +835,7 @@
 	var/ssd_examine_text = get_ssd_examine_text(m3)
 	var/datum/component/hag_name/HN = GetComponent(/datum/component/hag_name)
 	if((name in unknown_names) && !HN) // the identity datum can set your name to 'unknown' but we do still want full examine unless they're masked
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += span_info("ø ------------ ø\nThis is <EM>[name]</EM>.") // NEW-DAWN-EDIT - ORIGINAL
 		. += span_info("This is <EM>[name]</EM>.")
 		// [/NEW-DAWN-EDIT]
@@ -843,7 +843,7 @@
 		if(ssd_examine_text)
 			. += ssd_examine_text
 	else if(obscure_name && !client?.prefs?.masked_examine)
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// . += span_info("ø ------------ ø\nThis is an unknown <EM>[name]</EM>.") // NEW-DAWN-EDIT - ORIGINAL
 		. += span_info("This is an unknown <EM>[name]</EM>.")
 		// [/NEW-DAWN-EDIT]
@@ -898,33 +898,33 @@
 
 		if ((valid_headshot_link(src, displayed_headshot, TRUE)) && (user.client?.prefs.chatheadshot))
 			if(display_as_wanderer)
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the wandering [race_name]."))
 				// [/NEW-DAWN-EDIT]
 			else if(used_title)
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name] [used_title]."))
 				// [/NEW-DAWN-EDIT]
 			else
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\n[chat_headshot(displayed_headshot)]\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("[chat_headshot(displayed_headshot)]\nThis is <EM>[used_name]</EM>, the [race_name]."))
 				// [/NEW-DAWN-EDIT]
 		else
 			if(display_as_wanderer)
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the wandering [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("This is <EM>[used_name]</EM>, the wandering [race_name]."))
 				// [/NEW-DAWN-EDIT]
 			else if(used_title)
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\nThis is <EM>[used_name]</EM>, the [race_name] [used_title].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("This is <EM>[used_name]</EM>, the [race_name] [used_title]."))
 				// [/NEW-DAWN-EDIT]
 			else
-				// [NEW-DAWN-EDIT] - CHAT BOXES
+				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// . += (span_info("ø ------------ ø\nThis is the <EM>[used_name]</EM>, the [race_name].")) // NEW-DAWN-EDIT - ORIGINAL
 				. += (span_info("This is <EM>[used_name]</EM>, the [race_name]."))
 				// [/NEW-DAWN-EDIT]
@@ -1133,10 +1133,7 @@
 		if(HAS_TRAIT(user, TRAIT_JUSTICARSIGHT) && !HAS_TRAIT(src, TRAIT_DECEIVING_MEEKNESS))
 			for(var/datum/bounty/b in GLOB.head_bounties)
 				if(b.target == real_name)
-					// [NEW-DAWN-EDIT] - EXAMINE STYLE
-					// . += span_syndradio("[m3] a bounty on [m2] head of [b.amount] mammon for [b.reason], issued by [b.employer].") // NEW-DAWN-EDIT - ORIGINAL
 					. += span_syndradio("[m3] a bounty on [m2] head of [b.amount] mammon for [b.reason], issued by [b.employer].")
-					// [/NEW-DAWN-EDIT]
 					break
 
 		if(name in GLOB.court_agents)
@@ -1244,17 +1241,17 @@
 				if (HE_HIM)
 					// [NEW-DAWN-EDIT] - EXAMINE STYLE
 					// . += span_beautiful_masc("[m1] handsome! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
-					. += span_beautiful_masc("[m1] handsome![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					. += span_beautiful_masc("[m1] handsome![we_got_spooked ? " Something is deeply wrong..." : ""]")
 					// [/NEW-DAWN-EDIT]
 				if (SHE_HER)
 					// [NEW-DAWN-EDIT] - EXAMINE STYLE
 					// . += span_beautiful_fem("[m1] beautiful! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
-					. += span_beautiful_fem("[m1] beautiful![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					. += span_beautiful_fem("[m1] beautiful![we_got_spooked ? " Something is deeply wrong..." : ""]")
 					// [/NEW-DAWN-EDIT]
 				if (THEY_THEM, IT_ITS)
 					// [NEW-DAWN-EDIT] - EXAMINE STYLE
 					// . += span_beautiful_nb("[m1] good-looking! [we_got_spooked ? "...Something is deeply wrong." : ""]") // NEW-DAWN-EDIT - ORIGINAL
-					. += span_beautiful_nb("[m1] good-looking![we_got_spooked ? " ...Something is deeply wrong." : ""]")
+					. += span_beautiful_nb("[m1] good-looking![we_got_spooked ? " Something is deeply wrong..." : ""]")
 					// [/NEW-DAWN-EDIT]
 
 		if (HAS_TRAIT(src, TRAIT_UNSEEMLY))

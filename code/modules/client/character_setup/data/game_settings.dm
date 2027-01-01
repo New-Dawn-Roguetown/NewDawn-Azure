@@ -6,7 +6,7 @@
 		"tgui_lock" = tgui_lock,
 		"ambientocclusion" = ambientocclusion,
 		"windowflashing" = windowflashing,
-		// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+		// [NEW-DAWN-ADD] - RUNECHAT
 		"animated_runechat" = animated_runechat,
 		// [/NEW-DAWN-ADD]
 		// [NEW-DAWN-ADD] - SIMPLE SHADOWS

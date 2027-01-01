@@ -116,7 +116,7 @@ const Settings = () => {
             {windowflashing ? 'Yes' : 'No'}
           </Button>
         </LabeledGridList.Item>
-        {/* [NEW-DAWN-ADD] - ANIMATED RUNECHAT */}
+        {/* [NEW-DAWN-ADD] - RUNECHAT */}
         <LabeledGridList.Item
           label="Animated Runechat"
           tooltip="Overhead speech is typed out letter by letter. When off, it appears all at once."

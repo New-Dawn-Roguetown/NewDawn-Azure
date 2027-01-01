@@ -594,14 +594,12 @@ Medical defines
 
 //Visible message presets.
 #define VISMSG_ARMOR_BLOCKED " <span class='armoralert'>Armor stops the damage.</span>"
+#define VISMSG_ARMOR_INT_STAGEONE "<span class='armoralert'><i> Dented.</i></span>"
 // [NEW-DAWN-EDIT] - ROGUESTYLE
-// #define VISMSG_ARMOR_INT_STAGEONE "<span class='armoralert'><i> Dented.</i></span>" // NEW-DAWN-EDIT - ORIGINAL
 // #define VISMSG_ARMOR_INT_STAGETWO "<span class='armoralert'> Damaged.</span>" // NEW-DAWN-EDIT - ORIGINAL
-// #define VISMSG_ARMOR_INT_STAGETHREE "<span class='armoralert'><b> Crumbling!</b></span>" // NEW-DAWN-EDIT - ORIGINAL
-#define VISMSG_ARMOR_INT_STAGEONE "<span class='armor-dented'> Dented.</span>"
-#define VISMSG_ARMOR_INT_STAGETWO "<span class='armor-worn'> Damaged.</span>"
-#define VISMSG_ARMOR_INT_STAGETHREE "<span class='armor-break'> Crumbling!</span>"
+#define VISMSG_ARMOR_INT_STAGETWO "<span class='armoralert'><em> Damaged.</em></span>"
 // [/NEW-DAWN-EDIT]
+#define VISMSG_ARMOR_INT_STAGETHREE "<span class='armoralert'><b> Crumbling!</b></span>"
 
 #define PROB_ATTACK_EMOTE_PLAYER 10
 #define PROB_ATTACK_EMOTE_NPC 10

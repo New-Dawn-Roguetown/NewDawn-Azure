@@ -41,7 +41,6 @@
 	return type != other.type
 
 /datum/wound/lethal/can_apply_to_bodypart(obj/item/bodypart/affected)
-	// Merges repeat hits into the existing wound.
 	var/datum/wound/lethal/existing = (!bodypart_owner && !QDELETED(affected)) ? affected.has_wound(type, specific = TRUE) : null
 	if(existing)
 		existing.merge_damage(attack_damage, organ_damage)
@@ -66,7 +65,6 @@
 		return
 	var/obj/item/organ/target_organ = get_target_organ()
 	if(target_organ?.damage > 0 && whp > 0 && heal_amount > 0)
-		// Heals the organ in proportion to the wound.
 		target_organ.applyOrganDamage(-target_organ.damage * min(heal_amount / whp, 1))
 	. = ..()
 
@@ -74,7 +72,6 @@
 	var/obj/item/organ/target_organ = get_target_organ()
 	if(organ_damage_dealt)
 		return target_organ
-	// Damages the organ only once.
 	organ_damage_dealt = TRUE
 	target_organ?.applyOrganDamage(organ_damage)
 	return target_organ
@@ -175,11 +172,9 @@
 		affected.emote("painscream")
 	to_chat(affected, span_userdanger("[pick(is_construct ? construct_penetration_messages : penetration_messages)]"))
 
-/// Returns 1 for a nick and smaller values for worse heart damage.
 /datum/wound/lethal/heart_penetration/proc/get_severity_divisor()
 	return clamp(HEART_PENETRATION_NICK_DAMAGE / max(organ_damage, 1), 0.3, 1)
 
-/// Crashes the owner's blood pressure.
 /datum/wound/lethal/heart_penetration/proc/crash_blood_pressure()
 	if(QDELETED(src) || !owner || !bodypart_owner)
 		return
@@ -227,9 +222,7 @@
 	woundpain = 60
 	mortal = TRUE
 	organ_slot = ORGAN_SLOT_LUNGS
-	/// Bleed rate the untreated wound ramps up to.
 	var/max_bleed_rate = 15
-	/// Bleed added each life tick while unbandaged; ~60s from start to max.
 	var/bleed_ramp_per_tick = 0.4
 
 /datum/wound/lethal/lung_penetration/get_crit_message(mob/living/affected, obj/item/bodypart/affected_bodypart)

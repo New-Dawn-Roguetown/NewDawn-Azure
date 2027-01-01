@@ -219,7 +219,7 @@
 			if(!no_message)
 				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// visible_message(span_warning("[src] deflects [spell_name] with a reactive ward!")) // NEW-DAWN-EDIT - ORIGINAL
-				visible_message(span_evasion("[src] deflects [spell_name] with a reactive ward!"))
+				visible_message(span_combatsecondary("[src] deflects [spell_name] with a reactive ward!"))
 				// [/NEW-DAWN-EDIT]
 				to_chat(src, span_notice("My ward deflects the incoming spell!"))
 			playsound(get_turf(src), pick('sound/combat/parry/shield/magicshield (1).ogg', 'sound/combat/parry/shield/magicshield (2).ogg', 'sound/combat/parry/shield/magicshield (3).ogg'), 100)
@@ -227,7 +227,7 @@
 			if(!no_message)
 				// [NEW-DAWN-EDIT] - ROGUESTYLE
 				// visible_message(span_warning("[src] deflects [spell_name]!")) // NEW-DAWN-EDIT - ORIGINAL
-				visible_message(span_evasion("[src] deflects [spell_name]!"))
+				visible_message(span_combatsecondary("[src] deflects [spell_name]!"))
 				// [/NEW-DAWN-EDIT]
 				to_chat(src, span_notice("My guard deflects the incoming spell!"))
 			var/obj/item/held = get_active_held_item()
@@ -398,7 +398,7 @@
 	var/bullseye = hit_quality > 0 ? "Bullseye! " : ""
 	var/hit_verb = hit_quality < 0 ? "grazed" : "hit"
 	visible_message(span_danger("[bullseye][src] is [hit_verb] by \a [P][organ_hit_text]![next_attack_msg.Join()]"), \
-			span_hit_taken("[bullseye]I'm [hit_verb] by \a [P][organ_hit_text]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
+			span_danger("[bullseye]I'm [hit_verb] by \a [P][organ_hit_text]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
 	// [/NEW-DAWN-EDIT]
 	next_attack_msg.Cut()
 	show_ranged_accuracy_fail(P.firer, aimed_zone, def_zone, roll_out)
@@ -502,15 +502,8 @@
 						if(can_embed(I) && prob(I.embedding.embed_chance) && HAS_TRAIT(src, TRAIT_SIMPLE_WOUNDS) && !HAS_TRAIT(src, TRAIT_PIERCEIMMUNE))
 							simple_add_embedded_object(I, silent = FALSE, crit_message = TRUE)
 					I.do_special_attack_effect(I.thrownby, null, null, src, null, thrown = TRUE)
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// NEW-DAWN-EDIT - ORIGINAL
-			/*
 			visible_message("<span class='danger'>[src] is hit by [I]![next_attack_msg.Join()]</span>", \
 							"<span class='danger'>I'm hit by [I]![next_attack_msg.Join()]</span>")
-			*/
-			visible_message("<span class='danger'>[src] is hit by [I]![next_attack_msg.Join()]</span>", \
-							"<span class='danger hit-taken'>I'm hit by [I]![next_attack_msg.Join()]</span>")
-			// [/NEW-DAWN-EDIT]
 			next_attack_msg.Cut()
 			if(I.thrownby)
 				log_combat(I.thrownby, src, "threw and hit", I)
@@ -823,37 +816,17 @@
 			adjustStaminaLoss(shock_damage)
 
 	if(HAS_TRAIT(src, TRAIT_IRONMAN)) // sovl
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// NEW-DAWN-EDIT - ORIGINAL
-		/*
 		visible_message(
 			span_danger("[src] was violently shocked by \the [source]!"), \
 			span_danger("Electricity tears through my metal body with ease!"), \
 			span_hear("I hear violent electrical cracking and metal popping.")
 		)
-		*/
-		visible_message(
-			span_danger("[src] was violently shocked by \the [source]!"), \
-			span_hit_taken("Electricity tears through my metal body with ease!"), \
-			span_hear("I hear violent electrical cracking and metal popping.")
-		)
-		// [/NEW-DAWN-EDIT]
 	else
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// NEW-DAWN-EDIT - ORIGINAL
-		/*
 		visible_message(
 			span_danger("[src] was shocked by \the [source]!"), \
 			span_danger("I feel a powerful shock coursing through my body!"), \
 			span_hear("I hear a heavy electrical crack.")
 		)
-		*/
-		visible_message(
-			span_danger("[src] was shocked by \the [source]!"), \
-			span_hit_taken("I feel a powerful shock coursing through my body!"), \
-			span_hear("I hear a heavy electrical crack.")
-		)
-		// [/NEW-DAWN-EDIT]
 	playsound(get_turf(src), pick('sound/misc/elec (1).ogg', 'sound/misc/elec (2).ogg', 'sound/misc/elec (3).ogg'), 100, FALSE)
 	return shock_damage
 

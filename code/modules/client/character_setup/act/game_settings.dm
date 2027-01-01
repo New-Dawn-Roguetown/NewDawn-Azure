@@ -55,7 +55,7 @@
 		if("windowflashing")
 			windowflashing = !windowflashing
 			return TRUE
-		// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+		// [NEW-DAWN-ADD] - RUNECHAT
 		if("animated_runechat")
 			animated_runechat = !animated_runechat
 			save_preferences()

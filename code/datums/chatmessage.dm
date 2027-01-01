@@ -137,7 +137,7 @@
 	var/complete_text = "<span class='center maptext [extra_classes.Join(" ")]' style='color: [tgt_color]; font-size:[font_size]pt; font-family:\"New Dawn Body\"; -dm-text-outline:1px #000;'>[text]</span>"
 	// [/NEW-DAWN-EDIT]
 
-	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	// [NEW-DAWN-ADD] - RUNECHAT
 	message_classes = extra_classes
 	created_at = world.time
 	// [/NEW-DAWN-ADD]
@@ -161,13 +161,13 @@
 	message_loc = target
 	// Translate any existing messages upwards, apply exponential decay factors to timers
 	if (owned_by.seen_messages)
-		// [NEW-DAWN-ADD] - RUNECHAT FADE
+		// [NEW-DAWN-ADD] - RUNECHAT
 		var/idx = 1
 		var/combined_height = approx_lines
 		// [/NEW-DAWN-ADD]
 		for(var/msg in owned_by.seen_messages[message_loc])
 			var/datum/chatmessage/m = msg
-			// [NEW-DAWN-EDIT] - RUNECHAT FADE
+			// [NEW-DAWN-EDIT] - RUNECHAT
 			// qdel(m) // NEW-DAWN-EDIT - ORIGINAL
 			animate(m.message, pixel_y = m.message.pixel_y + mheight, time = CHAT_MESSAGE_SPAWN_TIME)
 			combined_height += m.approx_lines
@@ -193,7 +193,7 @@
 	LAZYADDASSOC(owned_by.seen_messages, message_loc, src)
 	owned_by.images |= message
 	animate(message, alpha = 150, time = CHAT_MESSAGE_SPAWN_TIME)
-	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	// [NEW-DAWN-ADD] - RUNECHAT
 	lifespan = start_typing(complete_text, lifespan)
 	// [/NEW-DAWN-ADD]
 
@@ -211,7 +211,7 @@
 /datum/chatmessage/proc/end_of_life(fadetime = CHAT_MESSAGE_EOL_FADE)
 	if(QDELETED(src))
 		return
-	// [NEW-DAWN-ADD] - RUNECHAT FADE
+	// [NEW-DAWN-ADD] - RUNECHAT
 	animate(message, alpha = 0, pixel_z = get_fade_offset(), time = fadetime, flags = ANIMATION_PARALLEL)
 	sleep(fadetime)
 	if(QDELETED(src))
@@ -249,7 +249,7 @@
 		text = raw_message
 	else
 		text = lang_treat(speaker, message_language, raw_message, spans, null, TRUE, show_icons = FALSE)
-		// [NEW-DAWN-ADD] - RUNECHAT YELL
+		// [NEW-DAWN-ADD] - RUNECHAT
 		if(say_test(raw_message) == "3")
 			spans |= SPAN_YELL
 		// [/NEW-DAWN-ADD]

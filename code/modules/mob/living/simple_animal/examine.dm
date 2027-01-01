@@ -3,7 +3,7 @@
 	var/t_his = p_their()
 	var/t_is = p_are()
 
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// . = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>.") // NEW-DAWN-EDIT - ORIGINAL
 	. = list("<span class='info'>This is \a <EM>[src]</EM>.")
 	// [/NEW-DAWN-EDIT]
@@ -156,7 +156,7 @@
 		// [/NEW-DAWN-EDIT]
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// . += "✠ ------------ ✠</span>" // NEW-DAWN-EDIT - ORIGINAL
 	.[length(.)] += "</span>"
 	// [/NEW-DAWN-EDIT]

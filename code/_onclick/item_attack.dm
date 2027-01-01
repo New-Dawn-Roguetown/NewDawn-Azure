@@ -905,16 +905,10 @@
 	if(hit_area)
 		message_hit_area = "[hit_area]"
 	var/attack_message = span_combatsecondary("[src] is [message_verb] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
-	// [NEW-DAWN-EDIT] - ROGUESTYLE
-	// var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!") // NEW-DAWN-EDIT - ORIGINAL
-	var/attack_message_local = span_hit_taken("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
-	// [/NEW-DAWN-EDIT]
+	var/attack_message_local = span_danger("I'm [message_verb] in the [span_userdanger(message_hit_area)] with [I]!")
 	if(user in viewers(src, null))
 		attack_message = span_combatsecondary("[user] [message_verb] [src] in the [span_combatsecondarybp(message_hit_area)] with [I]!")
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!") // NEW-DAWN-EDIT - ORIGINAL
-		attack_message_local = span_hit_taken("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
-		// [/NEW-DAWN-EDIT]
+		attack_message_local = span_danger("[user] [message_verb] me in the [span_userdanger(message_hit_area)] with [I]!")
 
 	//Janky, but you'll see BIG TEXT for both the hits you make and take.
 	if(src != user)

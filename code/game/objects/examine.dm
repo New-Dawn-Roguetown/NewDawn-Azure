@@ -58,7 +58,7 @@
 	if(mailedto && !istype(src, /obj/item/paper) && !istype(src, /obj/item/smallDelivery))
 		. += span_small("It's addressed to [mailedto].")
 
-// [NEW-DAWN-ADD] - ITEM DETAILS
+// [NEW-DAWN-ADD] - EXAMINE STYLE
 	. += get_item_notices(user)
 
 /obj/item/proc/get_item_details(mob/user)
@@ -71,7 +71,7 @@
 		if(bucket && bucket != NAVIGATOR_BUCKET_REFUSED_FOOD && bucket != NAVIGATOR_BUCKET_REFUSED_BULK)
 			display_cat = bucket
 	var/list/quality_data = quality_examine_suffix()
-	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
 	// var/cat_tag = display_cat ? "<b>[display_cat]</b>" : "" // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
 
@@ -89,7 +89,7 @@
 			value_line = "Value: ~[fumbled_value] mammon (uncertain)"
 
 	// Category always rides along with the value line.
-	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
 	// . += span_info("[value_line][cat_tag ? " - [cat_tag]" : ""].") // NEW-DAWN-EDIT - ORIGINAL
 	. += format_item_detail(value_line)
 	if(display_cat)
@@ -97,7 +97,7 @@
 	// [/NEW-DAWN-EDIT]
 
 	if(quality_data)
-		// [NEW-DAWN-EDIT] - ITEM DETAILS
+		// [NEW-DAWN-EDIT] - EXAMINE STYLE
 		/* NEW-DAWN-EDIT - ORIGINAL
 		switch(quality_data["style"])
 			if("warning")
@@ -136,12 +136,12 @@
 		var/list/craft_lines = list()
 		if(anvilrepair)
 			var/datum/skill/S = anvilrepair
-			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
 			// craft_lines += "Repair: Hammer (<b>[initial(S.name)]</b>)" // NEW-DAWN-EDIT - ORIGINAL
 			craft_lines += "Repair: [initial(S.name)]"
 			// [/NEW-DAWN-EDIT]
 		if(sewrepair)
-			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
 			// craft_lines += "Repair: Needle (<b>Sewing</b>)" // NEW-DAWN-EDIT - ORIGINAL
 			craft_lines += "Repair: Sewing"
 			// [/NEW-DAWN-EDIT]
@@ -152,18 +152,18 @@
 			var/obj/item/smelted = smeltresult
 			craft_lines += "Smelt: <b>[title_case(initial(smelted.name))]</b>"
 		if(length(craft_lines))
-			// [NEW-DAWN-EDIT] - ITEM DETAILS
+			// [NEW-DAWN-EDIT] - EXAMINE STYLE
 			// . += span_info(craft_lines.Join(" - ")) // NEW-DAWN-EDIT - ORIGINAL
 			for(var/craft_line in craft_lines)
 				. += format_item_detail(craft_line)
 			// [/NEW-DAWN-EDIT]
 
-	// [NEW-DAWN-EDIT] - ITEM DETAILS
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
 	// . += span_info(weight_tier_examine_line()) // NEW-DAWN-EDIT - ORIGINAL
 	. += format_item_detail(weight_tier_examine_line())
 	// [/NEW-DAWN-EDIT]
 
-// [NEW-DAWN-ADD] - ITEM DETAILS
+// [NEW-DAWN-ADD] - EXAMINE STYLE
 /obj/item/proc/get_item_notices(mob/user)
 	. = list()
 // [/NEW-DAWN-ADD]

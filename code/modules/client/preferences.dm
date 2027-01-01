@@ -123,7 +123,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/no_language_icon = FALSE
 	var/no_redflash = FALSE
 	var/no_storyteller_events = FALSE
-	// [NEW-DAWN-EDIT] - DEFAULT PREFERENCES
+	// [NEW-DAWN-EDIT] - FIXED PREFERENCES
 	// var/top_examine = FALSE // NEW-DAWN-EDIT - ORIGINAL
 	var/top_examine = TRUE
 	// [/NEW-DAWN-EDIT]

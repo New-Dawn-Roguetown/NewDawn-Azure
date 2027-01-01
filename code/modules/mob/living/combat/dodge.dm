@@ -409,12 +409,12 @@
 	if(drained > 0)
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// src.visible_message(span_warning("<b>[src]</b> dodges [user]'s attack!")) // NEW-DAWN-EDIT - ORIGINAL
-		src.visible_message(span_evasion("<b>[src]</b> dodges [user]'s attack!"))
+		src.visible_message(span_combatsecondary("<b>[src]</b> dodges [user]'s attack!"))
 		// [/NEW-DAWN-EDIT]
 	else
 		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// src.visible_message(span_warning("<b>[src]</b> easily dodges [user]'s attack!")) // NEW-DAWN-EDIT - ORIGINAL
-		src.visible_message(span_evasion("<b>[src]</b> easily dodges [user]'s attack!"))
+		src.visible_message(span_combatsecondary("<b>[src]</b> easily dodges [user]'s attack!"))
 		// [/NEW-DAWN-EDIT]
 	if(get_dist(src, user) <= user.used_intent?.reach)	//We are still in range of the attacker's weapon post-dodge
 		var/probclip = 50

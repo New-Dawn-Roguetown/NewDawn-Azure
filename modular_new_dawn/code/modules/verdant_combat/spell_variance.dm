@@ -22,10 +22,10 @@
 	return spell_damage_bounds(damage, damage_variance, caster.STAINT, caster.get_skill_level(associated_skill))
 
 GLOBAL_LIST_INIT(spell_element_names, list(
-	"fire" = span_charred("Fire"),
-	"frost" = span_frostbite("Frost"),
-	"electrical" = span_electrical("Lightning"),
-	"acid" = span_acid("Acid"),
+	"fire" = span_warning("Fire"),
+	"frost" = span_blue("Frost"),
+	"electrical" = span_yellow("Lightning"),
+	"acid" = span_green("Acid"),
 	"magic" = "Arcyne",
 ))
 

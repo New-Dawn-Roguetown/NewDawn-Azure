@@ -95,7 +95,7 @@
 			col_li = "#c0a860";			col_btn_bg = "#3a2a10"
 			col_btn_hover = "#4a3a18";	col_glow_r = "200"; col_glow_g = "160"; col_glow_b = "60"
 		else // conventional — default warm brown/gold
-			// [NEW-DAWN-EDIT] - THEME
+			// [NEW-DAWN-EDIT] - THEMES
 			// col_bg = "#1a1410";			col_text = "#d4c4a0" // NEW-DAWN-EDIT - ORIGINAL
 			// col_header = "#c9a96e";		col_subheader = "#a08050" // NEW-DAWN-EDIT - ORIGINAL
 			// col_border = "#8b7355";		col_divider = "#5a4a30" // NEW-DAWN-EDIT - ORIGINAL

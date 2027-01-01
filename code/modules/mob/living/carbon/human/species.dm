@@ -1298,9 +1298,9 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						span_danger("I block [user]'s grab!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_warning("My grab at [target] was blocked!"))
 		*/
-		target.visible_message(span_evasion("[target] blocks [user]'s grab!"), \
-						span_defense("I block [user]'s grab!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
-		to_chat(user, span_evasion("My grab at [target] was blocked!"))
+		target.visible_message(span_combatsecondary("[target] blocks [user]'s grab!"), \
+						span_combatsecondary("I block [user]'s grab!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
+		to_chat(user, span_combatsecondary("My grab at [target] was blocked!"))
 		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(attacker_style && attacker_style.grab_act(user,target))
@@ -1354,9 +1354,9 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						span_danger("I block [user]'s attack!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_warning("My attack at [target] was blocked!"))
 		*/
-		target.visible_message(span_evasion("[target] blocks [user]'s attack!"), \
-						span_defense("I block [user]'s attack!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
-		to_chat(user, span_evasion("My attack at [target] was blocked!"))
+		target.visible_message(span_combatsecondary("[target] blocks [user]'s attack!"), \
+						span_combatsecondary("I block [user]'s attack!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
+		to_chat(user, span_combatsecondary("My attack at [target] was blocked!"))
 		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(attacker_style && attacker_style.harm_act(user,target))
@@ -1546,7 +1546,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			span_danger("[attack_message_local][target.next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
 		*/
 		target.visible_message(span_danger("[attack_message][target.next_attack_msg.Join()]"),\
-			span_hit_taken("[attack_message_local][target.next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE, user)
+			span_danger("[attack_message_local][target.next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE, user)
 		if(user != target)
 			to_chat(user, span_combatprimary("[attack_message][target.next_attack_msg.Join()]"))
 		// [/NEW-DAWN-EDIT]
@@ -1597,9 +1597,9 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 						span_danger("I block [user]'s shove!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
 		to_chat(user, span_warning("My shove at [target] was blocked!"))
 		*/
-		target.visible_message(span_evasion("[user]'s shove is blocked by [target]!"), \
-						span_defense("I block [user]'s shove!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
-		to_chat(user, span_evasion("My shove at [target] was blocked!"))
+		target.visible_message(span_combatsecondary("[user]'s shove is blocked by [target]!"), \
+						span_combatsecondary("I block [user]'s shove!"), span_hear("I hear a swoosh!"), COMBAT_MESSAGE_RANGE, user)
+		to_chat(user, span_combatsecondary("My shove at [target] was blocked!"))
 		// [/NEW-DAWN-EDIT]
 		return FALSE
 	if(attacker_style && attacker_style.disarm_act(user,target))
@@ -1684,7 +1684,7 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				*/
 				target.visible_message(
 					span_danger("[user.name] shoves [target.name], knocking them down!"),
-					span_hit_taken("I'm knocked down from a shove by [user.name]!"),
+					span_danger("I'm knocked down from a shove by [user.name]!"),
 					span_hear("I hear aggressive shuffling followed by a loud thud!"),
 					COMBAT_MESSAGE_RANGE,
 					user
@@ -1696,9 +1696,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			else if(target_table)
 				target.Knockdown(SHOVE_KNOCKDOWN_TABLE)
 				target.drop_all_held_items()
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(
 					span_danger("[user.name] shoves [target.name] onto \the [target_table]!"),
 					span_danger("I'm shoved onto \the [target_table] by [user.name]!"),
@@ -1706,15 +1703,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					COMBAT_MESSAGE_RANGE,
 					user
 				)
-				*/
-				target.visible_message(
-					span_danger("[user.name] shoves [target.name] onto \the [target_table]!"),
-					span_hit_taken("I'm shoved onto \the [target_table] by [user.name]!"),
-					span_hear("I hear aggressive shuffling followed by a loud thud!"),
-					COMBAT_MESSAGE_RANGE,
-					user
-				)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I shove [target.name] onto \the [target_table]!"))
 				target.throw_at(target_table, 1, 1, null, FALSE) //1 speed throws with no spin are basically just forcemoves with a hard collision check
 				log_combat(user, target, "shoved", "onto [target_table] (table)")
@@ -1723,9 +1711,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
 				target.drop_all_held_items()
 				target_collateral_mob.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(
 					span_danger("[user.name] shoves [target.name] into [target_collateral_mob.name]!"),
 					span_danger("I'm shoved into [target_collateral_mob.name] by [user.name]!"),
@@ -1733,22 +1718,10 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					COMBAT_MESSAGE_RANGE,
 					user
 				)
-				*/
-				target.visible_message(
-					span_danger("[user.name] shoves [target.name] into [target_collateral_mob.name]!"),
-					span_hit_taken("I'm shoved into [target_collateral_mob.name] by [user.name]!"),
-					span_hear("I hear aggressive shuffling followed by a loud thud!"),
-					COMBAT_MESSAGE_RANGE,
-					user
-				)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I shove [target.name] into [target_collateral_mob.name]!"))
 				log_combat(user, target, "shoved", "into [target_collateral_mob.name]")
 
 		else
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// NEW-DAWN-EDIT - ORIGINAL
-			/*
 			target.visible_message(
 				span_danger("[user.name] shoves [target.name]!"),
 				span_danger("I'm shoved by [user.name]!"),
@@ -1756,15 +1729,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				COMBAT_MESSAGE_RANGE,
 				user
 			)
-			*/
-			target.visible_message(
-				span_danger("[user.name] shoves [target.name]!"),
-				span_hit_taken("I'm shoved by [user.name]!"),
-				span_hear("I hear aggressive shuffling!"),
-				COMBAT_MESSAGE_RANGE,
-				user
-			)
-			// [/NEW-DAWN-EDIT]
 			to_chat(user, span_danger("I shove [target.name]!"))
 			var/target_held_item = target.get_active_held_item()
 			var/knocked_item = FALSE
@@ -1889,15 +1853,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			else
 				if(affecting)
 					affecting.bodypart_attacked_by(BCLASS_BLUNT, damage, user, user.zone_selected, crit_message = TRUE)
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// NEW-DAWN-EDIT - ORIGINAL
-			/*
 			target.visible_message(span_danger("[user] stomps [target]![target.next_attack_msg.Join()]"), \
 							span_danger("I'm stomped by [user]![target.next_attack_msg.Join()]"), span_hear("I hear a sickening kick!"), COMBAT_MESSAGE_RANGE, user)
-			*/
-			target.visible_message(span_danger("[user] stomps [target]![target.next_attack_msg.Join()]"), \
-							span_hit_taken("I'm stomped by [user]![target.next_attack_msg.Join()]"), span_hear("I hear a sickening kick!"), COMBAT_MESSAGE_RANGE, user)
-			// [/NEW-DAWN-EDIT]
 			to_chat(user, span_danger("I stomp on [target]![target.next_attack_msg.Join()]"))
 			target.next_attack_msg.Cut()
 			log_combat(user, target, "kicked")
@@ -1953,9 +1910,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				var/throwtarget = get_edge_target_turf(user, get_dir(user, get_step_away(target, user)))
 				if(target.pulling && target.grab_state < GRAB_AGGRESSIVE)
 					target.throw_at(throwtarget, 2, 2)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them back!"),
 				span_danger(
 					"I'm knocked [user.pulledby ? "down" : "back"] from a kick by [user.name]!"),
@@ -1963,24 +1917,12 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					COMBAT_MESSAGE_RANGE,
 					user
 				)
-				*/
-				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them back!"),
-				span_hit_taken(
-					"I'm knocked [user.pulledby ? "down" : "back"] from a kick by [user.name]!"),
-					span_hear("I hear aggressive shuffling followed by a loud thud!"),
-					COMBAT_MESSAGE_RANGE,
-					user
-				)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I kick [target.name], knocking them back!"))
 				log_combat(user, target, "kicked", "knocking them back")
 
 			else if((stander && target.stamina >= target.max_stamina) || target.IsOffBalanced()) //if you are kicked while fatigued, you are knocked down no matter what
 				target.Knockdown(target.IsOffBalanced() ? SHOVE_KNOCKDOWN_SOLID : 100)
 				target.drop_all_held_items()
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
 				span_danger(
 					"I'm knocked down from a kick by [user.name]!"),
@@ -1988,15 +1930,6 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 					COMBAT_MESSAGE_RANGE,
 					user
 				)
-				*/
-				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
-				span_hit_taken(
-					"I'm knocked down from a kick by [user.name]!"),
-					span_hear("I hear aggressive shuffling followed by a loud thud!"),
-					COMBAT_MESSAGE_RANGE,
-					user
-				)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I kick [target.name], knocking them down!"))
 				log_combat(user, target, "kicked", "knocking them down")
 
@@ -2016,29 +1949,15 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			if((!target_table && !target_collateral_mob) || directional_blocked)
 				target.Knockdown(SHOVE_KNOCKDOWN_SOLID)
 				target.drop_all_held_items()
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
 								span_danger("I'm knocked down from a kick by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				*/
-				target.visible_message(span_danger("[user.name] kicks [target.name], knocking them down!"),
-								span_hit_taken("I'm knocked down from a kick by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I kick [target.name], knocking them down!"))
 				log_combat(user, target, "kicked", "knocking them down")
 			else if(target_table)
 				target.Knockdown(SHOVE_KNOCKDOWN_TABLE)
 				target.drop_all_held_items()
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(span_danger("[user.name] kicked [target.name] onto \the [target_table]!"),
 								span_danger("I'm kicked onto \the [target_table] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				*/
-				target.visible_message(span_danger("[user.name] kicked [target.name] onto \the [target_table]!"),
-								span_hit_taken("I'm kicked onto \the [target_table] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I kick [target.name] onto \the [target_table]!"))
 				target.throw_at(target_table, 1, 1, null, FALSE) //1 speed throws with no spin are basically just forcemoves with a hard collision check
 				log_combat(user, target, "kicked", "onto [target_table] (table)")
@@ -2046,27 +1965,13 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 				target.Knockdown(SHOVE_KNOCKDOWN_HUMAN)
 				target.drop_all_held_items()
 				target_collateral_mob.Knockdown(SHOVE_KNOCKDOWN_COLLATERAL)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// NEW-DAWN-EDIT - ORIGINAL
-				/*
 				target.visible_message(span_danger("[user.name] kicks [target.name] into [target_collateral_mob.name]!"),
 					span_danger("I'm kicked into [target_collateral_mob.name] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				*/
-				target.visible_message(span_danger("[user.name] kicks [target.name] into [target_collateral_mob.name]!"),
-					span_hit_taken("I'm kicked into [target_collateral_mob.name] by [user.name]!"), span_hear("I hear aggressive shuffling followed by a loud thud!"), COMBAT_MESSAGE_RANGE, user)
-				// [/NEW-DAWN-EDIT]
 				to_chat(user, span_danger("I kick [target.name] into [target_collateral_mob.name]!"))
 				log_combat(user, target, "kicked", "into [target_collateral_mob.name]")
 		else
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// NEW-DAWN-EDIT - ORIGINAL
-			/*
 			target.visible_message(span_danger("[user.name] kicks [target.name]!"),
 							span_danger("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user)
-			*/
-			target.visible_message(span_danger("[user.name] kicks [target.name]!"),
-							span_hit_taken("I'm kicked by [user.name]!"), span_hear("I hear aggressive shuffling!"), COMBAT_MESSAGE_RANGE, user)
-			// [/NEW-DAWN-EDIT]
 			to_chat(user, span_danger("I kick [target.name]!"))
 			log_combat(user, target, "kicked")
 
@@ -2153,8 +2058,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		H.visible_message(span_warning("[H] blocks [I]!"), \
 						span_danger("I block [I]!"))
 		*/
-		H.visible_message(span_evasion("[H] blocks [I]!"), \
-						span_defense("I block [I]!"))
+		H.visible_message(span_combatsecondary("[H] blocks [I]!"), \
+						span_combatsecondary("I block [I]!"))
 		// [/NEW-DAWN-EDIT]
 		return 0
 

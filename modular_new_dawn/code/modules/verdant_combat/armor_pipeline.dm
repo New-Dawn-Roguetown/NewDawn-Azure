@@ -244,13 +244,13 @@ GLOBAL_LIST_INIT(armor_type_by_bclass, list(
 			if(has_status_effect(/datum/status_effect/debuff/exposed))
 				intdamage *= EXPOSED_INTEG_MOD
 				playsound(src, 'sound/combat/exposed_pop.ogg', 100, TRUE)
-				visible_message(span_armor_break("[src] suffers a savage hit to their armor while exposed!"))
+				visible_message("<span class='armoralert'><strong>[src] suffers a savage hit to their armor while exposed!</strong></span>")
 				remove_status_effect(/datum/status_effect/debuff/exposed)
 				emote("pain", forced = TRUE)
 			else if(has_status_effect(/datum/status_effect/debuff/vulnerable))
 				intdamage *= VULN_INTEG_MOD
 				playsound(src, 'sound/combat/vulnerable_pop.ogg', 100, TRUE)
-				visible_message(span_armor_break("[src] is struck into their armor while vulnerable!"))
+				visible_message("<span class='armoralert'><strong>[src] is struck into their armor while vulnerable!</strong></span>")
 				remove_status_effect(/datum/status_effect/debuff/vulnerable)
 				emote("groan", forced = TRUE)
 		damage_armor_layers(def_zone, d_type, intdamage, blade_dulling, used, covering, used_weapon)

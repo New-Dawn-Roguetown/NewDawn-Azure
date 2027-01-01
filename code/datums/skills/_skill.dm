@@ -60,7 +60,7 @@
 	. = ..()
 
 	if(href_list["skill_detail"])
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// NEW-DAWN-EDIT - ORIGINAL
 		/*
 		var/msg = ""

@@ -378,12 +378,12 @@
 	if(!job_greet_text)
 		return
 	var/used_title = get_used_title(player)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// to_chat(player, span_notice("You are the <b>[used_title]</b>")) // NEW-DAWN-EDIT - ORIGINAL
 	var/greeting = span_notice("You are the <b>[used_title]</b>")
 	// [/NEW-DAWN-EDIT]
 	if(tutorial)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// 	to_chat(player, span_notice("*-----------------*")) // NEW-DAWN-EDIT - ORIGINAL
 	// 	to_chat(player, span_notice(tutorial)) // NEW-DAWN-EDIT - ORIGINAL
 		greeting += "<hr>[span_notice(tutorial)]"

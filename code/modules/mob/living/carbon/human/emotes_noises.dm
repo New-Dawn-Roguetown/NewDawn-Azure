@@ -54,7 +54,7 @@
 	if(istype(usr.getorganslot(ORGAN_SLOT_TONGUE), /obj/item/organ/tongue/wild_tongue))
 		set name = "Mreow"
 		set category = "Emotes.Wildtongue" //Wildtongue
-		// [NEW-DAWN-EDIT] - EMOTE PANEL
+		// [NEW-DAWN-EDIT] - EMOTES
 		emote("meow", intentional = TRUE, animal = TRUE) // NEW-DAWN-EDIT - ORIGINAL
 		emote("mreow", intentional = TRUE, animal = TRUE)
 		// [/NEW-DAWN-EDIT]

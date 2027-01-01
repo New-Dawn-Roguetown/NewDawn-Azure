@@ -359,14 +359,14 @@
 		if(known_skills[i]) //Do we actually have a level in this?
 			shown_skills += i
 	if(!length(shown_skills))
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// to_chat(user, span_warning("I don't have any skills.")) // NEW-DAWN-EDIT - ORIGINAL
 		to_chat_boxed(user, span_warning("I don't have any skills."))
 		// [/NEW-DAWN-EDIT]
 		return
 
 	var/list/sorted_skills = sortList(shown_skills, GLOBAL_PROC_REF(cmp_skills_for_display))
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/bc = "#555555" // NEW-DAWN-EDIT - ORIGINAL
 	// var/msg = {"<table style='border-collapse: collapse; border: 1px solid [bc];'>"} // NEW-DAWN-EDIT - ORIGINAL
 	// msg += {"<tr style='border-bottom: 1px solid [bc];'>"} // NEW-DAWN-EDIT - ORIGINAL
@@ -391,7 +391,7 @@
 	msg += "<td style='[header_style] width: 100%;'><b>XP</b></td>"
 	// [/NEW-DAWN-EDIT]
 	msg += "</tr>"
-	// [NEW-DAWN-ADD] - CHAT BOXES
+	// [NEW-DAWN-ADD] - ROGUESTYLE
 	var/last_category
 	// [/NEW-DAWN-ADD]
 	for(var/datum/skill/i in sorted_skills)
@@ -438,7 +438,7 @@
 			var/pct_color = get_progress_color(percent)
 			progress_col = "<span style='color: [pct_color];'>[percent]%</span>"
 
-		// [NEW-DAWN-EDIT] - CHAT BOXES
+		// [NEW-DAWN-EDIT] - ROGUESTYLE
 		// msg += "<tr style='border-bottom: 1px solid [bc];'>" // NEW-DAWN-EDIT - ORIGINAL
 		// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc];'><span style='color: [i.color]'>[i]</span></td>"} // NEW-DAWN-EDIT - ORIGINAL
 		// msg += {"<td style='padding: 1px 4px; border-right: 1px solid [bc]; white-space: nowrap;'>[SSskills.level_names[skill_level]][rankup_postfix]</td>"} // NEW-DAWN-EDIT - ORIGINAL
@@ -456,7 +456,7 @@
 		msg += "</tr>"
 
 	msg += "</table>"
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// to_chat(user, msg) // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, msg)
 	// [/NEW-DAWN-EDIT]

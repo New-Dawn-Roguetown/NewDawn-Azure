@@ -280,13 +280,13 @@
 	if(!..())
 		if(ishuman(usr))
 			var/mob/living/carbon/human/H = usr
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// var/list/msg = list("***\n") // NEW-DAWN-EDIT - ORIGINAL
 			var/list/msg = list()
 			// [/NEW-DAWN-EDIT]
 			for(var/obj/item/bodypart/BP as anything in H.bodyparts)
 				for(var/obj/item/I as anything in BP.embedded_objects)
-			// [NEW-DAWN-EDIT] - CHAT BOXES
+			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// 		msg += "<a href='?src=[REF(H)];embedded_object=[REF(I)];embedded_limb=[REF(BP)]' class='warning'>[I] - [BP.name]</a>\n" // NEW-DAWN-EDIT - ORIGINAL
 			// msg += "***" // NEW-DAWN-EDIT - ORIGINAL
 			// to_chat(H, "[msg.Join()]") // NEW-DAWN-EDIT - ORIGINAL

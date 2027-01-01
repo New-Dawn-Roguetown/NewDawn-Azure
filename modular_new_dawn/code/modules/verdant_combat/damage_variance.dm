@@ -8,7 +8,7 @@
 	var/isprojectile = FALSE
 
 	switch(wep_type)
-		if(/datum/skill/combat/knives) // Low variance, but tend to roll high with a big curve
+		if(/datum/skill/combat/knives)
 			variance_range = 15
 			curve_depth = 4
 			if(variance_center > 0)

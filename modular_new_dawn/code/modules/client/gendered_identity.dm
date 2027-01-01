@@ -1,7 +1,6 @@
 /datum/mob_descriptor/stature
 	var/male_form
 	var/female_form
-	/// Stature that takes the place of this one in saved characters
 	var/replaced_by
 
 /datum/mob_descriptor/stature/get_description(mob/living/described)

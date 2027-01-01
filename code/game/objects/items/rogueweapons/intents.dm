@@ -148,7 +148,7 @@
 	return ..()
 
 /datum/intent/proc/examine(mob/user)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
 	// inspec += "<br><span class='notice'><b>[name]</b> intent</span>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/inspec = list("<span class='notice'><b>[name]</b> intent</span>")
@@ -272,11 +272,11 @@
 		if(cleave.diagonal_desc)
 			inspec += "\n	[cleave.diagonal_desc]"
 		inspec += "\n<tt>[cleave.get_pattern_display()]</tt>"
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
 	// [/NEW-DAWN-EDIT]
 
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, inspec.Join())
 	// [/NEW-DAWN-EDIT]

@@ -187,7 +187,7 @@
 	var/datum/status_effect/attached_effect
 
 /atom/movable/screen/alert/status_effect/examine_ui(mob/user)
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// var/list/inspec = list("----------------------") // NEW-DAWN-EDIT - ORIGINAL
 	// inspec += "<br><span class='notice'><b>[name]</b></span>" // NEW-DAWN-EDIT - ORIGINAL
 	var/list/inspec = list("<span class='notice'><b>[name]</b></span>")
@@ -214,7 +214,7 @@
 			timestring = "[total_secs]s"
 		inspec += "<br><span class='smallnotice'>Time remaining: [timestring]</span>"
 
-	// [NEW-DAWN-EDIT] - CHAT BOXES
+	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// inspec += "<br>----------------------" // NEW-DAWN-EDIT - ORIGINAL
 	// to_chat(user, "[inspec.Join()]") // NEW-DAWN-EDIT - ORIGINAL
 	to_chat_boxed(user, inspec.Join())

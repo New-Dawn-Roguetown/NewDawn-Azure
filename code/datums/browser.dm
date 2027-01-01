@@ -95,7 +95,7 @@
 	// [NEW-DAWN-ADD] - FONTS
 	new_head_content += new_dawn_font_css(user)
 	// [/NEW-DAWN-ADD]
-	// [NEW-DAWN-ADD] - THEME
+	// [NEW-DAWN-ADD] - THEMES
 	new_head_content += new_dawn_theme_css(common_window = TRUE)
 	// [/NEW-DAWN-ADD]
 	for(var/file in stylesheets)

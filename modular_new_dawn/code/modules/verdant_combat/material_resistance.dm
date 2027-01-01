@@ -34,7 +34,6 @@ GLOBAL_LIST_INIT(armor_material_resistance, list(
 /obj/item/clothing/proc/guess_armor_material()
 	var/sewn = sewrepair && !anvilrepair
 	var/metal = ispath(anvilrepair, /datum/skill/craft/armorsmithing) || ispath(anvilrepair, /datum/skill/craft/blacksmithing) || ispath(anvilrepair, /datum/skill/craft/weaponsmithing)
-	// Sewn armors are considered to be primarily made of cloth or leather for the purposes of this mechanic.
 	if(!sewn && (metal || ispath(smeltresult, /obj/item/ingot)))
 		if(ispath(smeltresult, /obj/item/ingot/bronze) || ispath(smeltresult, /obj/item/ingot/copper))
 			return "bronze"

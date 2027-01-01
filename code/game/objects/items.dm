@@ -892,7 +892,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			inspec += "\n<b>ARMOR CLASS:</b> [str]"
 			inspec += "\n<b>MOVEMENT SPD CAP:</b> [spdcap ? spdcap : "None"]"
 
-		// [NEW-DAWN-ADD] - ITEM DETAILS
+		// [NEW-DAWN-ADD] - EXAMINE STYLE
 		for(var/detail_line in get_item_details(usr))
 			inspec += "\n[detail_line]"
 		// [/NEW-DAWN-ADD]

@@ -634,8 +634,8 @@
 			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// visible_message(span_combatsecondary(def_msg), span_boldwarning(def_msg), COMBAT_MESSAGE_RANGE, list(user)) // NEW-DAWN-EDIT - ORIGINAL
 			// to_chat(user, span_boldwarning(def_msg)) // NEW-DAWN-EDIT - ORIGINAL
-			visible_message(span_defense(def_msg), span_defense(def_msg), COMBAT_MESSAGE_RANGE, list(user))
-			to_chat(user, span_defense(def_msg))
+			visible_message(span_combatsecondary(def_msg), span_combatsecondary(def_msg), COMBAT_MESSAGE_RANGE, list(user))
+			to_chat(user, span_combatsecondary(def_msg))
 			// [/NEW-DAWN-EDIT]
 			// [NEW-DAWN-ADD] - VRCOMBAT
 			if(parry_weapon && ishuman(user) && defender_human.stamina + parrydrain >= defender_human.max_stamina)
@@ -676,7 +676,7 @@
 				parry_msg += " Untrained Armor Penalty!"
 			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// src.visible_message(span_warning(parry_msg)) // NEW-DAWN-EDIT - ORIGINAL
-			src.visible_message(span_evasion(parry_msg))
+			src.visible_message(span_combatsecondary(parry_msg))
 			// [/NEW-DAWN-EDIT]
 			if(src.client)
 				record_round_statistic(STATS_PARRIES)

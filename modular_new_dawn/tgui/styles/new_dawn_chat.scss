@@ -1,5 +1,5 @@
 :root {
-  --rogue-hit-taken: #e2604f;
+  --rogue-userdanger: #e2604f;
   --rogue-hit: #c97a5c;
   --rogue-hit-seen: #b57c6e;
   --rogue-crit: #dc6590;
@@ -9,20 +9,25 @@
   --rogue-armor-dented: #c2b08c;
   --rogue-armor-worn: #c79a62;
   --rogue-armor-break: #e0a958;
-  --rogue-action: #e3cd74;
-  --rogue-action-seen: #b1bb9f;
   --rogue-refusal: #cf7146;
   --rogue-warning: #dd7c48;
   --rogue-examine: #b4afbe;
-  --rogue-remains: #cdbb8e;
+  --rogue-notice: #cdbb8e;
+  --rogue-notice-seen: #b1bb9f;
 
   --rogue-good: #9bbf7d;
   --rogue-bad: #d95c4f;
   --rogue-bad-mild: #db6b4b;
   --rogue-wound: #b96a68;
+  --rogue-infection: #a5ae5c;
+  --rogue-burn: #b98a63;
   --rogue-violet: #a98cc0;
   --rogue-blue: #8fb8cf;
   --rogue-name: #e6dfd6;
+  --rogue-hear: #93a0c4;
+  --rogue-hypnosis: #85b3bd;
+  --rogue-suicide: #c9757a;
+  --rogue-phobia: #c2504b;
 
   --rogue-lust: #cfa3b5;
   --rogue-lust-low: #b890a6;
@@ -38,9 +43,120 @@
   --rogue-size-quiet: 80%;
 }
 
-.userdanger,
-.hit-taken {
-  color: var(--rogue-hit-taken);
+$body-font: 'New Dawn Body', Georgia, serif;
+$language-fonts: (
+  'elf': 'New Dawn Elf',
+  'oldazure': 'New Dawn Oldazure',
+  'dwarf': 'New Dawn Dwarf',
+  'sandspeak': 'New Dawn Raneshi',
+  'delf': 'New Dawn Elf',
+  'hellspeak': 'New Dawn Hell',
+  'undead': 'New Dawn Undead',
+  'grenzelhoftian': 'New Dawn Grenzelhoftian',
+  'kazengunese': 'New Dawn Kazengunese',
+  'lingyuese': 'New Dawn Lingyuese',
+  'undercommon': 'New Dawn Undercommon',
+  'orc': 'New Dawn Orc',
+  'beast': 'New Dawn Orc',
+  'reptile': 'New Dawn Draconic',
+  'otavan': 'New Dawn Otavan',
+  'etruscan': 'New Dawn Etruscan',
+  'gronnic': 'New Dawn Gronnic',
+  'aavnic': 'New Dawn Aavnic',
+);
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+em,
+.motd,
+h1.alert,
+h2.alert,
+.ooc,
+.say {
+  font-family: $body-font;
+}
+
+.sans {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+.papyrus {
+  font-family: 'New Dawn Cant', 'Papyrus', cursive;
+}
+
+.robot {
+  font-family: 'Courier New', cursive, sans-serif;
+}
+
+.human {
+  font-family: $body-font;
+}
+
+@each $language, $font in $language-fonts {
+  .#{$language} {
+    font-family: $font, $body-font;
+  }
+}
+
+.smallyell {
+  font-family: $body-font;
+}
+
+.singing {
+  font-family: 'Trebuchet MS', cursive, sans-serif;
+}
+
+.examine_block {
+  background: hsla(0, 0%, 100%, 0.02);
+  border: 1px solid hsla(0, 0%, 100%, 0.1);
+
+  :where(hr) {
+    margin: 0.5em 0;
+    border: none;
+    border-top: 1px solid hsla(0, 0%, 100%, 0.1);
+  }
+}
+
+summary {
+  cursor: pointer;
+}
+
+summary::marker {
+  color: #777777;
+}
+
+details[open] > summary::marker {
+  color: #ffffff;
+}
+
+.boxed_message {
+  background: hsla(0, 0%, 100%, 0.02);
+  border-color: hsla(0, 0%, 100%, 0.1);
+
+  &.red_box {
+    background: hsla(0, 100%, 50%, 0.03);
+  }
+
+  &.green_box {
+    background: hsla(120, 100%, 50%, 0.03);
+  }
+
+  &.blue_box {
+    background: hsla(225, 90%, 65%, 0.03);
+  }
+
+  &.purple_box {
+    background: hsla(260, 100%, 75%, 0.03);
+  }
+}
+
+.userdanger {
+  color: var(--rogue-userdanger);
   font-size: var(--rogue-size-main);
   font-weight: bold;
 }
@@ -51,17 +167,27 @@
   font-weight: bold;
 }
 
-.danger:not(.hit-taken),
+.danger,
 .combatprimary {
   color: var(--rogue-hit);
   font-size: var(--rogue-size-combat);
   font-weight: normal;
 }
 
-.combatsecondary,
 .msg-seen .danger {
   color: var(--rogue-hit-seen);
   font-size: var(--rogue-size-quiet);
+}
+
+.combatsecondary {
+  color: var(--rogue-defense);
+  font-size: var(--rogue-size-quiet);
+  font-style: italic;
+}
+
+.combatsecondary:has(> .combatsecondarybodypart) {
+  color: var(--rogue-hit-seen);
+  font-style: normal;
 }
 
 .combatsecondarysmall {
@@ -114,40 +240,49 @@
   font-weight: bold;
 }
 
-.armoralert,
-.strike-quality {
+.armoralert {
   color: var(--rogue-armor);
   font-size: var(--rogue-size-quiet);
 }
 
-.armor-dented {
+.armoralert :is(i, em, b, strong) {
+  font-family: inherit;
+  font-style: normal;
+}
+
+.armoralert i {
   color: var(--rogue-armor-dented);
-  font-size: var(--rogue-size-quiet);
 }
 
-.armor-worn {
+.armoralert em {
   color: var(--rogue-armor-worn);
-  font-size: var(--rogue-size-quiet);
+  font-weight: normal;
 }
 
-.armor-break,
-.danger.armor-break {
+.armoralert :is(b, strong) {
   color: var(--rogue-armor-break);
-  font-size: var(--rogue-size-combat);
+}
+
+.armoralert b {
+  font-weight: normal;
+}
+
+.armoralert strong {
+  font-size: 1.125em;
   font-weight: bold;
 }
 
 .notice,
 .boldnotice,
 .smallnotice {
-  color: var(--rogue-action);
+  color: var(--rogue-notice);
   font-size: var(--rogue-size-common);
 }
 
 .msg-seen .notice,
 .msg-seen .smallnotice,
 .msg-seen .info {
-  color: var(--rogue-action-seen);
+  color: var(--rogue-notice-seen);
   font-size: var(--rogue-size-common);
 }
 
@@ -163,10 +298,24 @@
   font-size: var(--rogue-size-combat);
 }
 
-.defense {
-  color: var(--rogue-defense);
-  font-size: var(--rogue-size-quiet);
-  font-style: italic;
+.hear {
+  color: var(--rogue-hear);
+}
+
+.hypnophrase {
+  color: var(--rogue-hypnosis);
+}
+
+.suicide {
+  color: var(--rogue-suicide);
+}
+
+.alert {
+  color: var(--rogue-bad);
+}
+
+.phobia {
+  color: var(--rogue-phobia);
 }
 
 .info {
@@ -174,9 +323,9 @@
   font-size: var(--rogue-size-quiet);
 }
 
-.remains {
-  color: var(--rogue-remains);
-  font-size: var(--rogue-size-quiet);
+.info .warning {
+  color: var(--rogue-burn);
+  font-style: normal;
 }
 
 .good,
@@ -191,6 +340,10 @@
 
 .artery {
   color: var(--rogue-wound);
+}
+
+.infection {
+  color: var(--rogue-infection);
 }
 
 .purple,
@@ -233,7 +386,7 @@ span[style*='#3F5C6D'] {
 }
 
 $roles:
-  '.userdanger, .hit-taken, .crit, .danger, .combatprimary, .combatsecondary, .combatsecondarysmall, .combatsecondarybodypart, .armoralert, .armor-dented, .armor-worn, .armor-break, .notice, .boldnotice, .smallnotice, .warning, .warn, .boldwarning, .defense, .info, .remains';
+  '.userdanger, .crit, .danger, .combatprimary, .combatsecondary, .combatsecondarysmall, .combatsecondarybodypart, .armoralert, .notice, .boldnotice, .smallnotice, .warning, .warn, .boldwarning, .info';
 
 :is(#{$roles}) :is(#{$roles}) {
   font-size: 1em;
@@ -269,8 +422,8 @@ $roles:
     font-style: normal;
   }
 
-  :is(.remains, .notice, .smallnotice, .tinynotice, .boldnotice) {
-    color: var(--rogue-remains);
+  :is(.notice, .smallnotice, .tinynotice, .boldnotice) {
+    color: var(--rogue-notice);
     font-style: normal;
   }
 
@@ -292,7 +445,7 @@ $roles:
   }
 
   .userdanger {
-    color: var(--rogue-hit-taken);
+    color: var(--rogue-userdanger);
     font-size: 1em;
     font-weight: bold;
   }
@@ -328,7 +481,7 @@ $roles:
   }
 
   .infection {
-    color: #a5ae5c;
+    color: var(--rogue-infection);
     font-style: normal;
   }
 
@@ -434,6 +587,10 @@ $roles:
 
   :is(b, strong) {
     font-weight: bold;
+  }
+
+  details:has(> .info) > summary > .smallnotice {
+    color: var(--rogue-examine);
   }
 
   .mechanics_text :is(span, font, b) {

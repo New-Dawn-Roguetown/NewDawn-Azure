@@ -137,7 +137,7 @@ GLOBAL_LIST_INIT(weakpoint_base_chances, list(BODY_ZONE_PRECISE_NECK = WEAKPOINT
 	if(user.client?.prefs?.showrolls)
 		to_chat(user, span_info("Precision strike: [precision_chance]%"))
 	if(!prob(precision_chance))
-		visible_message(span_evasion("[user] attempts to strike through a gap in [src]'s armor, but fails!"), span_evasion("[user] searches for a gap in my armor, but fails to find one!"))
+		visible_message(span_combatsecondary("[user] attempts to strike through a gap in [src]'s armor, but fails!"), span_combatsecondary("[user] searches for a gap in my armor, but fails to find one!"))
 		user.filtered_balloon_alert(TRAIT_COMBAT_AWARE, "No gap!")
 		return bypassed_armors
 	bypassed_armors += outer_armor
@@ -163,11 +163,11 @@ GLOBAL_LIST_INIT(weakpoint_base_chances, list(BODY_ZONE_PRECISE_NECK = WEAKPOINT
 				bypassed_armors += helm
 	if(guaranteed_strike)
 		visible_message(span_danger("[user] effortlessly strikes through a gap in [src]'s armor! [p_theyre(TRUE)] defenseless!"), span_userdanger("[user] effortlessly finds a gap in my armor! I'm defenseless!"), ignored_mobs = user)
-		to_chat(user, span_armor_break("I effortlessly strike through a gap in [src]'s armor! [p_theyre(TRUE)] defenseless!"))
+		to_chat(user, "<span class='armoralert'><strong>I effortlessly strike through a gap in [src]'s armor! [p_theyre(TRUE)] defenseless!</strong></span>")
 		user.filtered_balloon_alert(TRAIT_COMBAT_AWARE, "Auto gap!")
 	else
 		visible_message(span_danger("[user] strikes through a gap in [src]'s armor!"), span_userdanger("[user] finds a gap in my armor!"), ignored_mobs = user)
-		to_chat(user, span_armor_break("I strike through a gap in [src]'s armor!"))
+		to_chat(user, "<span class='armoralert'><strong>I strike through a gap in [src]'s armor!</strong></span>")
 		user.filtered_balloon_alert(TRAIT_COMBAT_AWARE, "Gap found!")
 	return bypassed_armors
 

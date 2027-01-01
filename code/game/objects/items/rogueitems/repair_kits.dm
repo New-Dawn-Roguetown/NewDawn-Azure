@@ -30,9 +30,9 @@
 		. += span_bold("It has no uses left.")
 	*/
 	if(src.obj_integrity > 0)
-		. += span_remains("It has [src.obj_integrity] left.")
+		. += span_notice("It has [src.obj_integrity] left.")
 	else
-		. += span_remains("It has no uses left.")
+		. += span_notice("It has no uses left.")
 	// [/NEW-DAWN-EDIT]
 
 /obj/item/repair_kit/proc/self_del()

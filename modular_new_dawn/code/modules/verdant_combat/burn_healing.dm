@@ -16,7 +16,7 @@
 
 /obj/item/natural/burn_treatment/examine(mob/user)
 	. = ..()
-	. += span_remains("It has [uses] use\s remaining.")
+	. += span_notice("It has [uses] use\s remaining.")
 
 /obj/item/natural/burn_treatment/attack(mob/living/M, mob/living/user)
 	if(!iscarbon(M))

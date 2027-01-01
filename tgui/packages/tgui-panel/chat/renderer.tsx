@@ -67,7 +67,7 @@ function createMessageNode() {
   return node;
 }
 
-// [NEW-DAWN-ADD] - CHAT FADE
+// [NEW-DAWN-ADD] - ROGUESTYLE
 const MESSAGE_FADE_IN_MS = 400;
 
 function fadeInMessage(node: HTMLElement): void {
@@ -569,7 +569,7 @@ class ChatRenderer {
           }
         }
       }
-      // [NEW-DAWN-ADD] - CHAT FADE
+      // [NEW-DAWN-ADD] - ROGUESTYLE
       if (!message.node && !prepend && notifyListeners) {
         fadeInMessage(node);
       }

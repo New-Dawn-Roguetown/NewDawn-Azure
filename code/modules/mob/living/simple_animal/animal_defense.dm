@@ -168,15 +168,8 @@
 			// simple_woundcritroll(M.used_intent.blade_class, damage, M, selzone, penfactor = M.used_intent.penfactor, part_mult = M.used_intent.get_part_damage_factor()) // NEW-DAWN-EDIT - ORIGINAL
 			simple_woundcritroll(M.used_intent.blade_class, damage, M, selzone, penfactor = AP_TO_PEN_TIER(M.used_intent.penfactor), part_mult = M.used_intent.get_part_damage_factor())
 			// [/NEW-DAWN-EDIT]
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// NEW-DAWN-EDIT - ORIGINAL
-			/*
 			visible_message(span_danger("[M] [atk_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"),\
 							span_danger("[M] [atk_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-			*/
-			visible_message(span_danger("[M] [atk_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"),\
-							span_hit_taken("[M] [atk_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-			// [/NEW-DAWN-EDIT]
 			next_attack_msg.Cut()
 			return TRUE
 
@@ -274,15 +267,8 @@
 		log_combat(M, src, "attacked")
 		updatehealth()
 		simple_woundcritroll(M.used_intent.blade_class, damage, M, selzone, part_mult = M.used_intent.get_part_damage_factor())
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// NEW-DAWN-EDIT - ORIGINAL
-		/*
 		visible_message(span_danger("[M] [atk_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"),\
 						span_danger("[M] [atk_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		*/
-		visible_message(span_danger("[M] [atk_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"),\
-						span_hit_taken("[M] [atk_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		// [/NEW-DAWN-EDIT]
 		next_attack_msg.Cut()
 		return TRUE
 
@@ -304,15 +290,8 @@
 		simple_woundcritroll(M.a_intent.blade_class, damage, M, selzone, penfactor = AP_TO_PEN_TIER(M.a_intent.penfactor), part_mult = M.a_intent.get_part_damage_factor())
 		// [/NEW-DAWN-EDIT]
 		var/attack_verb = pick(M.a_intent.attack_verb)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// NEW-DAWN-EDIT - ORIGINAL
-		/*
 		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"), \
 					span_danger("\The [M] [attack_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		*/
-		visible_message(span_danger("\The [M] [attack_verb] [src] in the [span_combatsecondarybp(hitlim)]![next_attack_msg.Join()]"), \
-					span_hit_taken("\The [M] [attack_verb] me in the [span_userdanger(hitlim)]![next_attack_msg.Join()]"), null, COMBAT_MESSAGE_RANGE)
-		// [/NEW-DAWN-EDIT]
 		next_attack_msg.Cut()
 
 /mob/living/simple_animal/onbite(mob/living/carbon/human/user)

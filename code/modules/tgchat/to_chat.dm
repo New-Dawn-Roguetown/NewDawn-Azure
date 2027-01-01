@@ -73,7 +73,7 @@
 		return
 	if(!html && !text)
 		CRASH("Empty or null string in to_chat proc call.")
-	// [NEW-DAWN-ADD] - CHAT BOXES
+	// [NEW-DAWN-ADD] - ROGUESTYLE
 	if(GLOB.chat_box_target && target == GLOB.chat_box_target)
 		GLOB.chat_box_lines += html
 		return

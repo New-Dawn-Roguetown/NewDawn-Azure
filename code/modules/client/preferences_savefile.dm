@@ -141,10 +141,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["stopdroning"]		>> stopdroning
 	S["masked_examine"]		>> masked_examine
 	S["full_examine"]		>> full_examine
-	// [NEW-DAWN-ADD] - EMOTE PANEL
+	// [NEW-DAWN-ADD] - EMOTES
 	S["emote_favourites"]	>> emote_favourites
 	// [/NEW-DAWN-ADD]
-	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	// [NEW-DAWN-ADD] - RUNECHAT
 	S["animated_runechat"]	>> animated_runechat
 	// [/NEW-DAWN-ADD]
 	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
@@ -247,10 +247,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	// lists
 	favorited_slots		= SANITIZE_LIST(favorited_slots)
-	// [NEW-DAWN-ADD] - EMOTE PANEL
+	// [NEW-DAWN-ADD] - EMOTES
 	emote_favourites	= SANITIZE_LIST(emote_favourites)
 	// [/NEW-DAWN-ADD]
-	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	// [NEW-DAWN-ADD] - RUNECHAT
 	animated_runechat	= sanitize_bool(animated_runechat, initial(animated_runechat))
 	// [/NEW-DAWN-ADD]
 	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
@@ -329,10 +329,10 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["stopdroning"], stopdroning)
 	WRITE_FILE(S["masked_examine"], masked_examine)
 	WRITE_FILE(S["full_examine"], full_examine)
-	// [NEW-DAWN-ADD] - EMOTE PANEL
+	// [NEW-DAWN-ADD] - EMOTES
 	WRITE_FILE(S["emote_favourites"], emote_favourites)
 	// [/NEW-DAWN-ADD]
-	// [NEW-DAWN-ADD] - ANIMATED RUNECHAT
+	// [NEW-DAWN-ADD] - RUNECHAT
 	WRITE_FILE(S["animated_runechat"], animated_runechat)
 	// [/NEW-DAWN-ADD]
 	// [NEW-DAWN-ADD] - SIMPLE SHADOWS
