@@ -50,7 +50,7 @@
 	// Apply the effects of Acorn Coffee
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(!HAS_TRAIT(H, TRAIT_NOHUNGER))
+		if(!HAS_TRAIT(H, TRAIT_NOHUNGER) && !HAS_TRAIT(H, TRAIT_HEMOPHAGE))
 			H.adjust_hydration(hydration)
 		if(M.blood_volume < BLOOD_VOLUME_NORMAL)
 			M.blood_volume = min(M.blood_volume+10, BLOOD_VOLUME_NORMAL)
@@ -98,7 +98,7 @@
 		. = 1
 	if(ishuman(M))
 		var/mob/living/carbon/human/H = M
-		if(!HAS_TRAIT(H, TRAIT_NOHUNGER))
+		if(!HAS_TRAIT(H, TRAIT_NOHUNGER) && !HAS_TRAIT(H, TRAIT_HEMOPHAGE))
 			H.adjust_hydration(10)
 		if(H.blood_volume < BLOOD_VOLUME_NORMAL)
 			H.blood_volume = min(H.blood_volume+10, BLOOD_VOLUME_NORMAL)
@@ -271,8 +271,8 @@
 	name = "Abyssor's rest"
 	mix_sound = 'sound/items/fillbottle.ogg'
 	id = /datum/reagent/consumable/virgin_drink/abyssors_rest
-	results = list(/datum/reagent/consumable/virgin_drink/abyssors_rest = 4)
-	required_reagents = list(/datum/reagent/medicine/trait/sleepdraught = 1, /datum/reagent/sleep_powder = 1, /datum/reagent/consumable/caffeine/tea = 1, /datum/reagent/consumable/honey = 1)
+	results = list(/datum/reagent/consumable/virgin_drink/abyssors_rest = 3)
+	required_reagents = list(/datum/reagent/medicine/trait/sleepdraught = 1, /datum/reagent/sleep_powder = 1, /datum/reagent/consumable/caffeine/tea = 1)
 
 /datum/reagent/consumable/virgin_drink/fruit_punch
 	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_SOUTH_IMPERIAL|CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN|CUISINE_SOUTHEASTERN|CUISINE_RANESHENI

@@ -31,6 +31,14 @@
 		),
 	)
 
+/datum/npc_archetype/searaider/initiate
+	name = "Sea Raider Initiate"
+	job = "Sea Raider Initiate"
+	threat_point = THREAT_HIGH
+	statpack = /datum/npc_statpack/line/t1
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+
 /datum/npc_archetype/searaider/archer
 	name = "Sea Raider Archer"
 	statpack = /datum/npc_statpack/marksman/t2
@@ -41,6 +49,15 @@
 		/datum/npc_loadout/weapon/searaider_bow,
 	)
 	ai_controller = /datum/ai_controller/human_npc/archer
+
+/datum/npc_archetype/searaider/archer/initiate
+	name = "Sea Raider Initiate (Bow)"
+	job = "Sea Raider Initiate"
+	threat_point = THREAT_HIGH
+	statpack = /datum/npc_statpack/marksman/t1
+	melee = SKILL_LEVEL_APPRENTICE
+	brawl = SKILL_LEVEL_APPRENTICE
+	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_APPRENTICE)
 
 /datum/npc_archetype/searaider/archer/reaver
 	name = "Sea Raider Archer (Reaver Arrows)"
@@ -222,7 +239,7 @@
 
 /datum/npc_loadout/kit/searaider_shaman
 	miracle_tier = CLERIC_T2
-	traits = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN)
+	traits = list(TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN, TRAIT_NPC_PREFERS_UNARMED)
 	skills = list(
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,

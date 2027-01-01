@@ -18,7 +18,7 @@
 		// [/NEW-DAWN-REMOVE]
 		clothes_pref = gender == MALE ? CLOTHES_M : CLOTHES_F
 		voice_type = gender == MALE ? VOICE_TYPE_MASC : VOICE_TYPE_FEM
-		voice_pack = pick(GLOB.voice_packs_list)
+		voice_pack = pick(GLOB.voice_packs_list - VOICE_PACK_CUSTOM)
 	// [NEW-DAWN-ADD] - GENDER IDENTITY
 	sync_identity_to_gender()
 	// [/NEW-DAWN-ADD]
@@ -122,6 +122,7 @@
 	noble_gossip = null
 	noble_gossip_cached = null
 	secrets = list()
+	custom_voice_lines = list()
 
 	headshot_link = null
 	headshot_artist_credit = null

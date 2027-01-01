@@ -646,9 +646,39 @@
 		</div>
 	"}
 
+/datum/book_entry/combat/juke
+	name = "15. Juke"
+
+/datum/book_entry/combat/juke/inner_book_html(mob/user)
+	return {"
+		<div>
+
+		<p>Juke is used by right clicking while in Swift Stance. It costs ENERGY (blue) rather than STAMINA (green). The amount scales with the total energy.</p>
+
+		<p>Juke has different results depending on the user's proficiencies. Anyone will always dash a step backwards and gain a boost to STAMINA (green) regeneration.</p>
+
+		<p>A user who is a dodge expert and meets all of the requirements for dodging will move freely in the direction they're facing (towards the cursor). This step is swift and can slip right past other creatures.</p>
+
+		<p>A user who is an Expert in their held weapon (or unarmed if holding nothing) will leave behind two marked Higher Guard tiles after their juke, where the user's defense is focused to a greater degree. These are the tile they moved from and the tile they moved to.</p>
+
+		<p>Those marked tiles can be freely moved between each other by the owner of them, but moving from a neutral tile to a Higher Guard marked tile will halve its duration.</p>
+
+		<p>Higher Guard tiles will mark anyone that isn't the owner stepping on them as Vulnerable, and anyone Vulnerable as Exposed. Anyone trying to sprint or leap over them will be knocked down and exposed.</p>
+
+		<p>Reach weapons cannot pass through Higher Guard tiles. Thrown projectiles cannot pass Higher Guard tiles, bouncing off of them as if it was a wall.</p>
+
+		<p>Striking a Higher Guard tile will consume some STAMINA (green), but effectively neutralize the effect.</p>
+
+		<p>Area of Effect spells and Specials cannot target Higher Guard tiles regardless of affiliation. A Special will never be able to strike a Higher Guard tile.</p>
+
+		<p>The Higher Guard tiles expire when the owner is no longer adjacent to them, or after roughly 10 seconds.</p>
+
+		</div>
+	"}
+
 
 /datum/book_entry/combat/ranged
-	name = "15. Ranged Weapons"
+	name = "16. Ranged Weapons"
 
 /datum/book_entry/combat/ranged/inner_book_html(mob/user)
 	// [NEW-DAWN-EDIT] - VRCOMBAT
@@ -727,7 +757,7 @@
 
 
 /datum/book_entry/combat/archetypes
-	name = "16. Character Archetypes"
+	name = "17. Character Archetypes"
 
 /datum/book_entry/combat/archetypes/inner_book_html(mob/user)
 	return {"
@@ -814,7 +844,7 @@
 
 
 /datum/book_entry/combat/revival
-	name = "17. Death, Deadite & Revival"
+	name = "18. Death, Deadite & Revival"
 
 /datum/book_entry/combat/revival/inner_book_html(mob/user)
 	// [NEW-DAWN-EDIT] - VRCOMBAT
@@ -889,7 +919,7 @@
 
 
 /datum/book_entry/combat/misc
-	name = "18. Misc. Tips"
+	name = "19. Misc. Tips"
 
 /datum/book_entry/combat/misc/inner_book_html(mob/user)
 	// [NEW-DAWN-EDIT] - ERP
@@ -919,7 +949,7 @@
 
 
 /datum/book_entry/combat/looting
-	name = "19. Looting, Contracts & Scrapping"
+	name = "20. Looting, Contracts & Scrapping"
 
 /datum/book_entry/combat/looting/inner_book_html(mob/user)
 	return {"
@@ -943,7 +973,7 @@
 
 
 /datum/book_entry/combat/hunting
-	name = "20. Hunting"
+	name = "21. Hunting"
 
 /datum/book_entry/combat/hunting/inner_book_html(mob/user)
 	return {"

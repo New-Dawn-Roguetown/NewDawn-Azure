@@ -245,8 +245,5 @@
 		woundpain += amount * 0.7
 		set_bleed_rate(min(bleed_rate + (amount * 0.02), 1.2))
 
-/obj/projectile/magic/baroness/lightning
-	woundclass = BCLASS_ELECTRICAL
-
 /obj/projectile/magic/lich/lightning
 	woundclass = BCLASS_ELECTRICAL

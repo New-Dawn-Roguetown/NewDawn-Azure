@@ -251,14 +251,17 @@
 /datum/intent/shield/bash/metal
 	penfactor = INTENT_PEN_BASIC
 
-/datum/intent/simple/baroness
-	penfactor = 20
-
 /datum/intent/simple/bear
 	penfactor = INTENT_PEN_PUNCTURE_PLUS
 
 /datum/intent/simple/bite/dragon_bite
 	penfactor = 60
+
+/datum/intent/simple/bite/dragon
+	penfactor = 60
+
+/datum/intent/simple/bite/crunch
+	penfactor = 30
 
 /datum/intent/simple/cabbit
 	penfactor = INTENT_PEN_NONE
@@ -272,11 +275,11 @@
 /datum/intent/simple/claw/cabbit_undead
 	penfactor = 1.5
 
-/datum/intent/simple/claw/deepone_boss
-	penfactor = 5
-
 /datum/intent/simple/claw/deepone_unarmed
 	penfactor = 5
+
+/datum/intent/simple/claw/deep_duke
+	penfactor = 10
 
 /datum/intent/simple/claw/simplewwnpc
 	penfactor = 1.5
@@ -320,6 +323,15 @@
 /datum/intent/simple/minotaur_axe
 	penfactor = 10
 
+/datum/intent/simple/minotaur_axe/chop
+	penfactor = 20
+
+/datum/intent/simple/minotaur_axe/heavy
+	penfactor = 40
+
+/datum/intent/simple/minotaur_gore
+	penfactor = 20
+
 /datum/intent/simple/minotaur_unarmed
 	penfactor = 5
 
@@ -352,6 +364,12 @@
 
 /datum/intent/simple/troll_axe
 	penfactor = 10
+
+/datum/intent/simple/troll_axe/chop
+	penfactor = 20
+
+/datum/intent/simple/troll_axe/heavy
+	penfactor = 30
 
 /datum/intent/simple/volf
 	penfactor = INTENT_PEN_NONE
@@ -658,9 +676,6 @@
 
 /datum/intent/unarmed/claw
 	penfactor = 0.5
-
-/datum/intent/unarmed/claw/troll
-	penfactor = 20
 
 /datum/intent/unarmed/dragonclaw
 	penfactor = 60
@@ -4857,12 +4872,6 @@
 /obj/projectile/magic/arcyne_barrage_bolt
 	armor_penetration = 0
 
-/obj/projectile/magic/arcyne_lance
-	armor_penetration = 0
-
-/obj/projectile/magic/arcyne_lance/arc
-	armor_penetration = 0
-
 /obj/projectile/magic/azurean_pilum
 	armor_penetration = 0
 
@@ -4873,12 +4882,6 @@
 	armor_penetration = 0
 
 /obj/projectile/magic/azurean_pilum/empowered/arc
-	armor_penetration = 0
-
-/obj/projectile/magic/baroness
-	armor_penetration = 0
-
-/obj/projectile/magic/baroness/lightning
 	armor_penetration = 0
 
 /obj/projectile/magic/bloodlightning
@@ -4938,9 +4941,6 @@
 /obj/projectile/magic/frostbolt
 	armor_penetration = 0
 
-/obj/projectile/magic/frostbolt/Baroness
-	armor_penetration = 0
-
 /obj/projectile/magic/frostbolt/arc
 	armor_penetration = 0
 
@@ -4957,18 +4957,6 @@
 	armor_penetration = 0
 
 /obj/projectile/magic/gravel_blast/arc
-	armor_penetration = 0
-
-/obj/projectile/magic/greater_arcyne_bolt
-	armor_penetration = 0
-
-/obj/projectile/magic/greater_arcyne_bolt/arc
-	armor_penetration = 0
-
-/obj/projectile/magic/greater_arcyne_bolt/flurry
-	armor_penetration = 0
-
-/obj/projectile/magic/greater_arcyne_bolt/primordial
 	armor_penetration = 0
 
 /obj/projectile/magic/ice_burst
@@ -5050,9 +5038,6 @@
 	armor_penetration = 0
 
 /obj/projectile/magic/spitfire
-	armor_penetration = 0
-
-/obj/projectile/magic/spitfire/primordial
 	armor_penetration = 0
 
 /obj/projectile/magic/teleport

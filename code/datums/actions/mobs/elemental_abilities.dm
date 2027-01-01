@@ -44,7 +44,7 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/elemental_slam/sunder
 	name = "Sunder"
 	desc = "Slams both fists down, leaving anything hit wide open."
-	button_icon_state = "ground_slam"
+	button_icon_state = "sunder"
 	cooldown_time = 12 SECONDS
 	npc_max_range = 2
 	use_chance = 55
@@ -71,7 +71,7 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/elemental_slam/stomp
 	name = "Stomp"
 	desc = "Drives a foot down, rupturing the ground all around it."
-	button_icon_state = "ground_slam"
+	button_icon_state = "stomp"
 	cooldown_time = 20 SECONDS
 	npc_max_range = 2
 	use_chance = 60
@@ -119,7 +119,7 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/quake
 	name = "Quake"
 	desc = "Ruptures the ground under a distant foe and throws up rubble."
-	button_icon_state = "ground_slam"
+	button_icon_state = "quake"
 	cooldown_time = 20 SECONDS
 	npc_min_range = 2
 	npc_max_range = 7
@@ -181,7 +181,8 @@
 	name = "Earthen Chunk"
 	desc = "Hurls a chunk of your own body at a distant foe."
 	button_icon = 'icons/mob/actions/mob_actions.dmi'
-	button_icon_state = "stone_throw"
+	button_icon_state = "earthen_chunk"
+	hide_charge_effect = TRUE
 	panel = null
 	use_chance = 45
 	shared_cooldown = "mob_special"

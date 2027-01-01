@@ -215,6 +215,7 @@
 
 /datum/npc_archetype/skeleton/bogguard/master
 	name = "Bog Skeleton Master"
+	name_culture = /datum/name_culture/azurian
 	threat_point = THREAT_DEADLY
 	statpack = /datum/npc_statpack/line/t3
 	armor_training = ARMOR_CLASS_HEAVY
@@ -229,6 +230,7 @@
 
 /datum/npc_archetype/skeleton/fallenduke
 	name = "The Fallen 'Duke'"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -247,6 +249,7 @@
 
 /datum/npc_archetype/skeleton/lich
 	name = "Lich Knight"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -287,6 +290,7 @@
 
 /datum/npc_archetype/skeleton/notorious/lich_knight
 	name = "Lich Knight"
+	name_culture = /datum/name_culture/celestial
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/black_knight/padded,
 		list(
@@ -297,6 +301,7 @@
 
 /datum/npc_archetype/skeleton/notorious/ancient_knight
 	name = "Ancient Death Knight"
+	name_culture = /datum/name_culture/celestial
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/paalloy_halfplate,
 		list(
@@ -309,6 +314,7 @@
 
 /datum/npc_archetype/skeleton/notorious/bog_master
 	name = "Bog Skeleton Master"
+	name_culture = /datum/name_culture/azurian
 	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
 	loadouts = list(
 		/datum/npc_loadout/kit/bog_skeleton,
@@ -321,6 +327,7 @@
 
 /datum/npc_archetype/skeleton/zizo
 	name = "Avantyne Skeleton Warrior"
+	name_culture = /datum/name_culture/celestial
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -338,6 +345,7 @@
 
 /datum/npc_archetype/skeleton/zizo_heavy
 	name = "Avantyne Skeleton Bulwark"
+	name_culture = /datum/name_culture/celestial
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -351,6 +359,59 @@
 		/datum/npc_loadout/kit/zizo_skele_avantyne_flavor,
 		/datum/npc_loadout/kit/skeleton_tabard,
 		/datum/npc_loadout/weapon/zizo_heavy,
+	)
+
+/datum/npc_archetype/skeleton/zizo_pyromancer
+	name = "Avantyne Skeleton Pyromancer"
+	name_culture = /datum/name_culture/celestial
+	threat_point = THREAT_ELITE_PLUS + THREAT_CASTER_PREMIUM
+	statpack = /datum/npc_statpack/caster/t4
+	stat_modifiers = list("constitution" = 4, "willpower" = 2)
+	tactics = NPC_TACTICS_TRAINED
+	ai_controller = /datum/ai_controller/human_npc/caster
+	patron = /datum/patron/inhumen/zizo
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	magic = SKILL_LEVEL_EXPERT
+	aspect_variant = "mastery"
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/luxplate/zizo_heavy,
+		/datum/npc_loadout/kit/zizo_skele_avantyne_flavor,
+		/datum/npc_loadout/kit/skeleton_tabard,
+		/datum/npc_loadout/kit/zizo_pyromancer,
+	)
+
+/datum/npc_archetype/skeleton/king_guard
+	name = "Forgotten Exarch Guard"
+	name_culture = /datum/name_culture/celestial
+	threat_point = THREAT_ELITE
+	statpack = /datum/npc_statpack/line/t4
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	melee = SKILL_LEVEL_EXPERT
+	brawl = SKILL_LEVEL_EXPERT
+	survival = SKILL_LEVEL_APPRENTICE
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/heavy/king_guard,
+		/datum/npc_loadout/weapon/king_guard,
+	)
+
+/datum/npc_archetype/skeleton/forgotten_king
+	name = "Forgotten Exarch"
+	name_culture = /datum/name_culture/celestial
+	threat_point = THREAT_ELITE_PLUS
+	statpack = /datum/npc_statpack/skeleton/forgotten_king
+	stat_modifiers = null
+	tactics = NPC_TACTICS_TRAINED
+	melee = SKILL_LEVEL_MASTER
+	brawl = SKILL_LEVEL_MASTER
+	survival = SKILL_LEVEL_APPRENTICE
+	armor_training = ARMOR_CLASS_HEAVY
+	loadouts = list(
+		/datum/npc_loadout/armor/luxplate/blacksteel,
+		/datum/npc_loadout/weapon/forgotten_king,
 	)
 
 //caster skeletons
@@ -453,6 +514,14 @@
 	constitution = 15
 	willpower = 13
 	intelligence = 5
+
+/datum/npc_statpack/skeleton/forgotten_king
+	strength = 18
+	speed = 14
+	constitution = 18
+	willpower = 16
+	perception = 14
+	intelligence = 18
 
 /datum/npc_statpack/skeleton/lich
 	strength = 15
@@ -760,8 +829,10 @@
 	beltl = /obj/item/rogueweapon/sword/iron
 
 /datum/npc_loadout/weapon/fallen_duke
-	r_hand = /obj/item/rogueweapon/sword/rapier/lord
-	l_hand = /obj/item/rogueweapon/shield/tower/metal/alloy
+	weapons = list(
+		list(/obj/item/rogueweapon/sword/rapier/lord, /obj/item/rogueweapon/shield/tower/metal/alloy),
+		list(/obj/item/rogueweapon/sword/long/lord),
+	)
 
 /datum/npc_loadout/weapon/lich_knight
 	beltl = /obj/item/rogueweapon/sword
@@ -783,6 +854,12 @@
 /datum/npc_loadout/weapon/lich_knight/notorious/zweihander
 	skills = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT)
 	weapons = list(list(/obj/item/rogueweapon/greatsword/zwei))
+
+/datum/npc_loadout/weapon/king_guard
+	r_hand = /obj/item/rogueweapon/greatsword/zwei
+
+/datum/npc_loadout/weapon/forgotten_king
+	r_hand = /obj/item/rogueweapon/mace/maul/spiked
 
 /datum/npc_loadout/weapon/ancient_knight
 	abstract_type = /datum/npc_loadout/weapon/ancient_knight
@@ -847,6 +924,14 @@
 		/datum/magic_aspect/cryomancy,
 	)
 	r_hand = /obj/item/rogueweapon/woodstaff/implement/amethyst
+
+/datum/npc_loadout/kit/zizo_pyromancer
+	magic_aspects = list(
+		/datum/magic_aspect/pyromancy,
+	)
+	spells = list(/datum/action/cooldown/spell/blink)
+	skills = list(/datum/skill/combat/staves = SKILL_LEVEL_EXPERT)
+	r_hand = /obj/item/rogueweapon/woodstaff/implement/grand
 
 /datum/npc_loadout/kit/caster_skele_pyromancer
 	magic_aspects = list(

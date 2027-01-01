@@ -31,6 +31,7 @@
 	var/infinite = FALSE
 	/// If this needle can be used to repair items
 	var/can_repair = TRUE
+	var/repair_multiplier = 1
 	grid_width = 32
 	grid_height = 32
 	//dropshrink = 0.75
@@ -221,11 +222,10 @@
 				// [NEW-DAWN-EDIT] - VRCOMBAT
 				// NEW-DAWN-EDIT - ORIGINAL
 				/*
-				I.obj_integrity = min(I.obj_integrity + BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL, I.max_integrity)
+				I.obj_integrity = min(I.obj_integrity + (BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL) * repair_multiplier, I.max_integrity)
 				if(I.obj_broken && istype(I, /obj/item) && I.obj_integrity >= I.max_integrity)
 				*/
-				// I.obj_integrity = min(I.obj_integrity + BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL, I.max_integrity) // NEW-DAWN-EDIT - ORIGINAL
-				I.adjust_integrity(BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL)
+				I.adjust_integrity((BASE_SEW_REPAIR + skill * SEW_REPAIR_PER_LEVEL) * repair_multiplier)
 				if(I.obj_broken && istype(I, /obj/item) && !I.integrity_needs_repair())
 				// [/NEW-DAWN-EDIT]
 					var/obj/item/cloth = I

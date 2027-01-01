@@ -159,7 +159,7 @@
 		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + ((is_pugilist ? UNARMED_BASE_WDEF_EQUIPPED : UNARMED_BASE_WDEF_BARE) * PARRY_PER_WDEF_POINT)
 		unarmed_bandages = hand_item
 	else
-		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + (UNARMED_BASE_WDEF_BARE * PARRY_PER_WDEF_POINT)
+		unarmed_defense = (unarmed_skill * PARRY_PER_SKILL_LEVEL) + (defender.get_unarmed_base_wdef() * PARRY_PER_WDEF_POINT)
 
 	// If held weapon uses unarmed skill (katar, etc), allow unarmed parry fallback
 	var/allow_unarmed_fallback = FALSE
@@ -197,6 +197,7 @@
 				prob2defend += 10
 
 	var/obj/item/attacker_weapon = attack_intent.masteritem
+	var/natural_balance = attack_intent.natural_wbalance()
 	if(attacker_weapon)
 		attacker_skill = attacker.get_wskill(attacker_weapon)
 
@@ -207,26 +208,14 @@
 		if(att_swift_capable)
 			if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
 				if((attacker_weapon.wbalance == WBALANCE_SWIFT) && (user.STASPD > src.STASPD)) //enemy weapon is quick, so get a bonus based on spddiff
-					var/spdmod = ((user.STASPD - src.STASPD) * 10)
-					var/permod = ((src.STAPER - user.STAPER) * 5)
-					var/intmod = ((src.STAINT - user.STAINT) * 3)
-					var/ceilclamp = SWIFTCAP_CHEST
-					if(user.zone_selected == BODY_ZONE_CHEST)	// Attacker is targeting chest. Worst boons! INT and PER are subtracted.
-						if(permod > 0)
-							spdmod -= permod
-						if(intmod > 0)
-							spdmod -= intmod
-					else if(user.zone_selected != check_zone(user.zone_selected))	// They are targeting a precise zone. Best boons! No INT/ PER influence.
-						ceilclamp = SWIFTCAP_PRECISE
-					else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
-						ceilclamp = SWIFTCAP_LIMBS
-						if(permod > 0)
-							spdmod -= permod
-					prob2defend -= clamp(spdmod, 0, ceilclamp)
+					prob2defend -= swift_parry_penalty(user)
 	else
 		attacker_skill = attacker.get_skill_level(/datum/skill/combat/unarmed)
 		prob2defend -= (attacker_skill * PARRY_PER_SKILL_LEVEL)
-		if(user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
+		if(natural_balance == WBALANCE_SWIFT)
+			if(att_swift_capable && !has_status_effect(/datum/status_effect/buff/weapon_binded) && user.STASPD > src.STASPD)
+				prob2defend -= swift_parry_penalty(user)
+		else if(natural_balance != WBALANCE_HEAVY && user.STASPD > src.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE)) //unarmed is inherently swift
 			var/spdmod = ((user.STASPD - src.STASPD) * 10)
 			var/permod = ((src.STAPER - user.STAPER) * 10)
 			var/intmod = ((src.STAINT - user.STAINT) * 3)
@@ -255,13 +244,6 @@
 	// parrying while knocked down sucks ass
 	if(!(mobility_flags & MOBILITY_STAND) && !has_status_effect(/datum/status_effect/buff/weapon_binded))
 		prob2defend *= 0.65
-
-
-	if(HAS_TRAIT(defender, TRAIT_SENTINELOFWITS))
-		if(ishuman(defender))
-			var/mob/living/carbon/human/sentinel_defender = defender
-			var/sentinel = sentinel_defender.calculate_sentinel_bonus()
-			prob2defend += sentinel
 
 	if(HAS_TRAIT(attacker, TRAIT_ARMOUR_LIKED))
 		if(HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
@@ -309,9 +291,9 @@
 
 	if(parry_status)
 		if(!has_status_effect(/datum/status_effect/buff/weapon_binded))
-			if(attacker_weapon)
-				if(attacker_weapon.wbalance == WBALANCE_HEAVY && user.STASTR > src.STASTR) //enemy weapon is heavy, so get a bonus scaling on strdiff
-					drained = drained + ( attacker_weapon.wbalance * ((user.STASTR - src.STASTR) * STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL) )
+			var/attack_balance = attacker_weapon ? attacker_weapon.wbalance : natural_balance
+			if(attack_balance == WBALANCE_HEAVY && user.STASTR > src.STASTR) //enemy weapon is heavy, so get a bonus scaling on strdiff
+				drained = drained + ( attack_balance * ((user.STASTR - src.STASTR) * STAM_DRAIN_PER_STR_DIFF_HEAVY_BAL) )
 	else
 		text += span_warning(" The enemy defeated my parry!")
 	if(src.client?.prefs.showrolls)
@@ -338,6 +320,7 @@
 		def_roll += unarmed_defense
 		if(!(unarmed_bracers || unarmed_knuckles || unarmed_bandages))
 			def_roll -= UNARMED_BARE_PARRY_PENALTY
+			def_roll += floor((defender.get_unarmed_base_wdef() - UNARMED_BASE_WDEF_BARE) / 2)
 		weapon_parry = FALSE
 	else
 		defender_skill = used_weapon ? defender.get_wskill(used_weapon) : unarmed_skill
@@ -348,6 +331,7 @@
 		def_roll += 2
 
 	var/obj/item/attacker_weapon = attack_intent.masteritem
+	var/attack_balance = attacker_weapon ? attacker_weapon.wbalance : attack_intent.natural_wbalance()
 	var/atk_natural = rand(1, 20)
 	attacker_skill = attacker_weapon ? attacker.get_wskill(attacker_weapon) : attacker.get_skill_level(/datum/skill/combat/unarmed)
 	var/atk_roll = atk_natural + skill_combat_bonus(attacker_skill)
@@ -390,9 +374,6 @@
 		def_roll -= 3
 	if(world.time < mob_timers[MT_STUMBLE])
 		def_roll = floor(def_roll * 0.5)
-	if(HAS_TRAIT(defender, TRAIT_SENTINELOFWITS) && ishuman(defender))
-		var/mob/living/carbon/human/sentinel_defender = defender
-		def_roll += floor(sentinel_defender.calculate_sentinel_bonus() / 5)
 	if(HAS_TRAIT(attacker, TRAIT_ARMOUR_LIKED) && HAS_TRAIT(attacker, TRAIT_FENCERDEXTERITY))
 		def_roll -= 1
 	if(HAS_TRAIT(defender, TRAIT_PARRYEXPERT))
@@ -427,15 +408,15 @@
 		return FALSE
 
 	var/balance_diff = 0
-	if(attacker_weapon)
+	if(attacker_weapon || attack_balance != WBALANCE_NORMAL)
 		if(used_weapon && weapon_parry)
-			balance_diff = used_weapon.wbalance - attacker_weapon.wbalance
+			balance_diff = used_weapon.wbalance - attack_balance
 		else
-			balance_diff = WBALANCE_NORMAL - attacker_weapon.wbalance
+			balance_diff = WBALANCE_NORMAL - attack_balance
 		drained = drained - (balance_diff * 3)
 		if(user.STASTR > src.STASTR)
 			var/str_bonus = 3
-			switch(attacker_weapon.wbalance)
+			switch(attack_balance)
 				if(WBALANCE_SWIFT)
 					str_bonus = 1
 				if(WBALANCE_NORMAL)
@@ -593,6 +574,24 @@
 
 			return FALSE
 
+/mob/living/proc/swift_parry_penalty(mob/living/user)
+	var/spdmod = ((user.STASPD - src.STASPD) * 10)
+	var/permod = ((src.STAPER - user.STAPER) * 5)
+	var/intmod = ((src.STAINT - user.STAINT) * 3)
+	var/ceilclamp = SWIFTCAP_CHEST
+	if(user.zone_selected == BODY_ZONE_CHEST)	// Attacker is targeting chest. Worst boons! INT and PER are subtracted.
+		if(permod > 0)
+			spdmod -= permod
+		if(intmod > 0)
+			spdmod -= intmod
+	else if(user.zone_selected != check_zone(user.zone_selected))	// They are targeting a precise zone. Best boons! No INT/ PER influence.
+		ceilclamp = SWIFTCAP_PRECISE
+	else if((check_zone(user.zone_selected) == user.zone_selected) && user.zone_selected != BODY_ZONE_CHEST)
+		ceilclamp = SWIFTCAP_LIMBS
+		if(permod > 0)
+			spdmod -= permod
+	return clamp(spdmod, 0, ceilclamp)
+
 // [NEW-DAWN-EDIT] - VRCOMBAT
 // NEW-DAWN-EDIT - ORIGINAL
 /*
@@ -653,6 +652,8 @@
 			to_chat(src, span_warning("I'm too tired to parry!"))
 			return FALSE //crush through
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(parry_weapon)
 			playsound(get_turf(src), pick(parry_weapon.parrysound), 100, FALSE)
 		return TRUE
@@ -686,10 +687,13 @@
 			to_chat(src, span_boldwarning("I'm too tired to parry!"))
 			return FALSE
 	else
+		if(!stamina_add(parrydrain))
+			return FALSE
 		if(src.client)
 			record_round_statistic(STATS_PARRIES)
 			log_combat(src, user, "parried")
 		playsound(get_turf(src), pick(parry_sound), 100, FALSE)
+		visible_message(span_warning("<b>[src]</b> parries [user]!"))
 		return TRUE
 
 /mob/living/proc/pick_bind_sfx(wbalance)

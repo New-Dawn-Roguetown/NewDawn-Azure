@@ -706,7 +706,7 @@
 
 	var/stat_value = get_caster_stat(living_owner)
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		new_cost -= base_cost * diff * FATIGUE_REDUCTION_PER_INT
 	else if(stat_value < SPELL_SCALING_THRESHOLD)
 		var/diff = SPELL_SCALING_THRESHOLD - stat_value
@@ -846,7 +846,8 @@
 	if(!epicenter || isnull(impact_radius))
 		return
 	for(var/turf/affected in range(impact_radius, epicenter))
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
 	. = list()
@@ -855,7 +856,8 @@
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
 		if(T in visible)
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 
 /**
  * Check if the target we're casting on is a valid target.
@@ -1114,11 +1116,13 @@
 	SEND_SIGNAL(owner, COMSIG_MOB_AFTER_SPELL_CAST, src, cast_on)
 
 	// Casting while guarding breaks guard stance with a strain
+	if(isliving(owner))
+		var/mob/living/guarding_caster = owner
+		if(guarding_caster.has_status_effect(/datum/status_effect/buff/clash))
+			guarding_caster.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
+
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		if(H.has_status_effect(/datum/status_effect/buff/clash))
-			H.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
-
 		if(!ignore_combat_tag)
 			H.changeNext_inCombat(IN_COMBAT_DELAY)
 
@@ -1926,7 +1930,7 @@
 	var/stat_value = get_caster_stat(user)
 	var/stat_label = get_stat_label()
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		var/stat_mod = base_cost * diff * FATIGUE_REDUCTION_PER_INT
 		breakdown += span_smallgreen("	[stat_label]: -[stat_mod]")
 	else if(stat_value < SPELL_SCALING_THRESHOLD)

@@ -138,6 +138,10 @@
 			// [/NEW-DAWN-EDIT]
 		return
 	if(istype(I ,/obj/item/reagent_containers/glass))
+		var/obj/item/reagent_containers/glass/target_glass = I // im being lazy and just putting this in for the one check and not moving it all onto it
+		if(target_glass.closed)
+			to_chat(user, span_warning("[target_glass] is closed!"))
+			return
 		if(user.used_intent.type == INTENT_POUR) //Something like a glass. Player probably wants to transfer TO it.
 
 			if(!I.reagents.total_volume)

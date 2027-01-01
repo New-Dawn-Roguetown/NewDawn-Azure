@@ -122,6 +122,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	var/datum/voicepack/soundpack_m = /datum/voicepack/male
 	var/datum/voicepack/soundpack_f = /datum/voicepack/female
+	/// Packs from GLOB.racial_voice_line_sources this species can also use in a custom voicepack, not counting its own
+	var/list/extra_voice_line_sources
 
 	var/hair_color	// this allows races to have specific hair colors... if null, it uses the H's hair/facial hair colors. if "mutcolor", it uses the H's mutant_color
 	var/hair_alpha = 255	// the alpha used by the hair. 255 is completely solid, 0 is transparent.
@@ -694,7 +696,8 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 #ifdef MATURESERVER
 		if(H.dna.species.hairyness)
 			var/mutable_appearance/bodyhair_overlay = mutable_appearance(H.dna.species.get_limbs_icon(H), "[H.dna.species.hairyness]", -BODY_LAYER)
-			bodyhair_overlay.color = "#" + H.hair_color
+			var/hairycolor = H.get_hair_color()
+			bodyhair_overlay.color = hairycolor
 			standing += bodyhair_overlay
 #endif
 
@@ -1114,11 +1117,15 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 
 	if(H.nutrition > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 		var/hunger_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE)) // default hunger rate has proven way too high for hemophages
+			hunger_rate *= 0.7
 		H.adjust_nutrition(-hunger_rate)
 
 	if(H.hydration > 0 && H.stat != DEAD && !HAS_TRAIT(H, TRAIT_NOHUNGER))
 
 		var/hydration_rate = HUNGER_FACTOR
+		if(HAS_TRAIT(H, TRAIT_HEMOPHAGE))
+			hydration_rate *= 0.7
 		H.adjust_hydration(-hydration_rate)
 
 	if(H.nutrition > NUTRITION_LEVEL_FULL)
@@ -1840,13 +1847,13 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 			var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT, damage = damage)
 			target.next_attack_msg.Cut()
 			var/nodmg = FALSE
-			if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+			if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 			*/
 			var/armor_block = target.run_armor_check(selzone, "blunt", armor_penetration = (HAS_TRAIT(user, TRAIT_CIVILIZEDBARBARIAN) ? max(user.STASTR + (user.STASTR - 10) * STR_PEN_FACTOR, 0) : 0), blade_dulling = BCLASS_BLUNT, damage = damage)
 			target.next_attack_msg.Cut()
 			var/nodmg = FALSE
 			damage = target.armor_reduced_damage(damage, armor_block, null)
-			if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, 0))
+			if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, 0))
 			// [/NEW-DAWN-EDIT]
 				nodmg = TRUE
 				target.next_attack_msg += VISMSG_ARMOR_BLOCKED
@@ -1986,11 +1993,11 @@ GLOBAL_LIST_INIT(body_builds, init_body_builds())
 		/*
 		var/armor_block = target.run_armor_check(selzone, "blunt", blade_dulling = BCLASS_BLUNT)
 		var/damage = user.get_punch_dmg()
-		if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, armor_block))
+		if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, armor_block))
 		*/
 		var/armor_block = target.run_armor_check(selzone, "blunt", armor_penetration = (HAS_TRAIT(user, TRAIT_CIVILIZEDBARBARIAN) ? max(user.STASTR + (user.STASTR - 10) * STR_PEN_FACTOR, 0) : 0), blade_dulling = BCLASS_BLUNT)
 		var/damage = target.armor_reduced_damage(user.get_punch_dmg(), armor_block, null)
-		if(!target.apply_damage(damage, user.dna.species.attack_type, affecting, 0))
+		if(!target.apply_damage(damage, ishuman(user) ? user.dna.species.attack_type : BRUTE, affecting, 0))
 		// [/NEW-DAWN-EDIT]
 			target.next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else

@@ -472,7 +472,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.blockade_ref = WEAKREF(B)
-	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = TR.get_blockade_reward()
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	if(!place_quest(Q, TR))
 		return null
@@ -499,7 +499,7 @@ SUBSYSTEM_DEF(questpool)
 	if(!Q)
 		return null
 	Q.faction_id = fid
-	Q.base_reward = BLOCKADE_SCROLL_REWARD + TR.blockade_travel_fee
+	Q.base_reward = TR.get_blockade_reward()
 	Q.proclaimed = proclaimed && Q.proclamation_allowed
 	Q.required_fellowship_size = is_commission ? 0 : BLOCKADE_FELLOWSHIP_REQUIREMENT
 	Q.raised_by_fellowship = !is_commission
@@ -644,9 +644,18 @@ SUBSYSTEM_DEF(questpool)
 /datum/controller/subsystem/questpool/proc/resolve_or_repick_landmark(datum/quest/Q, allow_anywhere = FALSE)
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
 	if(landmark && !QDELETED(landmark))
-		if(Q.materialized || landmark.claimed_by?.resolve() == Q)
+		if(Q.materialized)
 			return landmark
-		if(landmark.is_available_for_quest())
+		var/held = landmark.claimed_by?.resolve() == Q
+		if(held || landmark.is_available_for_quest())
+			var/obj/effect/landmark/quest_spawner/unoccupied = landmark.has_players_nearby() ? find_unoccupied_landmark(Q.region) : null
+			if(unoccupied)
+				if(held)
+					landmark.claimed_by = null
+				log_event("shifted", "[Q.quest_type] in [Q.region] moved to [get_area_name(get_turf(unoccupied))], players were near its landmark")
+				landmark = unoccupied
+				Q.pending_landmark_ref = WEAKREF(landmark)
+				Q.target_spawn_area = get_area_name(get_turf(landmark))
 			landmark.claimed_by = WEAKREF(Q)
 			return landmark
 	landmark = find_quest_landmark(Q.quest_type, Q.region, Q)
@@ -741,6 +750,9 @@ SUBSYSTEM_DEF(questpool)
 
 /datum/controller/subsystem/questpool/proc/lapse_unattended_scroll(datum/quest/Q)
 	if(QDELETED(Q))
+		return
+	if(Q.settled)
+		Q.force_complete()
 		return
 	var/label = Q.get_title() || Q.quest_type
 	if(Q.quest_receiver_reference)

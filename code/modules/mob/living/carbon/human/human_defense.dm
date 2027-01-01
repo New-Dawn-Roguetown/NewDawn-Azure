@@ -367,7 +367,7 @@
 /mob/living/carbon/human/attack_animal(mob/living/simple_animal/M)
 	. = ..()
 	if(.)
-		var/damage = rand(M.melee_damage_lower, M.melee_damage_upper)
+		var/damage = M.roll_melee_damage()
 		if(check_shields(M, damage, "the [M.name]", MELEE_ATTACK))
 			return FALSE
 		var/zones = M.zone_selected
@@ -386,11 +386,11 @@
 		var/datum/intent/attack_intent = M.a_intent
 		var/d_type = attack_intent.item_d_type
 		var/pen_info = get_pen_info(src, M, get_best_worn_armor(affecting.body_zone, d_type), affecting.body_zone, d_type, attack_intent.penfactor)
-		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, pen_info = pen_info)
+		var/armor = run_armor_check(affecting, d_type, armor_penetration = attack_intent.penfactor, damage = damage, blade_dulling = attack_intent.blade_class, intdamfactor = attack_intent.intent_intdamage_factor, pen_info = pen_info)
 		next_attack_msg.Cut()
 
 		var/nodmg = FALSE
-		if(!apply_damage(damage, M.melee_damage_type, affecting, armor))
+		if(!apply_damage(damage, M.get_melee_damage_type(), affecting, armor))
 			nodmg = TRUE
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else
@@ -405,7 +405,7 @@
 
 		var/actual_damage = armor_reduced_damage(damage, armor, d_type)
 		var/nodmg = FALSE
-		if(!apply_damage(actual_damage, M.melee_damage_type, affecting, 0))
+		if(!apply_damage(actual_damage, M.get_melee_damage_type(), affecting, 0))
 			nodmg = TRUE
 			next_attack_msg += VISMSG_ARMOR_BLOCKED
 		else

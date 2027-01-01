@@ -176,3 +176,13 @@
 	else if(!defender_dodge_expert)
 		. += skill_combat_bonus(defender.get_wskill(I))
 
+/proc/dodge_natural_modifier(mob/living/attacker, mob/living/carbon/human/defender)
+	var/datum/intent/natural_intent = attacker.used_intent
+	if(!istype(natural_intent))
+		return 0
+	var/balance = natural_intent.natural_wbalance()
+	if(balance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+		return -2
+	if(balance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD)
+		return 2
+	return 0

@@ -35,6 +35,24 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	/datum/skill/craft/sewing,
 ))
 
+GLOBAL_LIST_INIT(npc_custom_fit_pouches, list(
+	/obj/item/storage/belt/rogue/pouch/coins/poor = 75,
+	/obj/item/storage/belt/rogue/pouch/coins/mid = 25,
+))
+
+GLOBAL_LIST_INIT(npc_custom_fit_elite_pouches, list(
+	/obj/item/storage/belt/rogue/pouch/coins/poor = 40,
+	/obj/item/storage/belt/rogue/pouch/coins/mid = 60,
+))
+
+GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
+	/obj/item/clothing/ring/silver = 30,
+	/obj/item/clothing/ring/gold = 20,
+	/obj/item/roguegem/yellow = 25,
+	/obj/item/roguegem/green = 15,
+	/obj/item/roguegem/violet = 10,
+))
+
 /datum/npc_archetype
 	parent_type = /datum/npc_part
 	abstract_type = /datum/npc_archetype
@@ -44,6 +62,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/faction_tag
 	var/threat_point = 0
 	var/body
+	var/name_culture
 	var/statpack
 	var/patron
 	var/joins_cabal = TRUE
@@ -58,10 +77,14 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	var/list/skills
 	var/outfit_type = /datum/outfit/npc
 	var/custom_fit_kit = FALSE
+	var/carries_pouch = FALSE
+	var/combat_drug
+	var/combat_drug_bound = FALSE
 	var/list/loadouts
 	var/list/variants
 	var/ai_controller
 	var/default_ward = /datum/action/cooldown/spell/conjure_arcyne_ward
+	var/aspect_variant
 	var/list/traits
 	var/taur_type
 	var/list/taur_colors
@@ -103,8 +126,13 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	// Before the outfit, as Taurize drops worn shoes
 	if(taur_type)
 		H.Taurize(taur_type, length(taur_colors) ? pick(taur_colors) : "#ffffff")
+	else
+		npc_body?.apply_taur(H)
 	var/datum/outfit/npc/outfit = build_outfit()
 	H.equipOutfit(outfit)
+	outfit.add_aesthetics(H)
+	give_custom_fit_pouch(H)
+	give_combat_drug(H)
 	weaken_chest_armor(H)
 	if(loadouts_grant_magic(outfit.loadouts))
 		apply_skill_group(H, GLOB.npc_magic_skills, magic)
@@ -116,9 +144,42 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 	apply_stat_modifiers(H)
 	if(npc_body)
 		npc_body.apply_appearance(H)
-		npc_body.apply_name(H)
+		npc_body.apply_name(H, get_npc_part(name_culture))
 		npc_body.finish(H)
 	H.fill_energy()
+
+/datum/npc_archetype/proc/give_custom_fit_pouch(mob/living/carbon/human/H)
+	if((!custom_fit_kit && !carries_pouch) || !prob(NPC_CUSTOM_FIT_POUCH_CHANCE))
+		return
+	var/is_elite = max(threat_point, H.threat_point) >= THREAT_DEADLY
+	var/pouch_type = pickweight(is_elite ? GLOB.npc_custom_fit_elite_pouches : GLOB.npc_custom_fit_pouches)
+	var/obj/item/storage/pouch = new pouch_type(H.loc)
+	if(prob(NPC_CUSTOM_FIT_VALUABLE_CHANCE))
+		var/valuable_type = pickweight(GLOB.npc_custom_fit_valuables)
+		var/obj/item/valuable = new valuable_type(H.loc)
+		if(!SEND_SIGNAL(pouch, COMSIG_TRY_STORAGE_INSERT, valuable, null, TRUE, TRUE))
+			qdel(valuable)
+	H.equip_in_one_of_slots(pouch, list("beltl" = SLOT_BELT_L, "beltr" = SLOT_BELT_R, "cloak" = SLOT_CLOAK, "neck" = SLOT_NECK))
+
+/datum/npc_archetype/proc/give_combat_drug(mob/living/carbon/human/H)
+	if(!combat_drug || !H.belt)
+		return
+	var/obj/item/drug = new combat_drug(H.loc)
+	if(!SEND_SIGNAL(H.belt, COMSIG_TRY_STORAGE_INSERT, drug, null, TRUE, TRUE))
+		qdel(drug)
+		return
+	if(combat_drug_bound)
+		drug.AddComponent(/datum/component/custom_fit, H, TRUE)
+	H.RegisterSignal(H, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET), TYPE_PROC_REF(/mob/living/carbon/human, take_combat_drug))
+
+/mob/living/carbon/human/proc/take_combat_drug()
+	SIGNAL_HANDLER
+	UnregisterSignal(src, COMSIG_AI_BLACKBOARD_KEY_SET(BB_BASIC_MOB_CURRENT_TARGET))
+	if(!belt)
+		return
+	var/obj/item/reagent_containers/powder/drug = locate() in belt
+	if(drug)
+		INVOKE_ASYNC(drug, TYPE_PROC_REF(/obj/item/reagent_containers/powder, npc_sniff), src)
 
 /datum/npc_archetype/proc/weaken_chest_armor(mob/living/carbon/human/H)
 	if(chest_armor_integrity_mult >= 1 || max(threat_point, H.threat_point) >= THREAT_DEADLY || HAS_TRAIT(H, TRAIT_NPC_STEEL_KIT))
@@ -229,7 +290,7 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		if(!aspect)
 			stack_trace("npc archetype [type] names unknown magic aspect [aspect_type]")
 			continue
-		aspect.grant_npc_spells(H, aspects[aspect_type])
+		aspect.grant_npc_spells(H, aspects[aspect_type], aspect_variant)
 	if(default_ward)
 		for(var/datum/action/cooldown/spell/conjure_arcyne_ward/upgraded in H.actions)
 			if(upgraded.type == default_ward)
@@ -378,6 +439,17 @@ GLOBAL_LIST_INIT(npc_crafting_skills, list(
 		npc_body.apply_gender(src, new_gender)
 	else
 		gender = new_gender
+
+/mob/living/carbon/human/proc/apply_culture_name()
+	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)
+	var/datum/name_culture/culture = get_npc_part(archetype?.name_culture)
+	var/name_file = culture?.roll_name_file(gender)
+	if(!name_file)
+		return
+	var/list/titles = get_boss_class_titles(type, gender)
+	var/template = length(titles) ? pick(titles) : "%N"
+	real_name = replacetext(template, "%N", pick(world.file2list(name_file)))
+	name = real_name
 
 /mob/living/carbon/human/proc/apply_npc_archetype()
 	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)

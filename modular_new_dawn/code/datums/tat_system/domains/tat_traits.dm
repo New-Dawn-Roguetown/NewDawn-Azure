@@ -289,12 +289,6 @@
 	devotion.grant_miracles(H, cleric_tier = cleric_tier, passive_gain = passive_gain, devotion_limit = devotion_limit)
 	devotion.max_devotion *= 0.5
 
-/datum/tat_traits/proc/choose_witch_cantrip(mob/living/carbon/human/H)
-	var/datum/class_choice/cantrip/cantrip = new
-	var/choice = tgui_input_list(H, "Choose your cantrip.", cantrip.desc, cantrip.options) || cantrip.options[1]
-	for(var/spell_type in cantrip.options[choice]["spells"])
-		owner_build.grant_spell(H, spell_type)
-
 /datum/tat_traits/proc/apply_witch_path(mob/living/carbon/human/H)
 	var/list/paths = get_available_witch_paths()
 	if(!length(paths))
@@ -311,7 +305,6 @@
 		if(TAT_WITCH_PATH_MYSTAGOGUE)
 			apply_witch_miracles(H, CLERIC_T1, CLERIC_REGEN_MINOR, CLERIC_REQ_1)
 			apply_witch_magic(H, list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 3))
-			choose_witch_cantrip(H)
 
 /datum/tat_traits/proc/apply_witch_shapeshift(mob/living/carbon/human/H)
 	var/static/list/shapeshifts = list(
