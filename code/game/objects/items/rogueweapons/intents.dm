@@ -205,37 +205,19 @@
 		inspec += "\n<b>Drain On Miss:</b> [misscost]"
 	var/speed_text
 	if(clickcd <= CLICK_CD_FAST)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#4af'>Very Quick</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#8fb8cf'>Very Quick</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#4af'>Very Quick</font>"
 	else if(clickcd <= CLICK_CD_QUICK)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#8f8'>Quick</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#9bbf7d'>Quick</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#8f8'>Quick</font>"
 	else if(clickcd <= CLICK_CD_MELEE)
 		speed_text = null
 	else if(clickcd <= CLICK_CD_CHARGED)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#fa4'>Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#e0a958'>Sluggish</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#fa4'>Sluggish</font>"
 	else if(clickcd <= CLICK_CD_HEAVY)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#f44'>Very Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#dd7c48'>Very Sluggish</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#f44'>Very Sluggish</font>"
 	else if(clickcd <= CLICK_CD_MASSIVE)
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#f22'>Extremely Sluggish</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#d95c4f'>Extremely Sluggish</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#f22'>Extremely Sluggish</font>"
 	else
-		// [NEW-DAWN-EDIT] - ROGUESTYLE
-		// speed_text = "<font color='#d11'>Glacial</font>" // NEW-DAWN-EDIT - ORIGINAL
-		speed_text = "<font color='#d95c4f'>Glacial</font>"
-		// [/NEW-DAWN-EDIT]
+		speed_text = "<font color='#d11'>Glacial</font>"
 	if(speed_text)
 		inspec += "\n<b>Attack Speed:</b> [speed_text]"
 	if(!allow_offhand)
@@ -271,33 +253,18 @@
 	if(swingdelay > 0)
 		inspec += "\n<b>Attack Delay:</b> "
 		if(swingdelay <= 4)
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// inspec += "<font color='#fa4'>Moderate</font>" // NEW-DAWN-EDIT - ORIGINAL
-			inspec += "<font color='#e0a958'>Moderate</font>"
-			// [/NEW-DAWN-EDIT]
+			inspec += "<font color='#fa4'>Moderate</font>"
 		else if(swingdelay <= 8)
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// inspec += "<font color='#f44'>Significant</font>" // NEW-DAWN-EDIT - ORIGINAL
-			inspec += "<font color='#dd7c48'>Significant</font>"
-			// [/NEW-DAWN-EDIT]
+			inspec += "<font color='#f44'>Significant</font>"
 		else
-			// [NEW-DAWN-EDIT] - ROGUESTYLE
-			// inspec += "<font color='#f22'>Heavy</font>" // NEW-DAWN-EDIT - ORIGINAL
-			inspec += "<font color='#d95c4f'>Heavy</font>"
-			// [/NEW-DAWN-EDIT]
+			inspec += "<font color='#f22'>Heavy</font>"
 	if(swingdelay_type && swingdelay_type != SWINGDELAY_NORMAL)
 		inspec += swingdelay > 0 ? " | Type: " : "\n<b>Type:</b> "
 		switch(swingdelay_type)
 			if(SWINGDELAY_PENALTY)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#dab141'><u>Difficult</u></font>") // NEW-DAWN-EDIT - ORIGINAL
-				inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#e0a958'><u>Difficult</u></font>")
-				// [/NEW-DAWN-EDIT]
+				inspec += SPAN_TOOLTIP("The attack significantly reduces my ability to dodge or parry while performing it.", "<font color='#dab141'><u>Difficult</u></font>")
 			if(SWINGDELAY_CANCEL, SWINGDELAY_CANCELSLOW)
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#a70d0d'><u>Rigid</u></font>") // NEW-DAWN-EDIT - ORIGINAL
-				inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#d95c4f'><u>Rigid</u></font>")
-				// [/NEW-DAWN-EDIT]
+				inspec += SPAN_TOOLTIP("The attack prevents me from dodging or parrying, and is interrupted if I am struck while performing it. However, it cannot be parried nor dodged.", "<font color='#a70d0d'><u>Rigid</u></font>")
 
 	if(cleave)
 		inspec += "\n<b>Cleave:</b> [cleave.desc]"

@@ -113,24 +113,15 @@
 		for(var/x = min_x, x <= max_x, x++)
 			var/found = FALSE
 			if(x == target_pos[1] && y == target_pos[2])
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// row += "<font color='#fa4'>T</font>" // NEW-DAWN-EDIT - ORIGINAL
-				row += "<font color='#e0a958'>T</font>"
-				// [/NEW-DAWN-EDIT]
+				row += "<font color='#fa4'>T</font>"
 				found = TRUE
 			else if(x == user_pos[1] && y == user_pos[2])
-				// [NEW-DAWN-EDIT] - ROGUESTYLE
-				// row += "<font color='#4af'>U</font>" // NEW-DAWN-EDIT - ORIGINAL
-				row += "<font color='#8fb8cf'>U</font>"
-				// [/NEW-DAWN-EDIT]
+				row += "<font color='#4af'>U</font>"
 				found = TRUE
 			if(!found)
 				for(var/list/p in all_points)
 					if(p[1] == x && p[2] == y)
-						// [NEW-DAWN-EDIT] - ROGUESTYLE
-						// row += "<font color='#f44'>X</font>" // NEW-DAWN-EDIT - ORIGINAL
-						row += "<font color='#d95c4f'>X</font>"
-						// [/NEW-DAWN-EDIT]
+						row += "<font color='#f44'>X</font>"
 						found = TRUE
 						break
 			if(!found)

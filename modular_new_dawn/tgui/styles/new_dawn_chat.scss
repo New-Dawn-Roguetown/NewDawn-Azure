@@ -18,10 +18,19 @@
 
   --rogue-good: #9bbf7d;
   --rogue-bad: #d95c4f;
+  --rogue-bad-mild: #db6b4b;
   --rogue-wound: #b96a68;
   --rogue-violet: #a98cc0;
   --rogue-blue: #8fb8cf;
   --rogue-name: #e6dfd6;
+
+  --rogue-lust: #cfa3b5;
+  --rogue-lust-low: #b890a6;
+  --rogue-lust-mid: #d984ab;
+  --rogue-lust-high: #d4639a;
+  --rogue-lust-pale: #f6cbd6;
+  --rogue-lust-hot: #e4508f;
+  --rogue-lust-deep: #a765e6;
 
   --rogue-size-main: 100%;
   --rogue-size-combat: 90%;
@@ -57,6 +66,45 @@
 
 .combatsecondarysmall {
   font-size: var(--rogue-size-quiet);
+}
+
+.love {
+  color: var(--rogue-lust);
+  font-size: var(--rogue-size-common);
+}
+
+.love_low,
+.love_mid,
+.love_high {
+  font-size: var(--rogue-size-common);
+  font-weight: normal;
+}
+
+.love_low {
+  color: var(--rogue-lust-low);
+  font-style: italic;
+}
+
+.love_mid {
+  color: var(--rogue-lust-mid);
+}
+
+.love_high {
+  color: var(--rogue-lust-high);
+}
+
+.love_extreme {
+  background: linear-gradient(
+    90deg,
+    var(--rogue-lust-pale) 0%,
+    var(--rogue-lust-hot) 50%,
+    var(--rogue-lust-deep) 100%
+  );
+  background-clip: text;
+  color: transparent;
+  font-size: var(--rogue-size-combat);
+  font-weight: bold;
+  text-shadow: none;
 }
 
 .combatsecondarybodypart,
@@ -146,6 +194,7 @@
 }
 
 .purple,
+font[color='purple'],
 font[color='#8c00ff'],
 font[color='#7b0094'] {
   color: var(--rogue-violet);
@@ -153,13 +202,30 @@ font[color='#7b0094'] {
 
 font[color='#0d5381'],
 font[color='#5ca2d1'],
-font[color='#00e1ff'] {
+font[color='#00e1ff'],
+font[color='#4af'] {
   color: var(--rogue-blue);
 }
 
 font[color='#ffbd09'],
-font[color='#ffc400'] {
+font[color='#ffc400'],
+font[color='#fa4'],
+font[color='#dab141'] {
   color: var(--rogue-armor-break);
+}
+
+font[color='#8f8'] {
+  color: var(--rogue-good);
+}
+
+font[color='#f44'] {
+  color: var(--rogue-bad-mild);
+}
+
+font[color='#f22'],
+font[color='#d11'],
+font[color='#a70d0d'] {
+  color: var(--rogue-bad);
 }
 
 span[style*='#3F5C6D'] {

@@ -238,10 +238,7 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 		devotion.update_devotion(prayer_effectiveness, prayer_effectiveness)
 		prayersesh += prayer_effectiveness
 	visible_message("[src] concludes their prayer.", "I conclude my prayer.")
-	// [NEW-DAWN-EDIT] - ROGUESTYLE
-	// to_chat(src, "<font color='purple'>I gained [prayersesh] devotion!</font>") // NEW-DAWN-EDIT - ORIGINAL
-	to_chat(src, "<span class='purple'>I gained [prayersesh] devotion!</span>")
-	// [/NEW-DAWN-EDIT]
+	to_chat(src, "<font color='purple'>I gained [prayersesh] devotion!</font>")
 	return TRUE
 
 /mob/living/carbon/human/proc/toggle_nitesight()
