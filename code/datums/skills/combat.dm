@@ -7,7 +7,7 @@
 	max_skillbook_level = 3
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// color = "#ec994b" // NEW-DAWN-EDIT - ORIGINAL
-	color = "#d99a5b"
+	color = "#bd5f5a"
 	// [/NEW-DAWN-EDIT]
 
 /datum/skill/combat/knives

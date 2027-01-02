@@ -818,6 +818,7 @@
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 	// [NEW-DAWN-ADD] - ROGUESTYLE
+	. += examine_links(user, obscure_name, observer_privilege)
 	insert_examine_divider(., divider_line)
 	// [/NEW-DAWN-ADD]
 
@@ -1000,13 +1001,21 @@
 			// [/NEW-DAWN-REMOVE]
 			var/fellow = user != src && is_political_noble(user)
 			if(is_political_noble(src) && !is_ruler)
+				// [NEW-DAWN-EDIT] - EXAMINE STYLE
+				// NEW-DAWN-EDIT - ORIGINAL
+				/*
 				var/noble_line = "[fellow ? "A fellow" : "A"] noble"
 				if(noble_rank > NOBLE_RANK_NONE)
 					noble_line += " (<span class='tooltip' title=\"[GLOB.noble_rank_descs[noble_rank]]\">[GLOB.noble_rank_titles[noble_rank]]</span>)"
+				*/
+				var/noble_line = "[fellow ? "A fellow" : "A"] [noble_standing_text()]"
+				// [/NEW-DAWN-EDIT]
 				// [NEW-DAWN-REMOVE] - EXAMINE STYLE
 				// if(faction && !faction.examine_text)
 					// noble_line += " of the [faction.name] faction"
 				// [/NEW-DAWN-REMOVE]
+				// [NEW-DAWN-REMOVE] - EXAMINE STYLE
+				/*
 				var/datum/noble_estate/estate = SSeconomy.estates[src]
 				if(estate && (fellow || observer_privilege) && !HAS_TRAIT(src, TRAIT_OUTLAW))
 					var/estate_name = estate.estate_name()
@@ -1014,6 +1023,8 @@
 						noble_line += ", without any significant estates"
 					else if(estate_name)
 						noble_line += ", with an estate in [estate_name]"
+				*/
+				// [/NEW-DAWN-REMOVE]
 				standing += "[noble_line]."
 				// [NEW-DAWN-REMOVE] - EXAMINE STYLE
 				// if(faction?.examine_text)
@@ -1303,6 +1314,10 @@
 			if(L.STAINT > 9 && L.STAPER > 9)
 				. += span_redtext("<i>[m1] critically fragile!</i>")
 
+// [NEW-DAWN-ADD] - EXAMINE STYLE
+/mob/living/carbon/human/proc/examine_links(mob/user, obscure_name, observer_privilege)
+	. = list()
+// [/NEW-DAWN-ADD]
 	var/medical_text = ""
 	if(Adjacent(user))
 		if(observer_privilege)

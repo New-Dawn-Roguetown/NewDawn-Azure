@@ -370,17 +370,6 @@ GLOBAL_LIST_INIT(integrity_display_zones, list(BODY_ZONE_CHEST, BODY_ZONE_PRECIS
 /obj/item/clothing/clamps_break_damage()
 	return obj_broken || !uses_zone_integrity()
 
-/obj/item/clothing/examine(mob/user)
-	. = ..()
-	if(!uses_zone_integrity() || obj_broken || !integrity_needs_repair())
-		return
-	var/list/zone_lines = list()
-	for(var/zone in GLOB.integrity_display_zones)
-		if(has_zone_integrity(zone))
-			zone_lines += "[capitalize(get_zone_name(zone))]: [round(get_zone_integrity_ratio(zone) * 100, 1)]%"
-	if(length(zone_lines))
-		. += span_warning(jointext(zone_lines, " | "))
-
 /obj/item/clothing/proc/announce_breaches(broken_before)
 	if(obj_broken || !isliving(loc))
 		return

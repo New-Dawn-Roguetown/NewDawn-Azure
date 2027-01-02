@@ -409,7 +409,7 @@
 		if(is_capped || (HAS_TRAIT(current, TRAIT_COMBAT_JMAN) && skill_level == SKILL_LEVEL_JOURNEYMAN))
 			// [NEW-DAWN-EDIT] - ROGUESTYLE
 			// progress_col = "<b style='color: #cc3333;'>CAPPED</b>" // NEW-DAWN-EDIT - ORIGINAL
-			progress_col = "<b style='color: #cf8a4a;'>CAPPED</b>"
+			progress_col = "<b style='color: #b8ab8c;'>CAPPED</b>"
 			// [/NEW-DAWN-EDIT]
 		else if(is_legendary || (HAS_TRAIT(current, TRAIT_NOSHIELDS) && istype(i, /datum/skill/combat/shields)))
 			// [NEW-DAWN-EDIT] - ROGUESTYLE

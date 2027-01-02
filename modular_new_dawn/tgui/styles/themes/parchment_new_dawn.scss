@@ -4,6 +4,7 @@
   --p-tint-min: 0.62;
   --p-tint-max: 1;
   --p-tint-chroma: 0.4;
+  --p-loadout-accent: #cf2523;
 
   @include parchment-skin(
     (
@@ -17,8 +18,8 @@
       'ink-faint': #858585,
       'label': #949494,
       'title': #949494,
-      'seal-red': #ff0000,
-      'seal-red-soft': #d70000,
+      'seal-red': #cf2523,
+      'seal-red-soft': #bf4440,
       'seal-green': #5f9a55,
       'seal-blue': #a4aebb,
       'seal-amber': #d09000,
@@ -26,8 +27,8 @@
       'tab-active-bg': rgba(148, 148, 148, 0.25),
       'card-bg': rgba(148, 148, 148, 0.06),
       'card-shadow': rgba(0, 0, 0, 0.6),
-      'banner-bg': rgba(215, 0, 0, 0.2),
-      'banner-bg-soft': rgba(215, 0, 0, 0.12),
+      'banner-bg': rgba(154, 22, 21, 0.2),
+      'banner-bg-soft': rgba(154, 22, 21, 0.12),
       'badge-text': #ffffff,
       'section': rgba(148, 148, 148, 0.05),
       'section-shadow': none,
@@ -53,7 +54,7 @@
       'glow': transparent,
       'close': #949494,
       'close-hover': #ffffff,
-      'close-hover-bg': rgba(215, 0, 0, 0.4),
+      'close-hover-bg': rgba(154, 22, 21, 0.4),
       'link': #a4aebb,
       'link-visited': #a4aebb,
       'link-hover': #ffffff,

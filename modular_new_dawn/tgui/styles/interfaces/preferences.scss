@@ -1,0 +1,55 @@
+.theme-new_dawn:root {
+  --color-vice: #9a1615;
+  --color-vice-light: #cf2523;
+  --color-vice-dark: #6b0f0e;
+
+  --color-virtue: #5c5444;
+  --color-virtue-light: #b8ab8c;
+  --color-virtue-dark: #3b362c;
+
+  --color-faith: #7a6a3e;
+  --color-faith-light: #c2ab6b;
+  --color-faith-dark: #5a4e2d;
+
+  --color-faith-ascendent: #b51d1b;
+  --color-faith-ascendent-light: #cf2523;
+  --color-faith-ascendent-dark: #9a1615;
+
+  --color-faith-geneism: #5f5f5f;
+  --color-faith-geneism-light: #c9c9c9;
+  --color-faith-geneism-dark: #454545;
+
+  .PreferencesMenu__Section__Vices {
+    color: var(--color-vice-light);
+  }
+
+  .PreferencesMenu__Section__Virtues {
+    color: var(--color-virtue-light);
+  }
+
+  .PreferencesMenu__Class__PriorityButton.Button {
+    &.Button--color--red {
+      background-color: #9a1615;
+
+      &:hover {
+        background-color: #cf2523;
+      }
+    }
+
+    &.Button--color--yellow {
+      background-color: #b8963e;
+
+      &:hover {
+        background-color: #d3b363;
+      }
+    }
+
+    &.Button--color--green {
+      background-color: #5a8a60;
+
+      &:hover {
+        background-color: #7aa87f;
+      }
+    }
+  }
+}

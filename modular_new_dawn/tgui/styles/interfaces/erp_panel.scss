@@ -1,12 +1,12 @@
-$lust: #e05aa8;
-$lust-deep: #8a2472;
-$lust-pale: #f8cbe4;
-$violet-deep: #472a78;
-$gold: #e9c27c;
-$wound: #b5373f;
-$wound-deep: #4a1219;
-$muted: #b9a0bd;
-$edge: #552452;
+$lust: #a34a70;
+$lust-deep: #5c2145;
+$lust-pale: #d8bac6;
+$violet-deep: #33244f;
+$gold: #bf9f62;
+$wound: #8f2a2e;
+$wound-deep: #3a1014;
+$muted: #9c8893;
+$edge: #40213a;
 
 .ErpPanel {
   .Window__contentPadding {
@@ -30,7 +30,7 @@ $edge: #552452;
   }
 
   .Dropdown__control {
-    background-color: #241028;
+    background-color: #21121f;
     border: 1px solid $edge;
 
     &:hover {
@@ -49,12 +49,12 @@ $edge: #552452;
   &__stop.Button {
     background-color: $wound-deep;
     border-color: $wound;
-    color: #ffd9d9;
+    color: #e6c7c5;
     font-weight: bold;
 
     &:hover {
-      background-color: #721b25;
-      border-color: #e0606a;
+      background-color: #55171c;
+      border-color: #b54a4e;
     }
 
     &.Button--disabled {
@@ -85,7 +85,7 @@ $edge: #552452;
 
     &.ErpPanel__pill--extreme {
       border-color: $wound;
-      color: #e8a0a4;
+      color: #c98a8b;
 
       &.Button--selected {
         background-color: $wound-deep;
@@ -111,7 +111,7 @@ $edge: #552452;
     height: 22px;
     margin-top: 4px;
     overflow: hidden;
-    background: #120815;
+    background: #0e080e;
     border: 1px solid $edge;
 
     &--clickable {
@@ -125,15 +125,15 @@ $edge: #552452;
     &--lust .ErpPanel__meterFill {
       background: linear-gradient(
         to right,
-        #4b2a86,
-        #85307f 35%,
-        #c0408f 75%,
-        #dc5aa6
+        #33244f,
+        #56234f 35%,
+        #843258 75%,
+        #a34a70
       );
     }
 
     &--pain .ErpPanel__meterFill {
-      background: linear-gradient(to right, $wound-deep, #8f2b33);
+      background: linear-gradient(to right, $wound-deep, #7a2327);
     }
   }
 
@@ -178,7 +178,7 @@ $edge: #552452;
     color: $muted;
 
     &--busy {
-      color: #e0787f;
+      color: #b86468;
     }
   }
 
@@ -186,7 +186,7 @@ $edge: #552452;
     display: flex;
     align-items: stretch;
     margin-bottom: 3px;
-    background: rgba(#2d1230, 0.7);
+    background: rgba(#21111f, 0.7);
     border: 1px solid $edge;
     border-left: 3px solid $lust;
 
@@ -202,7 +202,7 @@ $edge: #552452;
     &--blocked,
     &--blocked:hover {
       background: rgba(#130e18, 0.8);
-      border-color: #2b1f33;
+      border-color: #261c2a;
       border-left-color: $violet-deep;
     }
   }
@@ -220,7 +220,7 @@ $edge: #552452;
 
   &__actionName {
     line-height: 1.4;
-    color: #f3dfee;
+    color: #ddcfd6;
   }
 
   &__action--blocked &__actionName {
@@ -230,7 +230,7 @@ $edge: #552452;
   &__reason {
     line-height: 1.3;
     font-size: 12px;
-    color: #b79be8;
+    color: #a08fbb;
   }
 
   .Button.ErpPanel__star {
@@ -239,7 +239,7 @@ $edge: #552452;
     flex: 0 0 auto;
     margin: 0;
     border: none;
-    color: #6d5575;
+    color: #665561;
 
     &:hover {
       color: $lust-pale;
@@ -253,7 +253,7 @@ $edge: #552452;
   &__card {
     margin-bottom: 6px;
     padding: 6px 8px;
-    background: rgba(#1c0c20, 0.8);
+    background: rgba(#160c15, 0.8);
     border: 1px solid $edge;
     border-bottom-color: $violet-deep;
   }
@@ -294,7 +294,7 @@ $edge: #552452;
     line-height: 1.4;
     background: rgba($wound-deep, 0.5);
     border: 1px solid $wound;
-    color: #f0c9cb;
+    color: #d9b9b8;
   }
 
   &__empty {

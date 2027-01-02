@@ -5,7 +5,7 @@
 	randomable_dream_xp = FALSE
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// color = "#9f74d6" // NEW-DAWN-EDIT - ORIGINAL
-	color = "#a78bc4"
+	color = "#a08aae"
 	// [/NEW-DAWN-EDIT]
 	max_skillbook_level = 3
 

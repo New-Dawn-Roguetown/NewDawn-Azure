@@ -4,7 +4,7 @@
 	desc = ""
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// color = "#4e7bb1" // NEW-DAWN-EDIT - ORIGINAL
-	color = "#7f9fc0"
+	color = "#8fa6bd"
 	// [/NEW-DAWN-EDIT]
 
 /datum/skill/craft/crafting

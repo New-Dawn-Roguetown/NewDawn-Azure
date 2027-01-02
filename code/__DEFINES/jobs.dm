@@ -128,6 +128,9 @@
 #define TESTER		(1<<0)
 
 
+// [NEW-DAWN-EDIT] - ROLE COLORS
+// NEW-DAWN-EDIT - ORIGINAL
+/*
 #define JCOLOR_NOBLE	"#007fff"
 #define JCOLOR_COURTIER "#aa83b9"
 #define JCOLOR_RETINUE "#597fb9"
@@ -141,6 +144,21 @@
 #define JCOLOR_WANDERER	"#23763a"
 #define JCOLOR_INQUISITION "#6c6c6c"
 #define JCOLOR_ANTAGONIST  "#b8252c"
+*/
+#define JCOLOR_NOBLE "#b89b5e"
+#define JCOLOR_COURTIER "#94799f"
+#define JCOLOR_RETINUE "#8fa6bd"
+#define JCOLOR_GARRISON "#637b9c"
+#define JCOLOR_CHURCH "#cfc4a0"
+#define JCOLOR_BURGHER "#87996c"
+#define JCOLOR_GUILD "#9aa886"
+#define JCOLOR_ATC "#6f9a9b"
+#define JCOLOR_PEASANT "#8f7a62"
+#define JCOLOR_SIDEFOLK "#8f897b"
+#define JCOLOR_WANDERER "#5f8a66"
+#define JCOLOR_INQUISITION "#c2c6cc"
+#define JCOLOR_ANTAGONIST "#cf2523"
+// [/NEW-DAWN-EDIT]
 
 /// Key value for taking the department's string and getting a color back
 #define JCOLOR_BY_DEPARTMENT list(\

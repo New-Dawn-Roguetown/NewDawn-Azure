@@ -120,7 +120,10 @@ export const SubtabIdentityCardInfo = () => {
               Race:
             </Box>
           }
-          labelColor="yellow"
+          // [NEW-DAWN-EDIT] - RED ACCENT
+          // labelColor="yellow" // NEW-DAWN-EDIT - ORIGINAL
+          labelColor="#cf2523"
+          // [/NEW-DAWN-EDIT]
           tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
           tooltipPosition="bottom-start"
         >

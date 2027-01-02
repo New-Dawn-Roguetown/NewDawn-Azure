@@ -4,7 +4,7 @@
 	desc = ""
 	// [NEW-DAWN-EDIT] - ROGUESTYLE
 	// color = "#78c472" // NEW-DAWN-EDIT - ORIGINAL
-	color = "#93b57c"
+	color = "#87996c"
 	// [/NEW-DAWN-EDIT]
 
 /datum/skill/labor/farming

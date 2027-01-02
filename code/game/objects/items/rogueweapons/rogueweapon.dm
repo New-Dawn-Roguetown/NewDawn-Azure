@@ -161,7 +161,12 @@
 	return
 
 /obj/item/rogueweapon/get_examine_string(mob/user, thats = FALSE)
-	return "[thats? "That's ":""]<b>[get_examine_name(user)]</b> <font size = 1>[get_blade_dulling_text(src)]</font>"
+	// [NEW-DAWN-EDIT] - EXAMINE STYLE
+	// return "[thats? "That's ":""]<b>[get_examine_name(user)]</b> <font size = 1>[get_blade_dulling_text(src)]</font>" // NEW-DAWN-EDIT - ORIGINAL
+	if(thats)
+		return "That's [highlight_examine_name(get_examine_name(user))] <font size = 1>[get_blade_dulling_text(src)]</font>"
+	return "<b>[get_examine_name(user)]</b> <font size = 1>[get_blade_dulling_text(src)]</font>"
+	// [/NEW-DAWN-EDIT]
 
 /obj/item/rogueweapon/obj_break(damage_flag)
 	..()

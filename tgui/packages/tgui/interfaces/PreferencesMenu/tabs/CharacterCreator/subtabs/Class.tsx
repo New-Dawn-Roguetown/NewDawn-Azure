@@ -192,57 +192,90 @@ const ExplainerKey = () => {
 
 const DEPARTMENT_ENUM_TO_NAME = {
   [DepartmentEnum.NOBLEMEN]: (
-    <Box inline textColor="#af3eb9">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#af3eb9"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#b89b5e">
+      {/* [/NEW-DAWN-EDIT] */}
       Nobles
     </Box>
   ),
   [DepartmentEnum.COURTIERS]: (
-    <Box inline textColor="#7c0072">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#7c0072"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#94799f">
+      {/* [/NEW-DAWN-EDIT] */}
       Courtiers
     </Box>
   ),
   [DepartmentEnum.RETINUE]: (
-    <Box inline textColor="#0cb3e6">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#0cb3e6"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#8fa6bd">
+      {/* [/NEW-DAWN-EDIT] */}
       Retinue
     </Box>
   ),
   [DepartmentEnum.GARRISON]: (
-    <Box inline textColor="#123fd3">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#123fd3"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#637b9c">
+      {/* [/NEW-DAWN-EDIT] */}
       Garrison
     </Box>
   ),
   [DepartmentEnum.CHURCHMEN]: (
-    <Box inline textColor="#d1ce00">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#d1ce00"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#cfc4a0">
+      {/* [/NEW-DAWN-EDIT] */}
       Church
     </Box>
   ),
   [DepartmentEnum.BURGHERS]: (
-    <Box inline textColor="#c88544">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#c88544"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#87996c">
+      {/* [/NEW-DAWN-EDIT] */}
       Burghers
     </Box>
   ),
   [DepartmentEnum.INQUISITION]: (
-    <Box inline textColor="#cecece">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#cecece"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#c2c6cc">
+      {/* [/NEW-DAWN-EDIT] */}
       Inquisition
     </Box>
   ),
   [DepartmentEnum.PEASANTS]: (
-    <Box inline textColor="#5e4017">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#5e4017"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#8f7a62">
+      {/* [/NEW-DAWN-EDIT] */}
       Peasants
     </Box>
   ),
   [DepartmentEnum.SIDEFOLK]: (
-    <Box inline textColor="#525252">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="#525252"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#8f897b">
+      {/* [/NEW-DAWN-EDIT] */}
       Sidefolk
     </Box>
   ),
   [DepartmentEnum.WANDERERS]: (
-    <Box inline textColor="rgb(0, 119, 0)">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="rgb(0, 119, 0)"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#5f8a66">
+      {/* [/NEW-DAWN-EDIT] */}
       Wanderers
     </Box>
   ),
   [DepartmentEnum.ANTAGONIST]: (
-    <Box inline textColor="rgb(207, 6, 6)">
+    // [NEW-DAWN-EDIT] - ROLE COLORS
+    // <Box inline textColor="rgb(207, 6, 6)"> // NEW-DAWN-EDIT - ORIGINAL
+    <Box inline textColor="#cf2523">
+      {/* [/NEW-DAWN-EDIT] */}
       Antags
     </Box>
   ),

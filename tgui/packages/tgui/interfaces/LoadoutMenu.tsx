@@ -26,7 +26,9 @@ import {
   INK_SOFT,
   inkButtonStyle,
   PARCHMENT_SHADOW,
-  SEAL_AMBER,
+  // [NEW-DAWN-REMOVE] - RED ACCENT
+  // SEAL_AMBER,
+  // [/NEW-DAWN-REMOVE]
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
@@ -54,6 +56,9 @@ type LoadoutItem = {
   // [/NEW-DAWN-ADD]
 };
 
+// [NEW-DAWN-ADD] - RED ACCENT
+const LOADOUT_ACCENT = 'var(--p-loadout-accent, var(--p-seal-amber))';
+// [/NEW-DAWN-ADD]
 const ITEM_ICON_SIZE = '32px';
 const ALL_CATEGORY = 'All';
 const SAVED_VIEW = 'Saved Loadouts';
@@ -138,7 +143,10 @@ const toggleStyle = (active: boolean): CSSProperties => ({
 });
 
 const headerCellStyle: CSSProperties = {
-  color: SEAL_AMBER,
+  // [NEW-DAWN-EDIT] - RED ACCENT
+  // color: SEAL_AMBER, // NEW-DAWN-EDIT - ORIGINAL
+  color: LOADOUT_ACCENT,
+  // [/NEW-DAWN-EDIT]
   fontSize: FONT_SMALL,
   fontWeight: 'bold',
   textTransform: 'uppercase',
@@ -197,7 +205,10 @@ const dyeBarStyle: CSSProperties = {
 };
 
 const dyeLabelStyle: CSSProperties = {
-  color: SEAL_AMBER,
+  // [NEW-DAWN-EDIT] - RED ACCENT
+  // color: SEAL_AMBER, // NEW-DAWN-EDIT - ORIGINAL
+  color: LOADOUT_ACCENT,
+  // [/NEW-DAWN-EDIT]
   fontSize: FONT_SMALL,
   fontWeight: 'bold',
   textTransform: 'uppercase',

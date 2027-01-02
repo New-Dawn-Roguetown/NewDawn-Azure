@@ -3,55 +3,55 @@
 .theme-new_dawn_carnal:root {
   @include azure-theme(
     (
-      'base': #0c0610,
-      'base-light': #1e0b22,
-      'base-dark': #08050a,
-      'section': hsla(296, 45%, 7%, 0.72),
-      'section-title': #f2a3d0,
-      'text': #e0cde0,
-      'label': #b9a0bd,
-      'accent': #552452,
-      'accent-bright': #e05aa8,
-      'border': #241028,
-      'btn-text': #e0cde0,
-      'btn-selected': #8a2472,
-      'btn-disabled': #85708a,
-      'scrollbar-thumb': #66295f,
+      'base': #0a070b,
+      'base-light': #170c17,
+      'base-dark': #070507,
+      'section': hsla(318, 30%, 7%, 0.72),
+      'section-title': #c99aae,
+      'text': #cdc0c7,
+      'label': #9c8893,
+      'accent': #40213a,
+      'accent-bright': #a34a70,
+      'border': #21121f,
+      'btn-text': #cdc0c7,
+      'btn-selected': #5c2145,
+      'btn-disabled': #75686f,
+      'scrollbar-thumb': #4c2541,
       'glow': transparent,
-      'link': #f2a3d0,
-      'link-visited': #c3a6e6,
+      'link': #c99aae,
+      'link-visited': #a797bb,
       'link-hover': #ffffff,
     ),
     '../assets/azure_default/topbar_red.svg'
   );
 
-  scrollbar-color: #66295f #0c0610;
+  scrollbar-color: #4c2541 #0a070b;
 
   .Layout__content {
     background:
       radial-gradient(
         ellipse 90% 34% at 50% 0%,
-        rgba(#e05aa8, 0.32) 0%,
-        rgba(#8a2472, 0.16) 52%,
+        rgba(#a34a70, 0.2) 0%,
+        rgba(#5c2145, 0.16) 52%,
         transparent 100%
       ),
       radial-gradient(
         circle at 4% 103%,
-        rgba(#9a6be0, 0.34) 0%,
-        rgba(#472a78, 0.26) 20%,
+        rgba(#5d4683, 0.26) 0%,
+        rgba(#33244f, 0.26) 20%,
         transparent 44%
       ),
       radial-gradient(
         circle at 101% 76%,
-        rgba(#e05aa8, 0.24) 0%,
-        rgba(#5e2390, 0.24) 15%,
+        rgba(#a34a70, 0.16) 0%,
+        rgba(#3d2356, 0.24) 15%,
         transparent 36%
       ),
-      #0c0610;
+      #0a070b;
   }
 
   .TitleBar {
-    border-bottom: 2px solid #552452;
+    border-bottom: 2px solid #40213a;
     box-shadow: none;
   }
 

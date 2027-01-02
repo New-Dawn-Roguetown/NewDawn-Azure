@@ -29,13 +29,13 @@
   --rogue-suicide: #c9757a;
   --rogue-phobia: #c2504b;
 
-  --rogue-lust: #cfa3b5;
-  --rogue-lust-low: #b890a6;
-  --rogue-lust-mid: #d984ab;
-  --rogue-lust-high: #d4639a;
-  --rogue-lust-pale: #f6cbd6;
-  --rogue-lust-hot: #e4508f;
-  --rogue-lust-deep: #a765e6;
+  --rogue-lust: #b595a2;
+  --rogue-lust-low: #9c8490;
+  --rogue-lust-mid: #b0728f;
+  --rogue-lust-high: #a8557a;
+  --rogue-lust-pale: #d3b0bb;
+  --rogue-lust-hot: #b04a72;
+  --rogue-lust-deep: #8a66a6;
 
   --rogue-size-main: 100%;
   --rogue-size-combat: 90%;
@@ -501,7 +501,7 @@ $roles:
   }
 
   :is(.love, .rose) {
-    color: #d6b6c2;
+    color: #b595a2;
     font-style: normal;
   }
 
